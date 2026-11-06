@@ -227,3 +227,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **GitHub:** Phase branch `work/patchit-phase-01`, parent pushed `0eaeb1e0162f060c6e52e6fd1ff08f3e341c96ac`. This JR's checkpoint is the next branch commit; no phase PR/merge/deploy.
 - **Learning / next safe JR:** JR-010 negative/race acceptance reassessment; stop after this Session 01.
 
+### 2026-11-06T11:16:37.049Z | Session 01 RESUMED | JR-010 | BLOCKED
+- **What / files:** Reassessed asset/ticket cardinality failure acceptance after owner approval; updated STEP-REGISTER, appended dated STEP-LOG and pushed SESSION-HANDOFF. No application source or schema modified.
+- **Why / approach:** The approved core policy requires explicit review for ambiguous hostname or recycled IP and strict tenant-separated uniqueness. That rule cannot be tested as a server-side denial until tenant auth, import persistence and a real producer fixture exist. No invented execution evidence.
+- **Previous status → new status:** BLOCKED → BLOCKED (business policy now approved; runtime gate outstanding).
+- **Acceptance:** Negative/race cases C-3 ambiguous hosts, C-4 IP reuse, C-5 same source finding across tenants, C-6 concurrent repeated imports, C-7 changed source provenance. Must observe explicit safe response, no unauthorized state mutation, no data leaks/duplicates and actionable logs with repeatable command/fixture, Git SHA and exit code.
+- **Executed test evidence:** GitHub GET JudgeIt main and work/judgeit-phase-01 trees: no approved producer schema or executable export. PatchIt source tree: no backend, authorization, relational DB migration, import journal, HTTP endpoint. Expected integration prerequisites absent; actual absent. No negative/race/security/HTTP/DB/browser tests executed, exit N/A. C-3–C-7 are *planned scenarios* only.
+- **Security / contract:** Preserve immutable upstream IDs, tenant boundary, opaque durable asset UUID, atomic server uniqueness; never auto-match reused IP/ambiguous hostname. Changed upstream finding/severity has no approved revision policy; do not silently rewrite.
+- **Decision / approval:** DEC-2026-11-06-02 approved core identity/cardinality only. Field-level API, source producer contract, mapping roles, revisions/reopening still require independent approval.
+- **Roadblock → resolution or still blocked:** Owner policy granted; no executable importer or approved schema. JR-010 remains BLOCKED.
+- **GitHub:** `work/patchit-phase-01`, parent pushed `8eb69633f89fab52c9bfcaec69251993d9561c56`, JR-010 follow-up checkpoint is this commit. No PR, phase merge or deployment.
+- **Learning / next safe JR:** STOP at Session 01 boundary. Do not start JR-011. Obtain approved JudgeIt schema and owner-auth policy; resume blocked Session 01 work before claiming completion.
+
