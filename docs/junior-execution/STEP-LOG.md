@@ -291,3 +291,14 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision / approval:** Owner approved provisional external assumptions, no JudgeIt real producer verification.
 - **GitHub:** `work/patchit-phase-01`, parent SHA `d737f3136b08837205be6ce5e3fade33b8175054`, JR-005 code/tests checkpoint. No PR/merge/deploy.
 - **Next:** JR-006 inventory already DONE. Reassess JR-007 local cardinality contract within Session 01.
+
+### 2026-11-06T11:45:37.553Z | Session 01 ASSUMPTION-ENABLED | JR-007 | IN REVIEW
+- **What / files:** Created `docs/phase-01/LOCAL-CONTRACT-V0.md`, finalized provisional v0 typed and JSON field/validation semantics, and changed adapter to require a trusted configured issuer namespace; added explicit issuer spoof test.
+- **Why / approach:** Keep a local adapter that can be swapped/reconciled when JudgeIt exists. Do not let uploaded JSON choose its own trusted source or tenant rights. Strict nullability and error rejection for this local v0 only.
+- **Previous status → new status:** BLOCKED → IN REVIEW. Provisional interface stable for local development; external producer field review and HTTP integration not verified.
+- **Acceptance:** v0 DTO/JSON schema, one valid and three invalid fixtures, tenant/namespace/source ID guards; real producer approval is deferred compatibility review, not a reason to stop working locally.
+- **Executed test evidence:** Local Java 21 `sh scripts/test_domain.sh` exit 0: 1,045 assertions including issuer spoof rejection and 40 concurrent same-instance imports; Python Draft202012Validator 1 positive/3 negative, exit 0. No actual JudgeIt export, Spring Boot, PostgreSQL or browser tests.
+- **Security / contract:** Expected producer namespace supplied by local application config, not JSON; Actor must eventually be bound to authenticated server-side principal; no source score rewrite or tenant mixing.
+- **Decision / approval:** Owner authorized assumptions; `DEC-2026-11-06-02` core asset/cardinality semantics approved; local v0 names provisional.
+- **GitHub:** `work/patchit-phase-01`, parent `fae7f73c7b4922a527485300d50232be890298dc` JR-007 checkpoint. No PR/merge.
+- **Next:** JR-008 local asset/ticket owner code review and acceptance; remain in Session 01.

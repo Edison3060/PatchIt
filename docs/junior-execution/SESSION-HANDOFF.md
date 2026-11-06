@@ -7,7 +7,7 @@
 | Main baseline | `7720806e3384574f07ae3713f75220aa4183b90e` |
 | DONE | JR-001 and JR-006, repository requirements inventories ONLY |
 | BLOCKED | JR-002, JR-003, JR-004, JR-005, JR-007, JR-008, JR-009, JR-010 |
-| Last attempted step | JR-005 local failure test harness IN REVIEW, 1044 assertions executed |
+| Last attempted step | JR-007 provisional local cardinality interface IN REVIEW; trusted issuer check added |
 | Owner-approved | DEC-2026-11-06-01 ownership scope boundary ONLY; DEC-2026-11-06-02 opaque tenant asset UUID + finding×asset cardinality, ambiguity review and duplicate prevention ONLY |
 | Owner-pending | DEC-2026-11-06-03 roles/tenant/mapping authority and local field review; DEC-2026-11-06-04 conflicting source revision/reopen/asset merge policy |
 | Producer dependency | JudgeIt owns `remediation-tasks.json`; no producer-approved schema or real fixture on its main or Phase 01 branch |
@@ -15,7 +15,7 @@
 | Test evidence | GitHub tree, branch, compare, register and log assertions; NO application Maven/DB/HTTP/browser/negative/race tests and no CI reported |
 | PR / merge | None; phase has additional JR-011–JR-020 under Session 02, not started |
 | Production | No deployment; no permission |
-| Next exact safe task | JR-007 internal cardinality contract, then JR-008–010; stop after JR-010 |
+| Next exact safe task | JR-008 core asset/ticket owner review; then JR-009/010 tests; STOP at 010 |
 | Session boundary | **STOP after JR-010; JR-011 NOT STARTED.** Explicit new SESSION_NUMBER and owner sign-off required |
 
 ## What changed and why

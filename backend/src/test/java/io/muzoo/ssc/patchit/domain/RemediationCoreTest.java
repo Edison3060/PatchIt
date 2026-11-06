@@ -32,11 +32,12 @@ public final class RemediationCoreTest {
         var b1 = core.createAsset(bob, "same.example");
         check(!a1.assetId().equals(a2.assetId()), "hostname must never establish asset identity");
         check(!a1.assetId().equals(b1.assetId()), "tenant assets must differ");
-        ProvisionalJudgeItAdapter adapter = new ProvisionalJudgeItAdapter();
+        ProvisionalJudgeItAdapter adapter = new ProvisionalJudgeItAdapter("judgeit-local");
         String fixture = Files.readString(fixtures.resolve("valid-two-assets.json"));
         String importedJson = fixture.replace("55555555-5555-4555-8555-555555555551", a1.assetId().toString())
             .replace("55555555-5555-4555-8555-555555555552", a2.assetId().toString());
         var imported = adapter.read(importedJson);
+        reject(SecurityException.class, () -> adapter.read(importedJson.replace("judgeit-local", "untrusted-issuer")), "issuer namespace allowlist");
         check(imported.tasks().getFirst().finding().sourceLogIds().equals(List.of(LOG)), "source log immutable provenance");
         List<RemediationCore.Ticket> first = core.importTasks(alice, imported);
         check(first.size() == 2, "same finding on two assets creates two tickets");

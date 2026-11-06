@@ -10,6 +10,14 @@ import java.util.UUID;
 
 public final class ProvisionalJudgeItAdapter {
     public static final String VERSION = "patchit-provisional/0";
+    private final String expectedNamespace;
+
+    public ProvisionalJudgeItAdapter(String expectedNamespace) {
+        if (expectedNamespace == null || !expectedNamespace.matches("[A-Za-z0-9._-]{1,120}")) {
+            throw new IllegalArgumentException("Invalid configured source namespace");
+        }
+        this.expectedNamespace = expectedNamespace;
+    }
 
     public RemediationCore.Batch read(String json) {
         if (json == null || json.length() > 1_000_000) {
@@ -27,6 +35,9 @@ public final class ProvisionalJudgeItAdapter {
         for (Object record : records) {
             Map<String, Object> task = object(record, Set.of("producerNamespace", "sourceFindingId", "sourceLogIds", "severity", "cvssScore", "assetIds"));
             String namespace = string(task.get("producerNamespace"));
+            if (!expectedNamespace.equals(namespace)) {
+                throw new SecurityException("Source namespace is not trusted for this importer");
+            }
             UUID findingId = uuid(task.get("sourceFindingId"));
             List<UUID> sourceLogs = uuids(task.get("sourceLogIds"), 100);
             String severity = string(task.get("severity"));
