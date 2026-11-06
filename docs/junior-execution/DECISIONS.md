@@ -74,3 +74,9 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - **Chosen:** PatchIt emits `patchit-posture/0` aggregate-only JSON with explicit tenant, snapshot, UTC window, cutoff, asset population denominator, ticket status and SLA subtotals, and `PROVISIONAL_UNVERIFIED` completeness. No finding/log/ticket IDs in exported aggregates.
 - **Rejected:** GaugeIt direct database/API dependency, ungrounded "complete" assertion, hidden denominators or cross-tenant mixing.
 - **Reconciliation:** Require producer/consumer field review, source provenance manifests, authorization, retention/privacy and real integration test before phase acceptance. No deployment.
+
+### 2026-11-06 | DEC-2026-11-06-07 | PROVISIONAL ENGINEERING | JR-020 | Risk expiry and retest evidence timing
+- **Chosen:** Apply approvedAt-inclusive/expiresAt-exclusive temporal scope; reject locally issued risk waivers lasting longer than 90 days, clear old failed retest evidence at each new claimed fix, and avoid using future verification when computing an earlier clock snapshot.
+- **Why:** A risk exception is not retroactive, cannot be practically perpetual, and old failed evidence must not be mistaken for a fresh fix claim.
+- **Alternatives considered:** indefinite expiry (rejected, effectively permanent waiver); automatic self-retest carry-forward (rejected); no bound (rejected pending governance). The exact 90-day ceiling is **provisional and not owner approved**; reject incompatible source policy and reconcile before production.
+- **Validation:** 4 new Java assertions added, 52 combined pass, other 7 synthetic fixtures pass as expected, no actual backend/DB acceptance.

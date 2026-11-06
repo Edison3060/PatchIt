@@ -1,6 +1,7 @@
 package io.muzoo.ssc.patchit.domain;
 
 import java.time.Instant;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,7 +27,8 @@ public final class SlaVerificationPolicy {
             Objects.requireNonNull(approvedBy);
             Objects.requireNonNull(approvedAt);
             Objects.requireNonNull(expiresAt);
-            if (reason == null || reason.trim().length() < 12 || reason.length() > 500 || !expiresAt.isAfter(approvedAt)) {
+            if (reason == null || reason.trim().length() < 12 || reason.length() > 500 || !expiresAt.isAfter(approvedAt)
+                    || Duration.between(approvedAt, expiresAt).compareTo(Duration.ofDays(90)) > 0) {
                 throw new IllegalArgumentException("Invalid bounded risk acceptance");
             }
         }
@@ -39,12 +41,14 @@ public final class SlaVerificationPolicy {
             sourceLogIds = List.copyOf(sourceLogIds);
         }
         public boolean activeRiskAt(Instant at) {
-            return state != State.RESOLVED && riskAcceptance != null && at.isBefore(riskAcceptance.expiresAt());
+            return state != State.RESOLVED && riskAcceptance != null
+                    && !at.isBefore(riskAcceptance.approvedAt()) && at.isBefore(riskAcceptance.expiresAt());
         }
         public Clock clockAt(Instant at) {
             Objects.requireNonNull(at);
             if (dueAt == null) return Clock.UNKNOWN;
-            Instant evaluation = state == State.RESOLVED ? independentlyVerifiedAt : at;
+            Instant evaluation = state == State.RESOLVED && !at.isBefore(independentlyVerifiedAt)
+                    ? independentlyVerifiedAt : at;
             return evaluation.isAfter(dueAt) ? Clock.BREACHED : Clock.ON_TIME;
         }
     }
@@ -132,6 +136,7 @@ public final class SlaVerificationPolicy {
         if (entry.state != State.IN_PROGRESS) throw new IllegalStateException("Claim requires work in progress");
         entry.state = State.AWAITING_RETEST;
         entry.claimant = actor.userId();
+        entry.evidenceId = null;
         entry.lastChange = at;
         audit(actor, ticket, "FIX_CLAIMED_NOT_VERIFIED", at);
         return entry.snapshot();

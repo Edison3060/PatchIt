@@ -15,13 +15,13 @@
 | 017 | IN REVIEW | Local PatchIt-owned posture schema, not GaugeIt-approved | `293881893aa57f4991772bb0ecec6df8bfcab938` |
 | 018 | IN REVIEW | JDK21 tenant-scoped aggregate exporter, not persistent/API | `f340426736dd6034df935b7b231eb7d6f827884e` |
 | 019 | IN REVIEW | Positive metrics assertions + synthetic fixture, no GaugeIt import | `991e69d6f6911dc81f6e184ea650f206ae4347d5` |
-| 020 | IN REVIEW | Negative fixtures, rejection test, reproducible output validation | JR-020 checkpoint in phase-branch Git history, final reconciliation in handoff |
+| 020 | IN REVIEW | Negative fixtures, rejection test, reproducible output validation | `c7d7061cae60a3ee706fcf60a56d32d983f4ad73`, plus JR-020 temporal review follow-up commit |
 
 ## Actual tests and limits
 
 - Environment: OpenJDK 21.0.12.1; Python jsonschema 4.26.0. Local JDK-only staging, **not** a complete production app.
 - Commands: `javac --release 21 -d .build backend/src/main/java/io/muzoo/ssc/patchit/domain/*.java backend/src/test/java/io/muzoo/ssc/patchit/domain/*.java` exit 0; `sh scripts/test_session02.sh` exit 0; `java -ea -cp .build io.muzoo.ssc.patchit.domain.SlaPolicyHappyTest` 5 checks exit 0; `...SlaPolicyNegativeTest` 6 checks exit 0.
-- Combined: 48 Java assertions including 40 concurrent same-JVM idempotent imports; two valid and five invalid synthetic schema fixtures accepted/rejected as expected; separately generated posture metrics JSON passed Draft2020-12 schema without mutating fixtures.
+- Combined: 52 Java assertions including 40 concurrent same-JVM idempotent imports; two valid and five invalid synthetic schema fixtures accepted/rejected as expected; separately generated posture metrics JSON passed Draft2020-12 schema without mutating fixtures.
 - Historical Session 01 report cites 1,047 assertions but **not rerun** in this session. No `mvn test` (backend has no pom.xml), HTTP auth/CSRF, persistent SQL, browser, CI status, actual JudgeIt output or GaugeIt consumer executed.
 - Verified Git object SHA of new classes, tests, fixtures before push matched local stage. Full repo compilation/CI on pushed branch remains unverified until check run.
 
@@ -38,3 +38,7 @@
 The ten Session 02 tasks are addressed and logged, but Session 01 also has 8 IN REVIEW tasks. Original Phase 01 **does not pass** 20-JR mandatory acceptance; preserve branch and draft PR, no merge. Safe independent work may begin in **Session 03, JR-021** (backend scaffold/health) from the protocol's Phase 02 branch, with later reconciliation of Phase 01 pending acceptance. No Session 03 work done here.
 
 **Master Prompt signoff pending owner:** [ ] changes understood; [ ] server enforcement/auth/SQL proven (no); [ ] no secrets or false claims; [ ] primary sources/tests logged; [ ] every JR has a commit, register/log/handoff; [ ] owner authorizes Session 03.
+## Post-PR temporal and evidence lifecycle review (2026-11-06)
+- Corrected retrospective risk activation, stale failed-retest evidence on a new claim, and future verification affecting past clock snapshots; applied local **90-day maximum risk waiver** pending owner reconciliation. DEC-07, INT-002.
+- Reran local JDK21 `sh scripts/test_session02.sh`, exit0 with **52 Java assertions** and 7 schema fixtures plus generated JSON validation, all PASS/expected REJECT. Remote policy and test blob SHA matched local exact tested code.
+- Draft Phase 01 PR: https://github.com/Edison3060/PatchIt/pull/1. **No mergeable acceptance:** unapproved policy and producer/consumer fields, missing real server/DB tests, and 16 IN REVIEW JRs.

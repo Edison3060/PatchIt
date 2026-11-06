@@ -23,7 +23,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-017 | Freeze Two handoff ownerships interface | 02 | IN REVIEW | Schema and review packet; synthetic v0 only; checkpoint 293881893aa57f4991772bb0ecec6df8bfcab938 | 2026-11-06 |
 | JR-018 | Implement Two handoff ownerships owner | 02 | IN REVIEW | Compiling JDK21 local exporter; production wiring pending; checkpoint f340426736dd6034df935b7b231eb7d6f827884e | 2026-11-06 |
 | JR-019 | Test Two handoff ownerships happy case | 02 | IN REVIEW | 48 synthetic assertions and positive aggregate fixture; no real GaugeIt; checkpoint 991e69d6f6911dc81f6e184ea650f206ae4347d5 | 2026-11-06 |
-| JR-020 | Test Two handoff ownerships failure case | 02 | IN REVIEW | 5 negative JSON fixtures (2 SLA, 3 posture), tenant/grant/duplicate/denominator rejection; local JDK21 48 assertions, 2 schemas/7 fixtures + generated output schema PASS; external/HTTP/DB/CI pending; checkpoint pending (see branch history) | 2026-11-06 |
+| JR-020 | Test Two handoff ownerships failure case | 02 | IN REVIEW | 5 negative JSON fixtures (2 SLA, 3 posture), tenant/grant/duplicate/denominator rejection; local JDK21 52 assertions, 2 schemas/7 fixtures + generated output schema PASS; external/HTTP/DB/CI pending; checkpoint c7d7061cae60a3ee706fcf60a56d32d983f4ad73; temporal regression follow-up in next pushed review commit | 2026-11-06 |
 | JR-021 | Inventory Backend scaffold and health inputs | 03 | NOT STARTED | — | — |
 | JR-022 | Freeze Backend scaffold and health interface | 03 | NOT STARTED | — | — |
 | JR-023 | Implement Backend scaffold and health owner | 03 | NOT STARTED | — | — |

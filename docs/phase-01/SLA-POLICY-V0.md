@@ -20,3 +20,7 @@
 
 ## Review/rollback
 See INT-002 and DEC-05. All changes remain on `work/patchit-phase-01`; revert JR-labeled commit(s) only, no live data migration. Reviewer approval, final field mapping and real application acceptance are pending.
+## JR-020 security review addendum, 2026-11-06
+- `activeRiskAt` now requires approval time <= as-of time < expiry; no retroactive waivers. Local exception maximum validity is **90 days** as a conservative provisional rejection ceiling, not an owner-approved limit. Confirm with tenant risk authority before final policy.
+- Claiming a new fix clears evidence from the previously failed independent retest. `clockAt` does not treat a future verification as having happened at an earlier as-of time.
+- `sh scripts/test_session02.sh` exit0, **52 assertions** and 7 synthetic fixture checks; auth/SQL/persistence, actual producer/consumer and signed policy still pending. DEC-07, INT-002.
