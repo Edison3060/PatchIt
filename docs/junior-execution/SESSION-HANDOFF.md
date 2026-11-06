@@ -4,10 +4,10 @@
 |---|---|
 | Active SESSION_NUMBER / mapped JR range | 01 / JR-001–JR-010 |
 | Original phase and A/B | Phase 01A: requirements, asset semantics and contracts |
-| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `5d46757e541395569990f1890527217f9578b3ca`; latest checkpoint = live branch tip (self-referential SHA cannot be embedded) |
-| Last JR attempted and result | JR-007: BLOCKED |
+| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `a089039873cccecafdbbb9f7e74faf31bcde702e`; latest checkpoint = live branch tip (self-referential SHA cannot be embedded) |
+| Last JR attempted and result | JR-008: BLOCKED |
 | DONE / VERIFIED NO CHANGE tasks | JR-001, JR-006 (verified inventories, NOT implemented features) |
-| IN PROGRESS / IN REVIEW / BLOCKED tasks | JR-002, JR-003, JR-004, JR-005, JR-007: BLOCKED |
+| IN PROGRESS / IN REVIEW / BLOCKED tasks | JR-002, JR-003, JR-004, JR-005, JR-007, JR-008: BLOCKED |
 | Current PR and last accepted phase | None; phase not ready, next half JR-011–JR-020 awaits new Session 02 |
 | Test commands, fixtures, expected/actual/exit | GitHub GET `/git/trees/main?recursive=1` 58 entries; GET `/contents/backend`, `/contents/.github` expected 404; no runnable app; O-1–O-5/C-1–C-7 illustrative only |
 | Migrations, source and JSON contracts changed | None; proposal documentation only, no frozen schema |

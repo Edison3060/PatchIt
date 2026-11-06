@@ -11,7 +11,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-005 | Test Remediation app ownership failure case | 01 | BLOCKED | No backend to reject CVSS rescoring/PLogIt access; O-3/O-4/O-5 not run | 2026-11-06 |
 | JR-006 | Inventory Asset and ticket cardinality inputs | 01 | DONE | REQUIREMENTS-INVENTORY.md JR-006 section; ASSET-CARDINALITY-PROPOSAL.md; DEC-2026-11-06-02 pending | 2026-11-06 |
 | JR-007 | Freeze Asset and ticket cardinality interface | 01 | BLOCKED | DEC-2026-11-06-02 pending; no signed identity/cardinality schema or producer fixtures | 2026-11-06 |
-| JR-008 | Implement Asset and ticket cardinality owner | 01 | NOT STARTED | — | — |
+| JR-008 | Implement Asset and ticket cardinality owner | 01 | BLOCKED | Approved JR-007 interface and backend missing; no service/migration compiled | 2026-11-06 |
 | JR-009 | Test Asset and ticket cardinality happy case | 01 | NOT STARTED | — | — |
 | JR-010 | Test Asset and ticket cardinality failure case | 01 | NOT STARTED | — | — |
 | JR-011 | Inventory SLA and verification policy inputs | 02 | NOT STARTED | — | — |
