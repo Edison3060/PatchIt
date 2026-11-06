@@ -8,10 +8,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 public final class RemediationCoreTest {
     private static final UUID TENANT_A = UUID.fromString("11111111-1111-4111-8111-111111111111");
@@ -106,10 +107,20 @@ public final class RemediationCoreTest {
         check(core.tickets(bob).size() == 1, "second tenant owns only own ticket");
 
         try (ExecutorService executor = Executors.newFixedThreadPool(8)) {
-            List<Callable<List<RemediationCore.Ticket>>> jobs = new ArrayList<>();
-            for (int i = 0; i < 40; i++) jobs.add(() -> core.importTasks(alice, imported));
+            CountDownLatch ready = new CountDownLatch(8);
+            CountDownLatch release = new CountDownLatch(1);
+            List<Future<List<RemediationCore.Ticket>>> futures = new ArrayList<>();
+            for (int i = 0; i < 40; i++) {
+                futures.add(executor.submit(() -> {
+                    ready.countDown();
+                    release.await();
+                    return core.importTasks(alice, imported);
+                }));
+            }
+            check(ready.await(5, TimeUnit.SECONDS), "8 concurrent imports ready before release");
+            release.countDown();
             Set<List<RemediationCore.Ticket>> results = new HashSet<>();
-            for (Future<List<RemediationCore.Ticket>> future : executor.invokeAll(jobs)) results.add(future.get());
+            for (Future<List<RemediationCore.Ticket>> future : futures) results.add(future.get());
             check(results.size() == 1, "40 concurrent imports returned same tickets");
             check(core.tickets(alice).size() == 2, "concurrent import never duplicates tickets");
             check(core.audit(alice).stream().filter(e -> e.action().equals("TICKET_CREATED")).count() == 2, "concurrent import never duplicates audit events");

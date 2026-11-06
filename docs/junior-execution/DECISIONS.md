@@ -52,3 +52,10 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - **Blocked JR IDs:** JR-007–JR-010 and future importer/retest work relying on conflict behavior.
 - **Owner answer/date:** Pending; not included in the approval of core cardinality policy.
 - **GitHub issue/commit/PR reference:** `work/patchit-phase-01` Session 01 continuation.
+
+### 2026-11-06 | Engineering choice | JR-002–JR-010 | Assumed JudgeIt consumer contract v0 for independent development
+- **Chosen routine solution / rationale:** Owner authorized plausible other-app assumptions. PatchIt defines `patchit-provisional/0` as a **local consumer adapter**, not producer-approved `remediation-tasks.json`; strict field set, one-way offline JSON, immutable source IDs and scores, issuer-configured namespace and tenant-scoped domain service. Conflicting same-source changes fail closed pending reviewed resolution. Domain implementation uses in-memory Java21 core until Phase 02/03 Boot+PostgreSQL+auth.
+- **Alternatives rejected:** Invent a canonical JudgeIt producer format, call JudgeIt API live, merge hostnames/IPs automatically, accept forged issuer/tenant, or claim DB/HTTP tests from in-memory assertions.
+- **Impact, tests and revert plan:** Local fixture/schema test 1 valid and 3 negative, Java 21 1,047 assertions across two-asset/reimport/tenant/provenance/40 concurrent same-JVM calls and malformed JSON. No producer conformance, persistence, multi-instance concurrency or Spring authorization. Revert only phase-branch commits, no production data.
+- **Remaining decisions:** DEC-2026-11-06-03/04 affect later production integration, **not blocking** provisional Session 01 domain work; they are not falsely marked approved.
+- **GitHub commit:** `work/patchit-phase-01` JR-010 final checkpoint; inspect live tip SHA.

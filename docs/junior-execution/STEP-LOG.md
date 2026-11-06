@@ -324,3 +324,14 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision / approval:** Provisional upstream shape authorized by owner; final producer reconciliation deferred.
 - **GitHub:** `work/patchit-phase-01`, parent SHA `422440d185aba288f5d29857b5942cad0481b7e6`, JR009 checkpoint. No PR/merge/deploy.
 - **Next:** JR-010 negative/race validation, final Session 01 handoff.
+
+### 2026-11-06T11:48:43.565Z | Session 01 ASSUMPTION-ENABLED | JR-010 | IN REVIEW
+- **What / files:** Strengthened `RemediationCoreTest.java` with 8-thread latch coordinated start and 40 total concurrent imports. Verified no duplicate ticket creation, no audit double-count, cross-tenant denial, unknown/ambiguous asset handling, immutable source score, atomic whole-batch failure, issuer spoof denial, extra JSON field rejection and 1,000 malformed JSON strings.
+- **Why / approach:** User authorized reasonable upstream assumptions so local development can proceed; do not claim tests against a non-existent JudgeIt producer or PostgreSQL server. Fail-closed source revisions prevent silent provenance corruption.
+- **Previous status → new status:** BLOCKED → IN REVIEW. Local negative/race behavior verified, full persistent SQL/HTTP gate remains pending integration.
+- **Acceptance:** Synthetic negative cases return explicit local Java exceptions, no in-memory mutation or leak; concurrent same-instance inserts yield identical Ticket IDs. Application DB/HTTP failure response and multi-instance race remain untested.
+- **Executed test evidence:** Local `sh scripts/test_domain.sh`: exit 0; Java21 `javac --release 21` + `java -ea` 1,047 assertions, 40 concurrent calls with 8 simultaneously released; Python `jsonschema` one positive/three negative fixture checks exit 0. Tests use synthetic tenants and provisional contract only. Not run: `mvn test` (no pom/Maven), Spring HTTP, PostgreSQL transaction/migration, CSRF, browser, real JudgeIt fixture, CI.
+- **Security / contract:** Cross-tenant asset IDs rejected; source finding, source logs, severity, CVSS immutable; source issuer locally configured. Actor trusted but not yet authenticated by Spring. In-memory locks are not database concurrency proof.
+- **Decision / approval:** User-approved provisional assumption scope; real interop still unverified. No production deploy.
+- **GitHub:** `work/patchit-phase-01`; prior `d5ff03061719fc83425dbca29dc9c0ab96d04ddf`; this JR-010 checkpoint records local tests. No PR or merge.
+- **Learning / next safe JR:** STOP after Session 01. Hand off provisional module for later foundation/DB integration and producer-schema reconciliation; do not start JR-011.
