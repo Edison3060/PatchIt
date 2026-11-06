@@ -13,7 +13,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-007 | Freeze Asset and ticket cardinality interface | 01 | BLOCKED | DEC-2026-11-06-02 pending; no signed identity/cardinality schema or producer fixtures | 2026-11-06 |
 | JR-008 | Implement Asset and ticket cardinality owner | 01 | BLOCKED | Approved JR-007 interface and backend missing; no service/migration compiled | 2026-11-06 |
 | JR-009 | Test Asset and ticket cardinality happy case | 01 | BLOCKED | No app to run C-1/C-2: two-asset success or idempotent repeat import | 2026-11-06 |
-| JR-010 | Test Asset and ticket cardinality failure case | 01 | NOT STARTED | — | — |
+| JR-010 | Test Asset and ticket cardinality failure case | 01 | BLOCKED | No app to run C-3–C-7: ambiguity/IP reuse/cross-tenant/race negatives | 2026-11-06 |
 | JR-011 | Inventory SLA and verification policy inputs | 02 | NOT STARTED | — | — |
 | JR-012 | Freeze SLA and verification policy interface | 02 | NOT STARTED | — | — |
 | JR-013 | Implement SLA and verification policy owner | 02 | NOT STARTED | — | — |
