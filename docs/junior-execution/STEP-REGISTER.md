@@ -1,0 +1,246 @@
+# PatchIt: authoritative 240-JR step register
+
+All source tasks begin NOT STARTED, including any existing scaffolding. Update every affected row and append to STEP-LOG after each JR attempt, then commit/push it with the source/tests/HANDOFF. Status values: NOT STARTED, IN PROGRESS, IN REVIEW, BLOCKED, DONE. Use VERIFIED NO CHANGE as a result note for verified already-satisfied requirements, not as an untested assumption.
+
+| JR | Original task title | Session | Status | Evidence / Git SHA | Updated UTC |
+|---|---|---:|---|---|---|
+| JR-001 | Inventory Remediation app ownership inputs | 01 | NOT STARTED | — | — |
+| JR-002 | Freeze Remediation app ownership interface | 01 | NOT STARTED | — | — |
+| JR-003 | Implement Remediation app ownership owner | 01 | NOT STARTED | — | — |
+| JR-004 | Test Remediation app ownership happy case | 01 | NOT STARTED | — | — |
+| JR-005 | Test Remediation app ownership failure case | 01 | NOT STARTED | — | — |
+| JR-006 | Inventory Asset and ticket cardinality inputs | 01 | NOT STARTED | — | — |
+| JR-007 | Freeze Asset and ticket cardinality interface | 01 | NOT STARTED | — | — |
+| JR-008 | Implement Asset and ticket cardinality owner | 01 | NOT STARTED | — | — |
+| JR-009 | Test Asset and ticket cardinality happy case | 01 | NOT STARTED | — | — |
+| JR-010 | Test Asset and ticket cardinality failure case | 01 | NOT STARTED | — | — |
+| JR-011 | Inventory SLA and verification policy inputs | 02 | NOT STARTED | — | — |
+| JR-012 | Freeze SLA and verification policy interface | 02 | NOT STARTED | — | — |
+| JR-013 | Implement SLA and verification policy owner | 02 | NOT STARTED | — | — |
+| JR-014 | Test SLA and verification policy happy case | 02 | NOT STARTED | — | — |
+| JR-015 | Test SLA and verification policy failure case | 02 | NOT STARTED | — | — |
+| JR-016 | Inventory Two handoff ownerships inputs | 02 | NOT STARTED | — | — |
+| JR-017 | Freeze Two handoff ownerships interface | 02 | NOT STARTED | — | — |
+| JR-018 | Implement Two handoff ownerships owner | 02 | NOT STARTED | — | — |
+| JR-019 | Test Two handoff ownerships happy case | 02 | NOT STARTED | — | — |
+| JR-020 | Test Two handoff ownerships failure case | 02 | NOT STARTED | — | — |
+| JR-021 | Inventory Backend scaffold and health inputs | 03 | NOT STARTED | — | — |
+| JR-022 | Freeze Backend scaffold and health interface | 03 | NOT STARTED | — | — |
+| JR-023 | Implement Backend scaffold and health owner | 03 | NOT STARTED | — | — |
+| JR-024 | Test Backend scaffold and health happy case | 03 | NOT STARTED | — | — |
+| JR-025 | Test Backend scaffold and health failure case | 03 | NOT STARTED | — | — |
+| JR-026 | Inventory Database migration baseline inputs | 03 | NOT STARTED | — | — |
+| JR-027 | Freeze Database migration baseline interface | 03 | NOT STARTED | — | — |
+| JR-028 | Implement Database migration baseline owner | 03 | NOT STARTED | — | — |
+| JR-029 | Test Database migration baseline happy case | 03 | NOT STARTED | — | — |
+| JR-030 | Test Database migration baseline failure case | 03 | NOT STARTED | — | — |
+| JR-031 | Inventory Source and domain DTO contracts inputs | 04 | NOT STARTED | — | — |
+| JR-032 | Freeze Source and domain DTO contracts interface | 04 | NOT STARTED | — | — |
+| JR-033 | Implement Source and domain DTO contracts owner | 04 | NOT STARTED | — | — |
+| JR-034 | Test Source and domain DTO contracts happy case | 04 | NOT STARTED | — | — |
+| JR-035 | Test Source and domain DTO contracts failure case | 04 | NOT STARTED | — | — |
+| JR-036 | Inventory Frontend skeleton and local stack inputs | 04 | NOT STARTED | — | — |
+| JR-037 | Freeze Frontend skeleton and local stack interface | 04 | NOT STARTED | — | — |
+| JR-038 | Implement Frontend skeleton and local stack owner | 04 | NOT STARTED | — | — |
+| JR-039 | Test Frontend skeleton and local stack happy case | 04 | NOT STARTED | — | — |
+| JR-040 | Test Frontend skeleton and local stack failure case | 04 | NOT STARTED | — | — |
+| JR-041 | Inventory User session and membership inputs | 05 | NOT STARTED | — | — |
+| JR-042 | Freeze User session and membership interface | 05 | NOT STARTED | — | — |
+| JR-043 | Implement User session and membership owner | 05 | NOT STARTED | — | — |
+| JR-044 | Test User session and membership happy case | 05 | NOT STARTED | — | — |
+| JR-045 | Test User session and membership failure case | 05 | NOT STARTED | — | — |
+| JR-046 | Inventory Tenant-safe repository queries inputs | 05 | NOT STARTED | — | — |
+| JR-047 | Freeze Tenant-safe repository queries interface | 05 | NOT STARTED | — | — |
+| JR-048 | Implement Tenant-safe repository queries owner | 05 | NOT STARTED | — | — |
+| JR-049 | Test Tenant-safe repository queries happy case | 05 | NOT STARTED | — | — |
+| JR-050 | Test Tenant-safe repository queries failure case | 05 | NOT STARTED | — | — |
+| JR-051 | Inventory CSRF, API limits and audit inputs | 06 | NOT STARTED | — | — |
+| JR-052 | Freeze CSRF, API limits and audit interface | 06 | NOT STARTED | — | — |
+| JR-053 | Implement CSRF, API limits and audit owner | 06 | NOT STARTED | — | — |
+| JR-054 | Test CSRF, API limits and audit happy case | 06 | NOT STARTED | — | — |
+| JR-055 | Test CSRF, API limits and audit failure case | 06 | NOT STARTED | — | — |
+| JR-056 | Inventory Protected React navigation inputs | 06 | NOT STARTED | — | — |
+| JR-057 | Freeze Protected React navigation interface | 06 | NOT STARTED | — | — |
+| JR-058 | Implement Protected React navigation owner | 06 | NOT STARTED | — | — |
+| JR-059 | Test Protected React navigation happy case | 06 | NOT STARTED | — | — |
+| JR-060 | Test Protected React navigation failure case | 06 | NOT STARTED | — | — |
+| JR-061 | Inventory JSON Schema and fixtures inputs | 07 | NOT STARTED | — | — |
+| JR-062 | Freeze JSON Schema and fixtures interface | 07 | NOT STARTED | — | — |
+| JR-063 | Implement JSON Schema and fixtures owner | 07 | NOT STARTED | — | — |
+| JR-064 | Test JSON Schema and fixtures happy case | 07 | NOT STARTED | — | — |
+| JR-065 | Test JSON Schema and fixtures failure case | 07 | NOT STARTED | — | — |
+| JR-066 | Inventory Atomic source import journal inputs | 07 | NOT STARTED | — | — |
+| JR-067 | Freeze Atomic source import journal interface | 07 | NOT STARTED | — | — |
+| JR-068 | Implement Atomic source import journal owner | 07 | NOT STARTED | — | — |
+| JR-069 | Test Atomic source import journal happy case | 07 | NOT STARTED | — | — |
+| JR-070 | Test Atomic source import journal failure case | 07 | NOT STARTED | — | — |
+| JR-071 | Inventory Finding-to-asset mapping inputs | 08 | NOT STARTED | — | — |
+| JR-072 | Freeze Finding-to-asset mapping interface | 08 | NOT STARTED | — | — |
+| JR-073 | Implement Finding-to-asset mapping owner | 08 | NOT STARTED | — | — |
+| JR-074 | Test Finding-to-asset mapping happy case | 08 | NOT STARTED | — | — |
+| JR-075 | Test Finding-to-asset mapping failure case | 08 | NOT STARTED | — | — |
+| JR-076 | Inventory Import review and error UI inputs | 08 | NOT STARTED | — | — |
+| JR-077 | Freeze Import review and error UI interface | 08 | NOT STARTED | — | — |
+| JR-078 | Implement Import review and error UI owner | 08 | NOT STARTED | — | — |
+| JR-079 | Test Import review and error UI happy case | 08 | NOT STARTED | — | — |
+| JR-080 | Test Import review and error UI failure case | 08 | NOT STARTED | — | — |
+| JR-081 | Inventory Asset primary identity inputs | 09 | NOT STARTED | — | — |
+| JR-082 | Freeze Asset primary identity interface | 09 | NOT STARTED | — | — |
+| JR-083 | Implement Asset primary identity owner | 09 | NOT STARTED | — | — |
+| JR-084 | Test Asset primary identity happy case | 09 | NOT STARTED | — | — |
+| JR-085 | Test Asset primary identity failure case | 09 | NOT STARTED | — | — |
+| JR-086 | Inventory Asset owner and permissions inputs | 09 | NOT STARTED | — | — |
+| JR-087 | Freeze Asset owner and permissions interface | 09 | NOT STARTED | — | — |
+| JR-088 | Implement Asset owner and permissions owner | 09 | NOT STARTED | — | — |
+| JR-089 | Test Asset owner and permissions happy case | 09 | NOT STARTED | — | — |
+| JR-090 | Test Asset owner and permissions failure case | 09 | NOT STARTED | — | — |
+| JR-091 | Inventory Asset-to-finding association inputs | 10 | NOT STARTED | — | — |
+| JR-092 | Freeze Asset-to-finding association interface | 10 | NOT STARTED | — | — |
+| JR-093 | Implement Asset-to-finding association owner | 10 | NOT STARTED | — | — |
+| JR-094 | Test Asset-to-finding association happy case | 10 | NOT STARTED | — | — |
+| JR-095 | Test Asset-to-finding association failure case | 10 | NOT STARTED | — | — |
+| JR-096 | Inventory Asset lifecycle and reidentity inputs | 10 | NOT STARTED | — | — |
+| JR-097 | Freeze Asset lifecycle and reidentity interface | 10 | NOT STARTED | — | — |
+| JR-098 | Implement Asset lifecycle and reidentity owner | 10 | NOT STARTED | — | — |
+| JR-099 | Test Asset lifecycle and reidentity happy case | 10 | NOT STARTED | — | — |
+| JR-100 | Test Asset lifecycle and reidentity failure case | 10 | NOT STARTED | — | — |
+| JR-101 | Inventory Ticket identity and uniqueness inputs | 11 | NOT STARTED | — | — |
+| JR-102 | Freeze Ticket identity and uniqueness interface | 11 | NOT STARTED | — | — |
+| JR-103 | Implement Ticket identity and uniqueness owner | 11 | NOT STARTED | — | — |
+| JR-104 | Test Ticket identity and uniqueness happy case | 11 | NOT STARTED | — | — |
+| JR-105 | Test Ticket identity and uniqueness failure case | 11 | NOT STARTED | — | — |
+| JR-106 | Inventory State machine and assignments inputs | 11 | NOT STARTED | — | — |
+| JR-107 | Freeze State machine and assignments interface | 11 | NOT STARTED | — | — |
+| JR-108 | Implement State machine and assignments owner | 11 | NOT STARTED | — | — |
+| JR-109 | Test State machine and assignments happy case | 11 | NOT STARTED | — | — |
+| JR-110 | Test State machine and assignments failure case | 11 | NOT STARTED | — | — |
+| JR-111 | Inventory Notes, artifacts and work log inputs | 12 | NOT STARTED | — | — |
+| JR-112 | Freeze Notes, artifacts and work log interface | 12 | NOT STARTED | — | — |
+| JR-113 | Implement Notes, artifacts and work log owner | 12 | NOT STARTED | — | — |
+| JR-114 | Test Notes, artifacts and work log happy case | 12 | NOT STARTED | — | — |
+| JR-115 | Test Notes, artifacts and work log failure case | 12 | NOT STARTED | — | — |
+| JR-116 | Inventory Concurrent edits and audit inputs | 12 | NOT STARTED | — | — |
+| JR-117 | Freeze Concurrent edits and audit interface | 12 | NOT STARTED | — | — |
+| JR-118 | Implement Concurrent edits and audit owner | 12 | NOT STARTED | — | — |
+| JR-119 | Test Concurrent edits and audit happy case | 12 | NOT STARTED | — | — |
+| JR-120 | Test Concurrent edits and audit failure case | 12 | NOT STARTED | — | — |
+| JR-121 | Inventory Imported SLA provenance inputs | 13 | NOT STARTED | — | — |
+| JR-122 | Freeze Imported SLA provenance interface | 13 | NOT STARTED | — | — |
+| JR-123 | Implement Imported SLA provenance owner | 13 | NOT STARTED | — | — |
+| JR-124 | Test Imported SLA provenance happy case | 13 | NOT STARTED | — | — |
+| JR-125 | Test Imported SLA provenance failure case | 13 | NOT STARTED | — | — |
+| JR-126 | Inventory Server clock and pause semantics inputs | 13 | NOT STARTED | — | — |
+| JR-127 | Freeze Server clock and pause semantics interface | 13 | NOT STARTED | — | — |
+| JR-128 | Implement Server clock and pause semantics owner | 13 | NOT STARTED | — | — |
+| JR-129 | Test Server clock and pause semantics happy case | 13 | NOT STARTED | — | — |
+| JR-130 | Test Server clock and pause semantics failure case | 13 | NOT STARTED | — | — |
+| JR-131 | Inventory Escalation and notifications inputs | 14 | NOT STARTED | — | — |
+| JR-132 | Freeze Escalation and notifications interface | 14 | NOT STARTED | — | — |
+| JR-133 | Implement Escalation and notifications owner | 14 | NOT STARTED | — | — |
+| JR-134 | Test Escalation and notifications happy case | 14 | NOT STARTED | — | — |
+| JR-135 | Test Escalation and notifications failure case | 14 | NOT STARTED | — | — |
+| JR-136 | Inventory Breach history and reporting inputs | 14 | NOT STARTED | — | — |
+| JR-137 | Freeze Breach history and reporting interface | 14 | NOT STARTED | — | — |
+| JR-138 | Implement Breach history and reporting owner | 14 | NOT STARTED | — | — |
+| JR-139 | Test Breach history and reporting happy case | 14 | NOT STARTED | — | — |
+| JR-140 | Test Breach history and reporting failure case | 14 | NOT STARTED | — | — |
+| JR-141 | Inventory Fix submission and retest request inputs | 15 | NOT STARTED | — | — |
+| JR-142 | Freeze Fix submission and retest request interface | 15 | NOT STARTED | — | — |
+| JR-143 | Implement Fix submission and retest request owner | 15 | NOT STARTED | — | — |
+| JR-144 | Test Fix submission and retest request happy case | 15 | NOT STARTED | — | — |
+| JR-145 | Test Fix submission and retest request failure case | 15 | NOT STARTED | — | — |
+| JR-146 | Inventory Independent validation record inputs | 15 | NOT STARTED | — | — |
+| JR-147 | Freeze Independent validation record interface | 15 | NOT STARTED | — | — |
+| JR-148 | Implement Independent validation record owner | 15 | NOT STARTED | — | — |
+| JR-149 | Test Independent validation record happy case | 15 | NOT STARTED | — | — |
+| JR-150 | Test Independent validation record failure case | 15 | NOT STARTED | — | — |
+| JR-151 | Inventory Reopen and recurrence inputs | 16 | NOT STARTED | — | — |
+| JR-152 | Freeze Reopen and recurrence interface | 16 | NOT STARTED | — | — |
+| JR-153 | Implement Reopen and recurrence owner | 16 | NOT STARTED | — | — |
+| JR-154 | Test Reopen and recurrence happy case | 16 | NOT STARTED | — | — |
+| JR-155 | Test Reopen and recurrence failure case | 16 | NOT STARTED | — | — |
+| JR-156 | Inventory Risk exception with expiry inputs | 16 | NOT STARTED | — | — |
+| JR-157 | Freeze Risk exception with expiry interface | 16 | NOT STARTED | — | — |
+| JR-158 | Implement Risk exception with expiry owner | 16 | NOT STARTED | — | — |
+| JR-159 | Test Risk exception with expiry happy case | 16 | NOT STARTED | — | — |
+| JR-160 | Test Risk exception with expiry failure case | 16 | NOT STARTED | — | — |
+| JR-161 | Inventory Ticket Kanban board inputs | 17 | NOT STARTED | — | — |
+| JR-162 | Freeze Ticket Kanban board interface | 17 | NOT STARTED | — | — |
+| JR-163 | Implement Ticket Kanban board owner | 17 | NOT STARTED | — | — |
+| JR-164 | Test Ticket Kanban board happy case | 17 | NOT STARTED | — | — |
+| JR-165 | Test Ticket Kanban board failure case | 17 | NOT STARTED | — | — |
+| JR-166 | Inventory Ticket detail and audit inputs | 17 | NOT STARTED | — | — |
+| JR-167 | Freeze Ticket detail and audit interface | 17 | NOT STARTED | — | — |
+| JR-168 | Implement Ticket detail and audit owner | 17 | NOT STARTED | — | — |
+| JR-169 | Test Ticket detail and audit happy case | 17 | NOT STARTED | — | — |
+| JR-170 | Test Ticket detail and audit failure case | 17 | NOT STARTED | — | — |
+| JR-171 | Inventory Asset inventory and ownership view inputs | 18 | NOT STARTED | — | — |
+| JR-172 | Freeze Asset inventory and ownership view interface | 18 | NOT STARTED | — | — |
+| JR-173 | Implement Asset inventory and ownership view owner | 18 | NOT STARTED | — | — |
+| JR-174 | Test Asset inventory and ownership view happy case | 18 | NOT STARTED | — | — |
+| JR-175 | Test Asset inventory and ownership view failure case | 18 | NOT STARTED | — | — |
+| JR-176 | Inventory Search, filters and accessibility inputs | 18 | NOT STARTED | — | — |
+| JR-177 | Freeze Search, filters and accessibility interface | 18 | NOT STARTED | — | — |
+| JR-178 | Implement Search, filters and accessibility owner | 18 | NOT STARTED | — | — |
+| JR-179 | Test Search, filters and accessibility happy case | 18 | NOT STARTED | — | — |
+| JR-180 | Test Search, filters and accessibility failure case | 18 | NOT STARTED | — | — |
+| JR-181 | Inventory Metric population and windows inputs | 19 | NOT STARTED | — | — |
+| JR-182 | Freeze Metric population and windows interface | 19 | NOT STARTED | — | — |
+| JR-183 | Implement Metric population and windows owner | 19 | NOT STARTED | — | — |
+| JR-184 | Test Metric population and windows happy case | 19 | NOT STARTED | — | — |
+| JR-185 | Test Metric population and windows failure case | 19 | NOT STARTED | — | — |
+| JR-186 | Inventory Aggregation service and metrics fixtures inputs | 19 | NOT STARTED | — | — |
+| JR-187 | Freeze Aggregation service and metrics fixtures interface | 19 | NOT STARTED | — | — |
+| JR-188 | Implement Aggregation service and metrics fixtures owner | 19 | NOT STARTED | — | — |
+| JR-189 | Test Aggregation service and metrics fixtures happy case | 19 | NOT STARTED | — | — |
+| JR-190 | Test Aggregation service and metrics fixtures failure case | 19 | NOT STARTED | — | — |
+| JR-191 | Inventory Versioned posture export producer inputs | 20 | NOT STARTED | — | — |
+| JR-192 | Freeze Versioned posture export producer interface | 20 | NOT STARTED | — | — |
+| JR-193 | Implement Versioned posture export producer owner | 20 | NOT STARTED | — | — |
+| JR-194 | Test Versioned posture export producer happy case | 20 | NOT STARTED | — | — |
+| JR-195 | Test Versioned posture export producer failure case | 20 | NOT STARTED | — | — |
+| JR-196 | Inventory GaugeIt consumer compatibility inputs | 20 | NOT STARTED | — | — |
+| JR-197 | Freeze GaugeIt consumer compatibility interface | 20 | NOT STARTED | — | — |
+| JR-198 | Implement GaugeIt consumer compatibility owner | 20 | NOT STARTED | — | — |
+| JR-199 | Test GaugeIt consumer compatibility happy case | 20 | NOT STARTED | — | — |
+| JR-200 | Test GaugeIt consumer compatibility failure case | 20 | NOT STARTED | — | — |
+| JR-201 | Inventory Import and authorization threat tests inputs | 21 | NOT STARTED | — | — |
+| JR-202 | Freeze Import and authorization threat tests interface | 21 | NOT STARTED | — | — |
+| JR-203 | Implement Import and authorization threat tests owner | 21 | NOT STARTED | — | — |
+| JR-204 | Test Import and authorization threat tests happy case | 21 | NOT STARTED | — | — |
+| JR-205 | Test Import and authorization threat tests failure case | 21 | NOT STARTED | — | — |
+| JR-206 | Inventory Persistence and backup recovery inputs | 21 | NOT STARTED | — | — |
+| JR-207 | Freeze Persistence and backup recovery interface | 21 | NOT STARTED | — | — |
+| JR-208 | Implement Persistence and backup recovery owner | 21 | NOT STARTED | — | — |
+| JR-209 | Test Persistence and backup recovery happy case | 21 | NOT STARTED | — | — |
+| JR-210 | Test Persistence and backup recovery failure case | 21 | NOT STARTED | — | — |
+| JR-211 | Inventory CI and dependency supply chain inputs | 22 | NOT STARTED | — | — |
+| JR-212 | Freeze CI and dependency supply chain interface | 22 | NOT STARTED | — | — |
+| JR-213 | Implement CI and dependency supply chain owner | 22 | NOT STARTED | — | — |
+| JR-214 | Test CI and dependency supply chain happy case | 22 | NOT STARTED | — | — |
+| JR-215 | Test CI and dependency supply chain failure case | 22 | NOT STARTED | — | — |
+| JR-216 | Inventory Observability and accessibility inputs | 22 | NOT STARTED | — | — |
+| JR-217 | Freeze Observability and accessibility interface | 22 | NOT STARTED | — | — |
+| JR-218 | Implement Observability and accessibility owner | 22 | NOT STARTED | — | — |
+| JR-219 | Test Observability and accessibility happy case | 22 | NOT STARTED | — | — |
+| JR-220 | Test Observability and accessibility failure case | 22 | NOT STARTED | — | — |
+| JR-221 | Inventory JudgeIt → PatchIt actual sample inputs | 23 | NOT STARTED | — | — |
+| JR-222 | Freeze JudgeIt → PatchIt actual sample interface | 23 | NOT STARTED | — | — |
+| JR-223 | Implement JudgeIt → PatchIt actual sample owner | 23 | NOT STARTED | — | — |
+| JR-224 | Test JudgeIt → PatchIt actual sample happy case | 23 | NOT STARTED | — | — |
+| JR-225 | Test JudgeIt → PatchIt actual sample failure case | 23 | NOT STARTED | — | — |
+| JR-226 | Inventory PatchIt → GaugeIt actual sample inputs | 23 | NOT STARTED | — | — |
+| JR-227 | Freeze PatchIt → GaugeIt actual sample interface | 23 | NOT STARTED | — | — |
+| JR-228 | Implement PatchIt → GaugeIt actual sample owner | 23 | NOT STARTED | — | — |
+| JR-229 | Test PatchIt → GaugeIt actual sample happy case | 23 | NOT STARTED | — | — |
+| JR-230 | Test PatchIt → GaugeIt actual sample failure case | 23 | NOT STARTED | — | — |
+| JR-231 | Inventory Performance, security and release CI inputs | 24 | NOT STARTED | — | — |
+| JR-232 | Freeze Performance, security and release CI interface | 24 | NOT STARTED | — | — |
+| JR-233 | Implement Performance, security and release CI owner | 24 | NOT STARTED | — | — |
+| JR-234 | Test Performance, security and release CI happy case | 24 | NOT STARTED | — | — |
+| JR-235 | Test Performance, security and release CI failure case | 24 | NOT STARTED | — | — |
+| JR-236 | Inventory Evidence handoff and rollback inputs | 24 | NOT STARTED | — | — |
+| JR-237 | Freeze Evidence handoff and rollback interface | 24 | NOT STARTED | — | — |
+| JR-238 | Implement Evidence handoff and rollback owner | 24 | NOT STARTED | — | — |
+| JR-239 | Test Evidence handoff and rollback happy case | 24 | NOT STARTED | — | — |
+| JR-240 | Test Evidence handoff and rollback failure case | 24 | NOT STARTED | — | — |
