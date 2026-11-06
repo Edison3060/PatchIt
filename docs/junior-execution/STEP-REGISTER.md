@@ -17,8 +17,8 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-011 | Inventory SLA and verification policy inputs | 02 | DONE | docs/phase-01/SLA-POLICY-INVENTORY.md, source inventory; checkpoint 90757766ab680352c1bf215fa2f40cfa6ee0cd1a | 2026-11-06 |
 | JR-012 | Freeze SLA and verification policy interface | 02 | IN REVIEW | Local Draft2020-12 valid-sla.json accepted; no JudgeIt real producer conformance; INT-002; checkpoint beefa5d0d6448edd451bae71e2ee069048d1aead | 2026-11-06 |
 | JR-013 | Implement SLA and verification policy owner | 02 | IN REVIEW | JDK21 standalone compiled, SQL/HTTP pending; INT-002; checkpoint 70511749303747252dbd57b44ea5b1a8bffe7360 | 2026-11-06 |
-| JR-014 | Test SLA and verification policy happy case | 02 | IN REVIEW | 5 local happy assertions pass; INT-002; checkpoint pending (see branch history) | 2026-11-06 |
-| JR-015 | Test SLA and verification policy failure case | 02 | NOT STARTED | — | — |
+| JR-014 | Test SLA and verification policy happy case | 02 | IN REVIEW | 5 local happy assertions pass; INT-002; checkpoint b989855a319fa59d231ce5063638185f5a286376 | 2026-11-06 |
+| JR-015 | Test SLA and verification policy failure case | 02 | IN REVIEW | 6 local negative assertions and schema negatives pass; INT-002; checkpoint pending (see branch history) | 2026-11-06 |
 | JR-016 | Inventory Two handoff ownerships inputs | 02 | NOT STARTED | — | — |
 | JR-017 | Freeze Two handoff ownerships interface | 02 | NOT STARTED | — | — |
 | JR-018 | Implement Two handoff ownerships owner | 02 | NOT STARTED | — | — |
