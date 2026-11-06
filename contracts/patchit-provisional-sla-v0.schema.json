@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://patchit.invalid/contracts/patchit-provisional-sla-v0.schema.json",
+  "title": "PatchIt internal provisional SLA record, not a JudgeIt producer contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "sourceApp", "tenantId", "ticketId", "sourceFindingId", "sourceLogIds", "sourcePolicyVersion", "importedAt", "sourceDueAt"],
+  "properties": {
+    "contractVersion": {"const": "patchit-sla/0"},
+    "sourceApp": {"const": "JudgeIt"},
+    "tenantId": {"$ref": "#/$defs/uuid"},
+    "ticketId": {"$ref": "#/$defs/uuid"},
+    "sourceFindingId": {"$ref": "#/$defs/uuid"},
+    "sourceLogIds": {"type": "array", "maxItems": 100, "uniqueItems": true, "items": {"$ref": "#/$defs/uuid"}},
+    "sourcePolicyVersion": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9._/-]{1,80}$"},
+    "importedAt": {"$ref": "#/$defs/utc"},
+    "sourceDueAt": {"anyOf": [{"$ref": "#/$defs/utc"}, {"type": "null"}]}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"},
+    "utc": {"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$"}
+  }
+}

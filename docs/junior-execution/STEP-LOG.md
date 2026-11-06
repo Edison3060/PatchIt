@@ -354,3 +354,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision:** DEC-2026-11-06-05/06, no scope or security weakening.
 - **Roadblock → next:** Missing source schema, governance signoff and HTTP/DB auth; proceed independently on synthetic policy. Next JR-012.
 - **GitHub:** work/patchit-phase-01; this JR-011 commit (find exact SHA in branch history), parent 43c66991c27d578ede2da31acaf1b107627be443.
+
+### 2026-11-06T13:50:00Z | Session 02 | JR-012 | IN REVIEW
+- **What/files:** Strict Draft2020-12 provisional patchit-sla/0 interface, UTC/nullable deadline, source IDs and positive synthetic fixture; no final producer/owner approval; contracts/patchit-provisional-sla-v0.schema.json, contracts/fixtures/session-02/valid-sla.json.
+- **Why/approach:** Strict, versioned, replaceable local policy with fail-closed authorization and no fabricated producer authority; rejected direct integration or implicit trust.
+- **Previous status → new status:** NOT STARTED → IN REVIEW.
+- **Acceptance:** Freeze SLA and verification policy interface; reviewer/producer approval plus real HTTP, database and audit cases still outstanding for DONE.
+- **Executed test evidence:** python3 scripts/check_session02_contracts.py in complete local staging: valid-sla.json PASS, exit 0; unknown-version and timezone negative fixtures added JR-015. Tested local source blob matches staged remote Git blob hashes; no CI or application runtime tested.
+- **Security/contract:** Server integration pending; synthetic-only tenant actor grants, unknown dueAt tracked, no claimant self-verification or exception-as-resolution. INT-002; DEC-05.
+- **Decision/approval:** Approved only reversible provisional local code; real roles/governance/producer fields not signed (DEC-03/04 and INT-002).
+- **Roadblock → resolution:** Sibling schema and governance unavailable; independent local test implemented, keep IN REVIEW.
+- **GitHub:** work/patchit-phase-01, JR-012 commit with parent 90757766ab680352c1bf215fa2f40cfa6ee0cd1a, inspect branch history for child SHA; no PR/merge.
+- **Learning/next safe JR:** JR-013.
