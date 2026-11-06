@@ -482,3 +482,8 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Roadblock → resolution or still blocked:** Resolved local temporal overcount; historical event replay, producer/consumer schema reconciliation, SQL/HTTP/auth and CI remain open.
 - **GitHub:** `work/patchit-phase-01`; JR-020 follow-up checkpoint parent `55a53fa6be25a229bd375fbde4df7ec1687a9af3`; inspect next branch commit for SHA. PR #1 stays draft and merge-conflicted, no merge.
 - **Learning / next safe JR:** Session 02 boundary remains closed. Session 03 starts only if owner explicitly selects `SESSION_NUMBER: 03`, beginning JR-021 with separate phase-02 branch; do not declare Phase01 accepted.
+
+### 2026-11-06 | Session 02 | JR-020 CHECKPOINT RECONCILIATION | IN REVIEW
+- **Pushed checkpoint:** `f6ba550ecd75c7514fe38548f6dd2ced8c914264` on `work/patchit-phase-01`; test/exporter source blob matches locally tested code. PR #1 updated, still open/draft/unmerged.
+- **Post-push GitHub evidence:** GitHub branch/PR head both `f6ba550ecd75c7514fe38548f6dd2ced8c914264`; zero check runs and zero workflow runs at the time inspected; PR mergeability recalculation was unknown after push, so no mergeability success is asserted.
+- **Result:** JR-020 remains IN REVIEW; 55 local assertions and 7 fixture outcomes are not end-to-end acceptance. Documentation-only reconciliation follows this checkpoint. No deployment/merge; Session03 JR-021 only on explicit new session selection.
