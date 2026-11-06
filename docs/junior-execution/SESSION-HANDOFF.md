@@ -4,8 +4,8 @@
 |---|---|
 | Active SESSION_NUMBER / range | 01 / JR-001–JR-010 (resumption after owner policy sign-off) |
 | Phase and branch | Phase 01A; `work/patchit-phase-01` |
-| Previous pushed SHA / newest commit | `c056da67b8ca2474bfeace51484b91aca836c045`; latest is branch tip after this checkpoint |
-| Last JR reassessed / result | JR-003 BLOCKED, approved domain policy but no typed contract/runtime |
+| Previous pushed SHA / newest commit | `b78ff24a2385f6f6da25c702387092c5c780e139`; latest is branch tip after this checkpoint |
+| Last JR reassessed / result | JR-004 BLOCKED, approved domain policy but no typed contract/runtime |
 | DONE | JR-001 and JR-006 inventories only; no application feature complete |
 | BLOCKED | JR-002–005, JR-007–010 pending producer schema, typed review, roles/auth/backend |
 | PR/merge/deployment | None; do not open phase PR or merge until Session 02 and mandatory phase gate; production excluded |
