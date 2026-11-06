@@ -59,3 +59,7 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - **Impact, tests and revert plan:** Local fixture/schema test 1 valid and 3 negative, Java 21 1,047 assertions across two-asset/reimport/tenant/provenance/40 concurrent same-JVM calls and malformed JSON. No producer conformance, persistence, multi-instance concurrency or Spring authorization. Revert only phase-branch commits, no production data.
 - **Remaining decisions:** DEC-2026-11-06-03/04 affect later production integration, **not blocking** provisional Session 01 domain work; they are not falsely marked approved.
 - **GitHub commit:** `work/patchit-phase-01` JR-010 final checkpoint; inspect live tip SHA.
+
+### 2026-11-06 | Scope interpretation | DEC-2026-11-06-03/04
+- **Interim status:** These approvals remain PENDING **for eventual production integration**, not blocked prerequisites for the provisional synthetic v0 Java domain module authorized by the owner. The provisional permission set is minimal `ASSET_MAP`, `TASK_IMPORT`, `TICKET_READ`; a future authentication layer must obtain explicit tenant role policy before deployment. Conflict/revision behavior rejects and requires manual review; it does not rewrite or resolve source findings.
+- **Test basis:** Java21 core tests and synthetic fixtures, as documented in `docs/phase-01/TEST-EVIDENCE-V0.md`. No application HTTP/DB/producer compatibility test has run.

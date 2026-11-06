@@ -335,3 +335,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision / approval:** User-approved provisional assumption scope; real interop still unverified. No production deploy.
 - **GitHub:** `work/patchit-phase-01`; prior `d5ff03061719fc83425dbca29dc9c0ab96d04ddf`; this JR-010 checkpoint records local tests. No PR or merge.
 - **Learning / next safe JR:** STOP after Session 01. Hand off provisional module for later foundation/DB integration and producer-schema reconciliation; do not start JR-011.
+
+## 2026-11-06T11:50:39.016Z | Session 01 assumption-enabled final reconciliation (non-JR)
+
+- **GitHub checkpoints:** After owner authorization to assume upstream shapes, eight JR-labeled follow-up checkpoints were pushed for JR-002/003/004/005/007/008/009/010. Latest JR-010 SHA `771009fcad99b6a30fe66c0413d9d2d28725bb05`; current register now 2 DONE inventories, 8 IN REVIEW local implementation/contracts/tests, 0 BLOCKED. The JR004 interim UUID parser pattern error was caught by comparing remote Git blob hash and corrected in commit `d737f3136b08837205be6ce5e3fade33b8175054`. The corrected blob equals tested source.
+- **Source evidence:** JDK21 core and versioned consumer adapter compile in local test mirror. Git blob hashes for three Java files and two scripts equal tested bytes, details in TEST-EVIDENCE-V0.md. The local JSON Schema fixtures are synthetic and field naming is provisional.
+- **Tests:** `sh scripts/test_domain.sh` exit 0, 1,047 Java assertions including 40 imports with eight synchronized starters, 1,000 malformed input cases; `python3 scripts/check_contract_fixtures.py` exit 0, one positive and three rejected as expected. No DB/HTTP/browser/real JudgeIt/multi-instance/CI tests run; no false success claims.
+- **Changes and rollback:** Updated README to reflect domain module, appended test matrix and policy status. No production DB or deployment; revert phase branch if necessary.
+- **Stop:** Session 01 ends after JR-010. No JR-011/Session 02, no phase PR or merge until 20-JR gate and owner sign-off.

@@ -3,7 +3,7 @@
 | Field | Verified latest state |
 |---|---|
 | Session and scope | 01, original Phase 01A, JR-001–JR-010 ONLY |
-| Branch | `work/patchit-phase-01`; parent before last JR-010 checkpoint `d5ff03061719fc83425dbca29dc9c0ab96d04ddf`; verify live head for final SHA |
+| Branch | `work/patchit-phase-01`; last JR-010 checkpoint `771009fcad99b6a30fe66c0413d9d2d28725bb05`; final documentation reconciliation commit is newer (check live branch head) |
 | Status | JR-001, JR-006 DONE inventories; JR-002–005 and JR-007–010 **IN REVIEW** (no JRs BLOCKED by other apps; real server integration not verified) |
 | Last attempted JR | JR-010 local failure/concurrency tests IN REVIEW, 1,047 Java assertions pass |
 | Owner authorization | On 2026-11-06 owner authorized local reasonable upstream assumptions; use provisional v0 adapter, not a real JudgeIt producer contract |
@@ -42,3 +42,7 @@ Read `AGENTS.md`, `planning/README.md`, all permanent `docs/junior-execution` re
 - [ ] Explicitly authorize next Session 02; no automatic continuation.
 
 **Phase: Handoff. STOP after Session 01, JR-011 NOT STARTED.**
+
+## Final reconciliation
+
+Exact JR latest checkpoint SHAs, executable test matrix and expected/observed negative cases are linked in `docs/phase-01/SESSION-01-REVIEW.md` and `docs/phase-01/TEST-EVIDENCE-V0.md`. The reconciliation commit does not start another JR or authorize Phase 01 merge. Resume only by explicit owner instruction.

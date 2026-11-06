@@ -67,3 +67,24 @@ The owner said "Do what you recommend, then proceed until the step you are suppo
 **Source changes:** Documentation only. No migration, JS/Java source, API, producer JSON or CI was changed and no production deployment executed. No PR/merge; Phase 01's second half still requires explicit owner Session 02 and accepted gates.
 
 **Next exact safe task:** Obtain JudgeIt producer-owned remediation-tasks JSON schema and valid/invalid producer fixture; sign tenant permissions and local typed field nullability/version/error contract; confirm conflict/reopen policy before freezing JR-002/JR-007 and building JR-003/JR-008. Stop here after JR-010.
+
+## 2026-11-06 owner-authorized assumption-enabled implementation checkpoint
+
+The owner explicitly said not to wait on other applications and to use reasonable interim producer assumptions. Phase 01 now includes a **provisional, local `patchit-provisional/0` JudgeIt file adapter**, Java 21 domain core and runnable tests; no other application repositories were modified. Eight formerly BLOCKED JRs are now IN REVIEW; two inventory JRs remain DONE. This re-evaluation does not pretend real producer JSON or Spring/DB integration passed.
+
+**Exact 8 new JR checkpoints:**
+
+| JR | Status | Latest pushed commit |
+|---|---|---|
+| JR-002 | IN REVIEW | [cc58c14c3a65a46f45c6a29d21e8e39e0492890c](https://github.com/Edison3060/PatchIt/commit/cc58c14c3a65a46f45c6a29d21e8e39e0492890c) |
+| JR-003 | IN REVIEW | [4593cf06a1bf1a683d52786a49b695a0831fcdac](https://github.com/Edison3060/PatchIt/commit/4593cf06a1bf1a683d52786a49b695a0831fcdac) |
+| JR-004 | IN REVIEW | [d737f3136b08837205be6ce5e3fade33b8175054](https://github.com/Edison3060/PatchIt/commit/d737f3136b08837205be6ce5e3fade33b8175054) |
+| JR-005 | IN REVIEW | [fae7f73c7b4922a527485300d50232be890298dc](https://github.com/Edison3060/PatchIt/commit/fae7f73c7b4922a527485300d50232be890298dc) |
+| JR-007 | IN REVIEW | [05999d6a48d753d4cb4f7fff48eb3250225513d5](https://github.com/Edison3060/PatchIt/commit/05999d6a48d753d4cb4f7fff48eb3250225513d5) |
+| JR-008 | IN REVIEW | [422440d185aba288f5d29857b5942cad0481b7e6](https://github.com/Edison3060/PatchIt/commit/422440d185aba288f5d29857b5942cad0481b7e6) |
+| JR-009 | IN REVIEW | [d5ff03061719fc83425dbca29dc9c0ab96d04ddf](https://github.com/Edison3060/PatchIt/commit/d5ff03061719fc83425dbca29dc9c0ab96d04ddf) |
+| JR-010 | IN REVIEW | [771009fcad99b6a30fe66c0413d9d2d28725bb05](https://github.com/Edison3060/PatchIt/commit/771009fcad99b6a30fe66c0413d9d2d28725bb05) |
+
+**Test evidence:** See `TEST-EVIDENCE-V0.md`. Local `sh scripts/test_domain.sh` exit 0; 1,047 Java21 assertions and JSON Schema 1 valid/3 rejected. Same-instance concurrency only. All five tested Java/script Git blob hashes match pushed files.
+
+**Known not built:** Spring Boot, HTTP auth, DB/Flyway, persistent SQL uniqueness, browser/CI, real JudgeIt producer and GaugeIt consumer; `IN REVIEW` is honest and not a claim of integrated readiness. No PR, merge, or production deployment. Session 01 remains JR-001–JR-010 only.

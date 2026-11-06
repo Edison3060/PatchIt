@@ -47,3 +47,7 @@ F1/A1/A2/T1 are notation, **not** upstream JSON properties or real producer fixt
 ## 5. Reversion and next eligible work
 
 Revert the documentation-only approval commit to undo the specification update; there are no database rows or application changes to roll back. Next safe work is to obtain a **real JudgeIt producer contract** and owner-approved tenant role rules, then draft local typed schemas with valid/invalid fixtures for review. Build/runtime acceptance belongs to later code JRs after prerequisites. Do not start JR-011 in this Session 01 follow-up.
+
+## 2026-11-06 assumption-enabled development status
+
+A local JDK21 `RemediationCore` and `patchit-provisional/0` JSON reader now exercise the approved policies with synthetic fixtures. The earlier inventory's absence-of-backend observation referred to the baseline before this development, and remains historically accurate; this module is not a running Spring Boot server. The user approved making provisional assumptions for other apps, **not** a final producer schema or a production security sign-off. See `docs/phase-01/LOCAL-CONTRACT-V0.md` and `TEST-EVIDENCE-V0.md` for implemented semantics and gaps.
