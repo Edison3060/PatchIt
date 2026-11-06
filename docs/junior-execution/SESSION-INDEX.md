@@ -1,6 +1,6 @@
 # PatchIt: 24-session index for the existing 240 JRs
 
-Original requirements remain in the **12 existing phase files**. This is an exact ten-task partition, not a rewritten task specification. Start a fresh Work session with the number 01–24, and read the authoritative phase file before acting. Sessions A and B are the two halves of one 20-JR original phase.
+Original requirements remain in the **12 existing phase files**. This is an exact ten-task partition, not a rewritten task specification. Start a fresh development session with the number 01–24, and read the authoritative phase file before acting. Sessions A and B are the two halves of one 20-JR original phase.
 
 | Session | Original phase | JR range | Source topic | GitHub gate |
 |---:|---|---|---|---|
@@ -29,7 +29,7 @@ Original requirements remain in the **12 existing phase files**. This is an exac
 | 23 | 12A | JR-221–JR-230 | [Integration tests and private release](../../planning/RES-application-plan/PatchIt%20Workspace/Project%20Info/08-junior-execution-roadmap/12-INTEGRATION-TESTS-AND-PRIVATE-RELEASE.md) | Create or resume phase branch |
 | 24 | 12B | JR-231–JR-240 | [Integration tests and private release](../../planning/RES-application-plan/PatchIt%20Workspace/Project%20Info/08-junior-execution-roadmap/12-INTEGRATION-TESTS-AND-PRIVATE-RELEASE.md) | Resume same branch; 20-JR phase acceptance + PR |
 
-## Exact tasks by Work session
+## Exact tasks by development session
 
 ### Session 01: JR-001–JR-010
 Read [original phase 01: Requirements, asset semantics and contracts](../../planning/RES-application-plan/PatchIt%20Workspace/Project%20Info/08-junior-execution-roadmap/01-REQUIREMENTS-ASSET-SEMANTICS-AND-CONTRACTS.md)

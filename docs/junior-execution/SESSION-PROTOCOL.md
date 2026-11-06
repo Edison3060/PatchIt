@@ -1,14 +1,16 @@
 # PatchIt: session constitution and mandatory GitHub execution process
 
-This file implements the critical practices in the mirrored [Master Prompt](../../planning/RES-application-plan/PatchIt%20Workspace/Rules%20to%20Follow/Master%20Prompt.md) using one **10-JR Work session as the approved increment**. The original source roadmap's 12 phases remain the specifications.
+This file implements the critical practices in the mirrored [Master Prompt](../../planning/RES-application-plan/PatchIt%20Workspace/Rules%20to%20Follow/Master%20Prompt.md) using one **10-JR development session as the approved increment**. The original source roadmap's 12 phases remain the specifications.
 
-## On entry to every fresh Work chat
+## On entry to every fresh coding session
 
 Read root AGENTS.md; planning/README.md; SESSION-INDEX.md; STEP-REGISTER.md; STEP-LOG.md; DECISIONS.md; SESSION-HANDOFF.md; the actual selected phase file; suite/app spec, HANDOFF and Rules to Follow; real code and CI. Do not use memory from an earlier chat. Verify branch and source revision before doing work.
 
 SESSION_NUMBER (01–24) authorizes **only that mapped 10-JR range**. State an Intake plan, strategy, test checkpoints and major risks; routine implementation within that approved range proceeds autonomously. The Lead must stop at the session boundary and offer the Master Prompt sign-off checklist; the owner starts the next session explicitly. If interrupted, rerun the same session number and resume unfinished tasks. Do not skip prerequisite JRs.
 
 ## Subagent placeholders
+
+The user selects the Session Lead model outside this prompt. Do not prescribe a Lead model or platform. The optional subagent model comes only from the user's SUBAGENT_MODEL value.
 
 USE_SUBAGENTS=YES: delegate implementation and testing to actual subagents, selecting SUBAGENT_MODEL only if supported by the environment; if missing, Lead does the work directly and reports the fallback. USE_SUBAGENTS=NO: Lead does the work directly; ignore SUBAGENT_MODEL. Never claim tools, delegated runs or model selection that did not occur. Lead always reviews and verifies, and parallel subagents must have exclusive file ownership.
 
