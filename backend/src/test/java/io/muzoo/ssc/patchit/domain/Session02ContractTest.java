@@ -84,8 +84,8 @@ public final class Session02ContractTest {
         var asset2 = UUID.fromString("55555555-5555-4555-8555-555555555552");
         var ticket2 = UUID.fromString("99999999-9999-4999-8999-999999999992");
         var rows = List.of(
-                new PostureMetricsAdapter.TicketMeasure(TENANT, TICKET, ASSET, "HIGH", START, DUE, SlaVerificationPolicy.State.RESOLVED, DUE.plusSeconds(4), null),
-                new PostureMetricsAdapter.TicketMeasure(TENANT, ticket2, asset2, "CRITICAL", START, null, SlaVerificationPolicy.State.AWAITING_RETEST, null, START.plus(5, ChronoUnit.DAYS)));
+                new PostureMetricsAdapter.TicketMeasure(TENANT, TICKET, ASSET, "HIGH", START, DUE, SlaVerificationPolicy.State.RESOLVED, DUE.plusSeconds(4), DUE.plusSeconds(4), null, null),
+                new PostureMetricsAdapter.TicketMeasure(TENANT, ticket2, asset2, "CRITICAL", START, null, SlaVerificationPolicy.State.AWAITING_RETEST, START.plusSeconds(15), null, START.plusSeconds(20), START.plus(5, ChronoUnit.DAYS)));
         var request = new PostureMetricsAdapter.Request(TENANT, UUID.fromString("eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee"), START, START.plus(10, ChronoUnit.DAYS), DUE.plus(1, ChronoUnit.DAYS), 2, rows);
         var metrics = adapter.calculate(exporter, request);
         ok(metrics.ticketPopulation() == 2 && metrics.verifiedResolvedInWindow() == 1, "unique snapshot and resolution counts");
@@ -96,11 +96,30 @@ public final class Session02ContractTest {
         ok(metrics.openBySeverity().get("CRITICAL") == 1 && metrics.openBySeverity().get("HIGH") == 0, "producer severity not rescored");
         reject(SecurityException.class, () -> adapter.calculate(outsider, request), "cross tenant metrics denied");
         reject(SecurityException.class, () -> adapter.calculate(engineer, request), "no export grant denied");
-        reject(SecurityException.class, () -> adapter.calculate(exporter, new PostureMetricsAdapter.Request(TENANT, UUID.randomUUID(), START, DUE, DUE, 1, List.of(new PostureMetricsAdapter.TicketMeasure(OTHER, UUID.randomUUID(), ASSET, "HIGH", START, DUE, SlaVerificationPolicy.State.IN_PROGRESS, null, null)))), "foreign tenant row rejected");
+        reject(SecurityException.class, () -> adapter.calculate(exporter, new PostureMetricsAdapter.Request(TENANT, UUID.randomUUID(), START, DUE, DUE, 1, List.of(new PostureMetricsAdapter.TicketMeasure(OTHER, UUID.randomUUID(), ASSET, "HIGH", START, DUE, SlaVerificationPolicy.State.IN_PROGRESS, START.plusSeconds(1), null, null, null)))), "foreign tenant row rejected");
         reject(IllegalArgumentException.class, () -> adapter.calculate(exporter, new PostureMetricsAdapter.Request(TENANT, UUID.randomUUID(), START, DUE.plusSeconds(2), DUE, 2, List.of(rows.getFirst(), rows.getFirst()))), "duplicate ticket row rejected");
         reject(IllegalArgumentException.class, () -> adapter.calculate(exporter, new PostureMetricsAdapter.Request(TENANT, UUID.randomUUID(), START, START.plus(10, ChronoUnit.DAYS), DUE.plus(1, ChronoUnit.DAYS), 0, rows)), "denominator inconsistency rejected");
-        reject(IllegalArgumentException.class, () -> new PostureMetricsAdapter.TicketMeasure(TENANT, UUID.randomUUID(), ASSET, "CRITICAL", START, DUE, SlaVerificationPolicy.State.RESOLVED, null, null), "unverified resolved row rejected");
+        reject(IllegalArgumentException.class, () -> new PostureMetricsAdapter.TicketMeasure(TENANT, UUID.randomUUID(), ASSET, "CRITICAL", START, DUE, SlaVerificationPolicy.State.RESOLVED, START.plusSeconds(1), null, null, null), "unverified resolved row rejected");
         reject(IllegalArgumentException.class, () -> new PostureMetricsAdapter.Request(TENANT, UUID.randomUUID(), DUE, START, DUE, 2, rows), "reversed window rejected");
+        var afterCutoffRisk = new PostureMetricsAdapter.TicketMeasure(TENANT, UUID.randomUUID(), ASSET,
+                "HIGH", START, DUE, SlaVerificationPolicy.State.IN_PROGRESS, START.plusSeconds(1), null,
+                DUE.plus(2, ChronoUnit.DAYS), DUE.plus(3, ChronoUnit.DAYS));
+        var futureWaiverInput = new PostureMetricsAdapter.Request(TENANT, UUID.randomUUID(), START,
+                START.plus(10, ChronoUnit.DAYS), DUE.plus(1, ChronoUnit.DAYS), 1, List.of(afterCutoffRisk));
+        ok(adapter.calculate(exporter, futureWaiverInput).riskAcceptedActiveAtCutoff() == 0,
+                "future risk approval cannot retroactively suppress open risk");
+        var afterCutoffState = new PostureMetricsAdapter.TicketMeasure(TENANT, UUID.randomUUID(), ASSET,
+                "HIGH", START, DUE, SlaVerificationPolicy.State.IN_PROGRESS, DUE.plus(2, ChronoUnit.DAYS),
+                null, null, null);
+        reject(IllegalArgumentException.class, () -> adapter.calculate(exporter,
+                new PostureMetricsAdapter.Request(TENANT, UUID.randomUUID(), START,
+                        START.plus(10, ChronoUnit.DAYS), DUE.plus(1, ChronoUnit.DAYS), 1, List.of(afterCutoffState))),
+                "future state observation cannot count as historical state");
+        reject(IllegalArgumentException.class, () -> new PostureMetricsAdapter.TicketMeasure(TENANT,
+                UUID.randomUUID(), ASSET, "HIGH", START, DUE, SlaVerificationPolicy.State.IN_PROGRESS,
+                START.plusSeconds(1), null, null, DUE.plus(1, ChronoUnit.DAYS)),
+                "risk expiry without approval instant rejected");
+
         String json = adapter.exportJson(exporter, request);
         ok(json.contains("\"completeness\":\"PROVISIONAL_UNVERIFIED\""), "never claims verified consumer integration");
         ok(!json.contains(FINDING.toString()) && !json.contains(LOG.toString()), "aggregate contains no finding or log IDs");

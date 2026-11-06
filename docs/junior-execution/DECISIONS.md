@@ -80,3 +80,10 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - **Why:** A risk exception is not retroactive, cannot be practically perpetual, and old failed evidence must not be mistaken for a fresh fix claim.
 - **Alternatives considered:** indefinite expiry (rejected, effectively permanent waiver); automatic self-retest carry-forward (rejected); no bound (rejected pending governance). The exact 90-day ceiling is **provisional and not owner approved**; reject incompatible source policy and reconcile before production.
 - **Validation:** 4 new Java assertions added, 52 combined pass, other 7 synthetic fixtures pass as expected, no actual backend/DB acceptance.
+
+### 2026-11-06 | Engineering choice DEC-2026-11-06-08 | JR-020 | Prevent retroactive posture aggregation
+- **Chosen reversible solution:** Add `stateObservedAt` and `riskAcceptedAt` to local `TicketMeasure` (not to external GaugeIt JSON); fail closed if the status observation is after `sourceDataCutoff`, and count risk only from its approval instant through its exclusive expiry.
+- **Why:** An expiry-only acceptance can be counted before authorization; present-day ticket status is not a trustworthy historical report when the state change occurred after the report cutoff.
+- **Alternatives rejected:** Assume active risk from the expiry alone; silently apply present state to earlier cutoffs; claim reconstructed state history without persistent audit/replay.
+- **Impact / test / rollback:** `sh scripts/test_session02.sh` exit 0, 55 assertions with three additional temporal tests, seven synthetic fixture expected outcomes plus generated output validation. Local Java record callers updated. Revert the JR-020 review commit if rejected; no migration/live data.
+- **Unapproved gates:** No historical PostgreSQL audit state reconstruction, real producer/consumer field review, auth/tenant enforcement, or owner-approved waiver policy. INT-003 and DEC-03/04/07 remain provisional.

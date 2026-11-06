@@ -16,13 +16,24 @@ public final class PostureMetricsAdapter {
 
     public record TicketMeasure(UUID tenantId, UUID ticketId, UUID assetId, String sourceSeverity,
                                 Instant importedAt, Instant sourceDueAt, SlaVerificationPolicy.State state,
-                                Instant independentlyVerifiedAt, Instant riskAcceptedUntil) {
+                                Instant stateObservedAt, Instant independentlyVerifiedAt,
+                                Instant riskAcceptedAt, Instant riskAcceptedUntil) {
         public TicketMeasure {
             Objects.requireNonNull(tenantId);
             Objects.requireNonNull(ticketId);
             Objects.requireNonNull(assetId);
             Objects.requireNonNull(importedAt);
             Objects.requireNonNull(state);
+            Objects.requireNonNull(stateObservedAt);
+            if (stateObservedAt.isBefore(importedAt)) {
+                throw new IllegalArgumentException("Ticket state cannot predate import");
+            }
+            if ((riskAcceptedAt == null) != (riskAcceptedUntil == null)
+                    || riskAcceptedAt != null && (riskAcceptedAt.isBefore(importedAt)
+                    || !riskAcceptedUntil.isAfter(riskAcceptedAt)
+                    || Duration.between(riskAcceptedAt, riskAcceptedUntil).compareTo(Duration.ofDays(90)) > 0)) {
+                throw new IllegalArgumentException("Invalid risk acceptance interval");
+            }
             if (!SEVERITIES.contains(sourceSeverity)) throw new IllegalArgumentException("Unknown source severity");
             if ((state == SlaVerificationPolicy.State.RESOLVED) != (independentlyVerifiedAt != null)) {
                 throw new IllegalArgumentException("Resolved status requires independent retest timestamp");
@@ -73,6 +84,9 @@ public final class PostureMetricsAdapter {
             if (!ticket.tenantId().equals(request.tenantId())) throw new SecurityException("Cross-tenant metrics record");
             if (!seen.add(ticket.ticketId())) throw new IllegalArgumentException("Duplicate ticket in snapshot");
             if (ticket.importedAt().isAfter(request.sourceDataCutoff())) continue;
+            if (ticket.stateObservedAt().isAfter(request.sourceDataCutoff())) {
+                throw new IllegalArgumentException("Ticket state observed after snapshot cutoff requires historical state reconstruction");
+            }
             population++;
             boolean resolved = ticket.state() == SlaVerificationPolicy.State.RESOLVED
                     && !ticket.independentlyVerifiedAt().isAfter(request.sourceDataCutoff());
@@ -81,7 +95,9 @@ public final class PostureMetricsAdapter {
                 exposedAssets.add(ticket.assetId());
                 bySeverity.merge(ticket.sourceSeverity(), 1, Integer::sum);
                 if (ticket.state() == SlaVerificationPolicy.State.AWAITING_RETEST) pending++;
-                if (ticket.riskAcceptedUntil() != null && ticket.riskAcceptedUntil().isAfter(request.sourceDataCutoff())) risk++;
+                if (ticket.riskAcceptedAt() != null
+                        && !ticket.riskAcceptedAt().isAfter(request.sourceDataCutoff())
+                        && ticket.riskAcceptedUntil().isAfter(request.sourceDataCutoff())) risk++;
             }
             if (ticket.sourceDueAt() == null) unknownDue++;
             else if ((resolved ? ticket.independentlyVerifiedAt() : request.sourceDataCutoff()).isAfter(ticket.sourceDueAt())) breached++;

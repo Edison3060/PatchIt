@@ -470,3 +470,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision:** DEC-07 provisional 90-day cap to prevent indefinite exceptions, no approved business policy implied. INT-002 owner reconciliation required. Still no SQL/HTTP/CI/producer/consumer tests, keep IN REVIEW.
 - **Phase/PR:** draft https://github.com/Edison3060/PatchIt/pull/1, unmerged; mandatory Phase 01 gate remains failed. No deployment or bypass.
 - **Next exact JR:** JR-021 in Session 03, independent foundational work; check unresolved Phase 01 debt before integration.
+
+### 2026-11-06 | Session 02 | JR-020 FOLLOW-UP REVIEW | IN REVIEW
+- **What / files:** Extended PostureMetricsAdapter TicketMeasure with stateObservedAt and riskAcceptedAt; updated Session02ContractTest with temporal regression checks; logged DEC-08/INT-003.
+- **Why / approach:** The previous riskAcceptedUntil-only field could count a waiver before approval. A current ticket state could silently be used for an earlier data cutoff. Add explicit observation and approval instants; fail closed for future state, do not retroactively count an exception. A historical state store is future database work, not simulated here.
+- **Previous status → new status:** IN REVIEW → IN REVIEW (local evidence strengthened, phase gate still fails).
+- **Acceptance:** JR-020 rejects unsupported completeness, tenant and denominator errors; additional negative cases reject post-cutoff state and incomplete waiver interval.
+- **Executed test evidence:** On local isolated session-02 source stage matching Git blob objects, OpenJDK 21.0.12.1 and jsonschema 4.26.0, command `sh scripts/test_session02.sh` exit 0; 55 Java assertions (three new), 2 valid + 5 invalid JSON Schema Draft2020-12 fixtures expected pass/reject, generated output validates without modifying fixtures. Verified new Git blob IDs: exporter `43d6b34b8b8206e41012459d6645a60a039ca77f`; test `a7b90b662ed46fc431a50c4da1a44cec9669eb33`. Full earlier Session01 tests, Spring/HTTP/DB/CI and real GaugeIt tests not executed.
+- **Security / contract:** Trusted actor grants are local only. State observation must not be after report cutoff; risk approval must fall on/before cutoff, expiry after. Do not infer a complete historical snapshot when state/event history is absent. PatchIt export `patchit-posture/0` remains provisional; source finding/log IDs not exported.
+- **Decision / approval:** DEC-08 engineering implementation; INT-003 future as-of event reconstruction and schema validation. No production policy or consumer approval.
+- **Roadblock → resolution or still blocked:** Resolved local temporal overcount; historical event replay, producer/consumer schema reconciliation, SQL/HTTP/auth and CI remain open.
+- **GitHub:** `work/patchit-phase-01`; JR-020 follow-up checkpoint parent `55a53fa6be25a229bd375fbde4df7ec1687a9af3`; inspect next branch commit for SHA. PR #1 stays draft and merge-conflicted, no merge.
+- **Learning / next safe JR:** Session 02 boundary remains closed. Session 03 starts only if owner explicitly selects `SESSION_NUMBER: 03`, beginning JR-021 with separate phase-02 branch; do not declare Phase01 accepted.

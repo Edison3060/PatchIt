@@ -18,3 +18,8 @@ PatchIt is the sole producer and aggregates its own authorized tenant state. Gau
 `sh scripts/test_session02.sh` exit 0; 48 Java assertions including 40 same-JVM concurrent idempotent registrations, 2 schema-valid fixtures and 5 rejected fixtures. `java -ea -cp .build io.muzoo.ssc.patchit.domain.Session02ContractTest` exit 0, creates synthetic output and checks counts, tenant separation, duplicate rejection, deadline semantics, no identifier leakage. Schemas and fixtures reside in `contracts/`.
 
 Not tested: GaugeIt parser or real source data, SQL aggregation, tenant authentication/session/CSRF, persistence/MTTR compliance, CI, browser, production deployment. No phase merge until signed scope/contract review and mandatory gates. INT-003.
+
+## Temporal evidence in local export adapter (JR-020 resumed review)
+The local `TicketMeasure` caller must supply `stateObservedAt` (a trusted state observation/event time) and, for an exception, both `riskAcceptedAt` and `riskAcceptedUntil`. The exporter rejects states observed after `sourceDataCutoff` and does not count an exception before approval or at/after its expiry. These inputs are **not new GaugeIt JSON fields** and do not confer producer/consumer approval.
+
+A future database-backed exporter must reconstruct state as of the exact cutoff using append-only, tenant-scoped ticket events and persist the approval/retest provenance. Current caller-supplied timestamps are not that evidence. Synthetic tests: `sh scripts/test_session02.sh` exit 0, 55 Java assertions, 7 valid/invalid schema fixtures with expected outcomes, generated metrics schema pass. See DEC-08 and INT-003.
