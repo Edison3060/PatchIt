@@ -63,7 +63,7 @@ public final class ProvisionalJudgeItAdapter {
     private static UUID uuid(Object value) {
         try {
             String id = string(value);
-            if (!id.matches("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")) {
+            if (!id.matches("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")) {
                 throw new IllegalArgumentException("Malformed UUID");
             }
             return UUID.fromString(id);
