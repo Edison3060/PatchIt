@@ -269,3 +269,14 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision / approval:** Provisional adapter approved by user; no external JudgeIt producer conformance.
 - **GitHub:** `work/patchit-phase-01`, parent `cc58c14c3a65a46f45c6a29d21e8e39e0492890c`, JR-003 checkpoint. No PR/merge.
 - **Learning / next safe JR:** JR-004 local success test harness; record missing production integration evidence.
+
+### 2026-11-06T11:42:00.008Z | Session 01 ASSUMPTION-ENABLED | JR-004 | IN REVIEW
+- **What / files:** Added `ProvisionalJudgeItAdapter.java` for versioned offline JSON import into RemediationCore. Strict schema field set, bounded parser, duplicate JSON key rejection, UUID and score validation, sourceApp restriction. Synthetic two-asset success demonstrated locally before checkpoint.
+- **Why / approach:** Bridge assumed JudgeIt file into PatchIt core with zero runtime network calls and no direct PLogIt path. Parser is deliberately limited to isolated v0; replace with maintained JSON library upon Boot build.
+- **Previous status → new status:** BLOCKED → IN REVIEW. Domain happy path verified; original HTTP, DB/audit storage/browser acceptance not runnable.
+- **Acceptance:** Local 2-asset DTO/ticket state, source log provenance and repeat stable ticket identity asserted in Java synthetic harness; full app integration remains unverified.
+- **Executed test evidence:** Local Java21 `javac --release 21` exit 0, `java -ea` in test harness exit 0 (1,044 total positive/negative assertions after source assembled); schema fixture check exit 0. No HTTP/DB/browser, real producer or GitHub CI runs.
+- **Security / contract:** Source tenant checked against trusted Actor, no source CVSS overwrite, strict unknown version and parser bounds. Public Actor construction is not an authenticated HTTP session.
+- **Decision / approval:** Provisional consumer assumptions authorized, no producer signoff.
+- **GitHub:** `work/patchit-phase-01`, parent `4593cf06a1bf1a683d52786a49b695a0831fcdac`, new JR004 checkpoint.
+- **Next:** JR-005 negative checks and harness, then cardinality work through JR-010.
