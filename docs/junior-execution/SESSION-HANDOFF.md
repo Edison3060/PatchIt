@@ -4,8 +4,8 @@
 |---|---|
 | Active SESSION_NUMBER / range | 01 / JR-001–JR-010 (resumption after owner policy sign-off) |
 | Phase and branch | Phase 01A; `work/patchit-phase-01` |
-| Previous pushed SHA / newest commit | `6d67603d8321be38a4e711452deb92f1802ecdf3`; latest is branch tip after this checkpoint |
-| Last JR reassessed / result | JR-007 BLOCKED; policy approved but typed producer/schema/runtime unavailable |
+| Previous pushed SHA / newest commit | `6c173b18c2ccae7d989ace4c7f2eb292b55cb07a`; latest is branch tip after this checkpoint |
+| Last JR reassessed / result | JR-008 BLOCKED; policy approved but typed producer/schema/runtime unavailable |
 | DONE | JR-001 and JR-006 inventories only; no application feature complete |
 | BLOCKED | JR-002–005, JR-007–010 pending producer schema, typed review, roles/auth/backend |
 | PR/merge/deployment | None; do not open phase PR or merge until Session 02 and mandatory phase gate; production excluded |
