@@ -247,3 +247,14 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Testing:** No `mvn test`, DB, HTTP, browser, schema, tenant security or concurrency tests run, exit N/A. Static GitHub metadata/content consistency checked; no runtime pass. No secrets or production changes.
 - **Change and rollback:** Added approval policy and annotated earlier drafts; reconciliation appends checkpoint SHAs. Docs-only branch commits can be reverted; no data migration or operational rollback required.
 - **Handoff:** Session 01 ends at JR-010, no JR-011. Owner must authorize Session 02 explicitly; Phase 01 PR/merge remains gated.
+
+### 2026-11-06T11:40:10.491Z | Session 01 ASSUMPTION-ENABLED | JR-002 | IN REVIEW
+- **What / files:** Created provisional JSON Schema 2020-12, synthetic valid two-asset fixture, three invalid fixtures, and compatibility README under contracts/.
+- **Why / approach:** Owner authorized proceeding with guessed upstream contracts; preserve them as an isolated versioned consumer adapter, never claim real JudgeIt acceptance.
+- **Previous status → new status:** BLOCKED → IN REVIEW. Local fields drafted; external contract conformance still not verified.
+- **Acceptance:** Local typed v0 fields and positive/negative fixtures established; producer field-by-field approval remains outstanding.
+- **Executed test evidence:** Local Python jsonschema Draft202012Validator on synthetic fixtures: 1 pass / 3 rejected as expected, exit 0. No real producer export, HTTP, DB or CI test. Java core evidence in subsequent checkpoints.
+- **Security / contract:** Reject unknown versions/fields and direct PLogIt source, retain original IDs and scores, validate server tenant/issuer separately from untrusted file values.
+- **Decision / approval:** Owner explicitly authorized provisional reasonable upstream assumptions on 2026-11-06; no compatibility certification.
+- **GitHub:** `work/patchit-phase-01`, prior SHA `b97e1d98e58f5c9908a7e5763ce9954dc936d0c4`, new JR-002 checkpoint. No PR/merge/deploy.
+- **Next:** JR-003 domain code; no work outside selected Session 01.
