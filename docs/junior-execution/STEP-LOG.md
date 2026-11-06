@@ -302,3 +302,14 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision / approval:** Owner authorized assumptions; `DEC-2026-11-06-02` core asset/cardinality semantics approved; local v0 names provisional.
 - **GitHub:** `work/patchit-phase-01`, parent `fae7f73c7b4922a527485300d50232be890298dc` JR-007 checkpoint. No PR/merge.
 - **Next:** JR-008 local asset/ticket owner code review and acceptance; remain in Session 01.
+
+### 2026-11-06T11:46:29.716Z | Session 01 ASSUMPTION-ENABLED | JR-008 | IN REVIEW
+- **What / files:** Reviewed and verified existing `RemediationCore.java` owning asset/ticket service (VERIFIED NO CHANGE to source in this JR), added `backend/README.md` with exact implemented/unimplemented boundaries, ignored local test build/cache artifacts.
+- **Why / approach:** No speculation about producer-owned upstream beyond versioned v0, and no premature Flyway migration before approved persistence foundation. Same-instance synchronization safely preflights transactions in this module but does not imply DB atomicity.
+- **Previous status → new status:** BLOCKED → IN REVIEW; Java21 service is implemented and compiles, downstream persistence/HTTP integration needs review.
+- **Acceptance:** Service compiles and relevant local Java tests execute; no database migration or HTTP app can be claimed.
+- **Executed test evidence:** `sh scripts/test_domain.sh`, Java 21 compilation/test exit 0, 1,045 assertions; schema fixtures 1 valid/3 rejected, exit 0. GitHub blob hashes of core/adapter/test/scripts verified equal local files. No Maven (not installed), PostgreSQL, browser or HTTP tests.
+- **Security / contract:** Trusted Actor not yet linked to auth session; tenant/producer/finding/asset key enforced in one JVM, persistent SQL uniqueness and multi-instance concurrency remain unverified.
+- **Decision / approval:** Owner permitted provisional local contract; follow-up real producer integration remains future compatibility verification.
+- **GitHub:** `work/patchit-phase-01`, previous `05999d6a48d753d4cb4f7fff48eb3250225513d5`, JR-008 checkpoint. No PR/merge/deploy.
+- **Next:** JR-009 positive cardinality acceptance test, same isolated domain.
