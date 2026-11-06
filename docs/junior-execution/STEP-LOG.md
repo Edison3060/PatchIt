@@ -414,3 +414,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Roadblock → resolution:** Other apps unfinished; reversible v0 isolated code/fixtures. Cannot claim real interoperability.
 - **GitHub:** work/patchit-phase-01, JR-016 commit with parent 6b5b52736a5daa254d3ccea172fc47723c4d74f9; inspect child SHA in branch history, no PR/merge.
 - **Learning/next safe JR:** JR-017.
+
+### 2026-11-06T13:55:00Z | Session 02 | JR-017 | IN REVIEW
+- **What/files:** Defined replaceable PatchIt-owned patchit-posture/0 Draft2020-12 strict schema, explicit UTC window and denominator, no raw IDs; pending real GaugeIt review. contracts/patchit-posture-v0.schema.json.
+- **Why/approach:** Keep one-way standalone file adapters with explicit producer/consumer ownership; reject premature online dependencies and unreviewed completeness.
+- **Previous status → new status:** NOT STARTED → IN REVIEW.
+- **Acceptance:** Freeze Two handoff ownerships interface. Synthetic local behavior addressed; source/consumer approval and HTTP/DB/CI/security gates remain IN REVIEW.
+- **Executed tests:** python3 scripts/check_session02_contracts.py local staging validated Draft2020-12 schema; valid fixture accepted after JR-019; no final reviewer signoff. Expected versus actual matched in isolated staging, where executable; no live app or interop test.
+- **Security/contract:** Tenant scoped data, immutable upstream IDs and no leaked individual identifiers in output. INT-001/003 remain PROVISIONAL.
+- **Decision/approval:** DEC-06; final GaugeIt parser, producer schema and role matrix not owner signed.
+- **Roadblock → resolution:** Other apps unfinished; reversible v0 isolated code/fixtures. Cannot claim real interoperability.
+- **GitHub:** work/patchit-phase-01, JR-017 commit with parent f7f493592eeb23c9e0be4a02b5fb77e3046ee91c; inspect child SHA in branch history, no PR/merge.
+- **Learning/next safe JR:** JR-018.
