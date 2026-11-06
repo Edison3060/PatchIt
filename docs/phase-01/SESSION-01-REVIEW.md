@@ -41,3 +41,29 @@ No Java package, Node frontend, auth layer, tenant DB, endpoint, schema validato
 ## Next exact task and rollback
 
 Owner reviews/signs decisions and Session 01 checklist. This branch remains open for Session 02 only upon explicit owner authorization; before any implementation, first resume blocked Phase 01 dependencies with approved sources. Do not start JR-011 here. Rollback only documented branch commits; no app source, database or production state changed.
+
+
+## Owner-approved policy follow-up, 2026-11-06
+
+The owner said "Do what you recommend, then proceed until the step you are supposed to." This was interpreted within previous **specific recommendations**, not as a new upstream contract, permission grant, deployment, or authorization to start JR-011. DEC-2026-11-06-01 is APPROVED for the ownership **boundary only**. DEC-2026-11-06-02 is APPROVED for the core tenant-scoped durable UUID, explicit ambiguity review, ticket per source finding × approved asset, and identical-import idempotency. Exact policy: `docs/phase-01/APPROVED-POLICY-BOUNDARIES.md`.
+
+**Upstream verification:** Inspected `Edison3060/JudgeIt` main (59 tree entries) and `work/judgeit-phase-01` branch (60 entries), plus live session register/handoff. No executable backend, remediation JSON Schema or producer fixture is present. Phase branch shows early requirements steps, not the producer implementation. Do not treat the mirrored JudgeIt phase 10 roadmap as a real contract.
+
+**Resumed 8 JR checkpoints:** All eight previously blocked steps were reassessed, logged, and checkpointed. Remaining statuses stay BLOCKED because acceptance requires reviewed typed contracts and/or runnable backend with actual tests. Earlier JR-001 and JR-006 inventories remain DONE.
+
+| JR | Follow-up status | Pushed checkpoint |
+|---|---|---|
+| JR-002 | BLOCKED (policy accepted, remaining gate) | [c056da67b8ca2474bfeace51484b91aca836c045](https://github.com/Edison3060/PatchIt/commit/c056da67b8ca2474bfeace51484b91aca836c045) |
+| JR-003 | BLOCKED (policy accepted, remaining gate) | [b78ff24a2385f6f6da25c702387092c5c780e139](https://github.com/Edison3060/PatchIt/commit/b78ff24a2385f6f6da25c702387092c5c780e139) |
+| JR-004 | BLOCKED (policy accepted, remaining gate) | [81951fe8532f95f6a7818702df52e226c20e8dc7](https://github.com/Edison3060/PatchIt/commit/81951fe8532f95f6a7818702df52e226c20e8dc7) |
+| JR-005 | BLOCKED (policy accepted, remaining gate) | [6d67603d8321be38a4e711452deb92f1802ecdf3](https://github.com/Edison3060/PatchIt/commit/6d67603d8321be38a4e711452deb92f1802ecdf3) |
+| JR-007 | BLOCKED (policy accepted, remaining gate) | [6c173b18c2ccae7d989ace4c7f2eb292b55cb07a](https://github.com/Edison3060/PatchIt/commit/6c173b18c2ccae7d989ace4c7f2eb292b55cb07a) |
+| JR-008 | BLOCKED (policy accepted, remaining gate) | [0eaeb1e0162f060c6e52e6fd1ff08f3e341c96ac](https://github.com/Edison3060/PatchIt/commit/0eaeb1e0162f060c6e52e6fd1ff08f3e341c96ac) |
+| JR-009 | BLOCKED (policy accepted, remaining gate) | [8eb69633f89fab52c9bfcaec69251993d9561c56](https://github.com/Edison3060/PatchIt/commit/8eb69633f89fab52c9bfcaec69251993d9561c56) |
+| JR-010 | BLOCKED (policy accepted, remaining gate) | [09b12b8b7830dc055f20d4d42b2e1601ca3692a5](https://github.com/Edison3060/PatchIt/commit/09b12b8b7830dc055f20d4d42b2e1601ca3692a5) |
+
+**Evidence audit at final JR follow-up SHA `09b12b8b7830dc055f20d4d42b2e1601ca3692a5`:** GitHub compare `main...work/patchit-phase-01`: ahead by 19, behind by 0; 9 changed files, all under `docs/`. STEP-REGISTER shows two DONE inventories and eight BLOCKED. STEP-LOG contains ten original per-JR entries and eight resumed per-JR entries. DECISIONS has two scoped approvals; additional owner policy for tenant privileges and conflict/revisions remains pending. GitHub pull requests for PatchIt: zero. No reported GitHub commit statuses; this is not CI passing. All executable app, schema-contract, database, race, browser and security tests **NOT RUN** because the services do not exist. One user-approved decision is not a runtime test.
+
+**Source changes:** Documentation only. No migration, JS/Java source, API, producer JSON or CI was changed and no production deployment executed. No PR/merge; Phase 01's second half still requires explicit owner Session 02 and accepted gates.
+
+**Next exact safe task:** Obtain JudgeIt producer-owned remediation-tasks JSON schema and valid/invalid producer fixture; sign tenant permissions and local typed field nullability/version/error contract; confirm conflict/reopen policy before freezing JR-002/JR-007 and building JR-003/JR-008. Stop here after JR-010.

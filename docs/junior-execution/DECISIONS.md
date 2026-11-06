@@ -34,3 +34,21 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - **Blocked JR IDs:** JR-007, JR-008, JR-009, JR-010. JR-006 inventory can complete without resolving the choice. Implementation additionally depends on an approved JudgeIt producer schema, tenant auth and backend skeleton.
 - **Owner answer/date:** 2026-11-06, user instructed to do the recommended option. Approved tenant-scoped opaque asset UUID, explicit ambiguity review, one-ticket-per-namespaced-finding-and-approved-asset and no duplicate side effects. Did not approve recurrence, conflicting revisions, asset merge/split, role grants, producer JSON or field-level schema.
 - **GitHub issue/commit/PR reference:** `work/patchit-phase-01`, Session 01 approval and JR-007 reassessment.
+
+### DEC-2026-11-06-03 | PENDING | JR-002, JR-003, JR-007, JR-008 | Tenant roles, mapping authority and interface review
+- **Question requiring owner sign-off:** Which authenticated tenant-scoped roles may import a producer file, approve ambiguous asset matches, edit a ticket, independently verify retests, accept expiring risk and export metrics? Who is the reviewer for typed local/API fields?
+- **RECOMMENDED ANSWER:** Deny by default; require explicit tenant membership and separate least-privilege grants for import/mapping, remediation work, independent verification, risk-exception approval and export. Server-side authorization and audit must not derive from a UI-only role or untrusted JSON tenant field.
+- **Why:** The approved asset policy says tenant isolation and manual review, but without a signed permission matrix no service can safely identify an authorized mapper or verifier.
+- **Alternative options / impacts:** One tenant-wide superuser role (fewer roles but poor separation of duties and risk approvals); autonomous matching without approval (silent false merges).
+- **Blocked JR IDs:** JR-002–JR-005 and JR-007–JR-010 where tenancy/authorization applies. Obtain signed details before implementing endpoints; do not infer authority from this recommendation.
+- **Owner answer/date:** Pending; 2026-11-06 approval covered core policy, not tenant grants.
+- **GitHub issue/commit/PR reference:** `work/patchit-phase-01` Session 01 continuation.
+
+### DEC-2026-11-06-04 | PENDING | JR-007–JR-010 | Revisions, recurrence, asset merges and import conflict outcomes
+- **Question requiring owner sign-off:** How do revised JudgeIt findings/SLA/CVSS and repeated imports affect existing tickets, and how are asset merges/splits or recurrent findings represented without losing audit history?
+- **RECOMMENDED ANSWER:** Keep original source references immutable; quarantine conflicting imports and ambiguous remaps for reviewed handling, record separate provenance/audit events, and never silently close, rescore, overwrite or delete an existing ticket. Define approved version and reopening semantics in a later typed contract.
+- **Why:** Deterministic ticket identity is agreed, but distinct revisions and recurrence can be mistaken for duplicates or falsely resolved conditions.
+- **Alternative options / impacts:** Automatically overwrite the old record (loses provenance and may corrupt SLA); create a new ticket per import (duplicate work and inflated posture metrics).
+- **Blocked JR IDs:** JR-007–JR-010 and future importer/retest work relying on conflict behavior.
+- **Owner answer/date:** Pending; not included in the approval of core cardinality policy.
+- **GitHub issue/commit/PR reference:** `work/patchit-phase-01` Session 01 continuation.
