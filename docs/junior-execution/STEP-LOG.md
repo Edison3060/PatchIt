@@ -258,3 +258,14 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision / approval:** Owner explicitly authorized provisional reasonable upstream assumptions on 2026-11-06; no compatibility certification.
 - **GitHub:** `work/patchit-phase-01`, prior SHA `b97e1d98e58f5c9908a7e5763ce9954dc936d0c4`, new JR-002 checkpoint. No PR/merge/deploy.
 - **Next:** JR-003 domain code; no work outside selected Session 01.
+
+### 2026-11-06T11:40:51.756Z | Session 01 ASSUMPTION-ENABLED | JR-003 | IN REVIEW
+- **What / files:** Created `backend/src/main/java/io/muzoo/ssc/patchit/domain/RemediationCore.java`: immutable source finding DTOs, tenant actor permissions, durable UUID asset identities, per-finding-asset ticket keys, in-memory audit and synchronized transactional preflight.
+- **Why / approach:** Owner authorizes independent provisional upstream assumptions. Pure Java21 core keeps contract semantics testable before Spring Boot + PostgreSQL foundation in later roadmap. No unsupported API field is claimed as actual JudgeIt output.
+- **Previous status → new status:** BLOCKED → IN REVIEW (local core compiles; persistence/integration not ready).
+- **Acceptance:** Service compiles; test evidence is in JR-004/005/009/010; no actual HTTP endpoints, Flyway migration, browser or DB yet.
+- **Executed test evidence:** Locally `javac --release 21 -d .build backend/src/main/java/io/muzoo/ssc/patchit/domain/*.java`, exit 0. Full local synthetic Java test harness later ran 1,044 assertions, exit 0, against source mirror. No GitHub CI or Maven present.
+- **Security / contract:** Actor tenant matched against untrusted batch tenant; imported CVSS and source IDs immutable; source namespace isolation. In-memory synchronization is not cross-process transactional persistence.
+- **Decision / approval:** Provisional adapter approved by user; no external JudgeIt producer conformance.
+- **GitHub:** `work/patchit-phase-01`, parent `cc58c14c3a65a46f45c6a29d21e8e39e0492890c`, JR-003 checkpoint. No PR/merge.
+- **Learning / next safe JR:** JR-004 local success test harness; record missing production integration evidence.
