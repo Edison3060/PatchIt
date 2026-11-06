@@ -280,3 +280,14 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Decision / approval:** Provisional consumer assumptions authorized, no producer signoff.
 - **GitHub:** `work/patchit-phase-01`, parent `4593cf06a1bf1a683d52786a49b695a0831fcdac`, new JR004 checkpoint.
 - **Next:** JR-005 negative checks and harness, then cardinality work through JR-010.
+
+### 2026-11-06T11:43:59.231Z | Session 01 ASSUMPTION-ENABLED | JR-005 | IN REVIEW
+- **What / files:** Added actual executable `RemediationCoreTest.java`, `scripts/test_domain.sh`, `scripts/check_contract_fixtures.py` for owner boundary, negative CVSS mutations/direct PLogIt, tenant isolation, ambiguous asset, duplicate effects and in-memory 40-way concurrency.
+- **Why / approach:** Test local versioned offline bridge under synthetic tenants without pretending to run a browser/HTTP/DB. Do not accept malformed JSON, unknown versions or untrusted tenant authority.
+- **Previous status → new status:** BLOCKED → IN REVIEW; local checks pass, server production integration not yet tested.
+- **Acceptance:** Positive and negative domain responses/assertions captured. No real server HTTP response, DB rollback or distributed concurrency evidence; original full gate remains review.
+- **Executed test evidence:** Local `sh scripts/test_domain.sh`: exit 0; `javac --release 21` + `java -ea`: 1,044 assertions, 40 concurrent imports, 1,000 malformed JSON fuzz attempts; Python Draft202012Validator: 1 valid / 3 rejected as expected, exit 0. These are synthetic local fixtures; Maven and HTTP/DB/browser/CI NOT RUN. Local source Git object hashes can be verified against GitHub blobs.
+- **Security / contract:** Reject PLogIt imports, score rewrites, cross-tenant assets, unauthorized Actor permission and duplicate import side effects. Actor is a trusted input to domain, not integrated session authentication.
+- **Decision / approval:** Owner approved provisional external assumptions, no JudgeIt real producer verification.
+- **GitHub:** `work/patchit-phase-01`, parent SHA `d737f3136b08837205be6ce5e3fade33b8175054`, JR-005 code/tests checkpoint. No PR/merge/deploy.
+- **Next:** JR-006 inventory already DONE. Reassess JR-007 local cardinality contract within Session 01.
