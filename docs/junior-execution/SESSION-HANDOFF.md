@@ -1,31 +1,29 @@
 # PatchIt: self-contained latest JR/session handoff
 
-This is a living continuation document. **Rewrite and push after every attempted JR**, not only at end of session. Initial state is unstarted, not an inference about historical scaffold quality.
-
 | Field | Latest confirmed state |
 |---|---|
-| Active SESSION_NUMBER / mapped JR range | None, pending owner's chosen number |
-| Original phase and A/B | Not started |
-| Branch and last pushed SHA | main baseline; verify live head before execution |
-| Last JR attempted and result | None |
-| DONE / VERIFIED NO CHANGE tasks | None verified |
-| IN PROGRESS / IN REVIEW / BLOCKED tasks | None recorded |
-| Current PR and last accepted phase | None |
-| Test commands, fixtures, expected/actual/exit | None run for JR execution |
-| Migrations, source and JSON contracts changed | None evidenced |
-| Owner decisions / recommendations pending | Consult DECISIONS.md and Suite - To Be Scoped |
-| Current Master Prompt work phase | Intake |
-| Exact next safe action | Start selected session at first unfinished eligible task |
-| End-of-session sign-off | Pending |
+| Active SESSION_NUMBER / mapped JR range | 01 / JR-001–JR-010 |
+| Original phase and A/B | Phase 01A, requirements, asset semantics and contracts |
+| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `7720806e3384574f07ae3713f75220aa4183b90e`; current checkpoint = branch tip (self-referential SHA cannot be embedded) |
+| Last JR attempted and result | JR-001: DONE |
+| DONE / VERIFIED NO CHANGE tasks | JR-001 (inventory only; no application feature DONE) |
+| IN PROGRESS / IN REVIEW / BLOCKED tasks | None: BLOCKED by unapproved decisions / missing implementation |
+| Current PR and last accepted phase | No PR; Phase 01 is not fully accepted (second half belongs to Session 02) |
+| Test commands, fixtures, expected/actual/exit | GitHub tree / contents / pulls reads documented in `docs/phase-01/REQUIREMENTS-INVENTORY.md`; no local Java/Node/HTTP app tests available |
+| Migrations, source and JSON contracts changed | None. Only non-binding scoping documents and execution records |
+| Owner decisions / recommendations pending | DEC-2026-11-06-01 and (after JR-006) DEC-2026-11-06-02; see DECISIONS.md |
+| Current Master Prompt work phase | Session 01 execution + owner decision gate |
+| Exact next safe action | Record blocked dependencies through JR-005, then inventory JR-006 |
+| End-of-session sign-off | Not granted; owner must sign before Session 02 |
 
 ## Restart procedure
 
-Read root AGENTS.md, SESSION-PROTOCOL.md, SESSION-INDEX.md, STEP-REGISTER.md, STEP-LOG.md, DECISIONS.md, this HANDOFF, mirrored Master Prompt, suite/app specs and the original phase file. Check GitHub branch, pushed commits, PR and actual CI evidence. Do not use old chat memory.
+Read `AGENTS.md`, `planning/README.md`, all `docs/junior-execution` permanent files, mirrored Master Prompt and Rules, suite/app specs, and original Phase 01. Check branch ref/PR, confirm the last pushed SHA, compare tracked files and tests. Resume only unfinished JR-001–JR-010 if Session 01 is restarted.
 
-## Previous session result
+## Session 01 findings
 
-_No session has started._
+Root has no backend, frontend, migration, CI or real JudgeIt schema/fixture. No production changes. See `docs/phase-01` for verified inventory and proposals. Do not turn example IDs into policy, equate fix claims with verified resolution, or treat risk acceptance as resolved.
 
 ## Next session
 
-Only start a new session number after owner selection. If the prior session was interrupted, resume the same number and unfinished JR.
+**STOP after Session 01.** Owner must explicitly initiate 02; it resumes this phase branch after approval gates and never assumes current BLOCKED tasks are DONE.
