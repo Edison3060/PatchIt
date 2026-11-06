@@ -64,3 +64,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **GitHub:** Phase branch `work/patchit-phase-01`; this JR checkpoint parent `74740e06f6fe5b8ebb124378f67965be0cd02fd5`; self-referential checkpoint SHA available from branch history. PR none.
 - **Learning / next safe JR:** JR-005 negative test gate review.
 
+### 2026-11-06T11:00:53.633Z | Session 01 | JR-005 | BLOCKED
+- **What / files:** Specified negative attempts against CVSS overwrite, direct PLogIt, cross-tenant API calls. No implementation change.
+- **Why / approach:** Do not substitute simulated acceptance for signed policy and real application behavior; alternative speculative work rejected.
+- **Previous status → new status:** NOT STARTED → BLOCKED.
+- **Acceptance:** Negative/race response, no mutation and actionable debug record must be observed, not imagined.
+- **Executed test evidence:** GitHub GET backend 404; no failed HTTP or concurrency result was executed. Baseline revision `7720806e3384574f07ae3713f75220aa4183b90e`. Proposed examples are not real fixtures. Repository GET success and expected 404 confirmed; command exit codes unavailable, application test exit N/A.
+- **Security / contract:** Preserve tenant isolation and immutable JudgeIt finding provenance. No upstream producer-owned schema or verifier evidence exists.
+- **Decision / approval:** DEC-2026-11-06-01 PENDING. 
+- **Roadblock → resolution or still blocked:** Still BLOCKED: missing reviewed contract, owner signature and executable backend.
+- **GitHub:** Phase branch `work/patchit-phase-01`; this JR checkpoint parent `399a2f374ef1698f6b64154c65724b4cc14fa48d`; self-referential checkpoint SHA available from branch history. PR none.
+- **Learning / next safe JR:** JR-006 independent inventory.
+
