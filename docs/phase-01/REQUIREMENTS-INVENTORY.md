@@ -35,3 +35,13 @@ Verified sources: `Suite - Master Spec.md` §§3–13, `PatchIt - Product Spec.m
 - **Change owner:** PatchIt Builder Lead documents inventory and gate state; product owner approves product policy; JudgeIt contract owner approves producer fields.
 - **Rollback:** Revert only the Phase 01A documentation commits on the phase branch. No migrations, secrets, production data or runtime configurations changed.
 - **Verification limit:** GitHub content/tree reads are factual inventory tests, not HTTP application tests. `mvn test`, frontend build, database assertions, audit checks and concurrent-import tests are **not run** because there is no implementation.
+
+
+## JR-006 asset/ticket cardinality inventory (2026-11-06)
+
+- Inputs reviewed: `Suite - To Be Scoped.md`, `PatchIt - Planning Questions.md`, `PatchIt - Product Spec.md`, `Suite - Master Spec.md`, `Suite - Handoff Contracts and Evidence.md`, and original Phase 01 JR-006–JR-010. No approved identity or cardinality answer was found.
+- Missing prerequisite files: backend entity/repository/migration/auth code, actual JudgeIt producer-owned schema and conformance fixtures, owned asset inventory and mapping authority policy. No local runnable service/test fixture exists.
+- Ownership: PatchIt owns tenant asset IDs and remediation ticket identities, JudgeIt owns source finding IDs and scores, owner decides cardinality, JudgeIt producer approves export shape.
+- Decision packet: `ASSET-CARDINALITY-PROPOSAL.md`; approval pending DEC-2026-11-06-02.
+- Evidence command: GitHub GET `/git/trees/main?recursive=1` successful, 58 tree entries, no backend/frontend/migration/schema paths. GitHub GET `/contents/backend?ref=main` 404. Expected absence/presence check matched the actual scaffold. No app test command exists; no CLI exit code or HTTP application assertion.
+- Rollback: revert Phase 01A docs; no data migration or active ticket mutation.

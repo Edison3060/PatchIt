@@ -76,3 +76,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **GitHub:** Phase branch `work/patchit-phase-01`; this JR checkpoint parent `399a2f374ef1698f6b64154c65724b4cc14fa48d`; self-referential checkpoint SHA available from branch history. PR none.
 - **Learning / next safe JR:** JR-006 independent inventory.
 
+### 2026-11-06T11:01:00.131Z | Session 01 | JR-006 | DONE
+- **What / files:** Inspected scope and planning questions, preserved unapproved design gap, added asset/cardinality decision packet. Updated REQUIREMENTS-INVENTORY.md, created ASSET-CARDINALITY-PROPOSAL.md, added DEC-2026-11-06-02.
+- **Why / approach:** Do not substitute simulated acceptance for signed policy and real application behavior; alternative speculative work rejected.
+- **Previous status → new status:** NOT STARTED → DONE.
+- **Acceptance:** Inventory sources, missing files, dependencies, owners, blockers and rollback documented; no invented identity policy.
+- **Executed test evidence:** GET tree main 200 (58 entries); backend 404; looked at scoped docs; expected absent producer/schema and observed none. No app test. Baseline revision `7720806e3384574f07ae3713f75220aa4183b90e`. Proposed examples are not real fixtures. Repository GET success and expected 404 confirmed; command exit codes unavailable, application test exit N/A.
+- **Security / contract:** Preserve tenant isolation and immutable JudgeIt finding provenance. No upstream producer-owned schema or verifier evidence exists.
+- **Decision / approval:** DEC-2026-11-06-02 PENDING; no owner policy signed.
+- **Roadblock → resolution or still blocked:** Inventory complete; policy and implementation blocked.
+- **GitHub:** Phase branch `work/patchit-phase-01`; this JR checkpoint parent `86db089db371f0ae434fbcce5b5bdc53f5eb4150`; self-referential checkpoint SHA available from branch history. PR none.
+- **Learning / next safe JR:** JR-007 policy review, cannot freeze without owner and JudgeIt schema.
+

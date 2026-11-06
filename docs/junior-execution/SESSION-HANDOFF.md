@@ -4,16 +4,16 @@
 |---|---|
 | Active SESSION_NUMBER / mapped JR range | 01 / JR-001–JR-010 |
 | Original phase and A/B | Phase 01A, requirements, asset semantics and contracts |
-| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `399a2f374ef1698f6b64154c65724b4cc14fa48d`; latest checkpoint is branch tip (self-SHA cannot be embedded) |
-| Last JR attempted and result | JR-005: BLOCKED |
-| DONE / VERIFIED NO CHANGE tasks | JR-001, none beyond JR-001 (inventory only; no app feature complete) |
+| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `86db089db371f0ae434fbcce5b5bdc53f5eb4150`; latest checkpoint is branch tip (self-SHA cannot be embedded) |
+| Last JR attempted and result | JR-006: DONE |
+| DONE / VERIFIED NO CHANGE tasks | JR-001, JR-006 (inventory only; no app feature complete) |
 | IN PROGRESS / IN REVIEW / BLOCKED tasks | JR-002, JR-003, JR-004, JR-005: BLOCKED |
 | Current PR and last accepted phase | None; Phase 01 contains JR-011–JR-020 in Session 02 and is not ready to merge |
 | Test commands, fixtures, expected/actual/exit | GitHub GET inventory evidence in `docs/phase-01/REQUIREMENTS-INVENTORY.md`; scenario fixtures O-1–O-5 and C-1–C-7 proposed only; no runnable application |
 | Migrations, source and JSON contracts changed | None; proposals NOT approved schemas |
 | Owner decisions / recommendations pending | DEC-2026-11-06-01 and DEC-2026-11-06-02 (see DECISIONS.md) |
 | Current Master Prompt work phase | Session 01 Build/Handoff, owner-policy gate pending |
-| Exact next safe action | Attempt JR-006 asset/cardinality inventory |
+| Exact next safe action | Review dependent JR-007–JR-010 without unapproved implementation |
 | End-of-session sign-off | Pending owner review; do not start Session 02 |
 
 ## Restart procedure

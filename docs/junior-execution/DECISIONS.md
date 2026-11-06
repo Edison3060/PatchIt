@@ -26,3 +26,11 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - **Owner answer/date:** Pending.
 - **GitHub issue/commit/PR reference:** `work/patchit-phase-01`; recorded in JR-002 checkpoint.
 
+### DEC-2026-11-06-02 | PENDING | JR-007–JR-010 | Durable asset identity and finding × asset ticket policy
+- **Question requiring owner sign-off:** Approve the proposed tenant-scoped stable asset key, explicit matching and one-ticket-per-source-finding-per-approved-asset cardinality in `docs/phase-01/ASSET-CARDINALITY-PROPOSAL.md`, including recurrence/reimport behavior?
+- **RECOMMENDED ANSWER:** Use an opaque PatchIt-owned durable asset UUID scoped to a tenant, never derive identity from IP/hostname; create one durable PatchIt ticket per approved asset and distinct namespaced JudgeIt finding, with a server-side uniqueness guard. Keep ambiguous mappings in explicit review, preserve original upstream references and never merge cross-tenant. Request separate approval on recurrence and imported revision handling.
+- **Why:** A finding can affect multiple physical assets, while IPs and hostnames change/reuse. Stable internal IDs allow accountable work and idempotent imports without claiming equality from untrusted host strings.
+- **Alternative options / impacts:** One ticket per finding loses per-asset accountability; ticket per observation duplicates work; hostname/IP keying silently merges unrelated assets; ticket per CVE collapses distinct findings.
+- **Blocked JR IDs:** JR-007, JR-008, JR-009, JR-010. JR-006 inventory can complete without resolving the choice. Implementation additionally depends on an approved JudgeIt producer schema, tenant auth and backend skeleton.
+- **Owner answer/date:** Pending.
+- **GitHub issue/commit/PR reference:** `work/patchit-phase-01`, JR-006 checkpoint.
