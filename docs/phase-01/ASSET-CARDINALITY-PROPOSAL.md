@@ -1,3 +1,5 @@
+> **Decision update 2026-11-06:** Owner approved the **core identity and cardinality policy** via DEC-2026-11-06-02. The original proposal below is historical. See [APPROVED-POLICY-BOUNDARIES.md](APPROVED-POLICY-BOUNDARIES.md). Recurrence, source revisions, tenant roles and the field-level schema remain **unapproved**.
+
 # JR-006/007: asset identity and ticket cardinality decision packet
 
 **PROPOSED ONLY. NOT APPROVED, NOT A JSON SCHEMA OR DATABASE MIGRATION.** Approval required: DEC-2026-11-06-02. JudgeIt producer-owned fields and actual assets/tenant policy are unverified.

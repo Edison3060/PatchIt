@@ -1,3 +1,5 @@
+> **Decision update 2026-11-06:** Owner approved the ownership **boundary only** via DEC-2026-11-06-01. The original proposal below is historical. The binding subset is in [APPROVED-POLICY-BOUNDARIES.md](APPROVED-POLICY-BOUNDARIES.md); typed schema/API and producer fixtures are still **not frozen**.
+
 # JR-002: remediation ownership boundary proposal
 
 **NOT FROZEN. OWNER / REVIEWER SIGN-OFF REQUIRED (DEC-2026-11-06-01).** This document does not define a producer-owned JSON schema or authorize database/API implementation.

@@ -2,47 +2,31 @@
 
 | Field | Latest confirmed state |
 |---|---|
-| Active SESSION_NUMBER / mapped JR range | 01 / JR-001–JR-010 |
-| Original phase and A/B | Phase 01A: requirements, asset semantics and contracts |
-| Branch and last pushed SHA | `work/patchit-phase-01`; last JR checkpoint `b037c2d2323e930728356a8483802c60776caf42`; audit reconciliation commit is newer (verify live branch tip) |
-| Last JR attempted and result | JR-010: BLOCKED |
-| DONE / VERIFIED NO CHANGE tasks | JR-001, JR-006 (verified inventories, NOT implemented features) |
-| IN PROGRESS / IN REVIEW / BLOCKED tasks | JR-002, JR-003, JR-004, JR-005, JR-007, JR-008, JR-009, JR-010: BLOCKED |
-| Current PR and last accepted phase | None; phase not ready, next half JR-011–JR-020 awaits new Session 02 |
-| Test commands, fixtures, expected/actual/exit | GitHub GET `/git/trees/main?recursive=1` 58 entries; GET `/contents/backend`, `/contents/.github` expected 404; no runnable app; O-1–O-5/C-1–C-7 illustrative only |
-| Migrations, source and JSON contracts changed | None; proposal documentation only, no frozen schema |
-| Owner decisions / recommendations pending | DEC-2026-11-06-01 and DEC-2026-11-06-02 |
-| Current Master Prompt work phase | Session 01 Handoff / owner sign-off |
-| Exact next safe action | Owner reviews pending decisions and Session 01 sign-off. Do not start Session 02 without explicit instruction. |
-| End-of-session sign-off | Pending; production deployment not approved |
+| Active SESSION_NUMBER / range | 01 / JR-001–JR-010 (resumption after owner policy sign-off) |
+| Phase and branch | Phase 01A; `work/patchit-phase-01` |
+| Previous pushed SHA / newest commit | `4f4afd2be5ca4ccdb2b6a9f9b1885c398451c85d`; latest is the branch tip after this checkpoint |
+| Last JR reassessed / result | JR-002 BLOCKED; ownership and core asset policy approved but no typed contract/runtime |
+| DONE | JR-001 and JR-006 inventories only; no application feature complete |
+| BLOCKED | JR-002–005, JR-007–010 pending producer schema, typed review, roles/auth/backend |
+| PR/merge/deployment | None; do not open phase PR or merge until Session 02 and mandatory phase gate; production excluded |
+| Approved decisions | DEC-2026-11-06-01 scope boundary only, DEC-2026-11-06-02 core identity/cardinality only |
+| Pending inputs | JudgeIt producer-owned remediation-tasks JSON Schema/fixture; tenant roles, mapping authority, revision/reopen policy, local API review |
+| Test evidence | GitHub tree/record checks, no running backend, no app HTTP/DB/browser/concurrency tests |
+| Last changed assets | Documentation only, `docs/phase-01/APPROVED-POLICY-BOUNDARIES.md` and execution records |
+| Exact next safe action | Continue Session 01 reassessment without schema invention; end after JR-010 |
+| Next numbered session | NOT authorized; explicit Session 02 instruction required |
 
-## Restart procedure
+## Restart and safety
 
-Read `AGENTS.md`, `planning/README.md`, `docs/junior-execution/SESSION-PROTOCOL.md`, `SESSION-INDEX.md`, `STEP-REGISTER.md`, `STEP-LOG.md`, `SESSION-HANDOFF.md`, `DECISIONS.md`, mirrored Master Prompt and Rules, suite spec, PatchIt Product Spec, handoff contracts, original phase 01 and actual source. Query branch ref, PR and tests. On Session 01 restart, resume only unfinished steps; never assume this chat state.
+Read `AGENTS.md`, all `docs/junior-execution` records, mirrored Master Prompt/Rules, source Phase 01, suite/app specs and existing code. Compare live GitHub branch with `main`; do not assume files are built. Preserved source IDs and scores, tenant isolation, one-way JSON, verified retest vs fix claim and risk exception vs resolution remain mandatory. No source code/backend/CI exists. User approved policy limits, **not** a producer schema or deployment.
 
-## Work and evidence
+## Sign-off
 
-Session 01 audited original JR-001–JR-010, proposed but **did not approve** the app ownership boundary and asset cardinality, and recorded two owner decisions. `docs/phase-01/REQUIREMENTS-INVENTORY.md` contains exact repo checks and baseline. `docs/phase-01/OWNERSHIP-BOUNDARY-PROPOSAL.md` and `ASSET-CARDINALITY-PROPOSAL.md` contain proposed scenario cases, not producer-signed fields. Main baseline `7720806e3384574f07ae3713f75220aa4183b90e` had no backend, frontend, migration, CI or JudgeIt schema. No application execution, HTTP tests, DB checks, browser tests or production deploy.
+- [ ] Scope and limitations understood.
+- [ ] Actual server enforcement validated (UNAVAILABLE: no backend).
+- [ ] No secrets, no speculative contract or unsupported test pass.
+- [ ] Test evidence and unavailable checks recorded.
+- [ ] Per-JR records and handoff pushed.
+- [ ] Explicit approval before Session 02.
 
-## Blockers and recommendations
-
-- **DEC-2026-11-06-01:** Approve ownership matrix as boundary only, and obtain approved JudgeIt producer schema, tenant/role policy and reviewer-signed typed fixtures before JR-002–JR-005 proceed.
-- **DEC-2026-11-06-02:** Recommend tenant-scoped immutable opaque asset UUID, explicit manual ambiguity resolution, ticket per source finding × approved asset, server uniqueness; require owner decision on recurrence and revision semantics before JR-007–JR-010.
-- No source IDs may be rewritten; no automatic host/IP merge; risk accepted is not independently verified resolved.
-
-## Session sign-off checklist (not pre-approved)
-
-- [ ] Changes and approach understood.
-- [ ] Inputs/errors and actual server-side enforcement verified (NOT APPLICABLE YET, backend absent; do not claim yes).
-- [ ] No secrets or unsupported success claims.
-- [ ] Primary sources and expected/actual test results recorded with unavailable checks marked.
-- [ ] Each attempted JR logged, register assessed, handoff pushed to branch.
-- [ ] Owner approves beginning the next session.
-
-## Next session
-
-**STOP here after JR-010.** Wait for owner sign-off and explicit SESSION_NUMBER=02. Session 02 resumes this same Phase 01 branch; do not open a phase PR or merge before all 20 JRs and mandatory gates pass.
-
-## Final commit references
-
-All 10 specific JR checkpoint SHAs and their status are in `docs/phase-01/SESSION-01-REVIEW.md` and STEP-REGISTER.md. The reconciliation commit changes no JR status and does not authorize Session 02 or implementation.
+**STOP no later than JR-010; do not start JR-011.**

@@ -142,3 +142,16 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Reconciliation:** Appended exact immutable JR checkpoint SHAs to STEP-REGISTER and created `docs/phase-01/SESSION-01-REVIEW.md`. This record is a documentation-only reconciliation commit, not JR-011 or a new feature.
 - **Tests:** GitHub read/compare assertions only; the first handoff phrase assertion was overly literal and failed, corrected before final recheck. No backend/frontend/CI/app/security/race tests executed. GitHub commit status response contained 0 statuses, NOT a passing CI result.
 - **Rollback / next task:** Revert docs-only branch if needed. Owner decides DEC-2026-11-06-01/02 and signs Session 01; stop before JR-011.
+
+### 2026-11-06T11:13:57.041Z | Session 01 RESUMED | JR-002 | BLOCKED (policy approved, typed contract pending)
+- **What / files:** Accepted owner-authorized scope boundary in `docs/phase-01/APPROVED-POLICY-BOUNDARIES.md`, annotated original proposal, updated DECISIONS and register. No producer-owned or application JSON field contract frozen.
+- **Why / approach:** The owner's "do what you recommend" accepts the earlier recommendation explicitly as boundary-only; it does not authorize invented source fields or privileges. Alternative speculative schema rejected.
+- **Previous status → new status:** BLOCKED → BLOCKED (ownership policy dependency resolved, typed contract and producer fixture still missing).
+- **Acceptance:** JR-002 requires reviewer-approved typed/schema contract and valid+invalid fixtures, naming/nullability/tenant enforcement. No signed producer file format or internal typed contract; acceptance NOT met.
+- **Executed test evidence:** GitHub GET `Edison3060/JudgeIt` main recursive tree: 59 entries, no backend or schema/fixture; read JudgeIt STEP-REGISTER (all NOT STARTED), DECISIONS (no owner approvals) and SESSION-HANDOFF (no session). GitHub GET `Edison3060/PatchIt` branch ref `4f4afd2be5ca4ccdb2b6a9f9b1885c398451c85d` matched expected. Application schema validator, HTTP test and exit codes: NOT RUN/N/A. Positive/negative examples remain descriptive.
+- **Security / contract:** Source scores and provenance immutable; PatchIt cannot contact PLogIt directly. Tenant role matrix, JSON schema, privacy approval, source conflict rules still missing.
+- **Decision / approval:** DEC-2026-11-06-01 APPROVED, scope boundary only. DEC-2026-11-06-02 core policy also approved; these are not a producer-signoff or blanket authorization.
+- **Roadblock → resolution or still blocked:** Scope policy resolved; producer format and reviewed typed/API contract remain BLOCKED.
+- **GitHub:** `work/patchit-phase-01`; checkpoint parent `4f4afd2be5ca4ccdb2b6a9f9b1885c398451c85d`; verify new checkpoint SHA via branch history after push. No PR.
+- **Learning / next safe JR:** Reassess JR-003 prerequisites without creating an unapproved backend.
+

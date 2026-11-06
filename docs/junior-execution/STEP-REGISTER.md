@@ -5,7 +5,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR | Original task title | Session | Status | Evidence / Git SHA | Updated UTC |
 |---|---|---:|---|---|---|
 | JR-001 | Inventory Remediation app ownership inputs | 01 | DONE |Inventory verified via GitHub main tree (58 entries), contents backend/.github=404, PRs=[]; docs/phase-01/REQUIREMENTS-INVENTORY.md; checkpoint b983387d556c3622229b00972f734b9fe01700a9 | 2026-11-06 |
-| JR-002 | Freeze Remediation app ownership interface | 01 | BLOCKED |docs/phase-01/OWNERSHIP-BOUNDARY-PROPOSAL.md; DEC-2026-11-06-01 pending; no typed JSON/fixture approval; checkpoint ac83ce73a36a5ae6473102d9b7500e1470799f07 | 2026-11-06 |
+| JR-002 | Freeze Remediation app ownership interface | 01 | BLOCKED |docs/phase-01/OWNERSHIP-BOUNDARY-PROPOSAL.md; DEC-2026-11-06-01 scope approved; typed JSON/reviewer/producer fixture still unapproved; checkpoint ac83ce73a36a5ae6473102d9b7500e1470799f07 | 2026-11-06 |
 | JR-003 | Implement Remediation app ownership owner | 01 | BLOCKED |Missing approved interface, backend, auth/tenant model; no migration or service; checkpoint 74740e06f6fe5b8ebb124378f67965be0cd02fd5 | 2026-11-06 |
 | JR-004 | Test Remediation app ownership happy case | 01 | BLOCKED |No signed scope matrix, tenant DB/HTTP/audit/browser service; O-1/O-2 are unexecuted scenarios; checkpoint 399a2f374ef1698f6b64154c65724b4cc14fa48d | 2026-11-06 |
 | JR-005 | Test Remediation app ownership failure case | 01 | BLOCKED |No backend to reject CVSS rescoring/PLogIt access; O-3/O-4/O-5 not run; checkpoint 86db089db371f0ae434fbcce5b5bdc53f5eb4150 | 2026-11-06 |
