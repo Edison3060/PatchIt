@@ -1,0 +1,46 @@
+# PatchIt: provisional cross-application integration ledger
+
+This is the persistent reconciliation backlog for **JudgeIt task import and PatchIt → GaugeIt metrics export**. The owner authorizes implementation using reasoned provisional assumptions while other apps are unfinished. **No entries are confirmed until the real producer and consumer are tested together.** Provisional contracts are not approval to rewrite producer-owned semantics or break deployed behavior.
+
+After every JR involving another app, append/update the relevant entry and reference its ID from `STEP-LOG.md` and `SESSION-HANDOFF.md`. Carry the unverified integration obligation into the final session readiness verdict. A synthetic passing fixture is real evidence for *local fixture behavior only*, never for external interoperability.
+
+## Entry template
+
+### INT-001 | PROVISIONAL | JR-XXX | Interface or behavior
+
+- **Scope:** JudgeIt task import and PatchIt → GaugeIt metrics export
+- **Producer / consumer:** JudgeIt → GaugeIt
+- **Current ground truth:** Repo, file paths, commit SHAs and JSON examples actually inspected; state what is verified and what is inferred
+- **Recommended assumption chosen:** Explain the interim behavior and why it is reasonable
+- **Assumed contract:** Version, schema path, fields, identifiers, units, null/error behavior, UTC rules and ownership
+- **Replaceable integration boundary:** Adapter/validator module and tests; never direct shared database writes
+- **Fixture paths:** Synthetic producer/consumer input and expected output with reproducible commands
+- **Actual local test outcome:** Command, environment, exit code, expected versus observed
+- **Real producer/consumer verification:** PENDING until tested with real output; link evidence when eventually confirmed
+- **Reconciliation task:** Specific future adaptation and owners, applicable JR IDs or GitHub issue
+- **Status:** PROVISIONAL / CONFIRMED / SUPERSEDED, never implicitly upgraded
+- **References:** STEP-LOG JR, decision ID, commit SHA and PR
+
+## Existing provisional entries
+
+_None recorded yet. Creation of this ledger does not mean any JR was attempted._
+
+### INT-001 | PROVISIONAL | Session 01 / JR-002–JR-010 | JudgeIt import local adapter
+- **Ground truth:** `ProvisionalJudgeItAdapter.java`, `contracts/patchit-provisional-judgeit-v0.schema.json`, Session 01 synthetic fixtures in phase branch; suite handoff research explicitly says JudgeIt producer output has no approved schema.
+- **Assumption:** `patchit-provisional/0` is only a *PatchIt-local* strict file adapter for tenant, issuer, upstream finding/log UUID, score, and approved asset UUID mapping.
+- **Boundary/tests:** JDK-only in-memory `RemediationCore` and fixture contract checks. Session 01 log reported 1,047 checks; not rerun in this session and not proof of producer integration.
+- **Reconciliation:** Compare real JudgeIt remediation-tasks.json when available; verify real producer export, tenant grants, privacy and source timestamps, adapter version migration. Owner: JudgeIt exporter and PatchIt importer. **Real validation PENDING.**
+
+### INT-002 | PROVISIONAL | JR-011–JR-015 | JudgeIt source SLA into PatchIt policy
+- **Verified evidence:** PatchIt Product Spec says SLA and severity are JudgeIt-owned; Suite Handoff Contracts research (draft 2026-11-02) lists a proposed due timestamp and SLA version, not producer output. No approved governance register or real JudgeIt schema found.
+- **Assumed `patchit-sla/0`:** tenantId, ticketId, sourceFindingId, sourceLogIds (immutable UUIDs), slaPolicyVersion, ingestedAt UTC, dueAt UTC or null. Unknown due is UNKNOWN; no computed severity-derived deadline. Local state includes claimant-independent verifier proof and expiring approved exception.
+- **Replaceable boundary:** JDK21 `SlaVerificationPolicy.java`, `contracts/patchit-provisional-sla-v0.schema.json`, `contracts/fixtures/session-02/`. No HTTP, database sharing or direct JudgeIt runtime calls.
+- **Testing:** Local synthetic positive/negative/unit and schema checks, not yet producer conformance.
+- **Reconciliation:** JudgeIt provides actual policy/SLA schema, source revisions and timezone source; owners agree pause/reopen clock, business calendar, tenant actor grants, retest evidence and risk expiry; rerun cross-product importer and persistence tests. **Real validation PENDING.**
+
+### INT-003 | PROVISIONAL | JR-016–JR-020 | PatchIt posture metrics file to GaugeIt
+- **Verified evidence:** Suite handoff draft lists desired counts, windows/denominator/MTTR and marks Handoff 3 not designed; GaugeIt actual consumer compatibility not confirmed.
+- **Assumed `patchit-posture/0`:** producer PatchIt, tenant and snapshot UUID, UTC windowStart/windowEnd/dataCutoff, assetPopulation denominator, aggregate ticket/asset/SLA/retest/exception/severity counts and mean verified-remediation seconds; completeness explicitly `PROVISIONAL_UNVERIFIED`.
+- **Boundary:** JDK21 `PostureMetricsAdapter.java` and `contracts/patchit-posture-v0.schema.json`, generated single offline JSON; no cross-application DB/API or exposed source identifiers.
+- **Fixture/test:** `contracts/fixtures/session-02/valid-posture.json`, expected-invalid fixtures and `scripts/test_session02.sh`; synthetic local behavior only.
+- **Reconciliation:** Verify metrics period and snapshot deduplication, denominator source, severity and MTTR method, metadata/provenance and privacy with real GaugeIt consumer; finalize v1 field names and compatibility migration. **Real validation PENDING.**

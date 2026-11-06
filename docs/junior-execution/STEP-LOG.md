@@ -343,3 +343,14 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Tests:** `sh scripts/test_domain.sh` exit 0, 1,047 Java assertions including 40 imports with eight synchronized starters, 1,000 malformed input cases; `python3 scripts/check_contract_fixtures.py` exit 0, one positive and three rejected as expected. No DB/HTTP/browser/real JudgeIt/multi-instance/CI tests run; no false success claims.
 - **Changes and rollback:** Updated README to reflect domain module, appended test matrix and policy status. No production DB or deployment; revert phase branch if necessary.
 - **Stop:** Session 01 ends after JR-010. No JR-011/Session 02, no phase PR or merge until 20-JR gate and owner sign-off.
+
+### 2026-11-06T13:49:00Z | Session 02 | JR-011 | DONE
+- **What / files:** Read actual phase, product/spec, research, local domain and missing governance; added SLA-POLICY-INVENTORY.md and DEC-05/06, integration ledger INT-001/002/003.
+- **Why / approach:** Document exact source authority and implement reversible internal policy without fabricating approved SLA producer deadlines.
+- **Previous status → new status:** NOT STARTED → DONE (inventory only).
+- **Acceptance:** Required sources, missing governance/producer schema, owner approvals and rollback identified.
+- **Executed evidence:** GitHub fetch_file of Product Spec, Suite Handoff, DECISIONS and RemediationCore returned content. Actual approval/governance and producer fixtures absent. No executable JR-011 test expected; command exit N/A.
+- **Security/contract:** Unapproved tenant role grants and source revision policy remain pending; INT-002/INT-003 provisional; no production mutation.
+- **Decision:** DEC-2026-11-06-05/06, no scope or security weakening.
+- **Roadblock → next:** Missing source schema, governance signoff and HTTP/DB auth; proceed independently on synthetic policy. Next JR-012.
+- **GitHub:** work/patchit-phase-01; this JR-011 commit (find exact SHA in branch history), parent 43c66991c27d578ede2da31acaf1b107627be443.

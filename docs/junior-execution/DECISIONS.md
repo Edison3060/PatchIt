@@ -63,3 +63,14 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 ### 2026-11-06 | Scope interpretation | DEC-2026-11-06-03/04
 - **Interim status:** These approvals remain PENDING **for eventual production integration**, not blocked prerequisites for the provisional synthetic v0 Java domain module authorized by the owner. The provisional permission set is minimal `ASSET_MAP`, `TASK_IMPORT`, `TICKET_READ`; a future authentication layer must obtain explicit tenant role policy before deployment. Conflict/revision behavior rejects and requires manual review; it does not rewrite or resolve source findings.
 - **Test basis:** Java21 core tests and synthetic fixtures, as documented in `docs/phase-01/TEST-EVIDENCE-V0.md`. No application HTTP/DB/producer compatibility test has run.
+
+### 2026-11-06 | DEC-2026-11-06-05 | PROVISIONAL ENGINEERING | JR-011–JR-015 | SLA and verification
+- **Chosen:** Hold immutable upstream source dueAt and policy version. Known deadlines use UTC instants and only breach strictly after dueAt. Null source dueAt is UNKNOWN, never silently inferred from ingestion. No local pauses or reopen until approved policy; conflicting updates rejected for review.
+- **Separation of duties:** Ticket work, independent retest and time-bounded risk approval require different explicit grants; a claimant cannot verify their own fix. Risk acceptance is not remediation or source finding erasure.
+- **Rejected:** Calculate SLA from arbitrary severity, auto-pause on engineer requests, allow self-verification, treat an exception as resolved.
+- **Impact/test/revert:** A local Java21 JDK-only domain module and synthetic versioned schema, not a signed tenant role matrix or producer SLA contract. Reverse phase-branch commits only; no migrations or production data.
+
+### 2026-11-06 | DEC-2026-11-06-06 | PROVISIONAL ENGINEERING | JR-016–JR-020 | Offline metrics handoff
+- **Chosen:** PatchIt emits `patchit-posture/0` aggregate-only JSON with explicit tenant, snapshot, UTC window, cutoff, asset population denominator, ticket status and SLA subtotals, and `PROVISIONAL_UNVERIFIED` completeness. No finding/log/ticket IDs in exported aggregates.
+- **Rejected:** GaugeIt direct database/API dependency, ungrounded "complete" assertion, hidden denominators or cross-tenant mixing.
+- **Reconciliation:** Require producer/consumer field review, source provenance manifests, authorization, retention/privacy and real integration test before phase acceptance. No deployment.
