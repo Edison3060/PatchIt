@@ -4,8 +4,8 @@
 |---|---|
 | Active SESSION_NUMBER / range | 01 / JR-001–JR-010 (resumption after owner policy sign-off) |
 | Phase and branch | Phase 01A; `work/patchit-phase-01` |
-| Previous pushed SHA / newest commit | `b78ff24a2385f6f6da25c702387092c5c780e139`; latest is branch tip after this checkpoint |
-| Last JR reassessed / result | JR-004 BLOCKED, approved domain policy but no typed contract/runtime |
+| Previous pushed SHA / newest commit | `81951fe8532f95f6a7818702df52e226c20e8dc7`; latest is branch tip after this checkpoint |
+| Last JR reassessed / result | JR-005 BLOCKED, approved domain policy but no typed contract/runtime |
 | DONE | JR-001 and JR-006 inventories only; no application feature complete |
 | BLOCKED | JR-002–005, JR-007–010 pending producer schema, typed review, roles/auth/backend |
 | PR/merge/deployment | None; do not open phase PR or merge until Session 02 and mandatory phase gate; production excluded |
@@ -13,7 +13,7 @@
 | Pending inputs | JudgeIt producer-owned remediation-tasks JSON Schema/fixture; tenant roles, mapping authority, revision/reopen policy, local API review |
 | Test evidence | GitHub tree/record checks, no running backend, no app HTTP/DB/browser/concurrency tests |
 | Last changed assets | Documentation only, `docs/phase-01/APPROVED-POLICY-BOUNDARIES.md` and execution records |
-| Exact next safe action | Continue re-evaluation through JR-010 only; no JR-011. |
+| Exact next safe action | Reassess JR-007–JR-010; JR-006 remains DONE inventory. |
 | Next numbered session | NOT authorized; explicit Session 02 instruction required |
 
 ## Restart and safety

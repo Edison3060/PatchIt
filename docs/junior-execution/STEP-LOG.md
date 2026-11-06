@@ -179,3 +179,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **GitHub:** `work/patchit-phase-01`, prior pushed `b78ff24a2385f6f6da25c702387092c5c780e139`; new JR-labeled checkpoint is the next branch commit. No PR/merge/deploy.
 - **Learning / next safe JR:** Assess the following Session 01 JR against approved scope, without reporting tests as run.
 
+### 2026-11-06T11:15:16.335Z | Session 01 RESUMED | JR-005 | BLOCKED
+- **What / files:** Reassessed JR-005 after owner approval of the recommended policy boundaries. Updated STEP-REGISTER, appended log evidence and pushed SESSION-HANDOFF; no app implementation/testing falsely claimed.
+- **Why / approach:** A negative input cannot be enforced or checked against missing server-side application endpoints. The policy explicitly forbids scoring mutations and direct PLogIt access. Do not construct speculative infrastructure from later phases or invent the producer-owned schema.
+- **Previous status → new status:** BLOCKED → BLOCKED, narrower prerequisites confirmed.
+- **Acceptance:** Attempt a CVSS overwrite and direct PLogIt path, assert explicit denial/no state mutation/no cross-tenant leak; run race/negative tests.
+- **Executed test evidence:** O-3/O-4/O-5 are descriptions, not runnable failure cases. No backend, no mutation side effects and no concurrency execution; no negative test PASS claimed. GitHub GET main and `work/judgeit-phase-01` trees/records returned without approved producer schema, and GitHub PatchIt branch source/compare lacks backend. Expected prerequisite check: absent; actual: absent. Test commands `mvn test`, `curl` HTTP, DB, browser and race: NOT RUN (no runnable app), exit N/A.
+- **Security / contract:** Tenant isolation and immutable JudgeIt provenance remain mandatory. A claim of fix is not independent verification; a risk exception is not resolution. No actual server enforcement verified.
+- **Decision / approval:** DEC-2026-11-06-01 approved as boundary only; DEC-2026-11-06-02 approved as core asset/cardinality policy only. JudgeIt schema, tenant rights and typed reviewer sign-off outstanding.
+- **Roadblock → resolution or still blocked:** Scope decision resolved but JR-005 execution remains blocked pending source contract, role policy and Phase 02/03 app scaffolding.
+- **GitHub:** `work/patchit-phase-01`, prior pushed `81951fe8532f95f6a7818702df52e226c20e8dc7`; new JR-labeled checkpoint is the next branch commit. No PR/merge/deploy.
+- **Learning / next safe JR:** Continue to JR-007 policy/interface assessment (JR-006 inventory already DONE).
+
