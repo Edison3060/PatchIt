@@ -215,3 +215,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **GitHub:** Phase branch `work/patchit-phase-01`, parent pushed `6c173b18c2ccae7d989ace4c7f2eb292b55cb07a`. This JR's checkpoint is the next branch commit; no phase PR/merge/deploy.
 - **Learning / next safe JR:** Continue the next Session 01 JR eligibility review.
 
+### 2026-11-06T11:16:08.831Z | Session 01 RESUMED | JR-009 | BLOCKED
+- **What / files:** Reassessed JR-009 after 2026-11-06 owner core identity/cardinality approval; updated register, append-only log and handoff. No false application completion claimed.
+- **Why / approach:** Two-asset and repeat-import acceptance requires actual durable asset records and transactional service; approved policy does not instantiate those records. Speculating about JudgeIt source payloads or implementing data models without schema review would violate producer ownership.
+- **Previous status → new status:** BLOCKED → BLOCKED, business rule now approved but acceptance prerequisites remain.
+- **Acceptance:** C-1 two distinct ticket identities for F1 on A1 and A2 in same tenant; C-2 repeated import reuses IDs; HTTP/DB/audit/browser asserts.
+- **Executed test evidence:** Policy C-1/C-2 expected result documented, but no signed producer fixture, service, DB or generated ticket IDs; no run or process exit. GitHub GET `Edison3060/JudgeIt` main and `work/judgeit-phase-01` tree/steps: no producer schema or backend; GET PatchIt tracked tree: no backend/CI. Expected prerequisites: absent, observed absent. `mvn test`, DB migration/HTTP, browser, concurrency: NOT RUN, exit N/A. Examples C-1–C-7 are illustrative, not accepted producer fixtures.
+- **Security / contract:** Tenant + producer namespace + source finding ID + durable tenant asset must be distinct; ambiguous host/IP matching manual; server uniqueness/authorization and no cross-tenant leakage still unverified.
+- **Decision / approval:** DEC-2026-11-06-02 approved **core policy only**; recurrence/reimport conflicts and source revisions, tenant role grants and field-level contracts remain open.
+- **Roadblock → resolution or still blocked:** Policy selection resolved; JR-009 remains BLOCKED by absent producer schema and runnable app.
+- **GitHub:** Phase branch `work/patchit-phase-01`, parent pushed `0eaeb1e0162f060c6e52e6fd1ff08f3e341c96ac`. This JR's checkpoint is the next branch commit; no phase PR/merge/deploy.
+- **Learning / next safe JR:** JR-010 negative/race acceptance reassessment; stop after this Session 01.
+
