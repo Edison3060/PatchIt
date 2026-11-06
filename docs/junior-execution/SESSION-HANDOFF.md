@@ -4,7 +4,7 @@
 |---|---|
 | Active SESSION_NUMBER / mapped JR range | 01 / JR-001–JR-010 |
 | Original phase and A/B | Phase 01A: requirements, asset semantics and contracts |
-| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `9a539ff614d738c43a140cfce5e31b6ab0d4c4d0`; latest checkpoint = live branch tip (self-referential SHA cannot be embedded) |
+| Branch and last pushed SHA | `work/patchit-phase-01`; last JR checkpoint `b037c2d2323e930728356a8483802c60776caf42`; audit reconciliation commit is newer (verify live branch tip) |
 | Last JR attempted and result | JR-010: BLOCKED |
 | DONE / VERIFIED NO CHANGE tasks | JR-001, JR-006 (verified inventories, NOT implemented features) |
 | IN PROGRESS / IN REVIEW / BLOCKED tasks | JR-002, JR-003, JR-004, JR-005, JR-007, JR-008, JR-009, JR-010: BLOCKED |
@@ -42,3 +42,7 @@ Session 01 audited original JR-001–JR-010, proposed but **did not approve** th
 ## Next session
 
 **STOP here after JR-010.** Wait for owner sign-off and explicit SESSION_NUMBER=02. Session 02 resumes this same Phase 01 branch; do not open a phase PR or merge before all 20 JRs and mandatory gates pass.
+
+## Final commit references
+
+All 10 specific JR checkpoint SHAs and their status are in `docs/phase-01/SESSION-01-REVIEW.md` and STEP-REGISTER.md. The reconciliation commit changes no JR status and does not authorize Session 02 or implementation.

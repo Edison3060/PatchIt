@@ -4,16 +4,16 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 
 | JR | Original task title | Session | Status | Evidence / Git SHA | Updated UTC |
 |---|---|---:|---|---|---|
-| JR-001 | Inventory Remediation app ownership inputs | 01 | DONE | Inventory verified via GitHub main tree (58 entries), contents backend/.github=404, PRs=[]; docs/phase-01/REQUIREMENTS-INVENTORY.md | 2026-11-06 |
-| JR-002 | Freeze Remediation app ownership interface | 01 | BLOCKED | docs/phase-01/OWNERSHIP-BOUNDARY-PROPOSAL.md; DEC-2026-11-06-01 pending; no typed JSON/fixture approval | 2026-11-06 |
-| JR-003 | Implement Remediation app ownership owner | 01 | BLOCKED | Missing approved interface, backend, auth/tenant model; no migration or service | 2026-11-06 |
-| JR-004 | Test Remediation app ownership happy case | 01 | BLOCKED | No signed scope matrix, tenant DB/HTTP/audit/browser service; O-1/O-2 are unexecuted scenarios | 2026-11-06 |
-| JR-005 | Test Remediation app ownership failure case | 01 | BLOCKED | No backend to reject CVSS rescoring/PLogIt access; O-3/O-4/O-5 not run | 2026-11-06 |
-| JR-006 | Inventory Asset and ticket cardinality inputs | 01 | DONE | REQUIREMENTS-INVENTORY.md JR-006 section; ASSET-CARDINALITY-PROPOSAL.md; DEC-2026-11-06-02 pending | 2026-11-06 |
-| JR-007 | Freeze Asset and ticket cardinality interface | 01 | BLOCKED | DEC-2026-11-06-02 pending; no signed identity/cardinality schema or producer fixtures | 2026-11-06 |
-| JR-008 | Implement Asset and ticket cardinality owner | 01 | BLOCKED | Approved JR-007 interface and backend missing; no service/migration compiled | 2026-11-06 |
-| JR-009 | Test Asset and ticket cardinality happy case | 01 | BLOCKED | No app to run C-1/C-2: two-asset success or idempotent repeat import | 2026-11-06 |
-| JR-010 | Test Asset and ticket cardinality failure case | 01 | BLOCKED | No app to run C-3–C-7: ambiguity/IP reuse/cross-tenant/race negatives | 2026-11-06 |
+| JR-001 | Inventory Remediation app ownership inputs | 01 | DONE |Inventory verified via GitHub main tree (58 entries), contents backend/.github=404, PRs=[]; docs/phase-01/REQUIREMENTS-INVENTORY.md; checkpoint b983387d556c3622229b00972f734b9fe01700a9 | 2026-11-06 |
+| JR-002 | Freeze Remediation app ownership interface | 01 | BLOCKED |docs/phase-01/OWNERSHIP-BOUNDARY-PROPOSAL.md; DEC-2026-11-06-01 pending; no typed JSON/fixture approval; checkpoint ac83ce73a36a5ae6473102d9b7500e1470799f07 | 2026-11-06 |
+| JR-003 | Implement Remediation app ownership owner | 01 | BLOCKED |Missing approved interface, backend, auth/tenant model; no migration or service; checkpoint 74740e06f6fe5b8ebb124378f67965be0cd02fd5 | 2026-11-06 |
+| JR-004 | Test Remediation app ownership happy case | 01 | BLOCKED |No signed scope matrix, tenant DB/HTTP/audit/browser service; O-1/O-2 are unexecuted scenarios; checkpoint 399a2f374ef1698f6b64154c65724b4cc14fa48d | 2026-11-06 |
+| JR-005 | Test Remediation app ownership failure case | 01 | BLOCKED |No backend to reject CVSS rescoring/PLogIt access; O-3/O-4/O-5 not run; checkpoint 86db089db371f0ae434fbcce5b5bdc53f5eb4150 | 2026-11-06 |
+| JR-006 | Inventory Asset and ticket cardinality inputs | 01 | DONE |REQUIREMENTS-INVENTORY.md JR-006 section; ASSET-CARDINALITY-PROPOSAL.md; DEC-2026-11-06-02 pending; checkpoint 5d46757e541395569990f1890527217f9578b3ca | 2026-11-06 |
+| JR-007 | Freeze Asset and ticket cardinality interface | 01 | BLOCKED |DEC-2026-11-06-02 pending; no signed identity/cardinality schema or producer fixtures; checkpoint a089039873cccecafdbbb9f7e74faf31bcde702e | 2026-11-06 |
+| JR-008 | Implement Asset and ticket cardinality owner | 01 | BLOCKED |Approved JR-007 interface and backend missing; no service/migration compiled; checkpoint cdc0b8fbeb7a6d1678661cc4e4befa6e477b0211 | 2026-11-06 |
+| JR-009 | Test Asset and ticket cardinality happy case | 01 | BLOCKED |No app to run C-1/C-2: two-asset success or idempotent repeat import; checkpoint 9a539ff614d738c43a140cfce5e31b6ab0d4c4d0 | 2026-11-06 |
+| JR-010 | Test Asset and ticket cardinality failure case | 01 | BLOCKED |No app to run C-3–C-7: ambiguity/IP reuse/cross-tenant/race negatives; checkpoint b037c2d2323e930728356a8483802c60776caf42 | 2026-11-06 |
 | JR-011 | Inventory SLA and verification policy inputs | 02 | NOT STARTED | — | — |
 | JR-012 | Freeze SLA and verification policy interface | 02 | NOT STARTED | — | — |
 | JR-013 | Implement SLA and verification policy owner | 02 | NOT STARTED | — | — |
