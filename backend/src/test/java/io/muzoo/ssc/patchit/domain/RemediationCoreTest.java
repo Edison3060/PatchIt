@@ -46,6 +46,8 @@ public final class RemediationCoreTest {
         check(core.audit(alice).stream().filter(e -> e.action().equals("TICKET_CREATED")).count() == 2, "exactly two audit ticket creates");
         var again = core.importTasks(alice, imported);
         check(first.equals(again), "repeat import idempotent");
+        var alternateExport = new RemediationCore.Batch(TENANT_A, UUID.randomUUID(), "JudgeIt", imported.tasks());
+        check(first.equals(core.importTasks(alice, alternateExport)), "same source mapping across different export IDs keeps ticket IDs");
         check(core.tickets(alice).size() == 2, "no duplicate persistent tickets");
         check(core.audit(alice).stream().filter(e -> e.action().equals("TICKET_CREATED")).count() == 2, "repeat import no duplicate audit side effects");
         check(core.finding(alice, "judgeit-local", FINDING).cvssScore().compareTo(new BigDecimal("8.1")) == 0, "upstream score preserved");
