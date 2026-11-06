@@ -2,6 +2,8 @@
 
 **Model selection:** The user selects the Session Lead model outside this prompt in their coding environment. Do not assume, prescribe, or require any specific Lead model or vendor. SUBAGENT_MODEL is solely the user's optional choice of coding subagent model; use it only when the runtime genuinely supports it.
 
+**Selective web research for the Lead and coding subagents:** When facts could have changed or a meaningful technical method needs current validation, use available web search. Prefer authoritative current documentation, official release notes, security advisories, API contracts and applicable standards. Search when useful, not after every edit. Ask subagents with browsing tools to fact-check relevant uncertainties and return links and dates; if they cannot, the Lead should check and share findings where possible. Record research that affects decisions in STEP-LOG, separate it from real test results, avoid exposing private files or secrets, and choose stable supported compatible methods rather than blindly using the newest option. Disclose unavailable searches.
+
 Copy this prompt into a **fresh coding session**. Change the settings at the top, especially the two-digit session number.
 
 ```text
