@@ -4,26 +4,26 @@
 |---|---|
 | Active SESSION_NUMBER / mapped JR range | 01 / JR-001–JR-010 |
 | Original phase and A/B | Phase 01A, requirements, asset semantics and contracts |
-| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `ac83ce73a36a5ae6473102d9b7500e1470799f07`; current checkpoint = branch tip (self-referential SHA cannot be embedded) |
-| Last JR attempted and result | JR-003: BLOCKED |
-| DONE / VERIFIED NO CHANGE tasks | JR-001 (inventory only; no application feature DONE) |
-| IN PROGRESS / IN REVIEW / BLOCKED tasks | JR-002, JR-003: BLOCKED by unapproved decisions / missing implementation |
-| Current PR and last accepted phase | No PR; Phase 01 is not fully accepted (second half belongs to Session 02) |
-| Test commands, fixtures, expected/actual/exit | GitHub tree / contents / pulls reads documented in `docs/phase-01/REQUIREMENTS-INVENTORY.md`; no local Java/Node/HTTP app tests available |
-| Migrations, source and JSON contracts changed | None. Only non-binding scoping documents and execution records |
-| Owner decisions / recommendations pending | DEC-2026-11-06-01 and (after JR-006) DEC-2026-11-06-02; see DECISIONS.md |
-| Current Master Prompt work phase | Session 01 execution + owner decision gate |
-| Exact next safe action | Record blocked dependencies through JR-005, then inventory JR-006 |
-| End-of-session sign-off | Not granted; owner must sign before Session 02 |
+| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `74740e06f6fe5b8ebb124378f67965be0cd02fd5`; latest checkpoint is branch tip (self-SHA cannot be embedded) |
+| Last JR attempted and result | JR-004: BLOCKED |
+| DONE / VERIFIED NO CHANGE tasks | JR-001, none beyond JR-001 (inventory only; no app feature complete) |
+| IN PROGRESS / IN REVIEW / BLOCKED tasks | JR-002, JR-003, JR-004: BLOCKED |
+| Current PR and last accepted phase | None; Phase 01 contains JR-011–JR-020 in Session 02 and is not ready to merge |
+| Test commands, fixtures, expected/actual/exit | GitHub GET inventory evidence in `docs/phase-01/REQUIREMENTS-INVENTORY.md`; scenario fixtures O-1–O-5 and C-1–C-7 proposed only; no runnable application |
+| Migrations, source and JSON contracts changed | None; proposals NOT approved schemas |
+| Owner decisions / recommendations pending | DEC-2026-11-06-01 and DEC-2026-11-06-02 (see DECISIONS.md) |
+| Current Master Prompt work phase | Session 01 Build/Handoff, owner-policy gate pending |
+| Exact next safe action | Attempt JR-006 asset/cardinality inventory |
+| End-of-session sign-off | Pending owner review; do not start Session 02 |
 
 ## Restart procedure
 
-Read `AGENTS.md`, `planning/README.md`, all `docs/junior-execution` permanent files, mirrored Master Prompt and Rules, suite/app specs, and original Phase 01. Check branch ref/PR, confirm the last pushed SHA, compare tracked files and tests. Resume only unfinished JR-001–JR-010 if Session 01 is restarted.
+Read AGENTS.md, planning/README.md, all permanent docs/junior-execution files, mirrored Master Prompt / My Style, suite specs, original Phase 01. Query live branch head and PR; resume only unfinished JR-001–JR-010 if this same session is restarted.
 
-## Session 01 findings
+## Evidence and risks
 
-Root has no backend, frontend, migration, CI or real JudgeIt schema/fixture. No production changes. See `docs/phase-01` for verified inventory and proposals. Do not turn example IDs into policy, equate fix claims with verified resolution, or treat risk acceptance as resolved.
+Baseline main `7720806e3384574f07ae3713f75220aa4183b90e`, 58 tracked entries, missing backend/frontend/CI/producer schema. Inventory in `docs/phase-01/REQUIREMENTS-INVENTORY.md`; two proposals explicitly nonbinding. No new backend, DB schema, producer contract, CI or HTTP tests; no deployment. Do not conflate fix claim, independent verification and risk acceptance.
 
 ## Next session
 
-**STOP after Session 01.** Owner must explicitly initiate 02; it resumes this phase branch after approval gates and never assumes current BLOCKED tasks are DONE.
+Stop at JR-010. Session 02 is owner-initiated and resumes the **same** phase branch only after this session's sign-off.

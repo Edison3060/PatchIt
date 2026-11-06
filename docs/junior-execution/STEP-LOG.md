@@ -52,3 +52,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **GitHub:** `work/patchit-phase-01` JR checkpoint (this commit; parent `ac83ce73a36a5ae6473102d9b7500e1470799f07`); inspect phase branch git history for SHA. No PR.
 - **Learning / next safe JR:** Review next assigned JR without changing owner policy.
 
+### 2026-11-06T11:00:47.442Z | Session 01 | JR-004 | BLOCKED
+- **What / files:** Inspected O-1/O-2 expectations; no signed scope matrix or executable app. No implementation change.
+- **Why / approach:** Do not substitute simulated acceptance for signed policy and real application behavior; alternative speculative work rejected.
+- **Previous status → new status:** NOT STARTED → BLOCKED.
+- **Acceptance:** Owner signs matrix and tests isolated tenant on HTTP/DB/audit/browser; cannot run.
+- **Executed test evidence:** GitHub tree/GET backend 404 confirms no execution target; no HTTP/DB/browser test and no exit code. Baseline revision `7720806e3384574f07ae3713f75220aa4183b90e`. Proposed examples are not real fixtures. Repository GET success and expected 404 confirmed; command exit codes unavailable, application test exit N/A.
+- **Security / contract:** Preserve tenant isolation and immutable JudgeIt finding provenance. No upstream producer-owned schema or verifier evidence exists.
+- **Decision / approval:** DEC-2026-11-06-01 PENDING. 
+- **Roadblock → resolution or still blocked:** Still BLOCKED: missing reviewed contract, owner signature and executable backend.
+- **GitHub:** Phase branch `work/patchit-phase-01`; this JR checkpoint parent `74740e06f6fe5b8ebb124378f67965be0cd02fd5`; self-referential checkpoint SHA available from branch history. PR none.
+- **Learning / next safe JR:** JR-005 negative test gate review.
+
