@@ -1,10 +1,18 @@
-# PatchIt: ongoing Session 02 handoff (2026-11-06)
+# PatchIt: latest Session 02 handoff (2026-11-06)
 
-- Session 02, original Phase 01B, assigned JR-011–020. No subagents.
-- Last JR: JR-015 IN REVIEW. Previous pushed SHA b989855a319fa59d231ce5063638185f5a286376; this file resides in the JR-015 commit and its own SHA is available from the branch tip.
-- Current branch: `work/patchit-phase-01`; no PR/merge/deployment; main is diverged and must not be overwritten.
-- DONE inventories: JR-011. Policy JR-012–015 remain IN REVIEW pending producer/role policy and real app.
-- Local staged Java 21 verification: `sh scripts/test_session02.sh` passed 48 assertions, 7 expected schema results with 2 valid/5 invalid; `SlaPolicyHappyTest` 5 and `SlaPolicyNegativeTest` 6 checks. Source files copied as Git blobs matching local SHA.
-- Validity limitations: no Spring Boot, SQL migrations, HTTP auth/CSRF, UI, real JudgeIt export/GaugeIt consumption, governance sign-off or CI claims.
-- Provisional obligations: INT-001/002/003; DEC-03/04 pending; DEC-05/06 routine recommendations. Preserve suite shared-nothing DB, immutable imported IDs, tenant isolation and independent retesting.
-- Exact next action: JR-016. At JR-020 enforce original 20-JR acceptance and open unmerged PR if incomplete. Next session only after boundary.
+| Field | Current verified/provisional status |
+|---|---|
+| Session scope | 02, Phase 01B, JR-011–JR-020; direct implementation, no subagents |
+| Latest processed | JR-016 DONE |
+| Branch | `work/patchit-phase-01`; previous pushed SHA 6b5b52736a5daa254d3ccea172fc47723c4d74f9; JR-016 commit is head containing this handoff |
+| DONE | JR-011 and JR-016 inventories; previous JR-001 and JR-006 inventories remain DONE |
+| IN REVIEW | JR-012–015 policy, JR-017–020 handoff (as attempted); pending real auth/DB and siblings |
+| Source | JDK21 SlaVerificationPolicy and PostureMetricsAdapter; no complete Spring Boot service |
+| Tests | Local `sh scripts/test_session02.sh` exit0: 48 assertions and 7 synthetic fixtures; `SlaPolicyHappyTest` 5/negative 6; only stage code/fixtures, not GitHub CI |
+| Interfaces | Local patchit-provisional/0 JudgeIt adapter; provisional patchit-sla/0 and patchit-posture/0; real producer/consumer **PENDING** |
+| Decisions | DEC-03 tenant grants, DEC-04 revisions, source SLA pause/reopen and risk approval still subject to owner/reviewer; DEC-05/06 local only |
+| PR/merge | None yet; 20-JR phase gate at JR-020; no deployment or protection bypass |
+| Next JR | JR-017 |
+| Readiness | Not assessed until JR-020; preserve unmerged branch and next safe Phase 02 work after owner starts Session 03 |
+
+Continue only after reading SESSION-PROTOCOL, STEP-REGISTER/LOG, DECISIONS, INTEGRATION-ASSUMPTIONS, original phase and code. Actual application HTTP/DB/CI, frontend and real interop checks not run. Revert phase commits to roll back; no production data touched.

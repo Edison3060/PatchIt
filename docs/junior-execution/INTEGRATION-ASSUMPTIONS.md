@@ -44,3 +44,7 @@ _None recorded yet. Creation of this ledger does not mean any JR was attempted._
 - **Boundary:** JDK21 `PostureMetricsAdapter.java` and `contracts/patchit-posture-v0.schema.json`, generated single offline JSON; no cross-application DB/API or exposed source identifiers.
 - **Fixture/test:** `contracts/fixtures/session-02/valid-posture.json`, expected-invalid fixtures and `scripts/test_session02.sh`; synthetic local behavior only.
 - **Reconciliation:** Verify metrics period and snapshot deduplication, denominator source, severity and MTTR method, metadata/provenance and privacy with real GaugeIt consumer; finalize v1 field names and compatibility migration. **Real validation PENDING.**
+
+### 2026-11-06 | Session 02 JR-016 source inventory update (INT-001/INT-003)
+- Direct GitHub REST GET default-branch root contents for Edison3060/JudgeIt and Edison3060/GaugeIt on 2026-11-06: only README, AGENTS, docker compose, Caddyfile, docs, planning, gitignore. No backend or schemas in either root. This *does not* prove all possible branches lack work, but provides no real export/import conformance proof.
+- Real producer/consumer fixture validation remains PENDING for both ends. Local Java schema tests are synthetic and independent. Reconcile owner-approved contracts at JR-061 onward and JR-181 onward; do not claim verified interop.
