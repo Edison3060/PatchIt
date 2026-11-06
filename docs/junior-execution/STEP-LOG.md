@@ -28,3 +28,15 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **GitHub:** `work/patchit-phase-01` JR checkpoint (this commit; parent `7720806e3384574f07ae3713f75220aa4183b90e`); inspect phase branch git history for SHA. No PR.
 - **Learning / next safe JR:** Review next assigned JR without changing owner policy.
 
+### 2026-11-06T10:58:41.620Z | Session 01 | JR-002 | BLOCKED
+- **What / files:** Drafted scoped boundary matrix and scenario descriptions; owner/reviewer and producer contract not available. Added OWNERSHIP-BOUNDARY-PROPOSAL.md; added pending decision.
+- **Why / approach:** Preserve approved cross-app boundaries, refuse to infer absent producer schema, asset identity or approval; alternative speculative implementation rejected.
+- **Previous status → new status:** NOT STARTED → BLOCKED.
+- **Acceptance:** Requires reviewer-approved typed/schema interface and valid/invalid producer fixtures. Neither approved; freeze withheld.
+- **Executed test evidence:** Executed document read and dependency verification only. No executable fixture or schema validation because producer schema is unknown. Main baseline `7720806e3384574f07ae3713f75220aa4183b90e`, fixture: tracked repository / hypothetical cases O-1 through O-5. GitHub successful reads returned content; 404 on missing paths was expected negative inventory result. CLI exit codes not available through connector; application test exit code N/A.
+- **Security / contract:** Tenant authorization, producer source IDs, CVSS provenance and privacy must be enforced in backend after design approval. No real producer confirmation or approved schema exists.
+- **Decision / approval:** DEC-2026-11-06-01 PENDING; no reviewer approval.
+- **Roadblock → resolution or still blocked:** BLOCKED: no approved contract, tenant model, backend or real fixtures.
+- **GitHub:** `work/patchit-phase-01` JR checkpoint (this commit; parent `b983387d556c3622229b00972f734b9fe01700a9`); inspect phase branch git history for SHA. No PR.
+- **Learning / next safe JR:** Review next assigned JR without changing owner policy.
+

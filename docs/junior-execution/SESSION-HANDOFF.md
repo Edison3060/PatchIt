@@ -4,10 +4,10 @@
 |---|---|
 | Active SESSION_NUMBER / mapped JR range | 01 / JR-001–JR-010 |
 | Original phase and A/B | Phase 01A, requirements, asset semantics and contracts |
-| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `7720806e3384574f07ae3713f75220aa4183b90e`; current checkpoint = branch tip (self-referential SHA cannot be embedded) |
-| Last JR attempted and result | JR-001: DONE |
+| Branch and last pushed SHA | `work/patchit-phase-01`; previous pushed head `b983387d556c3622229b00972f734b9fe01700a9`; current checkpoint = branch tip (self-referential SHA cannot be embedded) |
+| Last JR attempted and result | JR-002: BLOCKED |
 | DONE / VERIFIED NO CHANGE tasks | JR-001 (inventory only; no application feature DONE) |
-| IN PROGRESS / IN REVIEW / BLOCKED tasks | None: BLOCKED by unapproved decisions / missing implementation |
+| IN PROGRESS / IN REVIEW / BLOCKED tasks | JR-002: BLOCKED by unapproved decisions / missing implementation |
 | Current PR and last accepted phase | No PR; Phase 01 is not fully accepted (second half belongs to Session 02) |
 | Test commands, fixtures, expected/actual/exit | GitHub tree / contents / pulls reads documented in `docs/phase-01/REQUIREMENTS-INVENTORY.md`; no local Java/Node/HTTP app tests available |
 | Migrations, source and JSON contracts changed | None. Only non-binding scoping documents and execution records |
