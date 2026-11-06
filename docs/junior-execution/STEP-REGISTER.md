@@ -21,8 +21,8 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-015 | Test SLA and verification policy failure case | 02 | IN REVIEW | 6 local negative assertions and schema negatives pass; INT-002; checkpoint 6b5b52736a5daa254d3ccea172fc47723c4d74f9 | 2026-11-06 |
 | JR-016 | Inventory Two handoff ownerships inputs | 02 | DONE | Handoff inventory; real producer/consumer not implemented; INT-001/003; checkpoint f7f493592eeb23c9e0be4a02b5fb77e3046ee91c | 2026-11-06 |
 | JR-017 | Freeze Two handoff ownerships interface | 02 | IN REVIEW | Schema and review packet; synthetic v0 only; checkpoint 293881893aa57f4991772bb0ecec6df8bfcab938 | 2026-11-06 |
-| JR-018 | Implement Two handoff ownerships owner | 02 | IN REVIEW | Compiling JDK21 local exporter; production wiring pending; checkpoint pending (see branch history) | 2026-11-06 |
-| JR-019 | Test Two handoff ownerships happy case | 02 | NOT STARTED | — | — |
+| JR-018 | Implement Two handoff ownerships owner | 02 | IN REVIEW | Compiling JDK21 local exporter; production wiring pending; checkpoint f340426736dd6034df935b7b231eb7d6f827884e | 2026-11-06 |
+| JR-019 | Test Two handoff ownerships happy case | 02 | IN REVIEW | 48 synthetic assertions and positive aggregate fixture; no real GaugeIt; checkpoint pending (see branch history) | 2026-11-06 |
 | JR-020 | Test Two handoff ownerships failure case | 02 | NOT STARTED | — | — |
 | JR-021 | Inventory Backend scaffold and health inputs | 03 | NOT STARTED | — | — |
 | JR-022 | Freeze Backend scaffold and health interface | 03 | NOT STARTED | — | — |
