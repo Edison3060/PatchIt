@@ -6,7 +6,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 |---|---|---:|---|---|---|
 | JR-001 | Inventory Remediation app ownership inputs | 01 | DONE | Inventory verified via GitHub main tree (58 entries), contents backend/.github=404, PRs=[]; docs/phase-01/REQUIREMENTS-INVENTORY.md | 2026-11-06 |
 | JR-002 | Freeze Remediation app ownership interface | 01 | BLOCKED | docs/phase-01/OWNERSHIP-BOUNDARY-PROPOSAL.md; DEC-2026-11-06-01 pending; no typed JSON/fixture approval | 2026-11-06 |
-| JR-003 | Implement Remediation app ownership owner | 01 | NOT STARTED | — | — |
+| JR-003 | Implement Remediation app ownership owner | 01 | BLOCKED | Missing approved interface, backend, auth/tenant model; no migration or service | 2026-11-06 |
 | JR-004 | Test Remediation app ownership happy case | 01 | NOT STARTED | — | — |
 | JR-005 | Test Remediation app ownership failure case | 01 | NOT STARTED | — | — |
 | JR-006 | Inventory Asset and ticket cardinality inputs | 01 | NOT STARTED | — | — |
