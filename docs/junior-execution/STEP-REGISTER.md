@@ -10,7 +10,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-004 | Test Remediation app ownership happy case | 01 | BLOCKED | No signed scope matrix, tenant DB/HTTP/audit/browser service; O-1/O-2 are unexecuted scenarios | 2026-11-06 |
 | JR-005 | Test Remediation app ownership failure case | 01 | BLOCKED | No backend to reject CVSS rescoring/PLogIt access; O-3/O-4/O-5 not run | 2026-11-06 |
 | JR-006 | Inventory Asset and ticket cardinality inputs | 01 | DONE | REQUIREMENTS-INVENTORY.md JR-006 section; ASSET-CARDINALITY-PROPOSAL.md; DEC-2026-11-06-02 pending | 2026-11-06 |
-| JR-007 | Freeze Asset and ticket cardinality interface | 01 | NOT STARTED | — | — |
+| JR-007 | Freeze Asset and ticket cardinality interface | 01 | BLOCKED | DEC-2026-11-06-02 pending; no signed identity/cardinality schema or producer fixtures | 2026-11-06 |
 | JR-008 | Implement Asset and ticket cardinality owner | 01 | NOT STARTED | — | — |
 | JR-009 | Test Asset and ticket cardinality happy case | 01 | NOT STARTED | — | — |
 | JR-010 | Test Asset and ticket cardinality failure case | 01 | NOT STARTED | — | — |
