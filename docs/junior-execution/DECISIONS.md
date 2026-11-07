@@ -87,3 +87,6 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - **Alternatives rejected:** Assume active risk from the expiry alone; silently apply present state to earlier cutoffs; claim reconstructed state history without persistent audit/replay.
 - **Impact / test / rollback:** `sh scripts/test_session02.sh` exit 0, 55 assertions with three additional temporal tests, seven synthetic fixture expected outcomes plus generated output validation. Local Java record callers updated. Revert the JR-020 review commit if rejected; no migration/live data.
 - **Unapproved gates:** No historical PostgreSQL audit state reconstruction, real producer/consumer field review, auth/tenant enforcement, or owner-approved waiver policy. INT-003 and DEC-03/04/07 remain provisional.
+
+### DEC-2026-11-07-09 | Session 03 JR-022 | PROVISIONAL ENGINEERING: Boot and health
+- Choose stable Spring Boot 4.1.2 (2026-10-23), Java21, fail-closed env and DB dependent actuator health with strict no-details responses; other routes denied. Not a production-approved policy. Rejected unsupported Boot 3.5.16 OSS branch and untested Boot 4.2 RC. Sources: Spring release 2026-10-23, Boot docs Flyway migration. Future owner review, HTTP tests and dependency CI required.
