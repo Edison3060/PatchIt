@@ -1,6 +1,6 @@
 DO $assert$
 BEGIN
-    IF current_database() NOT LIKE 'patchit_test_%' THEN
+    IF left(current_database(), 13) <> 'patchit_test_' THEN
         RAISE EXCEPTION 'requires dedicated disposable patchit_test_ database';
     END IF;
     IF (SELECT count(*) FROM patchit.tenants WHERE tenant_key LIKE 'synthetic-%') <> 2 THEN

@@ -28,6 +28,7 @@ CREATE TABLE patchit.import_batches (
     PRIMARY KEY (tenant_id, import_batch_id),
     CONSTRAINT batch_tenant_fk FOREIGN KEY (tenant_id) REFERENCES patchit.tenants (tenant_id),
     CONSTRAINT batch_source_unique UNIQUE (tenant_id, source_issuer, source_export_id),
+    CONSTRAINT batch_issuer_reference_unique UNIQUE (tenant_id, import_batch_id, source_issuer),
     CONSTRAINT batch_source_issuer_nonempty CHECK (length(btrim(source_issuer)) > 0)
 );
 
@@ -42,7 +43,7 @@ CREATE TABLE patchit.tickets (
     created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (tenant_id, ticket_id),
     CONSTRAINT ticket_asset_fk FOREIGN KEY (tenant_id, asset_id) REFERENCES patchit.assets (tenant_id, asset_id),
-    CONSTRAINT ticket_batch_fk FOREIGN KEY (tenant_id, import_batch_id) REFERENCES patchit.import_batches (tenant_id, import_batch_id),
+    CONSTRAINT ticket_batch_fk FOREIGN KEY (tenant_id, import_batch_id, source_issuer) REFERENCES patchit.import_batches (tenant_id, import_batch_id, source_issuer),
     CONSTRAINT ticket_source_unique UNIQUE (tenant_id, asset_id, source_issuer, source_finding_id),
     CONSTRAINT ticket_issuer_nonempty CHECK (length(btrim(source_issuer)) > 0),
     CONSTRAINT ticket_state_valid CHECK (state IN ('TRIAGE', 'IN_PROGRESS', 'AWAITING_RETEST', 'RESOLVED', 'RISK_ACCEPTED'))
