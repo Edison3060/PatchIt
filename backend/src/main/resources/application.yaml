@@ -7,6 +7,9 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD}
   flyway:
     enabled: true
+    default-schema: patchit
+    schemas: patchit
+    create-schemas: true
     baseline-on-migrate: false
     clean-disabled: true
     validate-on-migrate: true

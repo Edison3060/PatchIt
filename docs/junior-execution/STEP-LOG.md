@@ -554,3 +554,13 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Rollback:** Revert only Phase 02 branch commits, no production data; never reapply/modify V1 to an already-migrated production DB.
 - **Git checkpoint:** work/patchit-phase-02 JR-027, parent 223d96e7adce5d296ea9efce79eea96274cbbd22, push required and performed. No main merge.
 - **Next safe JR:** JR-028.
+
+### 2026-11-07 | Session 03 | JR-028 | IN REVIEW
+- **Work/paths:** implement forward-only Flyway V1 foundational tables. backend/src/main/resources/db/migration/V1__foundation.sql, backend/src/main/resources/application.yaml, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md.
+- **Why/recommended approach:** Keep PatchIt-owned schema, composite tenant FKs and immutable JudgeIt finding IDs. The app database is independent; unapproved source mapping stays provisional.
+- **Original acceptance, expected/actual:** V1 PostgreSQL DDL creates tenants/assets/batches/tickets composite scoped PK/FKs, source uniqueness and immutable-source triggers; compile/migrate with PostgreSQL not executed.
+- **Executed tests:** `python3` static scan of 10 mandatory DDL markers exit 0 on isolated local mirror; real `mvn test`/Flyway/psql unavailable.
+- **Security/assumptions/reviewer:** INT-004 PROVISIONAL. Source IDs immutable; foreign-tenant link cannot satisfy composite FK after actual migration; SQL not verified in PostgreSQL.
+- **Rollback:** Revert only Phase 02 branch commits, no production data; never reapply/modify V1 to an already-migrated production DB.
+- **Git checkpoint:** work/patchit-phase-02 JR-028, parent 3cb26f48071559fdd1bda7c8e05888975af37c45, push required and performed. No main merge.
+- **Next safe JR:** JR-029.

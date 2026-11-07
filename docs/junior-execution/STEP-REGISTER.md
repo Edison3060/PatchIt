@@ -31,7 +31,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-025 | Test Backend scaffold and health failure case | 03 | IN REVIEW | 8 synthetic invalid env configurations and schema response credential leak rejected; DB outage/JDK incompatibility HTTP startup not exercised; JR-025 Git checkpoint | 2026-11-07 |
 | JR-026 | Inventory Database migration baseline inputs | 03 | DONE | Real branch tree inspected; migration directory and PostgreSQL runtime missing, Docker Compose Postgres16 candidate only; inventory in docs/phase-02/DB-INVENTORY.md; checkpoint JR-026 | 2026-11-07 |
 | JR-027 | Freeze Database migration baseline interface | 03 | IN REVIEW | Provisional typed row contract, strict local JSON Schema and positive/null-owner negative fixtures; reviewer approval and real database validation pending; checkpoint JR-027 | 2026-11-07 |
-| JR-028 | Implement Database migration baseline owner | 03 | NOT STARTED | — | — |
+| JR-028 | Implement Database migration baseline owner | 03 | IN REVIEW | V1 PostgreSQL DDL creates tenants/assets/batches/tickets composite scoped PK/FKs, source uniqueness and immutable-source triggers; compile/migrate with PostgreSQL not executed; checkpoint JR-028 | 2026-11-07 |
 | JR-029 | Test Database migration baseline happy case | 03 | NOT STARTED | — | — |
 | JR-030 | Test Database migration baseline failure case | 03 | NOT STARTED | — | — |
 | JR-031 | Inventory Source and domain DTO contracts inputs | 04 | NOT STARTED | — | — |

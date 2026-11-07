@@ -68,3 +68,6 @@
 
 ### 2026-11-07 | Session 03 JR-027
 - IN REVIEW: Provisional typed row contract, strict local JSON Schema and positive/null-owner negative fixtures; reviewer approval and real database validation pending. Draft2020-12 schema/fixtures authored; executed validator after JR-028/JR-029 rather than claimed now. Working branch work/patchit-phase-02 stacked on ce0a90915c20b99520576ee43670c811e0a232a8, no CI/SQL acceptance or merge. Next JR-028.
+
+### 2026-11-07 | Session 03 JR-028
+- IN REVIEW: V1 PostgreSQL DDL creates tenants/assets/batches/tickets composite scoped PK/FKs, source uniqueness and immutable-source triggers; compile/migrate with PostgreSQL not executed. `python3` static scan of 10 mandatory DDL markers exit 0 on isolated local mirror; real `mvn test`/Flyway/psql unavailable. Working branch work/patchit-phase-02 stacked on ce0a90915c20b99520576ee43670c811e0a232a8, no CI/SQL acceptance or merge. Next JR-029.

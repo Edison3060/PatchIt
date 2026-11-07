@@ -90,3 +90,6 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 
 ### DEC-2026-11-07-09 | Session 03 JR-022 | PROVISIONAL ENGINEERING: Boot and health
 - Choose stable Spring Boot 4.1.2 (2026-10-23), Java21, fail-closed env and DB dependent actuator health with strict no-details responses; other routes denied. Not a production-approved policy. Rejected unsupported Boot 3.5.16 OSS branch and untested Boot 4.2 RC. Sources: Spring release 2026-10-23, Boot docs Flyway migration. Future owner review, HTTP tests and dependency CI required.
+
+### DEC-2026-11-07-10 | Session 03 JR-027 | PROVISIONAL ENGINEERING: tenant-keyed schema
+- Use a PatchIt-only PostgreSQL 16 `patchit` schema, Flyway V1, composite tenant FK/PK, explicit non-null owner UUID, immutable issuer/finding/export IDs and uniqueness per tenant×asset×issuer×finding. No hostname/IP merge and no implicit privileges. Domain labels and external issuer mapping remain provisional until JudgeIt and owner approval. Rejected a global cross-tenant source-identity UNIQUE and auto-generated prod tenants/privileges. Expected DB tests not performed; forward-only migration for future changes.
