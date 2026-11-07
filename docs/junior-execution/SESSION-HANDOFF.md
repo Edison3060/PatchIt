@@ -65,3 +65,6 @@
 
 ### 2026-11-07 | Session 03 JR-026
 - DONE: Real branch tree inspected; migration directory and PostgreSQL runtime missing, Docker Compose Postgres16 candidate only; inventory in docs/phase-02/DB-INVENTORY.md. GitHub REST tree 120 entries and file-path inspection; `psql --version`/`docker --version` command not found; no SQL execution. Working branch work/patchit-phase-02 stacked on ce0a90915c20b99520576ee43670c811e0a232a8, no CI/SQL acceptance or merge. Next JR-027.
+
+### 2026-11-07 | Session 03 JR-027
+- IN REVIEW: Provisional typed row contract, strict local JSON Schema and positive/null-owner negative fixtures; reviewer approval and real database validation pending. Draft2020-12 schema/fixtures authored; executed validator after JR-028/JR-029 rather than claimed now. Working branch work/patchit-phase-02 stacked on ce0a90915c20b99520576ee43670c811e0a232a8, no CI/SQL acceptance or merge. Next JR-028.

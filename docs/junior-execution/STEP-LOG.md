@@ -544,3 +544,13 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Rollback:** Revert only Phase 02 branch commits, no production data; never reapply/modify V1 to an already-migrated production DB.
 - **Git checkpoint:** work/patchit-phase-02 JR-026, parent 91ae0e8d6b73fc50b9672005062ae043a290a64e, push required and performed. No main merge.
 - **Next safe JR:** JR-027.
+
+### 2026-11-07 | Session 03 | JR-027 | IN REVIEW
+- **Work/paths:** define tenant/asset/ticket/import batch PK/FK/unique contract. contracts/patchit-foundation-row-v0.schema.json, contracts/fixtures/session-03/valid-foundation-record.json, contracts/fixtures/session-03/invalid-foundation-owner.json, docs/phase-02/DB-CONTRACT.md.
+- **Why/recommended approach:** Keep PatchIt-owned schema, composite tenant FKs and immutable JudgeIt finding IDs. The app database is independent; unapproved source mapping stays provisional.
+- **Original acceptance, expected/actual:** Provisional typed row contract, strict local JSON Schema and positive/null-owner negative fixtures; reviewer approval and real database validation pending.
+- **Executed tests:** Draft2020-12 schema/fixtures authored; executed validator after JR-028/JR-029 rather than claimed now.
+- **Security/assumptions/reviewer:** INT-004 provisional; no approval of role matrix or external schema.
+- **Rollback:** Revert only Phase 02 branch commits, no production data; never reapply/modify V1 to an already-migrated production DB.
+- **Git checkpoint:** work/patchit-phase-02 JR-027, parent 223d96e7adce5d296ea9efce79eea96274cbbd22, push required and performed. No main merge.
+- **Next safe JR:** JR-028.
