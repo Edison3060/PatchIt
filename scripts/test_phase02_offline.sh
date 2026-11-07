@@ -7,3 +7,4 @@ javac --release 21 -d "$tmpdir" backend/src/main/java/io/muzoo/ssc/patchit/Requi
 java -cp "$tmpdir" io.muzoo.ssc.patchit.RequiredConfigurationSmoke
 python3 scripts/check_phase02_contracts.py
 python3 scripts/check_phase02_migration_contract.py
+python3 scripts/check_phase02_pg_fixtures.py

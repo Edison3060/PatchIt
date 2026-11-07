@@ -74,3 +74,6 @@
 
 ### 2026-11-07 | Session 03 JR-029
 - **IN REVIEW:** Guarded two-tenant seed and persistence-read SQL fixtures added; offline schema/static tests pass; actual fresh Flyway run + preserved batch after restart unexecuted. `python3 scripts/check_phase02_migration_contract.py` exit 0: 2 contract fixture outcomes, 11 DDL markers, five Flyway flags; `sh scripts/test_phase02_offline.sh` exit 0 with nine Java + two health fixture outcomes. Branch work/patchit-phase-02 stacked on Phase01, pending PostgreSQL/Spring integration, no merge. Next JR-030.
+
+### 2026-11-07 | Session 03 JR-030
+- **IN REVIEW:** Six fail-closed SQL negative cases authored in disposable DB fixture, static guard checks pass; real duplicate/FK/rollback/migration conflict not executed. `sh scripts/test_phase02_offline.sh` exit 0 final: 9 JDK success/negative checks, health 2 fixture outcomes, foundation 2 fixture outcomes, 11 DDL markers, 5 Flyway flags, 3 guarded SQL fixture files / 6 intended negatives; no live DB. Branch work/patchit-phase-02 stacked on Phase01, pending PostgreSQL/Spring integration, no merge. Session03 ten-step boundary reached; no JR-031 execution.

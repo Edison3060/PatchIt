@@ -572,3 +572,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Risks/assumptions/decisions:** INT-004 PROVISIONAL, DEC-03/04 incomplete. No real JudgeIt sample, actual PostgreSQL transaction or authenticated HTTP proof. Schema fixture synthetic only, does not prove real producer or database migration. No live data altered.
 - **Review/rollback:** This is IN REVIEW pending PostgreSQL16/Flyway and reviewer; avoid irreversible live V1 rewrite; rollback only development branch commits. Parent dcb9871038966e545cee69621408985e8c485bc4 on stacked work/patchit-phase-02 and checkpoint pushed; no merge.
 - **Next:** JR-030.
+
+### 2026-11-07 | Session 03 | JR-030 | IN REVIEW
+- **Work/why/files:** Author guarded negative SQL test fixture: duplicate source identity, foreign asset/batch tenant, source finding/export rewrite, missing asset owner, each must reject; no untrusted inputs allowed. Files: tests/sql/phase02_negative.sql, scripts/check_phase02_pg_fixtures.py, scripts/test_phase02_offline.sh.
+- **Acceptance expected vs actual:** Six fail-closed SQL negative cases authored in disposable DB fixture, static guard checks pass; real duplicate/FK/rollback/migration conflict not executed.
+- **Executed tests/environment:** `sh scripts/test_phase02_offline.sh` exit 0 final: 9 JDK success/negative checks, health 2 fixture outcomes, foundation 2 fixture outcomes, 11 DDL markers, 5 Flyway flags, 3 guarded SQL fixture files / 6 intended negatives; no live DB. OpenJDK 21.0.12.1, jsonschema4.26.0, local copies checked against matching source Git blob hashes; actual psql/Maven/Docker unavailable.
+- **Risks/assumptions/decisions:** INT-004 PROVISIONAL, DEC-03/04 incomplete. No real JudgeIt sample, actual PostgreSQL transaction or authenticated HTTP proof. Schema fixture synthetic only, does not prove real producer or database migration. No live data altered.
+- **Review/rollback:** This is IN REVIEW pending PostgreSQL16/Flyway and reviewer; avoid irreversible live V1 rewrite; rollback only development branch commits. Parent 4212d6d603858951b4fdb114b8b523f347a3939f on stacked work/patchit-phase-02 and checkpoint pushed; no merge.
+- **Next:** End Session 03 review/control gate, STOP before JR-031.
