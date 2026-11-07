@@ -524,3 +524,13 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Security/debt:** Missing Maven/PostgreSQL/Docker means no Spring HTTP startup, DB health, or actual adverse DB/tenant mutation verified; Phase01 draft and INT-001–003 remain IN REVIEW.
 - **Git:** JR-024 commit with parent 83c72fc31ad9ba3e32eed73c21c585a1a2fbdf91; pushed to work/patchit-phase-02, no PR merge.
 - **Next:** JR-025 only.
+
+### 2026-11-07 | Session 03 | JR-025 | IN REVIEW
+- **What / paths:** test fail-closed configuration and information disclosure cases; evidence-only no production source change.
+- **Rationale / approach:** Keep hard runtime acceptance separate from the observed local JDK/schema checks; source remains provisionally unapproved. No risk/security bypass.
+- **Expected vs observed:** 8 synthetic invalid env configurations and schema response credential leak rejected; DB outage/JDK incompatibility HTTP startup not exercised.
+- **Real tests:** `sh scripts/test_phase02_offline.sh` exit 0: missing five vars, short secret, wildcard CORS, non-Postgres URL all reject; invalid health fixture rejects; real DB outage not executed
+- **Version/fixture/rollback:** OpenJDK21 21.0.12.1, Python jsonschema4.26.0, synthetic valid/invalid health JSON; revert JR checkpoint on work/patchit-phase-02; no DB/live data changed.
+- **Security/debt:** Missing Maven/PostgreSQL/Docker means no Spring HTTP startup, DB health, or actual adverse DB/tenant mutation verified; Phase01 draft and INT-001–003 remain IN REVIEW.
+- **Git:** JR-025 commit with parent 8711cac44f76239d0431a7fecfa61f9d7029a7ce; pushed to work/patchit-phase-02, no PR merge.
+- **Next:** JR-026 only.

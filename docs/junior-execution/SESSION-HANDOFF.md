@@ -59,3 +59,6 @@
 
 ### 2026-11-07 | Session 03 JR-024
 - IN REVIEW; Offline valid fixture and JDK configuration success pass; real `mvn test` boot + HTTP 200 /actuator/health cannot run (mvn/DB absent). `sh scripts/test_phase02_offline.sh` exit 0, nine Java checks plus 2 expected schema outcomes and POM XML parse; no actual servlet request Phase02 stacked; no real HTTP/SQL evidence. Next JR-025.
+
+### 2026-11-07 | Session 03 JR-025
+- IN REVIEW; 8 synthetic invalid env configurations and schema response credential leak rejected; DB outage/JDK incompatibility HTTP startup not exercised. `sh scripts/test_phase02_offline.sh` exit 0: missing five vars, short secret, wildcard CORS, non-Postgres URL all reject; invalid health fixture rejects; real DB outage not executed Phase02 stacked; no real HTTP/SQL evidence. Next JR-026.
