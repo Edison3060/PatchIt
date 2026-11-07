@@ -534,3 +534,13 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Security/debt:** Missing Maven/PostgreSQL/Docker means no Spring HTTP startup, DB health, or actual adverse DB/tenant mutation verified; Phase01 draft and INT-001–003 remain IN REVIEW.
 - **Git:** JR-025 commit with parent 8711cac44f76239d0431a7fecfa61f9d7029a7ce; pushed to work/patchit-phase-02, no PR merge.
 - **Next:** JR-026 only.
+
+### 2026-11-07 | Session 03 | JR-026 | DONE
+- **Work/paths:** inventory migration prerequisites and exact absent DB paths. docs/phase-02/DB-INVENTORY.md.
+- **Why/recommended approach:** Keep PatchIt-owned schema, composite tenant FKs and immutable JudgeIt finding IDs. The app database is independent; unapproved source mapping stays provisional.
+- **Original acceptance, expected/actual:** Real branch tree inspected; migration directory and PostgreSQL runtime missing, Docker Compose Postgres16 candidate only; inventory in docs/phase-02/DB-INVENTORY.md.
+- **Executed tests:** GitHub REST tree 120 entries and file-path inspection; `psql --version`/`docker --version` command not found; no SQL execution.
+- **Security/assumptions/reviewer:** Phase 01 owner integration unknown; no leap to real SQL acceptance.
+- **Rollback:** Revert only Phase 02 branch commits, no production data; never reapply/modify V1 to an already-migrated production DB.
+- **Git checkpoint:** work/patchit-phase-02 JR-026, parent 91ae0e8d6b73fc50b9672005062ae043a290a64e, push required and performed. No main merge.
+- **Next safe JR:** JR-027.

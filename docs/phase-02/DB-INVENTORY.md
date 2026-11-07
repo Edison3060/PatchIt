@@ -1,0 +1,5 @@
+# JR-026 — Database baseline inventory, 2026-11-07
+
+Verified branch `work/patchit-phase-01` head ce0a90915c20b99520576ee43670c811e0a232a8 and Phase 02 JR-025 ancestor: no `backend/src/main/resources/db/migration` directory, no POM, no Hibernate repositories, PostgreSQL DDL or CI. Phase 01 `RemediationCore` is in-memory and cannot enforce multi-process uniqueness. `docker-compose.yml` has a candidate PostgreSQL 16 container but no observed DB run. Phase 01's draft PR #1 remains unmerged/unapproved and is carried by stacked branch ancestry.
+
+Observed tools in isolated container: OpenJDK 21.0.12.1, Python jsonschema 4.26.0, no mvn, postgres/psql, Docker or Flyway CLI. Expected migration baseline absent; observed absent. Owner PatchIt Lead. No JudgeIt approved import batch schema, tenant role policy or account identity; INT-001 and DEC-03/04 need future reconciliation. Proposed DDL must be PatchIt-only, with database constraints for tenant FK, owner mandatory, source identity uniqueness and safe Flyway V1. No SQL test or live data mutated. Rollback branch-only; V1 must never be edited after deployment.
