@@ -564,3 +564,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Rollback:** Revert only Phase 02 branch commits, no production data; never reapply/modify V1 to an already-migrated production DB.
 - **Git checkpoint:** work/patchit-phase-02 JR-028, parent 3cb26f48071559fdd1bda7c8e05888975af37c45, push required and performed. No main merge.
 - **Next safe JR:** JR-029.
+
+### 2026-11-07 | Session 03 | JR-029 | IN REVIEW
+- **Work/why/files:** Author a guarded disposable-PostgreSQL synthetic two-tenant seed and after-restart persistence assertions, plus runnable offline JSON/schema/static checks. Files: tests/sql/phase02_seed.sql, tests/sql/phase02_assert_persisted.sql, scripts/check_phase02_migration_contract.py, scripts/test_phase02_offline.sh, docs/phase-02/DB-TEST-EVIDENCE.md.
+- **Acceptance expected vs actual:** Guarded two-tenant seed and persistence-read SQL fixtures added; offline schema/static tests pass; actual fresh Flyway run + preserved batch after restart unexecuted.
+- **Executed tests/environment:** `python3 scripts/check_phase02_migration_contract.py` exit 0: 2 contract fixture outcomes, 11 DDL markers, five Flyway flags; `sh scripts/test_phase02_offline.sh` exit 0 with nine Java + two health fixture outcomes. OpenJDK 21.0.12.1, jsonschema4.26.0, local copies checked against matching source Git blob hashes; actual psql/Maven/Docker unavailable.
+- **Risks/assumptions/decisions:** INT-004 PROVISIONAL, DEC-03/04 incomplete. No real JudgeIt sample, actual PostgreSQL transaction or authenticated HTTP proof. Schema fixture synthetic only, does not prove real producer or database migration. No live data altered.
+- **Review/rollback:** This is IN REVIEW pending PostgreSQL16/Flyway and reviewer; avoid irreversible live V1 rewrite; rollback only development branch commits. Parent dcb9871038966e545cee69621408985e8c485bc4 on stacked work/patchit-phase-02 and checkpoint pushed; no merge.
+- **Next:** JR-030.

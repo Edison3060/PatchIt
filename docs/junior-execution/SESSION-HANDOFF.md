@@ -71,3 +71,6 @@
 
 ### 2026-11-07 | Session 03 JR-028
 - IN REVIEW: V1 PostgreSQL DDL creates tenants/assets/batches/tickets composite scoped PK/FKs, source uniqueness and immutable-source triggers; compile/migrate with PostgreSQL not executed. `python3` static scan of 10 mandatory DDL markers exit 0 on isolated local mirror; real `mvn test`/Flyway/psql unavailable. Working branch work/patchit-phase-02 stacked on ce0a90915c20b99520576ee43670c811e0a232a8, no CI/SQL acceptance or merge. Next JR-029.
+
+### 2026-11-07 | Session 03 JR-029
+- **IN REVIEW:** Guarded two-tenant seed and persistence-read SQL fixtures added; offline schema/static tests pass; actual fresh Flyway run + preserved batch after restart unexecuted. `python3 scripts/check_phase02_migration_contract.py` exit 0: 2 contract fixture outcomes, 11 DDL markers, five Flyway flags; `sh scripts/test_phase02_offline.sh` exit 0 with nine Java + two health fixture outcomes. Branch work/patchit-phase-02 stacked on Phase01, pending PostgreSQL/Spring integration, no merge. Next JR-030.
