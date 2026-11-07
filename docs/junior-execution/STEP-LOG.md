@@ -514,3 +514,13 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Security/assumptions:** No secret values committed; health details disabled; no claimed DB or browser test.
 - **Branch / checkpoint:** work/patchit-phase-02, JR-023 commit; parent 10c1866f3ae7b6a1507559fa9ccccaebdf2a2113. No phase PR or main merge.
 - **Next:** JR-024
+
+### 2026-11-07 | Session 03 | JR-024 | IN REVIEW
+- **What / paths:** test health happy path with local repeatable offline harness; scripts/check_phase02_contracts.py, scripts/test_phase02_offline.sh, docs/phase-02/HEALTH-TEST-EVIDENCE.md.
+- **Rationale / approach:** Keep hard runtime acceptance separate from the observed local JDK/schema checks; source remains provisionally unapproved. No risk/security bypass.
+- **Expected vs observed:** Offline valid fixture and JDK configuration success pass; real `mvn test` boot + HTTP 200 /actuator/health cannot run (mvn/DB absent).
+- **Real tests:** `sh scripts/test_phase02_offline.sh` exit 0, nine Java checks plus 2 expected schema outcomes and POM XML parse; no actual servlet request
+- **Version/fixture/rollback:** OpenJDK21 21.0.12.1, Python jsonschema4.26.0, synthetic valid/invalid health JSON; revert JR checkpoint on work/patchit-phase-02; no DB/live data changed.
+- **Security/debt:** Missing Maven/PostgreSQL/Docker means no Spring HTTP startup, DB health, or actual adverse DB/tenant mutation verified; Phase01 draft and INT-001–003 remain IN REVIEW.
+- **Git:** JR-024 commit with parent 83c72fc31ad9ba3e32eed73c21c585a1a2fbdf91; pushed to work/patchit-phase-02, no PR merge.
+- **Next:** JR-025 only.

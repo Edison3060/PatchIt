@@ -27,7 +27,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-021 | Inventory Backend scaffold and health inputs | 03 | DONE | Actual tree inventory captured in docs/phase-02/FOUNDATION-INVENTORY.md; missing POM, application, migrations, Dockerfile; Maven/psql/Docker unavailable (commit checkpoint JR-021) | 2026-11-07 |
 | JR-022 | Freeze Backend scaffold and health interface | 03 | IN REVIEW | Typed minimal health schema + synthetic valid/invalid fixtures authored; independent reviewer and actual HTTP acceptance pending (commit checkpoint JR-022) | 2026-11-07 |
 | JR-023 | Implement Backend scaffold and health owner | 03 | IN REVIEW | Spring Boot 4.1.2 Maven scaffold, actuator health and deny-by-default security written; local pure JDK config compiled but `mvn test`/HTTP/DB not executable (commit checkpoint JR-023) | 2026-11-07 |
-| JR-024 | Test Backend scaffold and health happy case | 03 | NOT STARTED | — | — |
+| JR-024 | Test Backend scaffold and health happy case | 03 | IN REVIEW | Offline valid fixture and JDK configuration success pass; real `mvn test` boot + HTTP 200 /actuator/health cannot run (mvn/DB absent); JR-024 Git checkpoint | 2026-11-07 |
 | JR-025 | Test Backend scaffold and health failure case | 03 | NOT STARTED | — | — |
 | JR-026 | Inventory Database migration baseline inputs | 03 | NOT STARTED | — | — |
 | JR-027 | Freeze Database migration baseline interface | 03 | NOT STARTED | — | — |
