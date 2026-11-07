@@ -9,3 +9,6 @@
 **Expected positive:** Fresh empty test DB V1 runs once and leaves test import batch untouched when Boot/Flyway is restarted. **Expected negative:** foreign tenant asset references, duplicate source identity, identity mutation, or migration checksum conflict reject without unwanted partial writes; tests must be performed in an isolated disposable DB. These cases are not yet observed; JDK and JSON Schema offline testing alone cannot prove DB transactions or multi-instance races.
 
 **Recovery:** revert unmerged source branch only, never rewrite a V1 already applied in live DB; future changes create new forward-only Flyway V2 migrations. DEC-03/04 still unapproved; do not alter role policy, JudgeIt scores or source IDs.
+
+### JR-030 provisional issuer-provenance review
+A ticket must reference an import batch with the same `tenant_id`, `import_batch_id` **and** `source_issuer`. V1 now has a three-column `ticket_batch_fk` and `batch_issuer_reference_unique`. This constraint is internal to PatchIt and does not constitute approval of upstream JudgeIt issuer names. Negative fixture is authored, but not run against PostgreSQL. The V1 edit precedes any known deployment; future changes after application must use forward-only V2 migrations.

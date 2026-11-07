@@ -33,7 +33,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-027 | Freeze Database migration baseline interface | 03 | IN REVIEW | Provisional typed row contract, strict local JSON Schema and positive/null-owner negative fixtures; reviewer approval and real database validation pending; checkpoint JR-027 | 2026-11-07 |
 | JR-028 | Implement Database migration baseline owner | 03 | IN REVIEW | V1 PostgreSQL DDL creates tenants/assets/batches/tickets composite scoped PK/FKs, source uniqueness and immutable-source triggers; compile/migrate with PostgreSQL not executed; checkpoint JR-028 | 2026-11-07 |
 | JR-029 | Test Database migration baseline happy case | 03 | IN REVIEW | Guarded two-tenant seed and persistence-read SQL fixtures added; offline schema/static tests pass; actual fresh Flyway run + preserved batch after restart unexecuted; JR-029 Git checkpoint | 2026-11-07 |
-| JR-030 | Test Database migration baseline failure case | 03 | IN REVIEW | Six fail-closed SQL negative cases authored in disposable DB fixture, static guard checks pass; real duplicate/FK/rollback/migration conflict not executed; JR-030 Git checkpoint | 2026-11-07 |
+| JR-030 | Test Database migration baseline failure case | 03 | IN REVIEW | Seven fail-closed SQL negative cases (including issuer/batch mismatch) authored, 12 static DDL markers and exact test-DB prefix guard pass; real PostgreSQL/Flyway/rollback not executed; JR-030 Git checkpoint | 2026-11-07 |
 | JR-031 | Inventory Source and domain DTO contracts inputs | 04 | NOT STARTED | — | — |
 | JR-032 | Freeze Source and domain DTO contracts interface | 04 | NOT STARTED | — | — |
 | JR-033 | Implement Source and domain DTO contracts owner | 04 | NOT STARTED | — | — |

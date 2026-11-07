@@ -580,3 +580,12 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Risks/assumptions/decisions:** INT-004 PROVISIONAL, DEC-03/04 incomplete. No real JudgeIt sample, actual PostgreSQL transaction or authenticated HTTP proof. Schema fixture synthetic only, does not prove real producer or database migration. No live data altered.
 - **Review/rollback:** This is IN REVIEW pending PostgreSQL16/Flyway and reviewer; avoid irreversible live V1 rewrite; rollback only development branch commits. Parent 4212d6d603858951b4fdb114b8b523f347a3939f on stacked work/patchit-phase-02 and checkpoint pushed; no merge.
 - **Next:** End Session 03 review/control gate, STOP before JR-031.
+
+### 2026-11-07 | Session 03 | JR-030 REVIEW FOLLOW-UP | IN REVIEW
+- **Defect found:** The initial tenant+batch FK did not enforce that a ticket issuer matched its import batch's source issuer. This could misattribute upstream finding provenance within one tenant.
+- **Fix/reason:** Added import-batch `UNIQUE (tenant_id, import_batch_id, source_issuer)` and corresponding ticket composite FK. New seventh expected-rejected SQL insert uses same-tenant batch with different source issuer. Changed disposable SQL test guard from LIKE wildcard to exact literal prefix check `left(current_database(),13) <> 'patchit_test_'`.
+- **Files:** `backend/src/main/resources/db/migration/V1__foundation.sql`, three `tests/sql/phase02_*.sql`, static migration/fixture checkers, STEP-REGISTER, STEP-LOG, SESSION-HANDOFF and database test evidence/ledger/README.
+- **Observed real check:** `sh scripts/test_phase02_offline.sh` exit 0 in local OpenJDK21 21.0.12.1 and Python jsonschema4.26.0: 9 Java checks, health schema positive/negative, foundation schema positive/negative, 12 DDL markers, 5 Flyway config flags and 3 guarded SQL fixtures with 7 intended negatives statically validated. GitHub blob hashes for touched sources match tested local files. **No actual PostgreSQL, Flyway, Maven, HTTP, SQL rollback or CI executed**, so JR-028 and JR-030 remain IN REVIEW.
+- **Security/decision:** Strict issuer provenance without assuming JudgeIt-approved JSON. V1 source revised before any DB deployment; after deployment forward-only V2 would be mandatory. INT-004 PROVISIONAL, owner reviewer pending.
+- **Git:** JR-030 follow-up commit `f367691f92b02c3f01c58dec73cccc8bf6e06a5e` on `work/patchit-phase-02`; Phase02 draft PR #2 remains UNMERGED, stacked on Phase01 PR #1.
+- **Next:** Session boundary. Do not execute JR-031 in current session.

@@ -1,3 +1,17 @@
+# PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
+
+**Controller source of truth:** `control/session-state/docs/junior-execution/SESSION-CONTROL.md` (fetch current state rather than treating this development branch as authoritative). Session 03 run `patchit-session03-builderlead-20261107T0424Z` assessed exactly JR-021–JR-030: **JR-021/026 DONE**, **JR-022–025/027–030 IN REVIEW**. All ten numbered commits pushed; latest JR-030 follow-up security correction `f367691f92b02c3f01c58dec73cccc8bf6e06a5e`. **READY WITH PROVISIONAL INTEGRATION** for the separately initiated Session 04, NOT accepted for Phase02 merge.
+
+**Ancestry and PR:** `work/patchit-phase-02` stacks on unmerged Phase01 commit `ce0a90915c20b99520576ee43670c811e0a232a8`; [draft Phase02 PR #2](https://github.com/Edison3060/PatchIt/pull/2) bases on `work/patchit-phase-01`, while [draft Phase01 PR #1](https://github.com/Edison3060/PatchIt/pull/1) targets main. Neither is accepted, merged or deployed.
+
+**Provisional implementation:** Java21/Spring Boot4.1.2 Maven source and deny-by-default health-only security, environment secrets guard, Flyway V1 PatchIt-only PostgreSQL16 tenants/assets/import batches/tickets; composite (tenant,batch,issuer) provenance FK and tenant-scoped uniqueness, immutable source IDs. Offline versioned health/foundation schemas, synthetic valid/invalid JSON, disposable guarded SQL seed/persistence assertion and 7 negative cases. Source and tests are review drafts, not a verified running application.
+
+**Actual tests:** `sh scripts/test_phase02_offline.sh` exit 0 on OpenJDK21 21.0.12.1/Python jsonschema4.26.0: 9 Java checks; 2 health JSON outcomes; 2 foundation JSON outcomes; 12 static SQL DDL markers; 5 strict Flyway settings; 3 exact-prefix guarded SQL fixtures with 7 *intended*, not executed, negative cases. Local tested files SHA-match remote blobs. **Not run:** `mvn test` (Maven unavailable), Spring HTTP health, PostgreSQL16/Flyway migration, post-restart persistence, FK/unique/rollback/conflict SQL tests, CI/security scanners, auth/CSRF, real JudgeIt/GaugeIt interoperability. No real tenant data or production changes.
+
+**Next authorized session:** 04, **JR-031–JR-040**, same branch `work/patchit-phase-02`. Read the original Phase02 roadmap, register/log/PR and source before work. Continue DTO contracts and frontend skeleton only under a *new* user-initiated Session04. Real Maven/PostgreSQL/Spring/HTTP, CI and reviewer tests remain essential for acceptance. Phase01 DEC-03/04 and INT-001–003 remain open, new database INT-004 is explicitly PROVISIONAL. Never merge without mandatory checks or rewrite an already-applied Flyway V1; future deployed schema changes require V2. STOP at this ten-JR boundary.
+
+---
+
 # PatchIt: self-contained Session 02 handoff (as of JR-020 checkpoint, 2026-11-06)
 
 ## Current state
