@@ -487,3 +487,12 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Pushed checkpoint:** `f6ba550ecd75c7514fe38548f6dd2ced8c914264` on `work/patchit-phase-01`; test/exporter source blob matches locally tested code. PR #1 updated, still open/draft/unmerged.
 - **Post-push GitHub evidence:** GitHub branch/PR head both `f6ba550ecd75c7514fe38548f6dd2ced8c914264`; zero check runs and zero workflow runs at the time inspected; PR mergeability recalculation was unknown after push, so no mergeability success is asserted.
 - **Result:** JR-020 remains IN REVIEW; 55 local assertions and 7 fixture outcomes are not end-to-end acceptance. Documentation-only reconciliation follows this checkpoint. No deployment/merge; Session03 JR-021 only on explicit new session selection.
+
+### 2026-11-07 | Session 03 | JR-021 | DONE
+- **Work / paths:** inventory the actual foundation source and prerequisite inputs
+- **Why / decision:** Use actual stacked ancestry rather than stale main; no retrospective Phase 01 approval
+- **Acceptance / expected versus actual:** Actual tree inventory captured in docs/phase-02/FOUNDATION-INVENTORY.md; missing POM, application, migrations, Dockerfile; Maven/psql/Docker unavailable
+- **Real checks:** GitHub REST tree read success; local `java -version` = OpenJDK 21.0.12.1; `mvn -version` command not found, `psql --version` not found, `docker --version` not found; expected/observed missing runtime
+- **Security/assumptions:** DEC-03/04 and INT-001–003 unapproved; owner PatchIt; no production edits
+- **Branch / checkpoint:** work/patchit-phase-02, JR-021 commit; parent ce0a90915c20b99520576ee43670c811e0a232a8. No phase PR or main merge.
+- **Next:** JR-022
