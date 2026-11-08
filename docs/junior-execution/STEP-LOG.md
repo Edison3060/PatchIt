@@ -603,3 +603,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Expected vs observed / command and exit:** Locally generated equivalent Draft2020-12 schema; Python jsonschema4.26.0 FormatChecker accepted valid-domain and rejected missing-owner and invalid-state (3 observed expected outcomes), exit0. Remote saved files not live HTTP/DB.
 - **Assumptions and unresolved gates:** Schema cannot enforce cross-object tenant equality; Java constructors and future SQL/services must. No reviewer, Jackson serialization or real JudgeIt source. INT-004 remains provisional.
 - **Next:** JR-033 implement Java DTO boundary; branch work/patchit-phase-02, parent ac8bf78b87a1; JR checkpoint pushed by this operation, no main merge/deployment.
+
+### 2026-11-08 | Session04 JR-033 | IN REVIEW
+- **Original:** Implement source and domain DTO owner for tenant, asset, ticket, import batch, verification, SLA event and posture snapshot; preserve imported identities; compile and test service integration.
+- **Work / reason:** Added pure Java21 record `web/dto/DomainDtoEnvelope.java` with immutable typed UUID/Instant objects, strict enum/text/null checks and nested tenant + ticket/source provenance consistency. No endpoints, writes or trust in client tenancy. Works alongside existing Phase01 JDK core and unchanged Flyway V1.
+- **Expected/actual:** Locally `javac --release 21 -d .build .../DomainDtoEnvelope.java .../DomainDtoContractSmoke.java && java -cp .build io.muzoo.ssc.patchit.web.dto.DomainDtoContractSmoke` exit 0, 15 expected assertions passed on authored source; temporary test will be published at JR-034. JSON schema fixture test 3 expected accept/reject outcomes exit 0. Maven not installed; no Jackson, HTTP, PostgreSQL or transactional/authorization tests run.
+- **Assumptions/debt:** INT-005 PROVISIONAL maps source IDs and record ownership; contract unapproved and DTO envelope is not authenticated HTTP API. Required original build acceptance remains IN REVIEW, no fake production pass.
+- **Next:** JR-034 commit positive tests, then JR-035 negative cases. Rollback removes new DTO file from draft phase branch, not V1 or production.

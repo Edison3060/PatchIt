@@ -1,5 +1,9 @@
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
+### 2026-11-08 | Session04 JR-033 checkpoint
+- IN REVIEW. Java21 typed `DomainDtoEnvelope` source with explicit tenant/asset/ticket/import batch/verification/SLA event/posture snapshot UUIDs; offline 15 constructor assertions pass, Maven/Jackson/SQL/HTTP unrun. INT-005 provisional, next JR-034. Prior baseline JR-032 commit 678ed00a4c8d12e00bd98e09930165f6bc4113ee. Draft PR #2 unmerged.
+
+
 ### 2026-11-08 | Session 04 JR-032 checkpoint
 - IN REVIEW: Draft strict patchit-domain/0 JSON Schema + 1 positive/2 negative synthetic fixtures; independent reviewer and real producer pending
 - Tests: Locally generated equivalent Draft2020-12 schema; Python jsonschema4.26.0 FormatChecker accepted valid-domain and rejected missing-owner and invalid-state (3 observed expected outcomes), exit0. Remote saved files not live HTTP/DB.
