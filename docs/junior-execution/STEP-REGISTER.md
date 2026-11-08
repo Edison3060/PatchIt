@@ -41,7 +41,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-035 | Test Source and domain DTO contracts failure case | 04 | IN REVIEW | Missing owner, cross-tenant asset/ticket and invalid ref negatives rejected by 15 offline JDK checks; DB FK/unauthorized mutation unverified; JR checkpoint | 2026-11-08 |
 | JR-036 | Inventory Frontend skeleton and local stack inputs | 04 | DONE | Actual tree confirms frontend/src/App.tsx, package manifest and Dockerfiles absent; preexisting Compose db/app template inspected; inventory documented; JR checkpoint | 2026-11-08 |
 | JR-037 | Freeze Frontend skeleton and local stack interface | 04 | IN REVIEW | Provisional React19/Vite7 TypeScript health shell API and same-origin /api, strict health fixtures; reviewer, npm/Compose acceptance pending; JR checkpoint | 2026-11-08 |
-| JR-038 | Implement Frontend skeleton and local stack owner | 04 | NOT STARTED | — | — |
+| JR-038 | Implement Frontend skeleton and local stack owner | 04 | IN REVIEW | React/Vite read-only health shell, typed same-origin client, Dockerfiles, localhost-only Compose ports; API typecheck exit0, full npm/Compose pending; JR-038 checkpoint | 2026-11-08 |
 | JR-039 | Test Frontend skeleton and local stack happy case | 04 | NOT STARTED | — | — |
 | JR-040 | Test Frontend skeleton and local stack failure case | 04 | NOT STARTED | — | — |
 | JR-041 | Inventory User session and membership inputs | 05 | NOT STARTED | — | — |

@@ -1,5 +1,9 @@
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
+### 2026-11-08 | Session04 JR-038 checkpoint
+- IN REVIEW. New React19/Vite7 read-only health shell and Dockerfile candidates, frontend typed same-origin client, Vite/nginx /api rewrite, loopback-only Compose db/backend/frontend ports; no fake ticket data, production unchanged. Local standalone API tsc exit0; frontend Node tests authored for JR-039 but npm full build/lint/Compose not run. Next JR-039. Draft PR #2 unmerged; no deployment.
+
+
 ### 2026-11-08 | Session04 JR-037 checkpoint
 - IN REVIEW: Provisional React19/Vite7 TypeScript health shell API and same-origin /api, strict health fixtures; reviewer, npm/Compose acceptance pending; Git parent 6b894201f026682e987bc104462ab76e59f5f967. Next JR-038. Draft PR #2 unmerged, no CI/production acceptance.
 
