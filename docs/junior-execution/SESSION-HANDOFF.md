@@ -1,5 +1,11 @@
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
+### 2026-11-08 | Session 04 JR-031 checkpoint
+- DONE: Verified original Phase02 roadmap, actual Spring/Flyway V1 and in-memory core; domain DTO/repository/web/dto missing at entry; inventory docs/phase-02/DTO-INVENTORY.md
+- Tests: GitHub REST recursive Git tree 155 entries, V1 DDL and source inspection; expected DTO absent, observed absent. Local `java -version` OpenJDK21.0.12.1, `mvn`/`psql`/`docker` unavailable; source runtime NOT tested.
+- Next: JR-032 provisional contract and fixtures. Source branch work/patchit-phase-02, prior head a2af4738fec429efc4cdf9c0b57e4ef933f6dcd8; draft stacked PR #2 unaccepted; controller claimed Session04; no merge/deploy.
+
+
 **Controller source of truth:** `control/session-state/docs/junior-execution/SESSION-CONTROL.md` (fetch current state rather than treating this development branch as authoritative). Session 03 run `patchit-session03-builderlead-20261107T0424Z` assessed exactly JR-021–JR-030: **JR-021/026 DONE**, **JR-022–025/027–030 IN REVIEW**. All ten numbered commits pushed; latest JR-030 follow-up security correction `f367691f92b02c3f01c58dec73cccc8bf6e06a5e`. **READY WITH PROVISIONAL INTEGRATION** for the separately initiated Session 04, NOT accepted for Phase02 merge.
 
 **Ancestry and PR:** `work/patchit-phase-02` stacks on unmerged Phase01 commit `ce0a90915c20b99520576ee43670c811e0a232a8`; [draft Phase02 PR #2](https://github.com/Edison3060/PatchIt/pull/2) bases on `work/patchit-phase-01`, while [draft Phase01 PR #1](https://github.com/Edison3060/PatchIt/pull/1) targets main. Neither is accepted, merged or deployed.

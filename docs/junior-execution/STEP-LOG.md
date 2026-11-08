@@ -589,3 +589,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Security/decision:** Strict issuer provenance without assuming JudgeIt-approved JSON. V1 source revised before any DB deployment; after deployment forward-only V2 would be mandatory. INT-004 PROVISIONAL, owner reviewer pending.
 - **Git:** JR-030 follow-up commit `f367691f92b02c3f01c58dec73cccc8bf6e06a5e` on `work/patchit-phase-02`; Phase02 draft PR #2 remains UNMERGED, stacked on Phase01 PR #1.
 - **Next:** Session boundary. Do not execute JR-031 in current session.
+
+### 2026-11-08 | Session 04 | JR-031 | DONE
+- **Scope / original acceptance:** Inventory named backend domain/repository/web DTO paths, producer evidence, owner decisions and missing prerequisites.
+- **Work / rationale / paths:** GitHub branch tree at a2af4738 verified domain in-memory source, V1 tenant-keyed tables, missing web/dto and persistent repository; wrote inventory. No sister-app approval inferred.
+- **Expected vs observed / command and exit:** GitHub REST recursive Git tree 155 entries, V1 DDL and source inspection; expected DTO absent, observed absent. Local `java -version` OpenJDK21.0.12.1, `mvn`/`psql`/`docker` unavailable; source runtime NOT tested.
+- **Assumptions and unresolved gates:** Phase01 draft PR #1 and Phase02 draft #2, DEC-03/04 and INT-001/004 producer and tenant auth still provisional. No generated DTO endpoint or real SQL.
+- **Next:** JR-032 provisional contract and fixtures; branch work/patchit-phase-02, parent a2af4738fec4; JR checkpoint pushed by this operation, no main merge/deployment.
