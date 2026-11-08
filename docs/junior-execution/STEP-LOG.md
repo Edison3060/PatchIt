@@ -596,3 +596,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Expected vs observed / command and exit:** GitHub REST recursive Git tree 155 entries, V1 DDL and source inspection; expected DTO absent, observed absent. Local `java -version` OpenJDK21.0.12.1, `mvn`/`psql`/`docker` unavailable; source runtime NOT tested.
 - **Assumptions and unresolved gates:** Phase01 draft PR #1 and Phase02 draft #2, DEC-03/04 and INT-001/004 producer and tenant auth still provisional. No generated DTO endpoint or real SQL.
 - **Next:** JR-032 provisional contract and fixtures; branch work/patchit-phase-02, parent a2af4738fec4; JR checkpoint pushed by this operation, no main merge/deployment.
+
+### 2026-11-08 | Session 04 | JR-032 | IN REVIEW
+- **Scope / original acceptance:** Freeze explicit tenant/asset/ticket/importBatch/verification/SLAEvent/postureSnapshot IDs; typed schema and valid/invalid fixtures; reviewer approval required.
+- **Work / rationale / paths:** Strict Draft2020-12 envelope with explicit UUIDs, independent sourceFindingId vs ticketId, non-null ownerPrincipalId, no extra fields and UTC timestamps. No tenant auth implied by client-provided IDs. Added docs/phase-02/DTO-CONTRACT.md and fixtures; provisional, not owner-approved.
+- **Expected vs observed / command and exit:** Locally generated equivalent Draft2020-12 schema; Python jsonschema4.26.0 FormatChecker accepted valid-domain and rejected missing-owner and invalid-state (3 observed expected outcomes), exit0. Remote saved files not live HTTP/DB.
+- **Assumptions and unresolved gates:** Schema cannot enforce cross-object tenant equality; Java constructors and future SQL/services must. No reviewer, Jackson serialization or real JudgeIt source. INT-004 remains provisional.
+- **Next:** JR-033 implement Java DTO boundary; branch work/patchit-phase-02, parent ac8bf78b87a1; JR checkpoint pushed by this operation, no main merge/deployment.

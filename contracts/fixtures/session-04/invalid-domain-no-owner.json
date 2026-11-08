@@ -1,0 +1,48 @@
+{
+  "contractVersion": "patchit-domain/0",
+  "tenantId": "00000000-0000-4000-8000-000000000001",
+  "asset": {
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "assetId": "00000000-0000-4000-8000-000000000011",
+    "displayLabel": "Server A"
+  },
+  "importBatch": {
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "importBatchId": "00000000-0000-4000-8000-000000000012",
+    "sourceIssuer": "judgeit",
+    "sourceExportId": "00000000-0000-4000-8000-000000000013",
+    "sourceSchemaVersion": "patchit-provisional/0"
+  },
+  "ticket": {
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "ticketId": "00000000-0000-4000-8000-000000000014",
+    "assetId": "00000000-0000-4000-8000-000000000011",
+    "importBatchId": "00000000-0000-4000-8000-000000000012",
+    "sourceIssuer": "judgeit",
+    "sourceFindingId": "00000000-0000-4000-8000-000000000015",
+    "state": "TRIAGE"
+  },
+  "verification": {
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "verificationId": "00000000-0000-4000-8000-000000000016",
+    "ticketId": "00000000-0000-4000-8000-000000000014",
+    "verifierPrincipalId": "00000000-0000-4000-8000-000000000017",
+    "outcome": "FAILED",
+    "verifiedAt": "2026-11-01T00:00:00Z"
+  },
+  "slaEvent": {
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "slaEventId": "00000000-0000-4000-8000-000000000018",
+    "ticketId": "00000000-0000-4000-8000-000000000014",
+    "eventType": "SOURCE_DUE_UNKNOWN",
+    "occurredAt": "2026-11-01T00:00:00Z",
+    "dueAt": null
+  },
+  "postureSnapshot": {
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "postureSnapshotId": "00000000-0000-4000-8000-000000000019",
+    "windowStart": "2026-11-01T00:00:00Z",
+    "windowEnd": "2026-11-02T00:00:00Z",
+    "sourceDataCutoff": "2026-11-02T00:00:00Z"
+  }
+}

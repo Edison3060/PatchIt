@@ -1,5 +1,11 @@
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
+### 2026-11-08 | Session 04 JR-032 checkpoint
+- IN REVIEW: Draft strict patchit-domain/0 JSON Schema + 1 positive/2 negative synthetic fixtures; independent reviewer and real producer pending
+- Tests: Locally generated equivalent Draft2020-12 schema; Python jsonschema4.26.0 FormatChecker accepted valid-domain and rejected missing-owner and invalid-state (3 observed expected outcomes), exit0. Remote saved files not live HTTP/DB.
+- Next: JR-033 implement Java DTO boundary. Source branch work/patchit-phase-02, prior head ac8bf78b87a146fc0ef3e362a517f9732244f278; draft stacked PR #2 unaccepted; controller claimed Session04; no merge/deploy.
+
+
 ### 2026-11-08 | Session 04 JR-031 checkpoint
 - DONE: Verified original Phase02 roadmap, actual Spring/Flyway V1 and in-memory core; domain DTO/repository/web/dto missing at entry; inventory docs/phase-02/DTO-INVENTORY.md
 - Tests: GitHub REST recursive Git tree 155 entries, V1 DDL and source inspection; expected DTO absent, observed absent. Local `java -version` OpenJDK21.0.12.1, `mvn`/`psql`/`docker` unavailable; source runtime NOT tested.

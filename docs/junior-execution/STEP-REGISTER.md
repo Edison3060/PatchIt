@@ -35,7 +35,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-029 | Test Database migration baseline happy case | 03 | IN REVIEW | Guarded two-tenant seed and persistence-read SQL fixtures added; offline schema/static tests pass; actual fresh Flyway run + preserved batch after restart unexecuted; JR-029 Git checkpoint | 2026-11-07 |
 | JR-030 | Test Database migration baseline failure case | 03 | IN REVIEW | Seven fail-closed SQL negative cases (including issuer/batch mismatch) authored, 12 static DDL markers and exact test-DB prefix guard pass; real PostgreSQL/Flyway/rollback not executed; JR-030 Git checkpoint | 2026-11-07 |
 | JR-031 | Inventory Source and domain DTO contracts inputs | 04 | NOT STARTED | — | — || DONE | Verified original Phase02 roadmap, actual Spring/Flyway V1 and in-memory core; domain DTO/repository/web/dto missing at entry; inventory docs/phase-02/DTO-INVENTORY.md; Session04 JR-labeled checkpoint | 2026-11-08 |
-| JR-032 | Freeze Source and domain DTO contracts interface | 04 | NOT STARTED | — | — |
+| JR-032 | Freeze Source and domain DTO contracts interface | 04 | NOT STARTED | — | — || IN REVIEW | Draft strict patchit-domain/0 JSON Schema + 1 positive/2 negative synthetic fixtures; independent reviewer and real producer pending; Session04 JR-labeled checkpoint | 2026-11-08 |
 | JR-033 | Implement Source and domain DTO contracts owner | 04 | NOT STARTED | — | — |
 | JR-034 | Test Source and domain DTO contracts happy case | 04 | NOT STARTED | — | — |
 | JR-035 | Test Source and domain DTO contracts failure case | 04 | NOT STARTED | — | — |

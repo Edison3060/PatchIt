@@ -93,3 +93,8 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 
 ### DEC-2026-11-07-10 | Session 03 JR-027 | PROVISIONAL ENGINEERING: tenant-keyed schema
 - Use a PatchIt-only PostgreSQL 16 `patchit` schema, Flyway V1, composite tenant FK/PK, explicit non-null owner UUID, immutable issuer/finding/export IDs and uniqueness per tenant×asset×issuer×finding. No hostname/IP merge and no implicit privileges. Domain labels and external issuer mapping remain provisional until JudgeIt and owner approval. Rejected a global cross-tenant source-identity UNIQUE and auto-generated prod tenants/privileges. Expected DB tests not performed; forward-only migration for future changes.
+
+### DEC-2026-11-08-11 | Session04 JR-032 | Provisional DTO envelope
+- **Recommended reversible approach:** Strict `patchit-domain/0` read-only/synthetic envelope and Java21 records; separate tenant, local ticket UUID, upstream finding UUID and issuer; no new HTTP mutation endpoints. Use strict JSON shape but enforce cross-object scope in constructors and eventual authenticated SQL service. V1 migrations remain immutable.
+- **Alternatives rejected:** equating sourceFindingId with ticketId, trusting posted tenant IDs, extending JudgeIt producer schema unilaterally, or claiming schema validation is runtime authorization.
+- **Review debt:** Human review/producer approval, Jackson DTO roundtrip and live DB/Flyway/tenant security pending; INT-004 still PROVISIONAL. Reviewer must approve the typed contract before DONE.
