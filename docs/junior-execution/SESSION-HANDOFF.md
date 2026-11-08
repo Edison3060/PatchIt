@@ -1,3 +1,17 @@
+# PatchIt — Session 04 handoff (JR-031–JR-040 assessed 2026-11-08)
+
+**Controller authoritative only at** `control/session-state/docs/junior-execution/SESSION-CONTROL.md`. Session04 run `patchit-session04-builderlead-20261108T0948Z` claimed READY Session04 and assessed exact JR-031–JR-040 on `work/patchit-phase-02`, no subagents. DONE: JR-031 and JR-036 (actual inventories). IN REVIEW: JR-032–035 and JR-037–040 (provisional contracts, source and synthetic tests, full acceptance pending). All ten JR-numbered commits pushed. Last JR-039 head before final JR-040: `07b111035efb3999c4b26e75f87d7fad0997c5b7`, final JR-040 commit is the next Phase02 branch tip. **No Session05 tasks executed.**
+
+**New implementation:** Strict `patchit-domain/0` JSON Schema and 1 valid/2 invalid fixtures; Java21 `DomainDtoEnvelope` records with distinct tenant, asset owner, ticket/source finding, import batch, verification, SLA and posture snapshot IDs; cross-tenant and provenance fail-close constructors. New React19/Vite7 TypeScript **read-only health shell**, same-origin `/api` client with retry/clear error states, CSS focus tokens, candidate Dockerfiles/nginx and loopback-only dev Compose ports. No authenticated ticket API, producer schema approval, client-side permissions or invented metrics. Flyway V1 not changed.
+
+**Test truth (local exact authored bytes, cross-checked against GitHub blob hashes for critical DTO/health/tests/schema):** OpenJDK21.0.12.1, Python3.13/jsonschema4.26.0 and Node22.16.0. `sh scripts/test_session04_offline.sh` exit0: 15 Java DTO assertions, three JSON fixtures (one accept, two expected reject), four Node health tests. `npm --prefix frontend test` exit0 four tests; global `tsc` standalone health API exit0. **Failed:** `npm --prefix frontend run build` exit2 (no dependencies, before Vite type config correction), `npm --prefix frontend run lint` exit127 (ESLint absent). **NOT RUN:** install/lockfile/npm full UI build, Maven/Spring HTTP, PostgreSQL/Flyway, Docker Compose, real browser health and inaccessible-API render, security/CI scans, actual JudgeIt or GaugeIt interoperability. No production data touched.
+
+**Phase gate:** Original Phase02 prerequisites Phase01 accepted and independently runnable backend/frontend/DB **NOT MET**. Across JR-021–JR-040, four inventory DONE, remaining 16 IN REVIEW. Draft unmerged Phase01 [PR #1](https://github.com/Edison3060/PatchIt/pull/1) and stacked draft Phase02 [PR #2](https://github.com/Edison3060/PatchIt/pull/2) require review; PR#2 had 0 reviews, 0 Actions and check runs at observed head. Do **not** merge, deploy or claim tenant auth/CSRF. Open DEC03/04/07 and INT-001–005; INT-005 new source/DTO mapping explicitly PROVISIONAL, no producer conformance.
+
+**Ready for new session only:** READY WITH PROVISIONAL INTEGRATION, **Session05 JR-041–JR-050**, planned `work/patchit-phase-03`, stack on current unmerged `work/patchit-phase-02` head (do not branch from stale main). Begin new session only after controller is saved READY. Maintain full security and positive/negative tests; do not upgrade inherited IN REVIEW rows without real acceptance. This handoff is self-contained and is the terminal JR-040 boundary; STOP.
+
+---
+
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
 ### 2026-11-08 | Session04 JR-039 checkpoint
