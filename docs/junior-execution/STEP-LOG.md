@@ -632,3 +632,12 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Plan:** Add read-only React/Vite frontend with fail-closed health, no guessed dashboard data, build-time same-origin `/api`, and local-only DB/ports; preserve no production deployment. Owner PatchIt. JWT/login/auth still future Phase03, real UI data impossible without server auth. Source docs/phase-02/FRONTEND-INVENTORY.md.
 
 - **Checkpoint/rollback:** JR-036 reviewed changes committed/pushed on work/patchit-phase-02, parent ea2fe0274a2438774c61641b5ff46bfa5b196439; no main/deployment. Revert only branch draft, no deployed data. Next JR-037.
+
+### 2026-11-08 | Session04 JR-037 | IN REVIEW
+
+- **Original:** Freeze React/Vite CSS tokens, typed API client, dev Compose and at least one valid/invalid fixture; independent reviewer must approve.
+- **Approach:** App uses `VITE_API_BASE_PATH` to specify **same-origin path only**, reverse-proxied `/api/actuator/health` to Spring `/actuator/health`; no raw backend URL, cookies kept same-origin, untrusted response stripped to exact `{status:"UP"}`. Missing variable and non-200/malformed body are hard failures; no hardcoded dashboard. CSS tokens include contrast/focus state. React uses supported `createRoot`. No tenant identity in browser until authenticated API exists.
+- **Fixtures:** Reuse strict `contracts/patchit-health-v0.schema.json` with Session03 valid-health and invalid-health-leak; new explicit `session-04` valid/secret-injected JSON. Local Node22 test on authored client: 4 tests pass, checking valid and invalid responses; global TypeScript5.8.3 API `tsc --noEmit --strict --target ES2022 --module ESNext --lib ES2022,DOM` exit0. Actual frontend source will be committed JR-038; fixtures/contract authored, independent reviewer and full npm install/build unavailable. Pending owner-approved UI contract and real browser; IN REVIEW.
+- **Research:** Official React19 `createRoot` https://react.dev/reference/react-dom/client/createRoot and Vite7 Node baseline https://v7.vite.dev/guide/ checked 2026-11-08. Version pins provisional until install/lock/CI.
+
+- **Checkpoint/rollback:** JR-037 reviewed changes committed/pushed on work/patchit-phase-02, parent 6b894201f026682e987bc104462ab76e59f5f967; no main/deployment. Revert only branch draft, no deployed data. Next JR-038.

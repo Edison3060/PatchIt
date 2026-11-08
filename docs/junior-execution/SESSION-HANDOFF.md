@@ -1,5 +1,9 @@
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
+### 2026-11-08 | Session04 JR-037 checkpoint
+- IN REVIEW: Provisional React19/Vite7 TypeScript health shell API and same-origin /api, strict health fixtures; reviewer, npm/Compose acceptance pending; Git parent 6b894201f026682e987bc104462ab76e59f5f967. Next JR-038. Draft PR #2 unmerged, no CI/production acceptance.
+
+
 ### 2026-11-08 | Session04 JR-036 checkpoint
 - DONE: Actual tree confirms frontend/src/App.tsx, package manifest and Dockerfiles absent; preexisting Compose db/app template inspected; inventory documented; Git parent ea2fe0274a2438774c61641b5ff46bfa5b196439. Next JR-037. Draft PR #2 unmerged, no CI/production acceptance.
 
