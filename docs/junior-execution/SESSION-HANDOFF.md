@@ -1,5 +1,9 @@
 # PatchIt — Session 04 handoff (JR-031–JR-040 assessed 2026-11-08)
 
+### 2026-11-08 | JR-031 register correction after final review
+- Found stale NOT STARTED / appended columns on JR-031 despite pushed source+log. Follow-up JR-numbered commit corrects row to DONE; no source change or invented test. Parent ca867df69990f64ee19a5007632d57de7af4ea43. Revalidate all Session04 rows before controller advancement.
+
+
 **Controller authoritative only at** `control/session-state/docs/junior-execution/SESSION-CONTROL.md`. Session04 run `patchit-session04-builderlead-20261108T0948Z` claimed READY Session04 and assessed exact JR-031–JR-040 on `work/patchit-phase-02`, no subagents. DONE: JR-031 and JR-036 (actual inventories). IN REVIEW: JR-032–035 and JR-037–040 (provisional contracts, source and synthetic tests, full acceptance pending). All ten JR-numbered commits pushed. Last JR-039 head before final JR-040: `07b111035efb3999c4b26e75f87d7fad0997c5b7`, final JR-040 commit is the next Phase02 branch tip. **No Session05 tasks executed.**
 
 **New implementation:** Strict `patchit-domain/0` JSON Schema and 1 valid/2 invalid fixtures; Java21 `DomainDtoEnvelope` records with distinct tenant, asset owner, ticket/source finding, import batch, verification, SLA and posture snapshot IDs; cross-tenant and provenance fail-close constructors. New React19/Vite7 TypeScript **read-only health shell**, same-origin `/api` client with retry/clear error states, CSS focus tokens, candidate Dockerfiles/nginx and loopback-only dev Compose ports. No authenticated ticket API, producer schema approval, client-side permissions or invented metrics. Flyway V1 not changed.
