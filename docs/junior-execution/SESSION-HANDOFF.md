@@ -1,5 +1,9 @@
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
+### 2026-11-08 | Session04 JR-035 checkpoint
+- IN REVIEW: Missing owner, cross-tenant asset/ticket and invalid ref negatives rejected by 15 offline JDK checks; DB FK/unauthorized mutation unverified. Parent e5b40e3f75d508922205e3d683f488ecd30cc85a; JR-specific register/log and handoff pushed. Phase02 draft PR #2 stays unmerged; no release/production. Next assigned JR follows.
+
+
 ### 2026-11-08 | Session04 JR-034 checkpoint
 - IN REVIEW: JDK21 15 checks and jsonschema4.26.0 1 valid/2 invalid synthetic fixtures pass; no Jackson roundtrip or live DB. Parent 5384543deddaeb4cdc51cdc7aa5f315f72efe5d2; JR-specific register/log and handoff pushed. Phase02 draft PR #2 stays unmerged; no release/production. Next assigned JR follows.
 

@@ -617,3 +617,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Expected/actual:** `sh scripts/test_session04_offline.sh` locally exit0 on OpenJDK21.0.12.1/Python3.13/jsonschema4.26.0, 15 JDK assertions, three fixture outcomes (1 accept, 2 expected reject); source and schema authored mirror. DB/Flyway, Jackson serial/deserial and Maven unavailable, so original JR-034 acceptance IN REVIEW.
 - **Risk/next:** INT-005 provisional; retain no HTTP writes, tenant auth future. Next JR-035 targeted negative checks; rollback drop new test/fixture files.
 - **Git/checkpoint:** JR-034 commit on work/patchit-phase-02, parent 5384543deddaeb4cdc51cdc7aa5f315f72efe5d2; no merge or production action. Next JR only.
+
+### 2026-11-08 | Session04 JR-035 | IN REVIEW
+- **Original:** Reject missing mandatory asset owner and foreign tenant ID with no unauthorized state mutation and actionable evidence.
+- **Verified no-change review:** Existing JR-034 standalone `DomainDtoContractSmoke` explicitly rejects null owner, foreign asset tenant, foreign ticket tenant and mismatched asset ref. JSON schema rejects missing owner. Record constructors are pure and do not mutate DB; no HTTP endpoint or persistence exists, so cannot assert genuine authorization enforcement or transactional rollback.
+- **Expected/actual:** `sh scripts/test_session04_offline.sh` exit0: 15 JDK checks (including four targeted negative cases), three synthetic JSON fixture outcomes. Maven/PostgreSQL/Docker not present; actual server-side/SQL negative test NOT RUN.
+- **Risk/next:** Provisional INT-005, JS/JSON tenant fields must not be used for authentication. JR-035 IN REVIEW. Next JR-036 frontend/local stack inventory; no additional source changes for this verification commit.
+- **Git/checkpoint:** JR-035 commit on work/patchit-phase-02, parent e5b40e3f75d508922205e3d683f488ecd30cc85a; no merge or production action. Next JR only.
