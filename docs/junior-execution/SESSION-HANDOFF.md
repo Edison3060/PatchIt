@@ -1,5 +1,9 @@
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
+### 2026-11-08 | Session04 JR-034 checkpoint
+- IN REVIEW: JDK21 15 checks and jsonschema4.26.0 1 valid/2 invalid synthetic fixtures pass; no Jackson roundtrip or live DB. Parent 5384543deddaeb4cdc51cdc7aa5f315f72efe5d2; JR-specific register/log and handoff pushed. Phase02 draft PR #2 stays unmerged; no release/production. Next assigned JR follows.
+
+
 ### 2026-11-08 | Session04 JR-033 checkpoint
 - IN REVIEW. Java21 typed `DomainDtoEnvelope` source with explicit tenant/asset/ticket/import batch/verification/SLA event/posture snapshot UUIDs; offline 15 constructor assertions pass, Maven/Jackson/SQL/HTTP unrun. INT-005 provisional, next JR-034. Prior baseline JR-032 commit 678ed00a4c8d12e00bd98e09930165f6bc4113ee. Draft PR #2 unmerged.
 

@@ -37,7 +37,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-031 | Inventory Source and domain DTO contracts inputs | 04 | NOT STARTED | — | — || DONE | Verified original Phase02 roadmap, actual Spring/Flyway V1 and in-memory core; domain DTO/repository/web/dto missing at entry; inventory docs/phase-02/DTO-INVENTORY.md; Session04 JR-labeled checkpoint | 2026-11-08 |
 | JR-032 | Freeze Source and domain DTO contracts interface | 04 | NOT STARTED | — | — || IN REVIEW | Draft strict patchit-domain/0 JSON Schema + 1 positive/2 negative synthetic fixtures; independent reviewer and real producer pending; Session04 JR-labeled checkpoint | 2026-11-08 |
 | JR-033 | Implement Source and domain DTO contracts owner | 04 | IN REVIEW | JDK21 domain DTO records, tenant/provenance validation; 15 offline Java assertions on authored mirror, Maven/Jackson/DB pending; commit JR-033 | 2026-11-08 |
-| JR-034 | Test Source and domain DTO contracts happy case | 04 | NOT STARTED | — | — |
+| JR-034 | Test Source and domain DTO contracts happy case | 04 | IN REVIEW | JDK21 15 checks and jsonschema4.26.0 1 valid/2 invalid synthetic fixtures pass; no Jackson roundtrip or live DB; JR checkpoint | 2026-11-08 |
 | JR-035 | Test Source and domain DTO contracts failure case | 04 | NOT STARTED | — | — |
 | JR-036 | Inventory Frontend skeleton and local stack inputs | 04 | NOT STARTED | — | — |
 | JR-037 | Freeze Frontend skeleton and local stack interface | 04 | NOT STARTED | — | — |

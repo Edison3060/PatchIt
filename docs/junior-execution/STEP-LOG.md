@@ -610,3 +610,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Expected/actual:** Locally `javac --release 21 -d .build .../DomainDtoEnvelope.java .../DomainDtoContractSmoke.java && java -cp .build io.muzoo.ssc.patchit.web.dto.DomainDtoContractSmoke` exit 0, 15 expected assertions passed on authored source; temporary test will be published at JR-034. JSON schema fixture test 3 expected accept/reject outcomes exit 0. Maven not installed; no Jackson, HTTP, PostgreSQL or transactional/authorization tests run.
 - **Assumptions/debt:** INT-005 PROVISIONAL maps source IDs and record ownership; contract unapproved and DTO envelope is not authenticated HTTP API. Required original build acceptance remains IN REVIEW, no fake production pass.
 - **Next:** JR-034 commit positive tests, then JR-035 negative cases. Rollback removes new DTO file from draft phase branch, not V1 or production.
+
+### 2026-11-08 | Session04 JR-034 | IN REVIEW
+- **Original:** DTO roundtrip + DB constraints preserve upstream finding UUID separately from local ticket UUID on isolated synthetic tenant.
+- **Work/why/paths:** Added `backend/src/test/java/io/muzoo/ssc/patchit/web/dto/DomainDtoContractSmoke.java`, `scripts/check_session04_contracts.py`, `scripts/test_session04_offline.sh` and positive/negative evidence document. Positive assertions confirm distinct IDs and stable parent relations; strict JSON fixture validates shape. No fake JSON serializer, persistence or endpoint.
+- **Expected/actual:** `sh scripts/test_session04_offline.sh` locally exit0 on OpenJDK21.0.12.1/Python3.13/jsonschema4.26.0, 15 JDK assertions, three fixture outcomes (1 accept, 2 expected reject); source and schema authored mirror. DB/Flyway, Jackson serial/deserial and Maven unavailable, so original JR-034 acceptance IN REVIEW.
+- **Risk/next:** INT-005 provisional; retain no HTTP writes, tenant auth future. Next JR-035 targeted negative checks; rollback drop new test/fixture files.
+- **Git/checkpoint:** JR-034 commit on work/patchit-phase-02, parent 5384543deddaeb4cdc51cdc7aa5f315f72efe5d2; no merge or production action. Next JR only.
