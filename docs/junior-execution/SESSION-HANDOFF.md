@@ -1,5 +1,9 @@
 # PatchIt — Session 03 handoff (JR-021–JR-030 assessed 2026-11-07)
 
+### 2026-11-08 | Session04 JR-036 checkpoint
+- DONE: Actual tree confirms frontend/src/App.tsx, package manifest and Dockerfiles absent; preexisting Compose db/app template inspected; inventory documented; Git parent ea2fe0274a2438774c61641b5ff46bfa5b196439. Next JR-037. Draft PR #2 unmerged, no CI/production acceptance.
+
+
 ### 2026-11-08 | Session04 JR-035 checkpoint
 - IN REVIEW: Missing owner, cross-tenant asset/ticket and invalid ref negatives rejected by 15 offline JDK checks; DB FK/unauthorized mutation unverified. Parent e5b40e3f75d508922205e3d683f488ecd30cc85a; JR-specific register/log and handoff pushed. Phase02 draft PR #2 stays unmerged; no release/production. Next assigned JR follows.
 

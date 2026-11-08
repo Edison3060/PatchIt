@@ -624,3 +624,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Expected/actual:** `sh scripts/test_session04_offline.sh` exit0: 15 JDK checks (including four targeted negative cases), three synthetic JSON fixture outcomes. Maven/PostgreSQL/Docker not present; actual server-side/SQL negative test NOT RUN.
 - **Risk/next:** Provisional INT-005, JS/JSON tenant fields must not be used for authentication. JR-035 IN REVIEW. Next JR-036 frontend/local stack inventory; no additional source changes for this verification commit.
 - **Git/checkpoint:** JR-035 commit on work/patchit-phase-02, parent e5b40e3f75d508922205e3d683f488ecd30cc85a; no merge or production action. Next JR only.
+
+### 2026-11-08 | Session04 JR-036 | DONE
+
+- **Original:** Inventory proposed frontend App.tsx and local Compose inputs, specs, producer dependencies, decisions, exact missing files.
+- **Evidence:** Phase02 branch recursive Git tree (155 entries at a2af4738), checked root `docker-compose.yml`, `docker-compose.prod.yml`, Spring health-only API and V1. Frontend absent (no package.json, App.tsx, Dockerfile). Compose has `app` profile references to missing Dockerfiles and original db published on all interfaces; it is not a working frontend. Vite/React versions not installed. Node22.16.0 and TypeScript5.8.3 locally, npm10.9.2; Maven, Docker, PostgreSQL unavailable. Expected missing, observed missing; no network/DB test.
+- **Plan:** Add read-only React/Vite frontend with fail-closed health, no guessed dashboard data, build-time same-origin `/api`, and local-only DB/ports; preserve no production deployment. Owner PatchIt. JWT/login/auth still future Phase03, real UI data impossible without server auth. Source docs/phase-02/FRONTEND-INVENTORY.md.
+
+- **Checkpoint/rollback:** JR-036 reviewed changes committed/pushed on work/patchit-phase-02, parent ea2fe0274a2438774c61641b5ff46bfa5b196439; no main/deployment. Revert only branch draft, no deployed data. Next JR-037.
