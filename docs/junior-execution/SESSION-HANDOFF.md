@@ -1,5 +1,9 @@
 # PatchIt — Session 04 handoff (JR-031–JR-040 assessed 2026-11-08)
 
+### 2026-11-08 | JR-032 register correction after final review
+- Found stale NOT STARTED / appended columns on JR-032 despite pushed source+log. Follow-up JR-numbered commit corrects row to IN REVIEW; no source change or invented test. Parent 990b6ea7bf3e735c59691e206889f35690219309. Revalidate all Session04 rows before controller advancement.
+
+
 ### 2026-11-08 | JR-031 register correction after final review
 - Found stale NOT STARTED / appended columns on JR-031 despite pushed source+log. Follow-up JR-numbered commit corrects row to DONE; no source change or invented test. Parent ca867df69990f64ee19a5007632d57de7af4ea43. Revalidate all Session04 rows before controller advancement.
 
