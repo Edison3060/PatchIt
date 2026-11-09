@@ -1,3 +1,6 @@
+# Session05 JR-044 checkpoint IN REVIEW
+- Added local HTTPS disposable-only HTTP smoke script, sh -n syntax exit0, NOT RUN against Spring/DB; login/logout/expiry/revocation/CSRF not yet proven. Parent 6f75a0e1d7431466901128a49ab54db4d7944a9c; next JR-045 failure-case tests. Prior DEC-03 unsigned; no merge/deploy.
+---
 # Session05 JR-043 checkpoint (IN REVIEW)
 - On work/patchit-phase-03; Flyway V2 local principal/membership + Spring Security narrow form-auth session implemented. Only LoginScope JDK21 smoke executed (1 positive/9 invalid) exit0; backend Maven/SQL/HTTP/cookie tests not run, so auth is NOT VERIFIED. Last JR-043, next JR-044. Role grants remain DEC-03 pending, phase01/02 PRs draft, no merge/deploy.
 ---

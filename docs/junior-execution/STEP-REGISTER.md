@@ -47,7 +47,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-041 | Inventory User session and membership inputs | 05 | DONE | Verified Phase03 original JR and Phase02 source: health-only FoundationSecurity; missing AuthController, account/membership tables, role grants and HTTP tests; docs/phase-03/AUTH-INVENTORY.md; GitHub tree 196 paths | 2026-11-09 |
 | JR-042 | Freeze User session and membership interface | 05 | IN REVIEW | patchit-session/0 Draft2020-12 schema, valid/invalid role fixtures; python jsonschema4.26.0 2 expected outcomes exit0; role matrix/reviewer pending | 2026-11-09 |
 | JR-043 | Implement User session and membership owner | 05 | IN REVIEW | Flyway V2, Spring Security form login/BCrypt, session/CSRF/logout/me, scoped principal lookup; javac21 LoginScope 10 cases exit0; Maven/PostgreSQL/HTTP unrun and DEC-03 reviewer pending | 2026-11-09 |
-| JR-044 | Test User session and membership happy case | 05 | NOT STARTED | — | — |
+| JR-044 | Test User session and membership happy case | 05 | IN REVIEW | Local HTTPS only auth HTTP smoke script authored, sh -n exit0; JDK21 LoginScope 1 valid check pass; real login/logout/role/session-expiry/DB not executed (no Maven/DB/seed/TLS) | 2026-11-09 |
 | JR-045 | Test User session and membership failure case | 05 | NOT STARTED | — | — |
 | JR-046 | Inventory Tenant-safe repository queries inputs | 05 | NOT STARTED | — | — |
 | JR-047 | Freeze Tenant-safe repository queries interface | 05 | NOT STARTED | — | — |
