@@ -1,3 +1,6 @@
+# Session05 JR-047 checkpoint IN REVIEW
+- Tenant query contract and strict internal fixtures authored and locally schema-validated (1 accepted, 1 rejected), not approved grants. INT-006 provisional auth perimeter; cross-tenant equality and DB enforcement require JR-048–050 real tests. Last JR-047, next JR-048. No phase acceptance.
+---
 # Session05 JR-046 checkpoint DONE
 - Verified no preexisting repository/TenantGuard in inherited baseline; Phase02 V1 provides tenant/composite constraints but not authorization. docs/phase-03/TENANT-QUERY-INVENTORY.md. Next JR-047 schema/tenant query boundary, DEC-03 still unsigned. Prior JR-041 DONE; JR-042–045 IN REVIEW. No release.
 ---

@@ -708,3 +708,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Observed:** Phase02 source V1 has composite tenant FKs and owner UUID but no Jdbc repositories nor TenantGuard; no ticket assignee and no auth before Session05. JR-043 provisional SessionPrincipal now authored but uncompiled. Scoped SQL cannot be inferred from database PK alone.
 - **Expected/actual:** GitHub baseline 196 file tree, V1 source and phase roadmap read, repositories absent as expected, no HTTP or PostgreSQL executed. Record docs/phase-03/TENANT-QUERY-INVENTORY.md, DEC-03 pending; source no changes in this JR.
 - **Next:** JR-047 provisional membership/tenant query contract with valid and invalid fixtures; no production role grants. Parent 999b7e1e59552d9ee92ae6c535e5470f7ff7d020; revert unmerged docs only.
+
+### 2026-11-09 | Session05 JR-047 | IN REVIEW
+- **Original:** Freeze tenant/owner/assignment-bound repository interface with approved security policy, positive/negative fixtures and reviewer.
+- **Chosen:** Provisional contract docs/phase-03/TENANT-QUERY-CONTRACT.md with session-authorized tenant scope only, active membership recheck, tenant-keyed parameterized SELECT and UPDATE with owner role predicates; fail closed on unapproved ticket state authority. Internal patchit-tenant-query/0 JSON schema/fixtures (not API or producer shape).
+- **Actual test:** Python3 / jsonschema4.26.0 Draft202012Validator+FormatChecker: valid-tenant-access ACCEPT, invalid invented role REJECT, exit0 (2 outcomes). Cross-tenant equality not expressible in schema and requires separate Java/SQL tests. No Maven/PostgreSQL/HTTP and no independent reviewer; original freeze gate IN REVIEW.
+- **Assumptions:** DEC-03 unapproved; INT-006 records tenant perimeter pending real integration and explicit grants. Parent 94bbfed889dfd79cdbed45525a6098ec2c48e623; rollback unmerged branch only. Next JR-048.
