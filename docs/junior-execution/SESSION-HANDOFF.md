@@ -1,3 +1,6 @@
+# Session05 JR-042 checkpoint: IN REVIEW
+- Branch work/patchit-phase-03, parent 36da19158bd63d9016ff0d78ddb685c0b888b869; current task JR-042 schema/fixtures authored, jsonschema expected 1 accept/1 reject exit0; role grants/reviewer and actual Spring login unverified. Next JR-043 implement guarded server auth/membership; retain DEC-03 pending. No merge/deploy.
+---
 # PatchIt Session05 handoff (active, claimed on control/session-state)
 
 - Session05 JR-041–JR-050; no subagents; development work/patchit-phase-03 stacked on unmerged Phase02 0863e2805814a98b8fb1da407c12639d1b0b0ad0; control claim separate. Last assessed JR-041 DONE based on real GitHub tree/source inventory. Next JR-042 auth typed/provisional interface; decisions DEC-03 and authentic security gates pending. Draft PR #1/#2 remain unaccepted; never merge/deploy.

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.patchit.invalid/contracts/patchit-session-v0.schema.json",
+  "title": "PatchIt provisional authenticated session projection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "principalId",
+    "tenantId",
+    "role",
+    "expiresAt"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "patchit-session/0"
+    },
+    "principalId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "role": {
+      "enum": [
+        "TEAM_MEMBER",
+        "ASSET_OWNER",
+        "VERIFIER",
+        "RISK_APPROVER",
+        "ADMINISTRATOR"
+      ]
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

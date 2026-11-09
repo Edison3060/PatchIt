@@ -107,3 +107,9 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - **Recommendation:** Do not merge or deploy draft Phase02; 16/20 original JRs still IN REVIEW pending Maven, HTTP, PostgreSQL/Flyway, frontend npm/build/lint/browser, CI/security, genuine producer review and owner acceptance. Node/JDK synthetic success does not certify runnable stack. PR#2 no checks or reviewers reported.
 - **Next safe approach:** START Session05 independently after controller advancement, stack Phase03 authentication work on unmerged Phase02 branch. Implement fail-closed local auth/tenant tests but do not claim production authorization until signed role matrix, backend/DB/CSRF negative evidence. Alternate: wait for sibling apps (unnecessary to safely develop isolated source); merge or deploy now (rejected as unsafe).
 - **Provisional constraints:** INT-001–005; DEC03/04/07 pending; missing npm lockfile/registry install, full CI/DB/HTTP and browser. No automatic acceptance on control advancement.
+
+### DEC-2026-11-09-14 | Session05 JR-042 | PROVISIONAL, auth/membership boundary
+- Chosen: five named per-tenant membership roles, BCrypt identities provisioned out of band, server-owned session principal and default-CSRF; cookie HttpOnly/Secure/SameSite=Strict; no UI-supplied authority.
+- Rationale: least privilege while DEC-03 signed matrix is pending. Roles allowed to read tenant scope, ASSET_OWNER may edit own asset, tenant administrator only within its own tenant; higher-risk retest/risk/import grants not assigned before approval.
+- Alternatives rejected: global admin, trusting tenant in URL/body, creating a signup/role editing endpoint, disabling CSRF to simplify form login.
+- Evidence/limitations: two strict Draft2020-12 synthetic fixture outcomes exit0, no runtime or independent review; revert unmerged phase branch if incompatible. Existing DEC-03 remains PENDING.
