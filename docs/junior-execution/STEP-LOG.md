@@ -702,3 +702,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Authored:** scripts/test_session05_negative.sh (local HTTPS, CA and disposable DB marker guard); expects 401 invalid password, 401 fabricated session cookie, 401/403 anonymous PATCH; no production target or secrets committed. Valid *stolen* cookie replay is not prevented by this design; do not claim it is. No unauthenticated state change endpoint is explicitly permitted.
 - **Real local evidence:** javac/java21 LoginScopeSmoke 9 negative malformed login IDs + valid case exit0 (JR-043); sh -n negative script exit0, syntax only. Maven/Spring HTTP/SQL/cookie rotation/expiry and persisted no-mutation test NOT RUN. Security negative acceptance unproven, IN REVIEW.
 - **Next:** JR-046 real tenant query inventory and role assumptions. Parent 97918867757fd43e91ea2c00c8eba97eb4a43ac9; rollback unmerged phase branch, no live schema modified.
+
+### 2026-11-09 | Session05 JR-046 | DONE
+- **Original:** Inventory actual TenantGuard/repository paths and auth/owner dependency, identify missing sources and blocked role decisions.
+- **Observed:** Phase02 source V1 has composite tenant FKs and owner UUID but no Jdbc repositories nor TenantGuard; no ticket assignee and no auth before Session05. JR-043 provisional SessionPrincipal now authored but uncompiled. Scoped SQL cannot be inferred from database PK alone.
+- **Expected/actual:** GitHub baseline 196 file tree, V1 source and phase roadmap read, repositories absent as expected, no HTTP or PostgreSQL executed. Record docs/phase-03/TENANT-QUERY-INVENTORY.md, DEC-03 pending; source no changes in this JR.
+- **Next:** JR-047 provisional membership/tenant query contract with valid and invalid fixtures; no production role grants. Parent 999b7e1e59552d9ee92ae6c535e5470f7ff7d020; revert unmerged docs only.

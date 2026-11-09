@@ -49,7 +49,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-043 | Implement User session and membership owner | 05 | IN REVIEW | Flyway V2, Spring Security form login/BCrypt, session/CSRF/logout/me, scoped principal lookup; javac21 LoginScope 10 cases exit0; Maven/PostgreSQL/HTTP unrun and DEC-03 reviewer pending | 2026-11-09 |
 | JR-044 | Test User session and membership happy case | 05 | IN REVIEW | Local HTTPS only auth HTTP smoke script authored, sh -n exit0; JDK21 LoginScope 1 valid check pass; real login/logout/role/session-expiry/DB not executed (no Maven/DB/seed/TLS) | 2026-11-09 |
 | JR-045 | Test User session and membership failure case | 05 | IN REVIEW | JDK LoginScope rejects 9 malformed logins; sh -n negative HTTP script exit0; 401 anonymous/fake cookie handler and SQL bcrypt CHECK corrected; live HTTP/cookie/DB/race NOT RUN | 2026-11-09 |
-| JR-046 | Inventory Tenant-safe repository queries inputs | 05 | NOT STARTED | — | — |
+| JR-046 | Inventory Tenant-safe repository queries inputs | 05 | DONE | Verified V1 composite tenant keys, assets owner UUID, absence of actual Jdbc repositories and TenantGuard at Phase02 baseline; docs/phase-03/TENANT-QUERY-INVENTORY.md | 2026-11-09 |
 | JR-047 | Freeze Tenant-safe repository queries interface | 05 | NOT STARTED | — | — |
 | JR-048 | Implement Tenant-safe repository queries owner | 05 | NOT STARTED | — | — |
 | JR-049 | Test Tenant-safe repository queries happy case | 05 | NOT STARTED | — | — |

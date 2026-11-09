@@ -1,3 +1,6 @@
+# Session05 JR-046 checkpoint DONE
+- Verified no preexisting repository/TenantGuard in inherited baseline; Phase02 V1 provides tenant/composite constraints but not authorization. docs/phase-03/TENANT-QUERY-INVENTORY.md. Next JR-047 schema/tenant query boundary, DEC-03 still unsigned. Prior JR-041 DONE; JR-042–045 IN REVIEW. No release.
+---
 # Session05 JR-045 checkpoint IN REVIEW
 - Narrow auth API now forces 401 instead of default login redirect; Basic disabled and default CSRF preserved. V2 unrun BCrypt hash CHECK corrected. sh -n scripts/test_session05_negative.sh exit0, real HTTP NOT RUN; fake cookie denial expected, stolen valid cookie replay not mitigated. Last JR-045, next JR-046. Role policy DEC-03 pending; no merge/deploy.
 ---
