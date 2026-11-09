@@ -23,8 +23,9 @@ public final class AuthController {
     }
 
     @GetMapping("/csrf")
-    public Map<String, String> csrf(CsrfToken token) {
-        return Map.of("headerName", token.getHeaderName(), "token", token.getToken());
+    public ResponseEntity<Map<String, String>> csrf(CsrfToken token) {
+        return ResponseEntity.ok().header("Cache-Control", "no-store")
+                .body(Map.of("headerName", token.getHeaderName(), "token", token.getToken()));
     }
 
     @GetMapping("/me")
