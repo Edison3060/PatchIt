@@ -1,3 +1,6 @@
+# Session05 JR-043 checkpoint (IN REVIEW)
+- On work/patchit-phase-03; Flyway V2 local principal/membership + Spring Security narrow form-auth session implemented. Only LoginScope JDK21 smoke executed (1 positive/9 invalid) exit0; backend Maven/SQL/HTTP/cookie tests not run, so auth is NOT VERIFIED. Last JR-043, next JR-044. Role grants remain DEC-03 pending, phase01/02 PRs draft, no merge/deploy.
+---
 # Session05 JR-042 checkpoint: IN REVIEW
 - Branch work/patchit-phase-03, parent 36da19158bd63d9016ff0d78ddb685c0b888b869; current task JR-042 schema/fixtures authored, jsonschema expected 1 accept/1 reject exit0; role grants/reviewer and actual Spring login unverified. Next JR-043 implement guarded server auth/membership; retain DEC-03 pending. No merge/deploy.
 ---

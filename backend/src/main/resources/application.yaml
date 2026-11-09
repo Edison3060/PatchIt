@@ -25,6 +25,13 @@ management:
     health:
       show-details: never
 server:
+  servlet:
+    session:
+      timeout: 20m
+      cookie:
+        http-only: true
+        secure: true
+        same-site: strict
   error:
     include-message: never
     include-stacktrace: never
