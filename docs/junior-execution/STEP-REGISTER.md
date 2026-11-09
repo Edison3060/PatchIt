@@ -44,7 +44,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-038 | Implement Frontend skeleton and local stack owner | 04 | IN REVIEW | React/Vite read-only health shell, typed same-origin client, Dockerfiles, localhost-only Compose ports; API typecheck exit0, full npm/Compose pending; JR-038 checkpoint | 2026-11-08 |
 | JR-039 | Test Frontend skeleton and local stack happy case | 04 | IN REVIEW | Node22 4/4 PASS, JDK21 15 checks and JSON 3 fixtures PASS, standalone API tsc exit0; full npm build exit2 and lint exit127 (dependencies absent), browser/Compose NOT RUN; JR-039 checkpoint | 2026-11-08 |
 | JR-040 | Test Frontend skeleton and local stack failure case | 04 | IN REVIEW | Node22 missing env/hostile path, HTTP/network/DOWN/secret-response rejection PASS (4 test cases); browser/backend/Compose negative integration NOT RUN; JR-040 checkpoint | 2026-11-08 |
-| JR-041 | Inventory User session and membership inputs | 05 | NOT STARTED | — | — |
+| JR-041 | Inventory User session and membership inputs | 05 | DONE | Verified Phase03 original JR and Phase02 source: health-only FoundationSecurity; missing AuthController, account/membership tables, role grants and HTTP tests; docs/phase-03/AUTH-INVENTORY.md; GitHub tree 196 paths | 2026-11-09 |
 | JR-042 | Freeze User session and membership interface | 05 | NOT STARTED | — | — |
 | JR-043 | Implement User session and membership owner | 05 | NOT STARTED | — | — |
 | JR-044 | Test User session and membership happy case | 05 | NOT STARTED | — | — |
