@@ -1,3 +1,6 @@
+# Session05 JR-045 checkpoint IN REVIEW
+- Narrow auth API now forces 401 instead of default login redirect; Basic disabled and default CSRF preserved. V2 unrun BCrypt hash CHECK corrected. sh -n scripts/test_session05_negative.sh exit0, real HTTP NOT RUN; fake cookie denial expected, stolen valid cookie replay not mitigated. Last JR-045, next JR-046. Role policy DEC-03 pending; no merge/deploy.
+---
 # Session05 JR-044 checkpoint IN REVIEW
 - Added local HTTPS disposable-only HTTP smoke script, sh -n syntax exit0, NOT RUN against Spring/DB; login/logout/expiry/revocation/CSRF not yet proven. Parent 6f75a0e1d7431466901128a49ab54db4d7944a9c; next JR-045 failure-case tests. Prior DEC-03 unsigned; no merge/deploy.
 ---

@@ -30,6 +30,9 @@ public class FoundationSecurity {
                         .invalidateHttpSession(true).deleteCookies("JSESSIONID")
                         .logoutSuccessHandler((request, response, auth) -> response.setStatus(204)))
                 .sessionManagement(session -> session.sessionFixation(fixation -> fixation.changeSessionId()))
+                .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(
+                        (request, response, error) -> response.sendError(401)))
+                .httpBasic(basic -> basic.disable())
                 .build();
     }
 }
