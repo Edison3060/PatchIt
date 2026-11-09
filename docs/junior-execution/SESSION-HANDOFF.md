@@ -1,3 +1,6 @@
+# Session05 JR-049 checkpoint IN REVIEW
+- Authored guarded disposable SQL positive fixture (NOT RUN), Java21 TenantGuard positives/negatives exit0, GitHub-backed six SQL static patterns PASS. No real authenticated GET/update/audit; public writes disabled pending DEC-03. Last JR-049; next JR-050 cross-tenant negative tests and session readiness. No merge/deploy.
+---
 # Session05 JR-048 checkpoint IN REVIEW
 - New tenant scoped GET controllers and guarded internal JDBC updates (NOT exposed to HTTP); JDK21 LoginScope 10 and TenantGuard 13 checks exit0 on authored source. Spring/Maven/DB/HTTP/CSRF/real security not run. Last JR-048, next JR-049 positive SQL/HTTP tests. DEC-03 pending, INT-006 provisional. No merge/deploy.
 ---
