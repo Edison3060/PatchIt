@@ -51,7 +51,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-045 | Test User session and membership failure case | 05 | IN REVIEW | JDK LoginScope rejects 9 malformed logins; sh -n negative HTTP script exit0; 401 anonymous/fake cookie handler and SQL bcrypt CHECK corrected; live HTTP/cookie/DB/race NOT RUN | 2026-11-09 |
 | JR-046 | Inventory Tenant-safe repository queries inputs | 05 | DONE | Verified V1 composite tenant keys, assets owner UUID, absence of actual Jdbc repositories and TenantGuard at Phase02 baseline; docs/phase-03/TENANT-QUERY-INVENTORY.md | 2026-11-09 |
 | JR-047 | Freeze Tenant-safe repository queries interface | 05 | IN REVIEW | patchit-tenant-query/0 strict internal fixture schema 1 valid/1 invalid expected exit0; no owner-approved DEC-03 role matrix, no real SQL/HTTP or reviewer | 2026-11-09 |
-| JR-048 | Implement Tenant-safe repository queries owner | 05 | NOT STARTED | — | — |
+| JR-048 | Implement Tenant-safe repository queries owner | 05 | IN REVIEW | TenantGuard + ActiveMembership + parameterized scoped repository/GET controller; javac21 10 login + 13 guard checks exit0; Maven/SQL/HTTP/reviewer unverified; writes not routed pending DEC-03 | 2026-11-09 |
 | JR-049 | Test Tenant-safe repository queries happy case | 05 | NOT STARTED | — | — |
 | JR-050 | Test Tenant-safe repository queries failure case | 05 | NOT STARTED | — | — |
 | JR-051 | Inventory CSRF, API limits and audit inputs | 06 | NOT STARTED | — | — |

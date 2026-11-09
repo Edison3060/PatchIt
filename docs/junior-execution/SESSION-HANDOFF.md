@@ -1,3 +1,6 @@
+# Session05 JR-048 checkpoint IN REVIEW
+- New tenant scoped GET controllers and guarded internal JDBC updates (NOT exposed to HTTP); JDK21 LoginScope 10 and TenantGuard 13 checks exit0 on authored source. Spring/Maven/DB/HTTP/CSRF/real security not run. Last JR-048, next JR-049 positive SQL/HTTP tests. DEC-03 pending, INT-006 provisional. No merge/deploy.
+---
 # Session05 JR-047 checkpoint IN REVIEW
 - Tenant query contract and strict internal fixtures authored and locally schema-validated (1 accepted, 1 rejected), not approved grants. INT-006 provisional auth perimeter; cross-tenant equality and DB enforcement require JR-048–050 real tests. Last JR-047, next JR-048. No phase acceptance.
 ---
