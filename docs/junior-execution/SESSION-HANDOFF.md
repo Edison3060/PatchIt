@@ -200,3 +200,6 @@
 ### 2026-11-11T12:37:31.068Z | Session06 JR-051 checkpoint
 - Branch `work/patchit-phase-03` resumes Session06 only, JR-051 DONE inventory. V2 on GitHub is malformed and cannot be trusted; investigate/repair ONLY if un-applied, require PostgreSQL/Flyway migration-history verification before acceptance. Unapproved DEC-03 disallows public mutation routes.
 - GitHub source/tree inspection only, no runtime test for JR-051. Next JR-052 provisional CSRF/input/rate/audit contract. Phase PRs #1–#3 still draft/unaccepted; controller claimed Session06, do not advance until JR-060 assessed. Rollback by reverting unmerged checkpoint.
+
+### 2026-11-11T12:40:05.414Z | Session06 JR-052 checkpoint
+- IN REVIEW: strict `patchit-audit/0` schema, synthetic valid and secret-leak invalid JSON; Python jsonschema4.26.0 observed 2 expected outcomes, exit0. No independent contract review, role approval, Spring/DB/HTTP. Next JR-053 build fail-closed server controls and repair invalid un-applied V2 before any DB proof; maintain DEC-03/INT-006 provisional.

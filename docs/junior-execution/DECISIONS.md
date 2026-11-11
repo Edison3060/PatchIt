@@ -113,3 +113,8 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 - Rationale: least privilege while DEC-03 signed matrix is pending. Roles allowed to read tenant scope, ASSET_OWNER may edit own asset, tenant administrator only within its own tenant; higher-risk retest/risk/import grants not assigned before approval.
 - Alternatives rejected: global admin, trusting tenant in URL/body, creating a signup/role editing endpoint, disabling CSRF to simplify form login.
 - Evidence/limitations: two strict Draft2020-12 synthetic fixture outcomes exit0, no runtime or independent review; revert unmerged phase branch if incompatible. Existing DEC-03 remains PENDING.
+
+### DEC-2026-11-11-15 | Session06 JR-052 | Provisional CSRF, bounds and audit authority
+- **Recommendation executed:** retain Spring session CSRF on login/logout/mutations; bounded request bodies, per-address temporary rate gate, immutable server-owned internal audit events; no external ticket/privilege-changing HTTP endpoints while DEC-03 unsigned.
+- **Tradeoffs:** in-memory rate counters only protect one instance, not distributed floods; unknown-length unsafe streams require fail-closed policy until bounded body reading is fully tested. Do not rely on client roles or schema fixtures as authorization. Use PostgreSQL transaction with audit on subsequent internal state changes; prohibit arbitrary audit metadata/PII.
+- **Review debt:** actual Spring version compilation, PostgreSQL migration V2 repair check, HTTP 403/413/429/no-mutation, real security review, owner role grants and tenant-scoped audit retention. This decision does not approve risk, role grants, imports or GaugeIt contract.
