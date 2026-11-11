@@ -70,7 +70,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-064 | Test JSON Schema and fixtures happy case | 07 | IN REVIEW | Python jsonschema4.26.0 Draft202012 valid synthetic fixture ACCEPT + 9 expected fields exit0; JDK21 parser 34 assertions exit0, immutable source/hash proven locally. Actual signed producer JSON, HTTP, DB/audit and browser NOT RUN | 2026-11-11 |
 | JR-065 | Test JSON Schema and fixtures failure case | 07 | IN REVIEW | Python jsonschema4.26.0 13 malformed synthetic fixture cases rejected exit0; Java21 TaskParser 34 assertions incl duplicate key, wrong tenant/issuer, UTC/vector/version/size rejection exit0; no live HTTP/DB no-mutation, signed producer or CI | 2026-11-11 |
 | JR-066 | Inventory Atomic source import journal inputs | 07 | DONE | GitHub V1/V2/V3 source and RemediationCore inspected; V1 unique issuer/export but NO raw payload/hash, source record journal or atomic DB service; docs/phase-04/JOURNAL-INVENTORY.md, actual database not tested | 2026-11-11 |
-| JR-067 | Freeze Atomic source import journal interface | 07 | NOT STARTED | — | — |
+| JR-067 | Freeze Atomic source import journal interface | 07 | IN REVIEW | Internal patchit-import-journal/0 schema + valid/invalid fixtures Python jsonschema4.26.0 accepts/rejects 2 cases/4 assertions exit0; 1-way source candidate staging contract, reviewer/real Postgres and DEC-03 approval absent | 2026-11-11 |
 | JR-068 | Implement Atomic source import journal owner | 07 | NOT STARTED | — | — |
 | JR-069 | Test Atomic source import journal happy case | 07 | NOT STARTED | — | — |
 | JR-070 | Test Atomic source import journal failure case | 07 | NOT STARTED | — | — |

@@ -250,3 +250,6 @@
 
 ### 2026-11-11T20:24:35.274Z | Session07 JR-066 checkpoint
 - DONE inventory: Phase02 V1 batch unique issuer/export, but missing immutable raw JSON/hash and source candidate rows; service/repo absent. V2 applied checksum unknown; never rewrite it. Propose new V4 and server-only atomic import without tickets/HTTP, owner signed DEC-03 pending. Next JR-067 contract; Session07 remains claimed.
+
+### 2026-11-11T20:26:21.900Z | Session07 JR-067 checkpoint
+- IN REVIEW internal patchit-import-journal/0 source journal interface; 2 synthetic fixtures valid/invalid outcomes + four assertions PASS Python jsonschema4.26.0. Documented raw body hash, tenant+issuer+export uniqueness, immutable candidates and no ticket/HTTP exposure. No reviewer, Postgres/Flyway history or DEC-03 approved import grants. Next JR-068 V4 + repository + transactional service.
