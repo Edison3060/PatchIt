@@ -247,3 +247,6 @@
 
 ### 2026-11-11T20:23:34.321Z | Session07 JR-065 checkpoint
 - IN REVIEW: 13 Python jsonschema synthetic malformed cases rejected; Java TaskParser 34 assertions exit0. First local negative run failed FileNotFoundError because fixture omitted from copied test directory; corrected and rerun PASS. No live HTTP/DB no-mutation, real producer signature or reviewer. Next JR-066 atomic journal inventory; controller still Session07 IN_PROGRESS.
+
+### 2026-11-11T20:24:35.274Z | Session07 JR-066 checkpoint
+- DONE inventory: Phase02 V1 batch unique issuer/export, but missing immutable raw JSON/hash and source candidate rows; service/repo absent. V2 applied checksum unknown; never rewrite it. Propose new V4 and server-only atomic import without tickets/HTTP, owner signed DEC-03 pending. Next JR-067 contract; Session07 remains claimed.
