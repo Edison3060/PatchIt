@@ -25,6 +25,9 @@ management:
     health:
       show-details: never
 server:
+  tomcat:
+    max-http-form-post-size: 4KB
+    max-parameter-count: 64
   servlet:
     session:
       timeout: 20m

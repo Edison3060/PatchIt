@@ -56,7 +56,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-050 | Test Tenant-safe repository queries failure case | 05 | IN REVIEW | JDK21 13 guard checks + GitHub six static SQL checks PASS; sh -n IDOR HTTP script exit0; cross-tenant/wrong-owner SQL fixture authored; actual PostgreSQL/HTTP/no-mutation NOT RUN, DEC-03 pending | 2026-11-09 |
 | JR-051 | Inventory CSRF, API limits and audit inputs | 06 | DONE | Verified default Spring CSRF, /api/auth/csrf, no audit service/table/size or flood bounds, V2 SQL corrupted; docs/phase-03/CSRF-AUDIT-INVENTORY.md; GitHub tree 233 entries | 2026-11-11 |
 | JR-052 | Freeze CSRF, API limits and audit interface | 06 | IN REVIEW | Draft patchit-audit/0 internal schema, 1 valid + 1 secret-bearing invalid fixture accepted/rejected by Python jsonschema4.26.0 exit0; no reviewer/DEC-03 signoff | 2026-11-11 |
-| JR-053 | Implement CSRF, API limits and audit owner | 06 | NOT STARTED | — | — |
+| JR-053 | Implement CSRF, API limits and audit owner | 06 | IN REVIEW | JDK21 SecurityBudget/WindowLimiter 19 tests exit0, static V2/V3 DDL markers; Spring filter, @Transactional AuditService + V3 authored; Maven/psql/Flyway/HTTP/CI unavailable | 2026-11-11 |
 | JR-054 | Test CSRF, API limits and audit happy case | 06 | NOT STARTED | — | — |
 | JR-055 | Test CSRF, API limits and audit failure case | 06 | NOT STARTED | — | — |
 | JR-056 | Inventory Protected React navigation inputs | 06 | NOT STARTED | — | — |

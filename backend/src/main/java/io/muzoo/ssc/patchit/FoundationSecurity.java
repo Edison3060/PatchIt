@@ -7,6 +7,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 
 @Configuration
 public class FoundationSecurity {
@@ -22,6 +23,7 @@ public class FoundationSecurity {
                         .requestMatchers("/actuator/health", "/api/auth/csrf", "/api/auth/login").permitAll()
                         .requestMatchers("/api/auth/me", "/api/assets/**", "/api/tickets/**").authenticated()
                         .anyRequest().denyAll())
+                .csrf(csrf -> csrf.csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
                 .formLogin(form -> form
                         .loginProcessingUrl("/api/auth/login")
                         .successHandler((request, response, auth) -> response.setStatus(204))

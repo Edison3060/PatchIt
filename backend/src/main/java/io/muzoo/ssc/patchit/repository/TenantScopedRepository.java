@@ -64,7 +64,7 @@ public final class TenantScopedRepository {
                 principal.role() == TenantRole.ADMINISTRATOR);
     }
 
-    public int startTicketInternal(SessionPrincipal principal, UUID ticketId) {
+    int startTicketInternal(SessionPrincipal principal, UUID ticketId) {
         memberships.verify(principal);
         if (principal.role() != TenantRole.ASSET_OWNER && principal.role() != TenantRole.ADMINISTRATOR) {
             throw new SecurityException("Resource unavailable");
