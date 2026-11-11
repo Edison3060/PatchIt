@@ -256,3 +256,6 @@
 
 ### 2026-11-11T20:31:02.708Z | Session07 JR-068 checkpoint
 - IN REVIEW: V4 additive immutable source journal plus JdbcImportBatchRepository and @Transactional TaskImportService, internal-enabled default false, no HTTP or ticket writes. OpenJDK21 source compiled with synthetic Spring/JDBC stubs; mock 28 checks and 17 static migration/source markers PASS locally. No real Spring/Postgres/Flyway transaction, V2 applied history unknown. Next JR-069 push reproducible test harness and repeated-import checks; controller still Session07.
+
+### 2026-11-11T20:32:46.916Z | Session07 JR-069 checkpoint
+- IN REVIEW: exact Java service/parser/repo compiled against tiny synthetic Spring/JDBC stubs; 28 fake-store assertions PASS including two imports of identical file -> same UUID and one set of 2 candidates. SQL/JDBC static markers 17 and internal JSON contract 4 checks PASS. No real Postgres rollback, provider signing, audit or CI. Reproducible service harness now pushed; next JR-070 injected failures and ten-task review.
