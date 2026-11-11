@@ -68,7 +68,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-062 | Freeze JSON Schema and fixtures interface | 07 | IN REVIEW | Provisional patchit-judgeit/0 strict JSON Schema, valid+invalid synthetic fixtures, Python jsonschema4.26.0 Draft2020-12 1 accepted/5 rejected exit0 after fixing a malformed initial UUID pattern; reviewer and genuine signed JudgeIt producer approval ABSENT | 2026-11-11 |
 | JR-063 | Implement JSON Schema and fixtures owner | 07 | IN REVIEW | JDK21 pure-source TaskParser strict offline schema/tenant/issuer/UTC/vector/hash; `sh scripts/test_session07_parser.sh` 34 assertions PASS exit0 on synthetic fixture; no Maven/Spring compile, producer approval or real DB/API | 2026-11-11 |
 | JR-064 | Test JSON Schema and fixtures happy case | 07 | IN REVIEW | Python jsonschema4.26.0 Draft202012 valid synthetic fixture ACCEPT + 9 expected fields exit0; JDK21 parser 34 assertions exit0, immutable source/hash proven locally. Actual signed producer JSON, HTTP, DB/audit and browser NOT RUN | 2026-11-11 |
-| JR-065 | Test JSON Schema and fixtures failure case | 07 | NOT STARTED | — | — |
+| JR-065 | Test JSON Schema and fixtures failure case | 07 | IN REVIEW | Python jsonschema4.26.0 13 malformed synthetic fixture cases rejected exit0; Java21 TaskParser 34 assertions incl duplicate key, wrong tenant/issuer, UTC/vector/version/size rejection exit0; no live HTTP/DB no-mutation, signed producer or CI | 2026-11-11 |
 | JR-066 | Inventory Atomic source import journal inputs | 07 | NOT STARTED | — | — |
 | JR-067 | Freeze Atomic source import journal interface | 07 | NOT STARTED | — | — |
 | JR-068 | Implement Atomic source import journal owner | 07 | NOT STARTED | — | — |

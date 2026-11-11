@@ -244,3 +244,6 @@
 
 ### 2026-11-11T20:22:34.453Z | Session07 JR-064 checkpoint
 - IN REVIEW positive provisional JSON Schema: Python jsonschema4.26.0 synthetic valid accepted with 9 source-field checks; Java21 TaskParser 34 assertions passed exit0. No producer-generated signed file, HTTP/DB/audit/browser or reviewer. Source IDs preserved, no ticket mutations. Next JR-065 negative tests; controller Session07 unchanged.
+
+### 2026-11-11T20:23:34.321Z | Session07 JR-065 checkpoint
+- IN REVIEW: 13 Python jsonschema synthetic malformed cases rejected; Java TaskParser 34 assertions exit0. First local negative run failed FileNotFoundError because fixture omitted from copied test directory; corrected and rerun PASS. No live HTTP/DB no-mutation, real producer signature or reviewer. Next JR-066 atomic journal inventory; controller still Session07 IN_PROGRESS.
