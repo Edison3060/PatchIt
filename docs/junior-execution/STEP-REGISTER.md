@@ -63,7 +63,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-057 | Freeze Protected React navigation interface | 06 | IN REVIEW | Reused patchit-session/0 strict response, documented 401/403/expired/deep-link/CSRF/proxy contract; Python jsonschema4.26.0 1 accept/1 reject exit0; reviewer/DEC-03 pending | 2026-11-11 |
 | JR-058 | Implement Protected React navigation owner | 06 | IN REVIEW | Login/Board server-session-only React + CSRF client + Vite/nginx fix, Node22 seven tests pass, isolated API tsc exit0; no full React deps/build/lint/browser/HTTP | 2026-11-11 |
 | JR-059 | Test Protected React navigation happy case | 06 | IN REVIEW | Node22 14 tests incl 7 synthetic auth + 3 static navigation and 4 health pass exit0; standalone API tsc exit0; npm build exit2 missing vite/client, lint exit127 missing eslint; no real browser | 2026-11-11 |
-| JR-060 | Test Protected React navigation failure case | 06 | NOT STARTED | — | — |
+| JR-060 | Test Protected React navigation failure case | 06 | IN REVIEW | Node22 20 tests incl 6 expired/forged/deep-link mocked negatives pass exit0; API tsc exit0, npm build exit2 and lint exit127, no browser/real HTTP/DB/CSRF | 2026-11-11 |
 | JR-061 | Inventory JSON Schema and fixtures inputs | 07 | NOT STARTED | — | — |
 | JR-062 | Freeze JSON Schema and fixtures interface | 07 | NOT STARTED | — | — |
 | JR-063 | Implement JSON Schema and fixtures owner | 07 | NOT STARTED | — | — |
