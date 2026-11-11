@@ -221,3 +221,6 @@
 
 ### 2026-11-11T12:57:53.251Z | Session06 JR-058 checkpoint
 - IN REVIEW: React Login/Board + strict server session/CSRF API and corrected /api Vite/nginx proxy, no fake ticket data/role grants. Node22 7/7 isolated client tests + standalone API tsc pass; earlier module resolution failure corrected and recorded. Full npm build/lint/React/browser/HTTP and DEC-03 review absent. Next JR-059 positive fixture and keyboard/mobile evidence, then JR-060 negative cases; controller still IN_PROGRESS.
+
+### 2026-11-11T13:00:23.164Z | Session06 JR-059 checkpoint
+- IN REVIEW: 14/14 Node22 tests (4 health, 7 synthetic session, 3 static navigation) PASS; standalone API tsc pass. Full npm build **FAILED exit2** TS2688 missing vite/client, lint **FAILED exit127** ESLint not installed; no browser, real member, keyboard/phone or tenant security. Next JR-060 negative flow and Phase03 final review. Preserve all observed failures. Draft PR#3 unmerged.
