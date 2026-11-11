@@ -13,7 +13,7 @@
 | JR-057 | IN REVIEW | protected React contract, 2 strict valid/invalid fixture outcomes, reviewer pending; 8722747053d4a2fb0aca9f6529a0ae3a0b7e978f |
 | JR-058 | IN REVIEW | login/read-only board, server-session CSRF, dev/nginx proxy repair; Node seven mocked API tests and isolated API tsc, no React full build; 7f75da69285ae390cfe895103ef4a80250af8568 |
 | JR-059 | IN REVIEW | 14 Node tests + standalone TS, npm build exit2 and lint exit127; 815bf180eccb878638ca4496bac40519806b039f |
-| JR-060 | IN REVIEW | 20 Node tests total including six new negative cases, no browser; JR-060 checkpoint (see branch HEAD and per-JR STEP-LOG) |
+| JR-060 | IN REVIEW | 20 Node tests total including six new negative cases, no browser; 583c4cc856a9644e748bf4dc632f26a2abb40dd8 |
 
 ## Actual local tests / failures
 - OpenJDK21.0.12.1 `sh scripts/test_session06_jdk.sh` exit0, 19 SecurityBudget/WindowLimiter cases.
@@ -34,3 +34,10 @@
 ## Safe next work
 - If ten JR rows/log/commits and control claim match, advance control NEXT_SESSION by one: Session07 JR-061–JR-070, new `work/patchit-phase-04` stacked on unmerged Phase03 branch. No Session07 work authorized in this chat.
 - Owner/reviewer should prioritize real Maven/PostgreSQL/Flyway security CI, browser tests, review of DEC-03 role matrix, V2 checksum provenance and eventual real one-way JudgeIt/GaugeIt integration. No merge or deployment under outstanding gates.
+
+## Post-JR060 GitHub independent gate inspection (2026-11-11T13:06:49.016Z)
+- `work/patchit-phase-03` at JR060 `583c4cc856a9644e748bf4dc632f26a2abb40dd8`: GitHub compare against Session05 head `6135f641838d1637a6652a3e7affb746deeb4a7d` returned **ahead 10 / behind 0, total 10 commits, 53 changed files**. Exactly ten numbered JR commits JR051–JR060 persisted.
+- Inspected 17 GitHub blob SHAs and locally tested counterpart Git blob hashes, **all matched**: App.tsx, session.ts, proxy-path.ts, Login.tsx, Board.tsx, styles.css, vite.config.ts, nginx.conf, three new frontend tests, SecurityBudget.java, WindowLimiter.java, ApiSafetyFilter.java, AuditService.java, Flyway V2 and V3. Tests re-run locally **after** checking blobs: Java21 19+12+8, Node22 20/20, pure API tsc exit0, Python jsonschema four accept/reject outcomes exit0; `sh -n` HTTP script exit0, no-env guard exit2 as intended. No real HTTP.
+- PR #3 title expanded to **Phase 03 JR-041–060**, still **OPEN DRAFT**, target unmerged `work/patchit-phase-02`. At GitHub PR recheck, technical `mergeable=true` but **0 reviews, 0 workflow runs, 0 commit statuses**. Technical mergeability is NOT policy, CI, integration or security acceptance. Keep draft/unmerged, no deployment.
+- `npm run build` remains **exit2** TS2688 missing vite/client; `npm run lint` **exit127** missing eslint. Lack of dependencies does not certify any React JS bundle. In addition, Maven/PostgreSQL/Flyway, real 401/403/CSRF/no-mutation, real browser, independent security and producer/consumer acceptance remain outstanding. These block Phase03 merge, not separate safe Phase04 provisional source development.
+- Prior GitHub PR view at JR059 head temporarily reported mergeable=false; current head reports mergeable=true, neither means accepted. Recheck if branch head/PR state changes. Controller only to advance after final commit is pushed and claimant unchanged.
