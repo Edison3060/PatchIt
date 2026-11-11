@@ -241,3 +241,6 @@
 
 ### 2026-11-11T20:21:15.265Z | Session07 JR-063 checkpoint
 - IN REVIEW: pure JDK21 TaskParser strict `patchit-judgeit/0` parses synthetic valid fixture and rejects malformed, preserves raw payload/SHA256 and JudgeIt source finding/log identities. `sh scripts/test_session07_parser.sh` 34 Java assertions exit0 locally; not Maven, PostgreSQL, Spring endpoint or real producer. No public import and no ticket creation. INT-007/DEC-03 pending. Next JR-064 positive validation; controller Session07 IN_PROGRESS.
+
+### 2026-11-11T20:22:34.453Z | Session07 JR-064 checkpoint
+- IN REVIEW positive provisional JSON Schema: Python jsonschema4.26.0 synthetic valid accepted with 9 source-field checks; Java21 TaskParser 34 assertions passed exit0. No producer-generated signed file, HTTP/DB/audit/browser or reviewer. Source IDs preserved, no ticket mutations. Next JR-065 negative tests; controller Session07 unchanged.
