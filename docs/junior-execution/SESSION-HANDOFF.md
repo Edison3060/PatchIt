@@ -212,3 +212,6 @@
 
 ### 2026-11-11T12:48:28.791Z | Session06 JR-055 checkpoint
 - IN REVIEW: 8 Java negative burst/size/window checks PASS, 70 simultaneous requests => 30 allow; local HTTPS script syntax PASS but guarded env execution exits2 as intended; no real HTTP/DB/CSRF/429/no-mutation proof. Phase03 security half still unaccepted, V2 not applied. Next JR-056 inventory protected React routes/components and proxy topology.
+
+### 2026-11-11T12:49:17.512Z | Session06 JR-056 checkpoint
+- DONE inventory: health-only frontend confirmed, no Login/session/board, Vite proxy incorrectly strips /api on Spring authenticated routes. Next JR-057 typed authenticated-session/navigation contract, strict fixture validation and real 401/expired semantics; DEC-03 remains unsigned. No browser tests executed.
