@@ -58,7 +58,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-052 | Freeze CSRF, API limits and audit interface | 06 | IN REVIEW | Draft patchit-audit/0 internal schema, 1 valid + 1 secret-bearing invalid fixture accepted/rejected by Python jsonschema4.26.0 exit0; no reviewer/DEC-03 signoff | 2026-11-11 |
 | JR-053 | Implement CSRF, API limits and audit owner | 06 | IN REVIEW | JDK21 SecurityBudget/WindowLimiter 19 tests exit0, static V2/V3 DDL markers; Spring filter, @Transactional AuditService + V3 authored; Maven/psql/Flyway/HTTP/CI unavailable | 2026-11-11 |
 | JR-054 | Test CSRF, API limits and audit happy case | 06 | IN REVIEW | OpenJDK21 isolated compilation of real AuditService against 5 minimal stubs, 12 expected positive/zero-row/failure cases PASS exit0; no actual Spring/transaction/JDBC/DB/CSRF | 2026-11-11 |
-| JR-055 | Test CSRF, API limits and audit failure case | 06 | NOT STARTED | — | — |
+| JR-055 | Test CSRF, API limits and audit failure case | 06 | IN REVIEW | JDK21 concurrent 70 requests only 30 accepted, 8 negative budget/window assertions exit0; guarded HTTP script sh -n exit0, default env refusal exit2; actual CSRF/413/429 no-mutation HTTP/DB NOT RUN | 2026-11-11 |
 | JR-056 | Inventory Protected React navigation inputs | 06 | NOT STARTED | — | — |
 | JR-057 | Freeze Protected React navigation interface | 06 | NOT STARTED | — | — |
 | JR-058 | Implement Protected React navigation owner | 06 | NOT STARTED | — | — |
