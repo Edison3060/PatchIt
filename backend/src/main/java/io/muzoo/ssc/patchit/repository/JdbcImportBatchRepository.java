@@ -66,7 +66,10 @@ public final class JdbcImportBatchRepository implements ImportBatchRepository {
     @Override
     public Optional<StoredBatch> find(UUID tenantId, String sourceIssuer, UUID exportId) {
         List<StoredBatch> rows = jdbc.query("""
-                SELECT p.import_batch_id, p.payload_sha256, p.raw_payload, p.record_count
+                SELECT p.import_batch_id, p.payload_sha256, p.raw_payload, p.record_count,
+                       (SELECT count(*) FROM patchit.source_import_records r
+                        WHERE r.tenant_id = p.tenant_id AND r.import_batch_id = p.import_batch_id
+                          AND r.source_issuer = p.source_issuer) AS persisted_count
                 FROM patchit.source_import_payloads p
                 JOIN patchit.import_batches b
                   ON b.tenant_id = p.tenant_id AND b.import_batch_id = p.import_batch_id
@@ -75,7 +78,8 @@ public final class JdbcImportBatchRepository implements ImportBatchRepository {
                 WHERE p.tenant_id = ? AND p.source_issuer = ? AND p.source_export_id = ?
                 """, (rs, row) -> new StoredBatch(
                 rs.getObject("import_batch_id", UUID.class), rs.getString("payload_sha256"),
-                rs.getString("raw_payload"), rs.getInt("record_count")), tenantId, sourceIssuer, exportId);
+                rs.getString("raw_payload"), rs.getInt("record_count"),
+                rs.getLong("persisted_count")), tenantId, sourceIssuer, exportId);
         if (rows.size() > 1) {
             throw new IllegalStateException("Ambiguous source import journal");
         }

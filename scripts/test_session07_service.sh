@@ -8,5 +8,6 @@ javac --release 21 -d "$tmp" \
     backend/src/main/java/io/muzoo/ssc/patchit/repository/ImportBatchRepository.java \
     backend/src/main/java/io/muzoo/ssc/patchit/repository/JdbcImportBatchRepository.java \
     backend/src/main/java/io/muzoo/ssc/patchit/service/TaskImportService.java \
-    tests/session07/ImportServiceSmoke.java
+    tests/session07/ImportServiceSmoke.java tests/session07/JdbcImportSmoke.java
 java -cp "$tmp" ImportServiceSmoke contracts/fixtures/session-07/valid-remediation.json
+java -cp "$tmp" JdbcImportSmoke contracts/fixtures/session-07/valid-remediation.json

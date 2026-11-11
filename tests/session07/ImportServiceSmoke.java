@@ -52,7 +52,7 @@ public final class ImportServiceSmoke {
             if (missingJournal) return Optional.empty();
             State value = byKey.get(key(tenant, issuer, export));
             if (value == null || value.hash().isBlank()) return Optional.empty();
-            return Optional.of(new StoredBatch(value.id(), value.hash(), value.body(), value.expected()));
+            return Optional.of(new StoredBatch(value.id(), value.hash(), value.body(), value.expected(), value.appended()));
         }
     }
 
@@ -112,6 +112,16 @@ public final class ImportServiceSmoke {
         check(!fresh.replayed() && !fresh.importBatchId().equals(first.importBatchId()));
         check(store.payloadWrites == 2 && store.candidateWrites == 4);
         check(store.byKey.size() == 2);
+        Store incomplete = new Store();
+        TaskImportService incompleteService = new TaskImportService(incomplete, true);
+        incompleteService.importValidatedInternal(TENANT, ISSUER, raw);
+        String missingKey = Store.key(TENANT, ISSUER,
+                UUID.fromString("22222222-2222-4222-8222-222222222222"));
+        Store.State complete = incomplete.byKey.get(missingKey);
+        incomplete.byKey.put(missingKey, new Store.State(complete.id(), complete.hash(),
+                complete.body(), complete.expected(), complete.appended() - 1));
+        reject(() -> incompleteService.importValidatedInternal(TENANT, ISSUER, raw));
+        check(incomplete.payloadWrites == 1 && incomplete.candidateWrites == 2);
         System.out.println("ImportServiceSmoke: " + checks + " synthetic assertions PASS");
     }
 }

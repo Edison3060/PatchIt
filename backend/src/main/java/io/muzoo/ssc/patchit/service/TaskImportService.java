@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public final class TaskImportService {
+public class TaskImportService {
     public static final String RESULT_VERSION = "patchit-import-journal/0";
     private final ImportBatchRepository repository;
     private final TaskParser parser = new TaskParser();
@@ -44,7 +44,8 @@ public final class TaskImportService {
                 .orElseThrow(() -> new IllegalStateException("Incomplete import journal requires review"));
         if (!batch.payloadSha256().equals(previous.payloadSha256())
                 || !batch.rawPayload().equals(previous.rawPayload())
-                || batch.tasks().size() != previous.recordCount()) {
+                || batch.tasks().size() != previous.recordCount()
+                || previous.persistedRecordCount() != previous.recordCount()) {
             throw new IllegalStateException("Conflicting source export requires review");
         }
         return new ImportResult(RESULT_VERSION, batch.tenantId(), batch.sourceIssuer(),

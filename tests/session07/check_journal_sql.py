@@ -18,7 +18,9 @@ checks = [
     ('conflict-safe reserve', 'ON CONFLICT (tenant_id, source_issuer, source_export_id) DO NOTHING' in repo),
     ('source identity preserved', 'source_finding_id, asset_ref' in repo),
     ('transactional service', '@Transactional' in service),
+    ('nonfinal Spring service proxy', 'public class TaskImportService' in service and 'public final class TaskImportService' not in service),
     ('default disabled', 'patchit.import.internal-enabled:false' in service),
+    ('persisted candidate replay check', 'persisted_count' in repo and 'persistedRecordCount()' in service),
     ('no ticket writes', 'INSERT INTO patchit.tickets' not in repo and 'INSERT INTO patchit.tickets' not in service),
 ]
 for name, matched in checks:

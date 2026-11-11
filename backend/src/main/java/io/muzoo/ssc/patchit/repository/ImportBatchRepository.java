@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ImportBatchRepository {
-    record StoredBatch(UUID importBatchId, String payloadSha256, String rawPayload, int recordCount) {
+    record StoredBatch(UUID importBatchId, String payloadSha256, String rawPayload, int recordCount, long persistedRecordCount) {
     }
 
     boolean reserveBatch(TaskParser.ParsedBatch batch, UUID importBatchId);
