@@ -215,3 +215,6 @@
 
 ### 2026-11-11T12:49:17.512Z | Session06 JR-056 checkpoint
 - DONE inventory: health-only frontend confirmed, no Login/session/board, Vite proxy incorrectly strips /api on Spring authenticated routes. Next JR-057 typed authenticated-session/navigation contract, strict fixture validation and real 401/expired semantics; DEC-03 remains unsigned. No browser tests executed.
+
+### 2026-11-11T12:51:19.631Z | Session06 JR-057 checkpoint
+- IN REVIEW provisional UI contract: strict existing `patchit-session/0` server projection; Node UI to honor 401/expired and /board deep-link, client sends session CSRF on login/logout, public /login, no fake assets. Python jsonschema 2 outcomes pass; reviewer and browser absent. Next JR-058 implementation, including dev Vite and nginx proxy /api mismatch repair.
