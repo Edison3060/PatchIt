@@ -253,3 +253,6 @@
 
 ### 2026-11-11T20:26:21.900Z | Session07 JR-067 checkpoint
 - IN REVIEW internal patchit-import-journal/0 source journal interface; 2 synthetic fixtures valid/invalid outcomes + four assertions PASS Python jsonschema4.26.0. Documented raw body hash, tenant+issuer+export uniqueness, immutable candidates and no ticket/HTTP exposure. No reviewer, Postgres/Flyway history or DEC-03 approved import grants. Next JR-068 V4 + repository + transactional service.
+
+### 2026-11-11T20:31:02.708Z | Session07 JR-068 checkpoint
+- IN REVIEW: V4 additive immutable source journal plus JdbcImportBatchRepository and @Transactional TaskImportService, internal-enabled default false, no HTTP or ticket writes. OpenJDK21 source compiled with synthetic Spring/JDBC stubs; mock 28 checks and 17 static migration/source markers PASS locally. No real Spring/Postgres/Flyway transaction, V2 applied history unknown. Next JR-069 push reproducible test harness and repeated-import checks; controller still Session07.
