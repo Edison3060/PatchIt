@@ -66,7 +66,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-060 | Test Protected React navigation failure case | 06 | IN REVIEW | Node22 20 tests incl 6 expired/forged/deep-link mocked negatives pass exit0; API tsc exit0, npm build exit2 and lint exit127, no browser/real HTTP/DB/CSRF | 2026-11-11 |
 | JR-061 | Inventory JSON Schema and fixtures inputs | 07 | DONE | Actual Phase03 source/schema inspected: existing patchit-provisional/0 adapter and V1 import_batches, NO TaskParser/remediation-tasks.schema.json, genuine JudgeIt export or approved schema; JudgeIt Phase04 contracts list no remediation-tasks file; GitHub source GET, JDK21; no HTTP/DB. docs/phase-04/IMPORT-INVENTORY.md | 2026-11-11 |
 | JR-062 | Freeze JSON Schema and fixtures interface | 07 | IN REVIEW | Provisional patchit-judgeit/0 strict JSON Schema, valid+invalid synthetic fixtures, Python jsonschema4.26.0 Draft2020-12 1 accepted/5 rejected exit0 after fixing a malformed initial UUID pattern; reviewer and genuine signed JudgeIt producer approval ABSENT | 2026-11-11 |
-| JR-063 | Implement JSON Schema and fixtures owner | 07 | NOT STARTED | — | — |
+| JR-063 | Implement JSON Schema and fixtures owner | 07 | IN REVIEW | JDK21 pure-source TaskParser strict offline schema/tenant/issuer/UTC/vector/hash; `sh scripts/test_session07_parser.sh` 34 assertions PASS exit0 on synthetic fixture; no Maven/Spring compile, producer approval or real DB/API | 2026-11-11 |
 | JR-064 | Test JSON Schema and fixtures happy case | 07 | NOT STARTED | — | — |
 | JR-065 | Test JSON Schema and fixtures failure case | 07 | NOT STARTED | — | — |
 | JR-066 | Inventory Atomic source import journal inputs | 07 | NOT STARTED | — | — |
