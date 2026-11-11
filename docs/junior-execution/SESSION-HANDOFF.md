@@ -196,3 +196,7 @@
 
 ### 2026-11-07 | Session 03 JR-030
 - **IN REVIEW:** Six fail-closed SQL negative cases authored in disposable DB fixture, static guard checks pass; real duplicate/FK/rollback/migration conflict not executed. `sh scripts/test_phase02_offline.sh` exit 0 final: 9 JDK success/negative checks, health 2 fixture outcomes, foundation 2 fixture outcomes, 11 DDL markers, 5 Flyway flags, 3 guarded SQL fixture files / 6 intended negatives; no live DB. Branch work/patchit-phase-02 stacked on Phase01, pending PostgreSQL/Spring integration, no merge. Session03 ten-step boundary reached; no JR-031 execution.
+
+### 2026-11-11T12:37:31.068Z | Session06 JR-051 checkpoint
+- Branch `work/patchit-phase-03` resumes Session06 only, JR-051 DONE inventory. V2 on GitHub is malformed and cannot be trusted; investigate/repair ONLY if un-applied, require PostgreSQL/Flyway migration-history verification before acceptance. Unapproved DEC-03 disallows public mutation routes.
+- GitHub source/tree inspection only, no runtime test for JR-051. Next JR-052 provisional CSRF/input/rate/audit contract. Phase PRs #1–#3 still draft/unaccepted; controller claimed Session06, do not advance until JR-060 assessed. Rollback by reverting unmerged checkpoint.

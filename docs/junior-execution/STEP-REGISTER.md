@@ -54,7 +54,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-048 | Implement Tenant-safe repository queries owner | 05 | IN REVIEW | TenantGuard + ActiveMembership + parameterized scoped repository/GET controller; javac21 10 login + 13 guard checks exit0; Maven/SQL/HTTP/reviewer unverified; writes not routed pending DEC-03 | 2026-11-09 |
 | JR-049 | Test Tenant-safe repository queries happy case | 05 | IN REVIEW | Java21 TenantGuard 13 checks and GitHub static SQL six checks PASS; guarded disposable SQL positive fixture authored but psql/HTTP/DB/audit NOT RUN, HTTP writes disabled pending DEC-03 | 2026-11-09 |
 | JR-050 | Test Tenant-safe repository queries failure case | 05 | IN REVIEW | JDK21 13 guard checks + GitHub six static SQL checks PASS; sh -n IDOR HTTP script exit0; cross-tenant/wrong-owner SQL fixture authored; actual PostgreSQL/HTTP/no-mutation NOT RUN, DEC-03 pending | 2026-11-09 |
-| JR-051 | Inventory CSRF, API limits and audit inputs | 06 | NOT STARTED | — | — |
+| JR-051 | Inventory CSRF, API limits and audit inputs | 06 | DONE | Verified default Spring CSRF, /api/auth/csrf, no audit service/table/size or flood bounds, V2 SQL corrupted; docs/phase-03/CSRF-AUDIT-INVENTORY.md; GitHub tree 233 entries | 2026-11-11 |
 | JR-052 | Freeze CSRF, API limits and audit interface | 06 | NOT STARTED | — | — |
 | JR-053 | Implement CSRF, API limits and audit owner | 06 | NOT STARTED | — | — |
 | JR-054 | Test CSRF, API limits and audit happy case | 06 | NOT STARTED | — | — |
