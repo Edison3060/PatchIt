@@ -218,3 +218,6 @@
 
 ### 2026-11-11T12:51:19.631Z | Session06 JR-057 checkpoint
 - IN REVIEW provisional UI contract: strict existing `patchit-session/0` server projection; Node UI to honor 401/expired and /board deep-link, client sends session CSRF on login/logout, public /login, no fake assets. Python jsonschema 2 outcomes pass; reviewer and browser absent. Next JR-058 implementation, including dev Vite and nginx proxy /api mismatch repair.
+
+### 2026-11-11T12:57:53.251Z | Session06 JR-058 checkpoint
+- IN REVIEW: React Login/Board + strict server session/CSRF API and corrected /api Vite/nginx proxy, no fake ticket data/role grants. Node22 7/7 isolated client tests + standalone API tsc pass; earlier module resolution failure corrected and recorded. Full npm build/lint/React/browser/HTTP and DEC-03 review absent. Next JR-059 positive fixture and keyboard/mobile evidence, then JR-060 negative cases; controller still IN_PROGRESS.

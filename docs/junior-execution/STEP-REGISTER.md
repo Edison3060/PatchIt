@@ -61,7 +61,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-055 | Test CSRF, API limits and audit failure case | 06 | IN REVIEW | JDK21 concurrent 70 requests only 30 accepted, 8 negative budget/window assertions exit0; guarded HTTP script sh -n exit0, default env refusal exit2; actual CSRF/413/429 no-mutation HTTP/DB NOT RUN | 2026-11-11 |
 | JR-056 | Inventory Protected React navigation inputs | 06 | DONE | Verified health-only App.tsx, no Login/board/session API, Vite /api prefix rewrite breaks Spring /api/auth/me; actual source+package inspected; docs/phase-03/REACT-NAV-INVENTORY.md | 2026-11-11 |
 | JR-057 | Freeze Protected React navigation interface | 06 | IN REVIEW | Reused patchit-session/0 strict response, documented 401/403/expired/deep-link/CSRF/proxy contract; Python jsonschema4.26.0 1 accept/1 reject exit0; reviewer/DEC-03 pending | 2026-11-11 |
-| JR-058 | Implement Protected React navigation owner | 06 | NOT STARTED | — | — |
+| JR-058 | Implement Protected React navigation owner | 06 | IN REVIEW | Login/Board server-session-only React + CSRF client + Vite/nginx fix, Node22 seven tests pass, isolated API tsc exit0; no full React deps/build/lint/browser/HTTP | 2026-11-11 |
 | JR-059 | Test Protected React navigation happy case | 06 | NOT STARTED | — | — |
 | JR-060 | Test Protected React navigation failure case | 06 | NOT STARTED | — | — |
 | JR-061 | Inventory JSON Schema and fixtures inputs | 07 | NOT STARTED | — | — |
