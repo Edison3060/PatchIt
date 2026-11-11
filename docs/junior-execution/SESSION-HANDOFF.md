@@ -206,3 +206,6 @@
 
 ### 2026-11-11T12:44:42.002Z | Session06 JR-053 checkpoint
 - IN REVIEW: un-applied V2 corrected, V3 append-only tenant-scoped audit migration, transactional internal ticket start audit, server-rate and declared/streaming body budget filter, session CSRF explicit; Java21 19 JDK isolated tests PASS, static SQL markers only. NO Maven/PostgreSQL/HTTP/CI; V2 history/checksum must be checked before any DB migration. No public mutation routes allowed under unsigned DEC-03. Next JR-054 positive behavior, synthetic audit rollback fixture and guarded loopback HTTP test.
+
+### 2026-11-11T12:46:31.397Z | Session06 JR-054 checkpoint
+- IN REVIEW: real AuditService source compiled in JDK-only stub environment; 12 positive/idempotency/abnormal mocked JDBC assertions exit0. No real @Transactional effect or persisted audit/CSRF; public writes disabled. Next JR-055 author/re-run negative HTTP and SQL fixtures, document untested gates. Controller still Session06 IN_PROGRESS; branch at JR-054 checkpoint.
