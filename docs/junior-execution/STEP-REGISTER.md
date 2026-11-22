@@ -78,7 +78,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-072 | Freeze Finding-to-asset mapping interface | 08 | IN REVIEW | Contract defines MATCHED, UNMATCHED and AMBIGUOUS fixtures and the tenant-plus-issuer boundary. Independent reviewer and live binding authority are pending. | 2026-11-22 |
 | JR-073 | Implement Finding-to-asset mapping owner | 08 | IN REVIEW | OpenJDK 21.0.13 compiler module with -source 21 -target 21 compiled TaskParser, ImportedFinding and AssetMatchService (exit 0). | 2026-11-22 |
 | JR-074 | Test Finding-to-asset mapping happy case | 08 | IN REVIEW | TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, OpenJDK 21.0.13, 8/8 checks, exit 0. Session 07 synthetic valid-remediation.json yields one exact match and one unresolved finding with unchanged source records. | 2026-11-22 |
-| JR-075 | Test Finding-to-asset mapping failure case | 08 | NOT STARTED | — | — |
+| JR-075 | Test Finding-to-asset mapping failure case | 08 | IN REVIEW | TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, 16/16 checks, exit 0. Duplicate hostname, shared IP, foreign tenant/issuer, ambiguous explicit binding, UUID-shaped reference and case mismatch yielded the expected unresolved results. | 2026-11-22 |
 | JR-076 | Inventory Import review and error UI inputs | 08 | NOT STARTED | — | — |
 | JR-077 | Freeze Import review and error UI interface | 08 | NOT STARTED | — | — |
 | JR-078 | Implement Import review and error UI owner | 08 | NOT STARTED | — | — |

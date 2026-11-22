@@ -284,3 +284,7 @@
 ### 2026-11-22T08:02:09Z | Session08 JR-074 checkpoint
 - IN REVIEW. TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, OpenJDK 21.0.13, 8/8 checks, exit 0. Session 07 synthetic valid-remediation.json yields one exact match and one unresolved finding with unchanged source records.
 - The in-memory result preserves both source tasks in order. A duplicate binding is idempotent. Database, authorized review queue and audit evidence are still pending. Next JR-075 exercises ambiguity and isolation.
+
+### 2026-11-22T08:02:43Z | Session08 JR-075 checkpoint
+- IN REVIEW. TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, 16/16 checks, exit 0. Duplicate hostname, shared IP, foreign tenant/issuer, ambiguous explicit binding, UUID-shaped reference and case mismatch yielded the expected unresolved results.
+- Foreign data does not change an eligible match or reveal candidates. Source rows survive ambiguity. This exercises in-memory enforcement. Database and HTTP no-mutation checks remain pending. Next JR-076 inventories import review surfaces.

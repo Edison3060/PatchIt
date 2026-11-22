@@ -889,3 +889,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, OpenJDK 21.0.13, 8/8 checks, exit 0. Session 07 synthetic valid-remediation.json yields one exact match and one unresolved finding with unchanged source records.
 - **Changed paths:** `scripts/test_session08.sh`, `tests/session08/AssetMatchSmoke.java`, step register, step log and session handoff.
 - **Trial base:** 97ee542b93debf750ce7f463e1de4ae1e582f15d. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-22T08:02:43Z | Session08 JR-075 | Verify asset ambiguity and tenant isolation
+- **Assessment:** IN REVIEW. Foreign data does not change an eligible match or reveal candidates. Source rows survive ambiguity. This exercises in-memory enforcement. Database and HTTP no-mutation checks remain pending. Next JR-076 inventories import review surfaces.
+- **Evidence:** TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, 16/16 checks, exit 0. Duplicate hostname, shared IP, foreign tenant/issuer, ambiguous explicit binding, UUID-shaped reference and case mismatch yielded the expected unresolved results.
+- **Changed paths:** `tests/session08/AssetMatchSmoke.java`, step register, step log and session handoff.
+- **Trial base:** 4990ee750f8e2c1606f4eb9c2ff9e31aee4ba4f7. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.

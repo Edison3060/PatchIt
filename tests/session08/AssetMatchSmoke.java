@@ -27,7 +27,35 @@ public class AssetMatchSmoke {
         check(mapped.get(1).assetId() == null, "Unmatched row must not get a placeholder asset");
         check(mapped.get(1).source().equals(batch.tasks().get(1)), "Unmatched task provenance must be unchanged");
         check(mapped.equals(service.match(batch, List.of(binding))), "Identical binding rows must deduplicate");
-        System.out.println("AssetMatchSmoke: 8 checks passed");
+        String raw = batch.rawPayload();
+        var discovery = parser.parse(raw.replace("CMDB:asset-001", "shared.example.test")
+                .replace("CMDB:asset-002", "192.0.2.19"), TENANT, ISSUER);
+        UUID foreignTenant = UUID.fromString("77777777-7777-4777-8777-777777777777");
+        UUID otherAsset = UUID.fromString("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb");
+        var foreignBindings = List.of(
+                new AssetBinding(foreignTenant, ISSUER, "shared.example.test", ASSET),
+                new AssetBinding(foreignTenant, ISSUER, "shared.example.test", otherAsset),
+                new AssetBinding(TENANT, "another.issuer", "192.0.2.19", ASSET),
+                new AssetBinding(foreignTenant, ISSUER, "192.0.2.19", otherAsset));
+        var unresolved = service.match(discovery, foreignBindings);
+        check(unresolved.stream().allMatch(row -> row.status() == MatchStatus.UNMATCHED
+                && row.assetId() == null), "Shared labels and foreign bindings must never resolve");
+        check(unresolved.equals(service.match(discovery, List.of())), "Foreign data must not affect results");
+        var ambiguous = service.match(batch, List.of(binding,
+                new AssetBinding(TENANT, ISSUER, binding.assetRef(), otherAsset)));
+        check(ambiguous.get(0).status() == MatchStatus.AMBIGUOUS, "Conflicting explicit assignments need review");
+        check(ambiguous.get(0).assetId() == null, "Ambiguity must not disclose a candidate");
+        check(ambiguous.get(0).source().equals(batch.tasks().get(0)), "Ambiguity must preserve source");
+        var mixed = service.match(batch, List.of(binding,
+                new AssetBinding(foreignTenant, ISSUER, binding.assetRef(), otherAsset)));
+        check(mapped.equals(mixed), "Foreign rows must not make a known match ambiguous");
+        var uuidReference = parser.parse(raw.replace("CMDB:asset-001", ASSET.toString()), TENANT, ISSUER);
+        check(service.match(uuidReference, List.of(binding)).get(0).status() == MatchStatus.UNMATCHED,
+                "A UUID-shaped reference must not be treated as a direct asset ID");
+        check(service.match(batch, List.of(new AssetBinding(TENANT, ISSUER, "cmdb:asset-001", ASSET)))
+                        .get(0).status() == MatchStatus.UNMATCHED,
+                "Opaque references must not be normalized");
+        System.out.println("AssetMatchSmoke: 16 checks passed");
     }
 
     private static void check(boolean condition, String message) {
