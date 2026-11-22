@@ -11,6 +11,8 @@ compile() {
     fi
 }
 compile -d "$tmp" "$base/ingest/TaskParser.java" "$base/domain/ImportedFinding.java" \
-    "$base/service/AssetMatchService.java" tests/session08/AssetMatchSmoke.java
+    "$base/service/AssetMatchService.java" "$base/service/ImportPreviewService.java" \
+    tests/session08/AssetMatchSmoke.java tests/session08/ImportPreviewSmoke.java
 fixture=contracts/fixtures/session-07/valid-remediation.json
 java -cp "$tmp" AssetMatchSmoke "$fixture"
+java -cp "$tmp" ImportPreviewSmoke "$fixture"

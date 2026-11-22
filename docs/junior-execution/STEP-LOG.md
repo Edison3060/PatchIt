@@ -913,3 +913,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** OpenJDK 21 compiler source/target 21, npm --prefix frontend run build and npm --prefix frontend run lint all exit 0. TypeScript included the Imports component. Maven test stopped before compilation because it could not resolve the Spring Boot parent.
 - **Changed paths:** `backend/src/main/java/io/muzoo/ssc/patchit/service/ImportPreviewService.java`, `frontend/src/api/import-preview.ts`, `frontend/src/pages/Imports.tsx`, step register, step log and session handoff.
 - **Trial base:** 5e623146ebc5a497586fd0ca708c9cf52c11e7f0. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-22T08:06:29Z | Session08 JR-079 | Verify preview candidate counts and evidence references
+- **Assessment:** IN REVIEW. Fixture projection matches the exact export, findings, source log and durable asset UUIDs. Repeated finding and asset pairs deduplicate while distinct assets stay distinct. The real signed producer file, upload, persisted batch and audit acceptance remain outstanding. Next JR-080 checks malformed responses and closes the phase assessment.
+- **Evidence:** TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh: 16 mapper and 7 preview checks exit 0. node --test frontend/tests/import-preview.test.mjs: 2/2, exit 0, real React server rendering. Full frontend suite 22/22; corrected Vite test dependency-scan shutdown warning on focused rerun.
+- **Changed paths:** `scripts/test_session08.sh`, `tests/session08/ImportPreviewSmoke.java`, `frontend/tests/import-preview.test.mjs`, step register, step log and session handoff.
+- **Trial base:** e0dd7a8d3511c08b1fe12cfcdb2f54998fe79b29. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.

@@ -300,3 +300,7 @@
 ### 2026-11-22T08:04:55Z | Session08 JR-078 checkpoint
 - IN REVIEW. OpenJDK 21 compiler source/target 21, npm --prefix frontend run build and npm --prefix frontend run lint all exit 0. TypeScript included the Imports component. Maven test stopped before compilation because it could not resolve the Spring Boot parent.
 - Preview parses the whole file before projecting findings or resolving bindings. It returns fixed rejection codes and preserves provenance. No router/API exposure was added because DEC-03 and producer trust gates are pending. Next JR-079 tests actual preview results and renders the component.
+
+### 2026-11-22T08:06:29Z | Session08 JR-079 checkpoint
+- IN REVIEW. TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh: 16 mapper and 7 preview checks exit 0. node --test frontend/tests/import-preview.test.mjs: 2/2, exit 0, real React server rendering. Full frontend suite 22/22; corrected Vite test dependency-scan shutdown warning on focused rerun.
+- Fixture projection matches the exact export, findings, source log and durable asset UUIDs. Repeated finding and asset pairs deduplicate while distinct assets stay distinct. The real signed producer file, upload, persisted batch and audit acceptance remain outstanding. Next JR-080 checks malformed responses and closes the phase assessment.
