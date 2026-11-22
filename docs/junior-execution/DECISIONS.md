@@ -137,3 +137,6 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 ### DEC-2026-11-11-19 | Session07 JR-070 | Fail closed on corrupt replay and ensure transaction proxy eligibility
 - **Selected fix:** Make TaskImportService non-final so @Transactional external calls can be class-proxied; compare existing persisted candidate count, exact raw payload and SHA256 before replay. Keep server-only feature default OFF, reject partial journal, never create remediation tickets before asset/grant approval. Alternative of trusting only original expected count rejected because corrupt/partial persisted state could look idempotent.
 - **Evidence:** OpenJDK21 synthetic service 30 + JdbcTemplate-capture 20 pass, static 19 markers, not real Spring AOP/DB. Spring official proxy guidance accessed 2026-11-11 https://docs.spring.io/spring-framework/reference/core/aop/proxying.html; PostgreSQL16 ON CONFLICT https://www.postgresql.org/docs/16/sql-insert.html. Real migrations and concurrency remain IN REVIEW, DEC-03 and INT-007 provisional.
+
+### DEC-2026-11-22-20 | JR-072 | Explicit asset binding preview
+Use tenant and issuer scoped exact bindings for read-only review. Store and audit real binding decisions only after mapping authority and trusted source semantics are approved. No implicit IP, hostname or incoming UUID identity.

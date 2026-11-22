@@ -871,3 +871,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Pinned source 5a747fe2: four target source paths returned GitHub HTTP 404; Phase 04 parser, journal, V1 assets, V4 records and approved asset identity policy are present. JudgeIt Phase 04 producer schema path returned 404.
 - **Changed paths:** step register, step log and session handoff.
 - **Trial base:** 5a747fe2a8eaf9bbc0d6c2146f5ce9312c121029. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-22T08:00:59Z | Session08 JR-072 | Define provisional explicit asset binding contract
+- **Assessment:** IN REVIEW. Selected trusted explicit bindings and exact opaque references. IP, hostname and incoming UUID shape carry no authority. Preserve tasks for review and expose no foreign binding details. Next JR-073 implements the internal mapper.
+- **Evidence:** Contract defines MATCHED, UNMATCHED and AMBIGUOUS fixtures and the tenant-plus-issuer boundary. Independent reviewer and live binding authority are pending.
+- **Changed paths:** `docs/phase-04/ASSET-MATCH-CONTRACT.md`, step register, step log and session handoff, decisions.
+- **Trial base:** 47d52f933221e3b836b54aca96a7f547ceb9701a. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.

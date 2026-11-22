@@ -272,3 +272,7 @@
 ### 2026-11-22T08:00:05Z | Session08 JR-071 checkpoint
 - DONE. Pinned source 5a747fe2: four target source paths returned GitHub HTTP 404; Phase 04 parser, journal, V1 assets, V4 records and approved asset identity policy are present. JudgeIt Phase 04 producer schema path returned 404.
 - TaskParser retains opaque assetRef and immutable finding/log identifiers. The approved policy requires an explicit tenant-scoped durable asset association. Existing journal stages candidates and has no approved binding source. Source producer approval and mapping authority remain open. Next JR-072 defines an internal contract for trusted binding inputs.
+
+### 2026-11-22T08:00:59Z | Session08 JR-072 checkpoint
+- IN REVIEW. Contract defines MATCHED, UNMATCHED and AMBIGUOUS fixtures and the tenant-plus-issuer boundary. Independent reviewer and live binding authority are pending.
+- Selected trusted explicit bindings and exact opaque references. IP, hostname and incoming UUID shape carry no authority. Preserve tasks for review and expose no foreign binding details. Next JR-073 implements the internal mapper.
