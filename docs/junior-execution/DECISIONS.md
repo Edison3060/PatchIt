@@ -140,3 +140,6 @@ RES Suite - To Be Scoped and Planning Questions are not approvals. Keep owner-re
 
 ### DEC-2026-11-22-20 | JR-072 | Explicit asset binding preview
 Use tenant and issuer scoped exact bindings for read-only review. Store and audit real binding decisions only after mapping authority and trusted source semantics are approved. No implicit IP, hostname or incoming UUID identity.
+
+### DEC-2026-11-22-21 | JR-080 | Retain server gates and correct startup blockers
+Use normal Spring class-based proxies for JdbcImportBatchRepository, TenantScopedRepository and transactional AuditService. Keep the review component outside routing until grants and producer trust are verified. Bound parsed score scale to avoid unsafe canonical expansion and ensure journal representability. Actual isolated Maven and PostgreSQL results and URLs are listed in the Session 08 review.

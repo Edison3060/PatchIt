@@ -11,7 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public final class JdbcImportBatchRepository implements ImportBatchRepository {
+public class JdbcImportBatchRepository implements ImportBatchRepository {
     private final JdbcTemplate jdbc;
 
     public JdbcImportBatchRepository(JdbcTemplate jdbc) {

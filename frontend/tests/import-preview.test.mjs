@@ -53,3 +53,41 @@ test('React renders candidate counts and review provenance', async () => {
     assert.doesNotMatch(html, /role="alert"|CMDB:/);
   });
 });
+
+test('malformed responses fail closed without leaking source data', async () => {
+  const ready = await fixture('valid-import-preview');
+  const invalid = await fixture('invalid-import-preview');
+  const cases = [
+    invalid,
+    { ...ready, contractVersion: 'wrong/9' },
+    { ...ready, accepted: 2 },
+    { ...ready, ticketCandidateCount: 2 },
+    { ...ready, rawPayload: 'private-evidence' },
+    { ...ready, findings: [{ ...ready.findings[0], assetId: null }, ready.findings[1]] },
+    { ...ready, findings: [ready.findings[0], { ...ready.findings[1], assetId: ready.findings[0].assetId }] },
+    { ...ready, conflicts: 1, findings: [ready.findings[0], ready.findings[1], ,] }
+  ];
+  for (const response of cases) {
+    assert.throws(() => parseImportPreview(response), /^Error: Invalid import preview$/);
+  }
+});
+
+test('React rejection displays fixed actionable guidance and no review counts', async () => {
+  const invalid = await fixture('invalid-import-preview');
+  const { accepted: ignored, ...rejected } = invalid;
+  await withImportView(render => {
+    const html = render(rejected);
+    assert.match(html, /role="alert"/);
+    assert.match(html, /File rejected/);
+    assert.match(html, /request a fresh JudgeIt file/);
+    assert.doesNotMatch(html, /Distinct ticket candidates|<table>|INVALID_FILE/);
+
+    const unauthorized = render({ ...rejected, code: 'SOURCE_NOT_AUTHORIZED' });
+    assert.match(unauthorized, /authorized for this PatchIt workspace/);
+    assert.doesNotMatch(unauthorized, /SOURCE_NOT_AUTHORIZED|<table>/);
+
+    const malformed = render({ ...invalid, rawPayload: '<script>private-evidence</script>' });
+    assert.match(malformed, /Import preview unavailable/);
+    assert.doesNotMatch(malformed, /private-evidence|<script>|<table>/);
+  });
+});

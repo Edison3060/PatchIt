@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public final class AuditService {
+public class AuditService {
     private final TenantScopedRepository repository;
     private final JdbcTemplate jdbc;
 

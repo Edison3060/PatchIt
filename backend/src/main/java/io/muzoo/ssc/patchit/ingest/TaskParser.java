@@ -20,6 +20,7 @@ import java.util.UUID;
 public final class TaskParser {
     public static final String VERSION = "patchit-judgeit/0";
     public static final int MAX_BYTES = 1_000_000;
+    private static final int MAX_SCORE_SCALE = 16_383;
     private static final String UUID_PATTERN = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
     private static final String VECTOR_PATTERN = "CVSS:3\\.1/AV:(N|A|L|P)/AC:(L|H)/PR:(N|L|H)/UI:(N|R)/S:(U|C)/C:(N|L|H)/I:(N|L|H)/A:(N|L|H)";
     private static final String UTC_PATTERN = "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z";
@@ -81,6 +82,7 @@ public final class TaskParser {
             String assetRef = string(row.get("assetRef"), "[A-Za-z0-9._:-]{1,120}");
             String vector = string(row.get("cvssVector"), VECTOR_PATTERN);
             if (!(row.get("cvssScore") instanceof BigDecimal score)
+                    || score.scale() < -MAX_SCORE_SCALE || score.scale() > MAX_SCORE_SCALE
                     || score.compareTo(BigDecimal.ZERO) < 0 || score.compareTo(BigDecimal.TEN) > 0) {
                 throw new IllegalArgumentException("Invalid upstream CVSS score");
             }

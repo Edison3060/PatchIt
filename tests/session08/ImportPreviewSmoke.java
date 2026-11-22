@@ -1,8 +1,10 @@
 import io.muzoo.ssc.patchit.domain.ImportedFinding.MatchStatus;
 import io.muzoo.ssc.patchit.service.AssetMatchService.AssetBinding;
 import io.muzoo.ssc.patchit.service.ImportPreviewService;
+import io.muzoo.ssc.patchit.service.ImportPreviewService.ErrorCode;
 import io.muzoo.ssc.patchit.service.ImportPreviewService.Finding;
 import io.muzoo.ssc.patchit.service.ImportPreviewService.Preview;
+import io.muzoo.ssc.patchit.service.ImportPreviewService.Rejected;
 import io.muzoo.ssc.patchit.service.ImportPreviewService.Status;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -45,7 +47,29 @@ public class ImportPreviewSmoke {
                 "Ambiguous binding must count as a conflict without making a ticket candidate");
         check(conflict.findings().get(1).equals(new Finding(SECOND, List.of(), MatchStatus.AMBIGUOUS, null)),
                 "Conflict row must keep provenance and redact candidate UUIDs");
-        System.out.println("ImportPreviewSmoke: 7 checks passed");
+        var malformed = new Rejected("patchit-import-preview/0", Status.REJECTED, ErrorCode.INVALID_FILE);
+        String invalidSecondTask = raw.replace("CMDB:asset-002", "<private-evidence>");
+        check(malformed.equals(service.preview(TENANT, ISSUER, invalidSecondTask, null)),
+                "A bad second record must fail before bindings are consulted");
+        check(malformed.equals(service.preview(TENANT, ISSUER, raw.replace("4.0", "1e-2147483647"), null)),
+                "A tiny score exponent must be rejected before decimal expansion");
+        check(malformed.equals(service.preview(TENANT, ISSUER, raw.replace("4.0", "0e2147483647"), null)),
+                "An oversized zero exponent must be rejected");
+        check(malformed.equals(service.preview(TENANT, ISSUER, raw.replace("4.0", "1e-16384"), null)),
+                "Scores beyond journal fractional capacity must be rejected");
+        check(service.preview(TENANT, ISSUER, raw.replace("4.0", "1e-16383"), List.of(first)) instanceof Preview,
+                "Scores at journal fractional capacity must remain representable");
+        check(malformed.equals(service.preview(TENANT, ISSUER, raw.replace("patchit-judgeit/0", "unknown"), null)),
+                "Unsupported input versions must be rejected");
+        UUID foreignTenant = UUID.fromString("77777777-7777-4777-8777-777777777777");
+        var unauthorized = new Rejected("patchit-import-preview/0", Status.REJECTED, ErrorCode.SOURCE_NOT_AUTHORIZED);
+        check(unauthorized.equals(service.preview(foreignTenant, ISSUER, raw, null)),
+                "Wrong tenant must fail without raw source identifiers or binding reads");
+        check(unauthorized.equals(service.preview(TENANT, "untrusted.issuer", raw, null)),
+                "Wrong issuer must return the same redacted response");
+        check(expected.equals(service.preview(TENANT, ISSUER, raw, List.of(first))),
+                "Rejected attempts must not change a subsequent valid preview");
+        System.out.println("ImportPreviewSmoke: 16 checks passed");
     }
 
     private static void check(boolean condition, String message) {

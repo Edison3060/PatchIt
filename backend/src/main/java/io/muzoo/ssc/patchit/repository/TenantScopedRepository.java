@@ -10,7 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public final class TenantScopedRepository {
+public class TenantScopedRepository {
     private final JdbcTemplate jdbc;
     private final ActiveMembership memberships;
 

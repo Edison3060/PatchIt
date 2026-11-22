@@ -44,7 +44,7 @@ function parseFinding(value: unknown): Finding {
   const row = exactRecord(value, 'assetId,sourceFindingId,sourceLogIds,status');
   const { assetId, sourceFindingId, sourceLogIds, status } = row;
   if (!isUuid(sourceFindingId) || !Array.isArray(sourceLogIds) || sourceLogIds.length > 100
-    || !sourceLogIds.every(isUuid) || new Set(sourceLogIds).size !== sourceLogIds.length) {
+    || !Array.from(sourceLogIds).every(isUuid) || new Set(sourceLogIds).size !== sourceLogIds.length) {
     throw new Error('Invalid import preview');
   }
   if (status === 'MATCHED' && isUuid(assetId)) {
@@ -73,7 +73,7 @@ export function parseImportPreview(value: unknown): ImportPreview {
     throw new Error('Invalid import preview');
   }
 
-  const findings = data.findings.map(parseFinding);
+  const findings = Array.from(data.findings, parseFinding);
   const matched = findings.filter(finding => finding.status === 'MATCHED');
   const accepted = matched.length;
   const skipped = findings.filter(finding => finding.status === 'UNMATCHED').length;

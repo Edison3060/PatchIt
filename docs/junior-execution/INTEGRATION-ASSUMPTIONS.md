@@ -112,3 +112,6 @@ _None recorded yet. Creation of this ledger does not mean any JR was attempted._
 
 ### INT-009 | PROVISIONAL | Session 08 asset matching and import review
 PatchIt-local patchit-import-preview/0 uses the Session 07 synthetic JudgeIt envelope, exact trusted tenant and issuer asset bindings, and read-only outcome counts and provenance IDs. It has no external consumer or database writes. JudgeIt exporter and PatchIt security/data owners must reconcile signed format, mapping authority, source-log visibility and audit before enabling an upload or review API. See JR-072 and JR-077 and their fixtures. Pending DEC-03 and V2 history continue to gate runtime verification.
+
+### INT-009 verification update | JR-080
+The internal preview and React fixtures passed locally. Real Spring/PostgreSQL on a newly migrated isolated database confirmed transaction proxy, replay, evidence ID preservation and rollback using the synthetic source fixture. An unauthenticated upload returned HTTP 401 and did not mutate the DB. Provisional status remains for genuine JudgeIt data and authorization, persisted mapping and operator audit, authenticated browser and prior V2 checksums.
