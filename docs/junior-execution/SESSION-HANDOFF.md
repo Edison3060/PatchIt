@@ -268,3 +268,7 @@
 ### 2026-11-11T20:39:22.307Z | Session07 GitHub final review / next-session boundary
 - JR-061–JR-070 complete assessment: 2 DONE inventory /8 IN REVIEW; per-JR pushed checkpoints `1b14ea69,1bf598a4,8d707fd5,23afae36,f0a680ff,8d951991,ec8929e2,cb120e58,66605790,d1034ede`. Verified source hashes for 5 import production files match local tests. Phase04 draft stacked PR #4 https://github.com/Edison3060/PatchIt/pull/4 open, 0 reviews/workflows/statuses, no merge. Full phase20 gate NOT MET.
 - Tests in docs/phase-04/SESSION-07-REVIEW.md, no real DB/Maven/Spring/runtime, only synthetic JDK/JSON/static proof. INT-001–008 PROVISIONAL and DEC-03 roles pending, V2 checksum/history unresolved. Next authorized increment is Session08 JR071–080 on SAME branch only after controller advancement. No JR071 in Session07.
+
+### 2026-11-22T08:00:05Z | Session08 JR-071 checkpoint
+- DONE. Pinned source 5a747fe2: four target source paths returned GitHub HTTP 404; Phase 04 parser, journal, V1 assets, V4 records and approved asset identity policy are present. JudgeIt Phase 04 producer schema path returned 404.
+- TaskParser retains opaque assetRef and immutable finding/log identifiers. The approved policy requires an explicit tenant-scoped durable asset association. Existing journal stages candidates and has no approved binding source. Source producer approval and mapping authority remain open. Next JR-072 defines an internal contract for trusted binding inputs.
