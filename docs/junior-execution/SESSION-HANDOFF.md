@@ -296,3 +296,7 @@
 ### 2026-11-22T08:03:44Z | Session08 JR-077 checkpoint
 - IN REVIEW. Node 24 parsed both authored fixture files (exit 0). The contract requires counts and provenance for review, and a fixed error code with no source fields for rejection. Semantic validation and independent review pending.
 - Selected a PatchIt-local preview with typed outcomes and distinct ticket candidate count. Require externally verified tenant, producer and binding authority. The component will consume a redacted response and remain outside production routing. Next JR-078 implements the preview and presentation.
+
+### 2026-11-22T08:04:55Z | Session08 JR-078 checkpoint
+- IN REVIEW. OpenJDK 21 compiler source/target 21, npm --prefix frontend run build and npm --prefix frontend run lint all exit 0. TypeScript included the Imports component. Maven test stopped before compilation because it could not resolve the Spring Boot parent.
+- Preview parses the whole file before projecting findings or resolving bindings. It returns fixed rejection codes and preserves provenance. No router/API exposure was added because DEC-03 and producer trust gates are pending. Next JR-079 tests actual preview results and renders the component.

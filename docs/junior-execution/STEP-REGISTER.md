@@ -81,7 +81,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-075 | Test Finding-to-asset mapping failure case | 08 | IN REVIEW | TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, 16/16 checks, exit 0. Duplicate hostname, shared IP, foreign tenant/issuer, ambiguous explicit binding, UUID-shaped reference and case mismatch yielded the expected unresolved results. | 2026-11-22 |
 | JR-076 | Inventory Import review and error UI inputs | 08 | DONE | Pinned phase HEAD and GitHub contents show Imports.tsx and ImportController.java absent (HTTP 404). Inspected App, Board, FoundationSecurity, ActiveMembership, TaskImportService and V4. Baseline Node 24 suite 20/20, frontend build and lint exit 0. | 2026-11-22 |
 | JR-077 | Freeze Import review and error UI interface | 08 | IN REVIEW | Node 24 parsed both authored fixture files (exit 0). The contract requires counts and provenance for review, and a fixed error code with no source fields for rejection. Semantic validation and independent review pending. | 2026-11-22 |
-| JR-078 | Implement Import review and error UI owner | 08 | NOT STARTED | — | — |
+| JR-078 | Implement Import review and error UI owner | 08 | IN REVIEW | OpenJDK 21 compiler source/target 21, npm --prefix frontend run build and npm --prefix frontend run lint all exit 0. TypeScript included the Imports component. Maven test stopped before compilation because it could not resolve the Spring Boot parent. | 2026-11-22 |
 | JR-079 | Test Import review and error UI happy case | 08 | NOT STARTED | — | — |
 | JR-080 | Test Import review and error UI failure case | 08 | NOT STARTED | — | — |
 | JR-081 | Inventory Asset primary identity inputs | 09 | NOT STARTED | — | — |

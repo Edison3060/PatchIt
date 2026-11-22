@@ -907,3 +907,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Node 24 parsed both authored fixture files (exit 0). The contract requires counts and provenance for review, and a fixed error code with no source fields for rejection. Semantic validation and independent review pending.
 - **Changed paths:** `docs/phase-04/IMPORT-REVIEW-CONTRACT.md`, `contracts/fixtures/session-08/valid-import-preview.json`, `contracts/fixtures/session-08/invalid-import-preview.json`, step register, step log and session handoff, integration assumptions.
 - **Trial base:** e30a0bbaa31bc455f497eb3162809fff8f9b7cd2. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-22T08:04:55Z | Session08 JR-078 | Implement read-only import preview and redacted React views
+- **Assessment:** IN REVIEW. Preview parses the whole file before projecting findings or resolving bindings. It returns fixed rejection codes and preserves provenance. No router/API exposure was added because DEC-03 and producer trust gates are pending. Next JR-079 tests actual preview results and renders the component.
+- **Evidence:** OpenJDK 21 compiler source/target 21, npm --prefix frontend run build and npm --prefix frontend run lint all exit 0. TypeScript included the Imports component. Maven test stopped before compilation because it could not resolve the Spring Boot parent.
+- **Changed paths:** `backend/src/main/java/io/muzoo/ssc/patchit/service/ImportPreviewService.java`, `frontend/src/api/import-preview.ts`, `frontend/src/pages/Imports.tsx`, step register, step log and session handoff.
+- **Trial base:** 5e623146ebc5a497586fd0ca708c9cf52c11e7f0. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
