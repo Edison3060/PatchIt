@@ -895,3 +895,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, 16/16 checks, exit 0. Duplicate hostname, shared IP, foreign tenant/issuer, ambiguous explicit binding, UUID-shaped reference and case mismatch yielded the expected unresolved results.
 - **Changed paths:** `tests/session08/AssetMatchSmoke.java`, step register, step log and session handoff.
 - **Trial base:** 4990ee750f8e2c1606f4eb9c2ff9e31aee4ba4f7. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-22T08:03:02Z | Session08 JR-076 | Inventory import review and error presentation inputs
+- **Assessment:** DONE. Current route configuration admits auth, asset and ticket reads. There is no approved import operator role, signed producer file or review audit exposure. The existing journal is internal and disabled by default. Next JR-077 specifies a redacted, read-only preview interface.
+- **Evidence:** Pinned phase HEAD and GitHub contents show Imports.tsx and ImportController.java absent (HTTP 404). Inspected App, Board, FoundationSecurity, ActiveMembership, TaskImportService and V4. Baseline Node 24 suite 20/20, frontend build and lint exit 0.
+- **Changed paths:** step register, step log and session handoff.
+- **Trial base:** 71d43355610da047836f8e07b6f6568d63a63e63. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.

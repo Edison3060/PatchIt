@@ -288,3 +288,7 @@
 ### 2026-11-22T08:02:43Z | Session08 JR-075 checkpoint
 - IN REVIEW. TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, 16/16 checks, exit 0. Duplicate hostname, shared IP, foreign tenant/issuer, ambiguous explicit binding, UUID-shaped reference and case mismatch yielded the expected unresolved results.
 - Foreign data does not change an eligible match or reveal candidates. Source rows survive ambiguity. This exercises in-memory enforcement. Database and HTTP no-mutation checks remain pending. Next JR-076 inventories import review surfaces.
+
+### 2026-11-22T08:03:02Z | Session08 JR-076 checkpoint
+- DONE. Pinned phase HEAD and GitHub contents show Imports.tsx and ImportController.java absent (HTTP 404). Inspected App, Board, FoundationSecurity, ActiveMembership, TaskImportService and V4. Baseline Node 24 suite 20/20, frontend build and lint exit 0.
+- Current route configuration admits auth, asset and ticket reads. There is no approved import operator role, signed producer file or review audit exposure. The existing journal is internal and disabled by default. Next JR-077 specifies a redacted, read-only preview interface.
