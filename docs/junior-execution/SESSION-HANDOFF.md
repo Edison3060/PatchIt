@@ -276,3 +276,7 @@
 ### 2026-11-22T08:00:59Z | Session08 JR-072 checkpoint
 - IN REVIEW. Contract defines MATCHED, UNMATCHED and AMBIGUOUS fixtures and the tenant-plus-issuer boundary. Independent reviewer and live binding authority are pending.
 - Selected trusted explicit bindings and exact opaque references. IP, hostname and incoming UUID shape carry no authority. Preserve tasks for review and expose no foreign binding details. Next JR-073 implements the internal mapper.
+
+### 2026-11-22T08:01:28Z | Session08 JR-073 checkpoint
+- IN REVIEW. OpenJDK 21.0.13 compiler module with -source 21 -target 21 compiled TaskParser, ImportedFinding and AssetMatchService (exit 0).
+- The mapper groups distinct durable assets by exact source reference, only after filtering tenant and issuer. The source record is preserved. The caller must obtain bindings through approved authority before wiring any runtime entry point. Next JR-074 exercises the synthetic positive case.

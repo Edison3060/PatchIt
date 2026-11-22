@@ -877,3 +877,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Contract defines MATCHED, UNMATCHED and AMBIGUOUS fixtures and the tenant-plus-issuer boundary. Independent reviewer and live binding authority are pending.
 - **Changed paths:** `docs/phase-04/ASSET-MATCH-CONTRACT.md`, step register, step log and session handoff, decisions.
 - **Trial base:** 47d52f933221e3b836b54aca96a7f547ceb9701a. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-22T08:01:28Z | Session08 JR-073 | Implement tenant-scoped asset matching preview
+- **Assessment:** IN REVIEW. The mapper groups distinct durable assets by exact source reference, only after filtering tenant and issuer. The source record is preserved. The caller must obtain bindings through approved authority before wiring any runtime entry point. Next JR-074 exercises the synthetic positive case.
+- **Evidence:** OpenJDK 21.0.13 compiler module with -source 21 -target 21 compiled TaskParser, ImportedFinding and AssetMatchService (exit 0).
+- **Changed paths:** `backend/src/main/java/io/muzoo/ssc/patchit/domain/ImportedFinding.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/AssetMatchService.java`, step register, step log and session handoff.
+- **Trial base:** 6d339ad5a741d7837069433c49aaa19dcfcd53fd. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.

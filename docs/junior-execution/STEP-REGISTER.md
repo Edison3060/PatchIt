@@ -76,7 +76,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-070 | Test Atomic source import journal failure case | 07 | IN REVIEW | JDK21 fake-store 30 + stubbed JDBC SQL 20 + parser34 assertions exit0; Python 19 static DDL/source checks, 13 invalid schema outcomes exit0. Guarded SQL fixture authored, sh -n exit0 and default refusal exit2; actual Spring/Postgres/Flyway transactional rollback/no-mutation/CI NOT RUN | 2026-11-11 |
 | JR-071 | Inventory Finding-to-asset mapping inputs | 08 | DONE | Pinned source 5a747fe2: four target source paths returned GitHub HTTP 404; Phase 04 parser, journal, V1 assets, V4 records and approved asset identity policy are present. JudgeIt Phase 04 producer schema path returned 404. | 2026-11-22 |
 | JR-072 | Freeze Finding-to-asset mapping interface | 08 | IN REVIEW | Contract defines MATCHED, UNMATCHED and AMBIGUOUS fixtures and the tenant-plus-issuer boundary. Independent reviewer and live binding authority are pending. | 2026-11-22 |
-| JR-073 | Implement Finding-to-asset mapping owner | 08 | NOT STARTED | — | — |
+| JR-073 | Implement Finding-to-asset mapping owner | 08 | IN REVIEW | OpenJDK 21.0.13 compiler module with -source 21 -target 21 compiled TaskParser, ImportedFinding and AssetMatchService (exit 0). | 2026-11-22 |
 | JR-074 | Test Finding-to-asset mapping happy case | 08 | NOT STARTED | — | — |
 | JR-075 | Test Finding-to-asset mapping failure case | 08 | NOT STARTED | — | — |
 | JR-076 | Inventory Import review and error UI inputs | 08 | NOT STARTED | — | — |
