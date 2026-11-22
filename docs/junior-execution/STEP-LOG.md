@@ -901,3 +901,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Pinned phase HEAD and GitHub contents show Imports.tsx and ImportController.java absent (HTTP 404). Inspected App, Board, FoundationSecurity, ActiveMembership, TaskImportService and V4. Baseline Node 24 suite 20/20, frontend build and lint exit 0.
 - **Changed paths:** step register, step log and session handoff.
 - **Trial base:** 71d43355610da047836f8e07b6f6568d63a63e63. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-22T08:03:44Z | Session08 JR-077 | Specify redacted import preview contract
+- **Assessment:** IN REVIEW. Selected a PatchIt-local preview with typed outcomes and distinct ticket candidate count. Require externally verified tenant, producer and binding authority. The component will consume a redacted response and remain outside production routing. Next JR-078 implements the preview and presentation.
+- **Evidence:** Node 24 parsed both authored fixture files (exit 0). The contract requires counts and provenance for review, and a fixed error code with no source fields for rejection. Semantic validation and independent review pending.
+- **Changed paths:** `docs/phase-04/IMPORT-REVIEW-CONTRACT.md`, `contracts/fixtures/session-08/valid-import-preview.json`, `contracts/fixtures/session-08/invalid-import-preview.json`, step register, step log and session handoff, integration assumptions.
+- **Trial base:** e30a0bbaa31bc455f497eb3162809fff8f9b7cd2. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.

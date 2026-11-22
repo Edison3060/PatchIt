@@ -292,3 +292,7 @@
 ### 2026-11-22T08:03:02Z | Session08 JR-076 checkpoint
 - DONE. Pinned phase HEAD and GitHub contents show Imports.tsx and ImportController.java absent (HTTP 404). Inspected App, Board, FoundationSecurity, ActiveMembership, TaskImportService and V4. Baseline Node 24 suite 20/20, frontend build and lint exit 0.
 - Current route configuration admits auth, asset and ticket reads. There is no approved import operator role, signed producer file or review audit exposure. The existing journal is internal and disabled by default. Next JR-077 specifies a redacted, read-only preview interface.
+
+### 2026-11-22T08:03:44Z | Session08 JR-077 checkpoint
+- IN REVIEW. Node 24 parsed both authored fixture files (exit 0). The contract requires counts and provenance for review, and a fixed error code with no source fields for rejection. Semantic validation and independent review pending.
+- Selected a PatchIt-local preview with typed outcomes and distinct ticket candidate count. Require externally verified tenant, producer and binding authority. The component will consume a redacted response and remain outside production routing. Next JR-078 implements the preview and presentation.
