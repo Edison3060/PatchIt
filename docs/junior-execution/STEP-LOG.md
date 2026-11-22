@@ -883,3 +883,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** OpenJDK 21.0.13 compiler module with -source 21 -target 21 compiled TaskParser, ImportedFinding and AssetMatchService (exit 0).
 - **Changed paths:** `backend/src/main/java/io/muzoo/ssc/patchit/domain/ImportedFinding.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/AssetMatchService.java`, step register, step log and session handoff.
 - **Trial base:** 6d339ad5a741d7837069433c49aaa19dcfcd53fd. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-22T08:02:09Z | Session08 JR-074 | Verify known and unmatched asset review candidates
+- **Assessment:** IN REVIEW. The in-memory result preserves both source tasks in order. A duplicate binding is idempotent. Database, authorized review queue and audit evidence are still pending. Next JR-075 exercises ambiguity and isolation.
+- **Evidence:** TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, OpenJDK 21.0.13, 8/8 checks, exit 0. Session 07 synthetic valid-remediation.json yields one exact match and one unresolved finding with unchanged source records.
+- **Changed paths:** `scripts/test_session08.sh`, `tests/session08/AssetMatchSmoke.java`, step register, step log and session handoff.
+- **Trial base:** 97ee542b93debf750ce7f463e1de4ae1e582f15d. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.

@@ -280,3 +280,7 @@
 ### 2026-11-22T08:01:28Z | Session08 JR-073 checkpoint
 - IN REVIEW. OpenJDK 21.0.13 compiler module with -source 21 -target 21 compiled TaskParser, ImportedFinding and AssetMatchService (exit 0).
 - The mapper groups distinct durable assets by exact source reference, only after filtering tenant and issuer. The source record is preserved. The caller must obtain bindings through approved authority before wiring any runtime entry point. Next JR-074 exercises the synthetic positive case.
+
+### 2026-11-22T08:02:09Z | Session08 JR-074 checkpoint
+- IN REVIEW. TMPDIR=$PWD/.run-tmp sh scripts/test_session08.sh, OpenJDK 21.0.13, 8/8 checks, exit 0. Session 07 synthetic valid-remediation.json yields one exact match and one unresolved finding with unchanged source records.
+- The in-memory result preserves both source tasks in order. A duplicate binding is idempotent. Database, authorized review queue and audit evidence are still pending. Next JR-075 exercises ambiguity and isolation.
