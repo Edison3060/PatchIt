@@ -960,3 +960,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Guarded Maven JUnit exit 0, 3/3 on PostgreSQL 16.16 and Flyway V1–V5. Duplicate key denied, concurrent same-tenant alias collision produced exactly one change, cross-tenant target denied with generic response, and each tenant can reuse the token. Database rejected key rewrite. Injected audit failure rolled back both alias and timestamp. No unsigned route was enabled.
 - **GitHub:** work/patchit-phase-05, parent cf75ffa0ae079bd9930d651a46dc276957c00328. This entry is in the JR-085 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-086.
+
+### 2026-11-23T02:07:56.523Z | Session 09 | JR-086 | DONE
+- **What / files:** Inventory asset ownership and authorization. docs/phase-05/ASSET-OWNERSHIP-INVENTORY.md
+- **Status:** NOT STARTED → IN PROGRESS → DONE.
+- **Evidence:** GitHub contents returned HTTP 404 for AssetService.java and AssetController.java. V1 assets only have a principal owner, V2 has membership roles, V3 has ticket/membership audit, V5 adds identity audit and the public asset read is unchanged. No team directory, asset team transfer or ticket assignee found. DEC-03 and signed transfer/reassignment policy remain pending.
+- **GitHub:** work/patchit-phase-05, parent 0a2fb40334c81cd34c0ba1f21fc4956bb0df72d3. This entry is in the JR-086 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-087.

@@ -1,8 +1,8 @@
 # PatchIt Session 09 handoff
 
 - Branch work/patchit-phase-05 stacks on Phase 04 at d5fa3d83e98cf6ebbd70c5dd79063432621fa665. Phase 04 PR #4 remains draft.
-- Latest JR-085 IN REVIEW. Guarded Maven JUnit exit 0, 3/3 on PostgreSQL 16.16 and Flyway V1–V5. Duplicate key denied, concurrent same-tenant alias collision produced exactly one change, cross-tenant target denied with generic response, and each tenant can reuse the token. Database rejected key rewrite. Injected audit failure rolled back both alias and timestamp. No unsigned route was enabled.
-- Next JR-086. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
+- Latest JR-086 DONE. GitHub contents returned HTTP 404 for AssetService.java and AssetController.java. V1 assets only have a principal owner, V2 has membership roles, V3 has ticket/membership audit, V5 adds identity audit and the public asset read is unchanged. No team directory, asset team transfer or ticket assignee found. DEC-03 and signed transfer/reassignment policy remain pending.
+- Next JR-087. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
 
 <!-- session09-handoff-end -->
 # Session05 JR-050 GitHub final review follow-up
