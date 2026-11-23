@@ -1,8 +1,8 @@
 # PatchIt Session 10 handoff
 
 - Branch `work/patchit-phase-05` stacks on unmerged Phase 04 `d5fa3d83e98cf6ebbd70c5dd79063432621fa665`. Draft PR #5 targets Phase 04.
-- Latest JR-099 IN REVIEW. JUnit Console on PostgreSQL 16.16 passed 11/11, exit 0. Exact retirement replay preserved the first actor and timestamp. Original alias, ownership, two durable finding revisions, and TRIAGE and RESOLVED ticket links remained readable with unchanged source IDs, batch IDs and states. Approved reviewer workflow remains pending.
-- Next JR-100, verify negative lifecycle behavior and assess the Phase 05 gate.
+- Latest JR-100 IN REVIEW. Maven test passed 13/13, exit 0, on Spring Boot 4.1.2, PostgreSQL 16.16 and Flyway V1–V8. Foreign and ordinary actors, retirement edits, new retired-asset associations and ticket reassignment were denied. A concurrent association and retirement completed consistently. The original open ticket and imported due date were unchanged. All 24 frontend tests passed, and build/lint and inherited regressions passed after restoring the legacy smoke harness. DEC-03, DEC-04 and Phase 05 acceptance remain open.
+- Next READY WITH PROVISIONAL INTEGRATION, subject to saving the controller. Separately authorized Session 11 JR-101–JR-110 starts with ticket identity inventory on Phase 06 stacked on unmerged Phase 05.
 - DEC-03 and DEC-04, signed JudgeIt output and binding, independent review, mandatory CI and V2 applied checksum remain open. Production and phase acceptance remain pending.
 
 <!-- session10-handoff-end -->

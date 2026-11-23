@@ -2,7 +2,10 @@
 set -eu
 cd "$(dirname "$0")/.."
 mkdir -p .build
-javac --release 21 -d .build backend/src/main/java/io/muzoo/ssc/patchit/domain/*.java backend/src/test/java/io/muzoo/ssc/patchit/domain/*.java
+javac --release 21 -d .build \
+    backend/src/main/java/io/muzoo/ssc/patchit/domain/*.java \
+    backend/src/main/java/io/muzoo/ssc/patchit/ingest/TaskParser.java \
+    backend/src/test/java/io/muzoo/ssc/patchit/domain/*.java
 out=$(mktemp)
 trap 'rm -f "$out"' EXIT HUP INT TERM
 java -ea -cp .build io.muzoo.ssc.patchit.domain.Session02ContractTest "$out"

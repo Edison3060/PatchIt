@@ -1067,3 +1067,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Paths** `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`.
 - **Revision and owner** Parent `07beafc25256fc4c01b3813feb67fa7870968f39` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-099 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
 - **Next** JR-100, verify negative lifecycle behavior and assess the Phase 05 gate.
+
+### 2026-11-23T14:14:21Z | Session 10 | JR-100 | IN REVIEW
+
+- **Work** Verify lifecycle denials and assess Phase 05. The source deadline assertion is limited to imported V4 provenance. A deployed SLA engine, release review and authenticated lifecycle browser route are pending. Legacy scripts now explicitly compile their existing TaskParser dependency, and the duplicate-asset fixture handles multiline array formatting.
+- **Evidence** Maven test passed 13/13, exit 0, on Spring Boot 4.1.2, PostgreSQL 16.16 and Flyway V1–V8. Foreign and ordinary actors, retirement edits, new retired-asset associations and ticket reassignment were denied. A concurrent association and retirement completed consistently. The original open ticket and imported due date were unchanged. All 24 frontend tests passed, and build/lint and inherited regressions passed after restoring the legacy smoke harness. DEC-03, DEC-04 and Phase 05 acceptance remain open.
+- **Paths** `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `backend/src/test/java/io/muzoo/ssc/patchit/domain/RemediationCoreTest.java`, `scripts/test_domain.sh`, `scripts/test_session02.sh`, `docs/phase-05/SESSION-10-REVIEW.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- **Revision and owner** Parent `459ddb5a3ac1d7563e7c7c3106fb8160a4a1c08a` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-100 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
+- **Next** READY WITH PROVISIONAL INTEGRATION, subject to saving the controller. Separately authorized Session 11 JR-101–JR-110 starts with ticket identity inventory on Phase 06 stacked on unmerged Phase 05.

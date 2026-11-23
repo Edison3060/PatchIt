@@ -125,3 +125,7 @@ Native disposable PostgreSQL 16.16 and real Spring transactions verified local a
 ### INT-011 | PROVISIONAL | JR-091–JR-095 | Exact JudgeIt revision binding
 
 GitHub returned 404 for the expected `contracts/remediation-tasks.schema.json` on JudgeIt `main` and `work/judgeit-phase-04`. PatchIt uses the existing V4 synthetic journal and defines local `patchit-asset-finding/0` readback. An explicit tenant reviewer links an opaque durable asset to one exact immutable batch and finding/reference row. Issuer, export, hash and ordered log UUIDs come from the journal. JSON fixtures are local only. Python Draft 2020-12 accepted the valid association and rejected empty evidence. JudgeIt exporter and PatchIt importer must verify signed real export identifiers, revision lineage, and source-binding authority before production use. DEC-03 and DEC-04 remain open.
+
+### 2026-11-23 | INT-011 evidence update | JR-094–JR-100
+
+Local Spring/PostgreSQL tests verified two distinct associations with ordered evidence, exact replay, conflicting references and tenant isolation. A retirement leaves original source rows, alias, tickets, and due timestamps available for history. The V4 adapter permits an empty sourceLogIds array. Malformed UUIDs remain invalid. Real JudgeIt conformance, revision reconciliation and approved binding authority remain pending. The tests do not validate a live SLA engine or an approved transfer. See Phase 05B review and the per-JR log.

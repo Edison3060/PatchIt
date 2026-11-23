@@ -100,7 +100,8 @@ public final class RemediationCoreTest {
             .replace(a2.assetId().toString(), b1.assetId().toString());
         final String duplicateAssetJson = bImportJson;
         reject(IllegalArgumentException.class, () -> adapter.read(duplicateAssetJson), "duplicate asset ids refused");
-        bImportJson = bImportJson.replace("\"assetIds\": [\"" + b1.assetId() + "\", \"" + b1.assetId() + "\"]", "\"assetIds\": [\"" + b1.assetId() + "\"]");
+        String quotedAssetId = "\"" + b1.assetId() + "\"";
+        bImportJson = bImportJson.replaceFirst(quotedAssetId + "\\s*,\\s*" + quotedAssetId, quotedAssetId);
         var bBatch = adapter.read(bImportJson);
         check(core.importTasks(bob, bBatch).size() == 1, "same producer finding separate in another tenant");
         check(core.tickets(alice).size() == 2, "same source id across tenants does not merge");

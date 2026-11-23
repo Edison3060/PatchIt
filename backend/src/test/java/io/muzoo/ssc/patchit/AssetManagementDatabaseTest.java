@@ -29,6 +29,7 @@ import java.nio.file.Path;
 import java.sql.DriverManager;
 import java.time.Duration;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
@@ -446,6 +447,94 @@ class AssetManagementDatabaseTest {
                         WHERE tenant_id = ? AND ticket_id = ?
                         """, (rs, row) -> List.of(rs.getObject(1), rs.getObject(2), rs.getString(3)),
                         admin.tenantId(), reference.getFirst()));
+        }
+    }
+
+    @Test
+    void rejectsReidentityAndPreservesOpenTicketAndSourceDeadline() throws Exception {
+        var admin = newAdmin();
+        var ordinary = newMember(admin.tenantId(), TenantRole.TEAM_MEMBER);
+        var other = newAdmin();
+        var asset = identity.create(admin, "inventory:old", "Old", "production");
+        var unrelated = identity.create(admin, "inventory:unrelated", "Unrelated", "production");
+        var importer = context.getBean(TaskImportService.class);
+        var associations = context.getBean(AssetFindingService.class);
+        var lifecycle = context.getBean(AssetLifecycleService.class);
+        var repository = context.getBean(TenantScopedRepository.class);
+        var imported = importer.importValidatedInternal(admin.tenantId(), "judgeit.provisional",
+                twoAssetExport(admin.tenantId()));
+        var finding = UUID.fromString("33333333-3333-4333-8333-333333333333");
+        var revision = new SourceRevision(imported.importBatchId(), finding, "CMDB:asset-001");
+        var ticket = ticket(admin, asset.assetId(), imported.importBatchId(), finding, "IN_PROGRESS");
+        assertThrows(SecurityException.class, () -> lifecycle.retire(other, asset.assetId(), "Foreign request"));
+        assertThrows(SecurityException.class, () -> lifecycle.retire(ordinary, asset.assetId(), "Ordinary request"));
+        assertThrows(IllegalArgumentException.class, () -> lifecycle.retire(admin, asset.assetId(), " "));
+        assertTrue(lifecycle.retirement(admin, asset.assetId()).isEmpty());
+        var retired = lifecycle.retire(admin, asset.assetId(), "Inventory retirement approved");
+        assertTrue(lifecycle.retirement(other, asset.assetId()).isEmpty());
+        assertEquals("Conflicting retirement reason requires review", assertThrows(IllegalStateException.class,
+                () -> lifecycle.retire(admin, asset.assetId(), "Changed reason")).getMessage());
+        assertThrows(SecurityException.class, () -> associations.associate(admin, asset.assetId(), revision));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                INSERT INTO patchit.asset_finding_links
+                    (tenant_id, asset_id, import_batch_id, source_finding_id, asset_ref, reviewed_by)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """, admin.tenantId(), asset.assetId(), imported.importBatchId(), finding, "CMDB:asset-001",
+                admin.principalId()));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.tickets SET asset_id = ? WHERE tenant_id = ? AND ticket_id = ?
+                """, unrelated.assetId(), admin.tenantId(), ticket));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                DELETE FROM patchit.asset_retirements WHERE tenant_id = ? AND asset_id = ?
+                """, admin.tenantId(), asset.assetId()));
+        assertEquals(0, countLinks(admin.tenantId()));
+        assertEquals(retired, lifecycle.retirement(admin, asset.assetId()).orElseThrow());
+        assertTrue(lifecycle.retirement(admin, unrelated.assetId()).isEmpty());
+        assertEquals(new TenantScopedRepository.TicketRow(ticket, asset.assetId(), "IN_PROGRESS"),
+                repository.ticket(admin, ticket).orElseThrow());
+        assertEquals(java.time.Instant.parse("2026-12-01T00:00:00Z"), jdbc.queryForObject("""
+                SELECT due_at FROM patchit.source_import_records
+                WHERE tenant_id = ? AND import_batch_id = ? AND source_finding_id = ? AND asset_ref = ?
+                """, java.sql.Timestamp.class, admin.tenantId(), imported.importBatchId(),
+                finding, revision.assetRef()).toInstant());
+    }
+
+    @Test
+    void serializesRetirementAndAssociationOnTheSameAsset() throws Exception {
+        var admin = newAdmin();
+        var reviewer = newMember(admin.tenantId(), TenantRole.ADMINISTRATOR);
+        var asset = identity.create(admin, "inventory:race", "Race", "production");
+        var lifecycle = context.getBean(AssetLifecycleService.class);
+        var associations = context.getBean(AssetFindingService.class);
+        var imported = context.getBean(TaskImportService.class).importValidatedInternal(
+                admin.tenantId(), "judgeit.provisional", twoAssetExport(admin.tenantId()));
+        var finding = UUID.fromString("33333333-3333-4333-8333-333333333333");
+        var revision = new SourceRevision(imported.importBatchId(), finding, "CMDB:asset-001");
+        try (var tasks = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var retirement = tasks.submit(() -> {
+                start.await();
+                return lifecycle.retire(admin, asset.assetId(), "Inventory change");
+            });
+            var association = tasks.submit(() -> {
+                start.await();
+                try {
+                    return Optional.of(associations.associate(reviewer, asset.assetId(), revision));
+                } catch (SecurityException denied) {
+                    assertEquals("Resource unavailable", denied.getMessage());
+                    return Optional.<AssetFindingLink>empty();
+                }
+            });
+            start.countDown();
+            var event = retirement.get(10, TimeUnit.SECONDS);
+            var result = association.get(10, TimeUnit.SECONDS);
+            assertEquals(event, lifecycle.retirement(admin, asset.assetId()).orElseThrow());
+            assertEquals(result.isPresent() ? 1 : 0, countLinks(admin.tenantId()));
+            if (result.isPresent()) {
+                assertEquals(result.orElseThrow(), associations.associate(reviewer, asset.assetId(), revision));
+            } else {
+                assertThrows(SecurityException.class, () -> associations.associate(reviewer, asset.assetId(), revision));
+            }
         }
     }
 
