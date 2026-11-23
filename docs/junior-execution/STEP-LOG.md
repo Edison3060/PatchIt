@@ -925,3 +925,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** OpenJDK 21: 16 mapper and 16 preview checks pass. Node 24: 24/24 plus build and lint. Maven 3.9.11: 2/2, including real Spring Boot 4.1.2, PostgreSQL 16.14 and Flyway V1–V4. Unauthorized upload returned HTTP 401 with no source data or rows. SQL rollback fixture, two-thread replay, changed replay and second-row failure passed. Chromium startup failed on a denied socket. Earlier JR-07 checks reran successfully with optional RFC3339 validator installed.
 - **Changed paths:** `backend/src/main/java/io/muzoo/ssc/patchit/ingest/TaskParser.java`, `backend/src/main/java/io/muzoo/ssc/patchit/repository/AuditService.java`, `backend/src/main/java/io/muzoo/ssc/patchit/repository/JdbcImportBatchRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/repository/TenantScopedRepository.java`, `backend/src/test/java/io/muzoo/ssc/patchit/ImportJournalDatabaseTest.java`, `frontend/src/api/import-preview.ts`, `frontend/tests/import-preview.test.mjs`, `tests/session08/ImportPreviewSmoke.java`, `docs/phase-04/SESSION-08-REVIEW.md`, step register, step log and session handoff, decisions, integration assumptions.
 - **Trial base:** bfc31262669530bacb7f2c860e63bbd27eb993f9. **Rollback:** revert this checkpoint on the unmerged Phase 04 branch.
+
+### 2026-11-23T02:00:33.124Z | Session 09 | JR-081 | DONE
+- **What / files:** Inventory durable asset identity inputs. docs/phase-05/ASSET-IDENTITY-INVENTORY.md
+- **Status:** NOT STARTED → IN PROGRESS → DONE.
+- **Evidence:** GitHub contents at d5fa3d83e found V1–V4, TenantScopedRepository and session-08 explicit matches. Asset.java and the JudgeIt schema on its default and Phase 04 branches returned HTTP 404 as expected for the missing candidate paths. DEC-02 approves the tenant-scoped opaque UUID only, and DEC-03/04 remain open.
+- **GitHub:** work/patchit-phase-05, parent d5fa3d83e98cf6ebbd70c5dd79063432621fa665. This entry is in the JR-081 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-082.
