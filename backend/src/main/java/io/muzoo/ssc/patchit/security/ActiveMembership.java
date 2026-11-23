@@ -22,6 +22,23 @@ public final class ActiveMembership {
         return principal;
     }
 
+    public void verifyForUpdate(SessionPrincipal principal) {
+        if (principal == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        var active = jdbc.query("""
+                SELECT m.principal_id FROM patchit.memberships m
+                JOIN patchit.principals p ON p.principal_id = m.principal_id
+                WHERE m.tenant_id = ? AND m.principal_id = ? AND m.role = ?
+                  AND m.active = true AND p.disabled = false
+                FOR SHARE OF m, p
+                """, (rs, index) -> rs.getObject("principal_id"),
+                principal.tenantId(), principal.principalId(), principal.role().name());
+        if (active.size() != 1) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+    }
+
     public void verify(SessionPrincipal principal) {
         if (principal == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);

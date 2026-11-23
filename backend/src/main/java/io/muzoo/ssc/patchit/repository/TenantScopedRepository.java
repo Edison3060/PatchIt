@@ -57,7 +57,7 @@ public class TenantScopedRepository {
         }
         return jdbc.update("""
                 UPDATE patchit.assets SET display_label = ?
-                WHERE tenant_id = ? AND asset_id = ?
+                WHERE tenant_id = ? AND asset_id = ? AND external_key IS NULL
                 AND ((? AND owner_principal_id = ?) OR ?)
                 """, label, principal.tenantId(), assetId,
                 principal.role() == TenantRole.ASSET_OWNER, principal.principalId(),

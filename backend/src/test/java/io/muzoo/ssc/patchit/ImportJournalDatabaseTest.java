@@ -54,7 +54,7 @@ class ImportJournalDatabaseTest {
             var jdbc = context.getBean(JdbcTemplate.class);
             var service = context.getBean(TaskImportService.class);
             assertTrue(AopUtils.isAopProxy(service));
-            assertEquals(List.of("1", "2", "3", "4"), jdbc.queryForList("""
+            assertEquals(List.of("1", "2", "3", "4", "5"), jdbc.queryForList("""
                     SELECT version FROM patchit.flyway_schema_history
                     WHERE success AND version IS NOT NULL ORDER BY installed_rank
                     """, String.class));

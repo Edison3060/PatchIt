@@ -939,3 +939,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Python 3 Draft 2020-12 validator 4.26.0 accepted valid-asset and rejected invalid-asset, exit 0. DEC-02 settles the opaque UUID; reviewer approval, trusted external-key inventory and DEC-03 remain pending.
 - **GitHub:** work/patchit-phase-05, parent 27d2fdc593f96787e8e532a4c54439a4c42575ec. This entry is in the JR-082 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-083.
+
+### 2026-11-23T02:04:31.190Z | Session 09 | JR-083 | IN REVIEW
+- **What / files:** Add internal audited durable asset identity. backend/src/main/java/io/muzoo/ssc/patchit/domain/Asset.java, backend/src/main/resources/db/migration/V5__durable_asset_identity.sql, backend/src/main/java/io/muzoo/ssc/patchit/security/ActiveMembership.java, backend/src/main/java/io/muzoo/ssc/patchit/repository/TenantScopedRepository.java, backend/src/main/java/io/muzoo/ssc/patchit/service/AssetIdentityService.java, backend/src/test/java/io/muzoo/ssc/patchit/ImportJournalDatabaseTest.java
+- **Status:** NOT STARTED → IN PROGRESS → IN REVIEW.
+- **Evidence:** OpenJDK 21 compiled the asset record, exit 0. Disposable PostgreSQL 17.5 WASM accepted the exact V1–V5 SQL, exit 0. V5 preserves legacy IDs and labels, records scoped audit, and protects immutable keys. Internal Spring operations are default-disabled and public reads keep their existing projection. Native PostgreSQL 16 and Spring tests follow.
+- **GitHub:** work/patchit-phase-05, parent 96709aac6c9119242e474210fc788823e5d4b57c. This entry is in the JR-083 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-084.
