@@ -946,3 +946,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** OpenJDK 21 compiled the asset record, exit 0. Disposable PostgreSQL 17.5 WASM accepted the exact V1–V5 SQL, exit 0. V5 preserves legacy IDs and labels, records scoped audit, and protects immutable keys. Internal Spring operations are default-disabled and public reads keep their existing projection. Native PostgreSQL 16 and Spring tests follow.
 - **GitHub:** work/patchit-phase-05, parent 96709aac6c9119242e474210fc788823e5d4b57c. This entry is in the JR-083 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-084.
+
+### 2026-11-23T02:07:15.081Z | Session 09 | JR-084 | IN REVIEW
+- **What / files:** Verify rename preserves durable asset identity. backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java
+- **Status:** NOT STARTED → IN PROGRESS → IN REVIEW.
+- **Evidence:** Guarded Maven 3.9.11 JUnit test exit 0 on Spring Boot 4.1.2, native PostgreSQL 16.16 and fresh Flyway V1–V5. Synthetic Billing asset retained tenant, UUID, external key and created time across alias and rename; exact readback and three audit types matched; repeated rename added no event. Public HTTP/independent acceptance pending.
+- **GitHub:** work/patchit-phase-05, parent 465476e6019ab769c304ab805492fa470e8e327f. This entry is in the JR-084 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-085.

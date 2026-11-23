@@ -1,8 +1,8 @@
 # PatchIt Session 09 handoff
 
 - Branch work/patchit-phase-05 stacks on Phase 04 at d5fa3d83e98cf6ebbd70c5dd79063432621fa665. Phase 04 PR #4 remains draft.
-- Latest JR-083 IN REVIEW. OpenJDK 21 compiled the asset record, exit 0. Disposable PostgreSQL 17.5 WASM accepted the exact V1–V5 SQL, exit 0. V5 preserves legacy IDs and labels, records scoped audit, and protects immutable keys. Internal Spring operations are default-disabled and public reads keep their existing projection. Native PostgreSQL 16 and Spring tests follow.
-- Next JR-084. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
+- Latest JR-084 IN REVIEW. Guarded Maven 3.9.11 JUnit test exit 0 on Spring Boot 4.1.2, native PostgreSQL 16.16 and fresh Flyway V1–V5. Synthetic Billing asset retained tenant, UUID, external key and created time across alias and rename; exact readback and three audit types matched; repeated rename added no event. Public HTTP/independent acceptance pending.
+- Next JR-085. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
 
 <!-- session09-handoff-end -->
 # Session05 JR-050 GitHub final review follow-up
