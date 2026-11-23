@@ -1,8 +1,8 @@
 # PatchIt Session 10 handoff
 
 - Branch `work/patchit-phase-05` stacks on unmerged Phase 04 `d5fa3d83e98cf6ebbd70c5dd79063432621fa665`. Draft PR #5 targets Phase 04.
-- Latest JR-092 IN REVIEW. Python Draft202012Validator with FormatChecker exited 0: valid readback accepted and empty sourceLogIds rejected with minItems. Draft local schema awaits reviewer and production binding approval.
-- Next JR-093, add guarded persistence using existing journal rows.
+- Latest JR-093 IN REVIEW. Maven 3.9.11 test-compile succeeded with Java 21 source and target. JUnit Console 6.0.3 on native PostgreSQL 16.16 and Flyway V1–V7 passed 8/8 existing tests on two fresh databases. Corrected the schema to preserve valid empty log arrays and reject malformed log UUIDs. Reviewer and genuine binding evidence pending.
+- Next JR-094, verify one source finding binds to two assets without mixing evidence.
 - DEC-03 and DEC-04, signed JudgeIt output and binding, independent review, mandatory CI and V2 applied checksum remain open. Production and phase acceptance remain pending.
 
 <!-- session10-handoff-end -->

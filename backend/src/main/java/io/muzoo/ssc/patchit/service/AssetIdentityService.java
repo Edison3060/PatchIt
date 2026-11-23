@@ -98,7 +98,7 @@ public class AssetIdentityService {
         memberships.verifyForUpdate(actor);
     }
 
-    private void lockEnrolledAsset(SessionPrincipal actor, UUID assetId) {
+    void lockEnrolledAsset(SessionPrincipal actor, UUID assetId) {
         var ids = jdbc.query("""
                 SELECT asset_id FROM patchit.assets
                 WHERE tenant_id = ? AND asset_id = ? AND external_key IS NOT NULL FOR UPDATE
