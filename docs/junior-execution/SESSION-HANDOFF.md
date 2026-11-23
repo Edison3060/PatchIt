@@ -1,8 +1,8 @@
 # PatchIt Session 09 handoff
 
 - Branch work/patchit-phase-05 stacks on Phase 04 at d5fa3d83e98cf6ebbd70c5dd79063432621fa665. Phase 04 PR #4 remains draft.
-- Latest JR-081 DONE. GitHub contents at d5fa3d83e found V1–V4, TenantScopedRepository and session-08 explicit matches. Asset.java and the JudgeIt schema on its default and Phase 04 branches returned HTTP 404 as expected for the missing candidate paths. DEC-02 approves the tenant-scoped opaque UUID only, and DEC-03/04 remain open.
-- Next JR-082. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
+- Latest JR-082 IN REVIEW. Python 3 Draft 2020-12 validator 4.26.0 accepted valid-asset and rejected invalid-asset, exit 0. DEC-02 settles the opaque UUID; reviewer approval, trusted external-key inventory and DEC-03 remain pending.
+- Next JR-083. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
 
 <!-- session09-handoff-end -->
 # Session05 JR-050 GitHub final review follow-up

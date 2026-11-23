@@ -932,3 +932,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** GitHub contents at d5fa3d83e found V1–V4, TenantScopedRepository and session-08 explicit matches. Asset.java and the JudgeIt schema on its default and Phase 04 branches returned HTTP 404 as expected for the missing candidate paths. DEC-02 approves the tenant-scoped opaque UUID only, and DEC-03/04 remain open.
 - **GitHub:** work/patchit-phase-05, parent d5fa3d83e98cf6ebbd70c5dd79063432621fa665. This entry is in the JR-081 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-082.
+
+### 2026-11-23T02:01:10.386Z | Session 09 | JR-082 | IN REVIEW
+- **What / files:** Define provisional durable asset identity contract. contracts/patchit-asset-identity-v0.schema.json, contracts/fixtures/session-09/valid-asset.json, contracts/fixtures/session-09/invalid-asset.json, docs/phase-05/ASSET-IDENTITY-CONTRACT.md
+- **Status:** NOT STARTED → IN PROGRESS → IN REVIEW.
+- **Evidence:** Python 3 Draft 2020-12 validator 4.26.0 accepted valid-asset and rejected invalid-asset, exit 0. DEC-02 settles the opaque UUID; reviewer approval, trusted external-key inventory and DEC-03 remain pending.
+- **GitHub:** work/patchit-phase-05, parent 27d2fdc593f96787e8e532a4c54439a4c42575ec. This entry is in the JR-082 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-083.

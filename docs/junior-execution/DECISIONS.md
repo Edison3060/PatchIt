@@ -143,3 +143,6 @@ Use tenant and issuer scoped exact bindings for read-only review. Store and audi
 
 ### DEC-2026-11-22-21 | JR-080 | Retain server gates and correct startup blockers
 Use normal Spring class-based proxies for JdbcImportBatchRepository, TenantScopedRepository and transactional AuditService. Keep the review component outside routing until grants and producer trust are verified. Bound parsed score scale to avoid unsafe canonical expansion and ensure journal representability. Actual isolated Maven and PostgreSQL results and URLs are listed in the Session 08 review.
+
+### DEC-2026-11-23-22 | JR-082 | Provisional asset enrollment
+Use a tenant-scoped opaque UUID plus a separately supplied immutable exact external key, and explicit tenant-unique aliases. Preserve legacy V1 rows without inventing keys or environmental data. Keep enrollment internal and default-disabled until source authority and DEC-03 are accepted.

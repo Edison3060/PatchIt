@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "patchit-asset-identity/0",
+  "tenantId": "00000000-0000-4000-8000-000000000011",
+  "assetId": "00000000-0000-4000-8000-000000000012",
+  "externalKey": "inventory:opaque-42",
+  "displayLabel": "Billing production",
+  "environment": "production",
+  "aliases": [
+    "Billing-OLD",
+    "Billing-OLD"
+  ],
+  "createdAt": "2026-11-23T01:00:00Z",
+  "updatedAt": "2026-11-23T01:05:00Z"
+}
