@@ -341,6 +341,50 @@ class AssetManagementDatabaseTest {
                 Integer.class, reviewer.tenantId()));
     }
 
+    @Test
+    void rejectsMisattributionAndMakesReplayIdempotent() throws Exception {
+        var admin = newAdmin();
+        var otherReviewer = newMember(admin.tenantId(), TenantRole.ADMINISTRATOR);
+        var foreign = newAdmin();
+        var ordinary = newMember(admin.tenantId(), TenantRole.TEAM_MEMBER);
+        var asset = identity.create(admin, "inventory:replay", "Owned", "production");
+        var foreignAsset = identity.create(foreign, "inventory:replay", "Foreign", "production");
+        var importer = context.getBean(TaskImportService.class);
+        var association = context.getBean(AssetFindingService.class);
+        String raw = twoAssetExport(admin.tenantId());
+        var original = importer.importValidatedInternal(admin.tenantId(), "judgeit.provisional", raw);
+        var external = importer.importValidatedInternal(foreign.tenantId(), "judgeit.provisional",
+                twoAssetExport(foreign.tenantId()));
+        UUID finding = UUID.fromString("33333333-3333-4333-8333-333333333333");
+        var source = new SourceRevision(original.importBatchId(), finding, "CMDB:asset-001");
+        var reviewed = association.associate(admin, asset.assetId(), source);
+        assertTrue(importer.importValidatedInternal(admin.tenantId(), "judgeit.provisional", raw).replayed());
+        assertEquals(reviewed, association.associate(otherReviewer, asset.assetId(), source));
+        assertEquals("Conflicting source association requires review", assertThrows(IllegalStateException.class,
+                () -> association.associate(admin, asset.assetId(),
+                        new SourceRevision(original.importBatchId(), finding, "CMDB:asset-002"))).getMessage());
+        assertThrows(SecurityException.class, () -> association.associate(admin, foreignAsset.assetId(), source));
+        assertThrows(SecurityException.class, () -> association.associate(ordinary, asset.assetId(), source));
+        var foreignSource = new SourceRevision(external.importBatchId(), finding, "CMDB:asset-001");
+        assertThrows(SecurityException.class, () -> association.associate(admin, asset.assetId(), foreignSource));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                INSERT INTO patchit.asset_finding_links
+                    (tenant_id, asset_id, import_batch_id, source_finding_id, asset_ref, reviewed_by)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """, admin.tenantId(), asset.assetId(), external.importBatchId(), finding, "CMDB:asset-001",
+                admin.principalId()));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.asset_finding_links SET asset_ref = 'CMDB:asset-002'
+                WHERE tenant_id = ? AND asset_id = ?
+                """, admin.tenantId(), asset.assetId()));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                DELETE FROM patchit.asset_finding_links WHERE tenant_id = ? AND asset_id = ?
+                """, admin.tenantId(), asset.assetId()));
+        assertEquals(1, countLinks(admin.tenantId()));
+        assertEquals(0, countLinks(foreign.tenantId()));
+        assertEquals(reviewed, association.associate(admin, asset.assetId(), source));
+    }
+
     private static String twoAssetExport(UUID tenantId) throws Exception {
         return Files.readString(Path.of("../contracts/fixtures/session-10/two-asset-remediation.json"))
                 .replace("11111111-1111-4111-8111-111111111111", tenantId.toString());

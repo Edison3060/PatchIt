@@ -1,8 +1,8 @@
 # PatchIt Session 10 handoff
 
 - Branch `work/patchit-phase-05` stacks on unmerged Phase 04 `d5fa3d83e98cf6ebbd70c5dd79063432621fa665`. Draft PR #5 targets Phase 04.
-- Latest JR-094 IN REVIEW. JUnit Console 6.0.3 on Spring Boot 4.1.2 and PostgreSQL 16.16 passed 9/9, exit 0. One original finding UUID produced exactly two reviewed links, each with the expected asset, ordered distinct evidence, original issuer/export, record digest, reviewer and saved timestamp. No tickets were written. Trusted producer and reviewer acceptance remain pending.
-- Next JR-095, verify replay, scope denial and append-only enforcement.
+- Latest JR-095 IN REVIEW. JUnit Console on native PostgreSQL 16.16 passed 10/10, exit 0. Exact import replay and re-review returned the original receipt. Conflicting reference, ordinary member, foreign asset and a foreign batch were denied. Composite FK and append-only trigger rejected direct invalid changes. Original audit and link count were unchanged. External binding and security review remain pending.
+- Next JR-096, inventory lifecycle authority and open-ticket dependencies.
 - DEC-03 and DEC-04, signed JudgeIt output and binding, independent review, mandatory CI and V2 applied checksum remain open. Production and phase acceptance remain pending.
 
 <!-- session10-handoff-end -->

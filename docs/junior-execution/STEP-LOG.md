@@ -1027,3 +1027,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Paths** `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `contracts/fixtures/session-10/two-asset-remediation.json`.
 - **Revision and owner** Parent `759d8854a0899ba122b4172df05aac54e84aefad` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-094 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
 - **Next** JR-095, verify replay, scope denial and append-only enforcement.
+
+### 2026-11-23T14:07:32Z | Session 10 | JR-095 | IN REVIEW
+
+- **Work** Verify replay and reject evidence misattribution. 
+- **Evidence** JUnit Console on native PostgreSQL 16.16 passed 10/10, exit 0. Exact import replay and re-review returned the original receipt. Conflicting reference, ordinary member, foreign asset and a foreign batch were denied. Composite FK and append-only trigger rejected direct invalid changes. Original audit and link count were unchanged. External binding and security review remain pending.
+- **Paths** `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`.
+- **Revision and owner** Parent `45f8157e59bca13c59e819bebeb836de2495a35f` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-095 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
+- **Next** JR-096, inventory lifecycle authority and open-ticket dependencies.
