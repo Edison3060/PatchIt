@@ -4,9 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.muzoo.ssc.patchit.domain.AssetOwnership;
+import io.muzoo.ssc.patchit.domain.AssetOwnership.Classification;
+import io.muzoo.ssc.patchit.domain.AssetOwnership.Status;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
 import io.muzoo.ssc.patchit.service.AssetIdentityService;
+import io.muzoo.ssc.patchit.service.AssetService;
 import java.sql.DriverManager;
 import java.util.List;
 import java.util.UUID;
@@ -29,6 +33,7 @@ class AssetManagementDatabaseTest {
     private static ConfigurableApplicationContext context;
     private static JdbcTemplate jdbc;
     private static AssetIdentityService identity;
+    private static AssetService assets;
 
     @BeforeAll
     static void start() throws Exception {
@@ -50,6 +55,8 @@ class AssetManagementDatabaseTest {
         jdbc = context.getBean(JdbcTemplate.class);
         identity = context.getBean(AssetIdentityService.class);
         assertTrue(AopUtils.isAopProxy(identity));
+        assets = context.getBean(AssetService.class);
+        assertTrue(AopUtils.isAopProxy(assets));
     }
 
     @AfterAll
@@ -135,6 +142,67 @@ class AssetManagementDatabaseTest {
         assertEquals(1, jdbc.queryForObject("""
                 SELECT count(*) FROM patchit.asset_identity_events WHERE tenant_id = ? AND asset_id = ?
                 """, Integer.class, admin.tenantId(), before.assetId()));
+    }
+
+    @Test
+    void transfersTeamWithCompleteHistoryAndPreservesTicketProvenance() {
+        var admin = newAdmin();
+        var asset = identity.create(admin, "opaque:owned", "Scoped billing", "production");
+        var firstTeam = newTeam(admin.tenantId());
+        var destination = newTeam(admin.tenantId());
+        var batch = UUID.randomUUID();
+        var ticket = UUID.randomUUID();
+        var finding = UUID.randomUUID();
+        jdbc.update("""
+                INSERT INTO patchit.import_batches
+                    (tenant_id, import_batch_id, source_issuer, source_export_id, source_schema_version)
+                VALUES (?, ?, 'judgeit.synthetic', ?, 'synthetic/0')
+                """, admin.tenantId(), batch, UUID.randomUUID());
+        jdbc.update("""
+                INSERT INTO patchit.tickets
+                    (tenant_id, asset_id, ticket_id, import_batch_id, source_issuer, source_finding_id)
+                VALUES (?, ?, ?, ?, 'judgeit.synthetic', ?)
+                """, admin.tenantId(), asset.assetId(), ticket, batch, finding);
+
+        assertTrue(assets.getOwnership(admin, asset.assetId()).isEmpty());
+        assets.transferOwnership(admin, asset.assetId(), firstTeam, Classification.INTERNAL, Status.ACTIVE);
+        var expected = new AssetOwnership(admin.tenantId(), asset.assetId(), destination,
+                Classification.RESTRICTED, Status.INACTIVE);
+        assertEquals(expected, assets.transferOwnership(admin, asset.assetId(), destination,
+                Classification.RESTRICTED, Status.INACTIVE));
+        assertEquals(expected, assets.getOwnership(admin, asset.assetId()).orElseThrow());
+        assertEquals(expected, assets.transferOwnership(admin, asset.assetId(), destination,
+                Classification.RESTRICTED, Status.INACTIVE));
+        assertEquals(List.of(firstTeam, "INTERNAL", "ACTIVE", "RESTRICTED", "INACTIVE", admin.principalId()),
+                jdbc.queryForObject("""
+                        SELECT previous_team_id, previous_classification, previous_status,
+                               new_classification, new_status, actor_principal_id
+                        FROM patchit.asset_ownership_events WHERE tenant_id = ? AND asset_id = ? AND new_team_id = ?
+                        """, (rs, row) -> List.of(rs.getObject(1), rs.getString(2), rs.getString(3),
+                                rs.getString(4), rs.getString(5), rs.getObject(6)),
+                        admin.tenantId(), asset.assetId(), destination));
+        assertEquals(2, ownershipEvents(admin, asset.assetId()));
+        assertEquals(List.of(asset.assetId(), finding, "TRIAGE", batch, "judgeit.synthetic"),
+                jdbc.queryForObject("""
+                        SELECT asset_id, source_finding_id, state, import_batch_id, source_issuer
+                        FROM patchit.tickets WHERE tenant_id = ? AND ticket_id = ?
+                        """, (rs, row) -> List.of(rs.getObject(1), rs.getObject(2), rs.getString(3),
+                                rs.getObject(4), rs.getString(5)), admin.tenantId(), ticket));
+        assertEquals(admin.principalId(), jdbc.queryForObject("""
+                SELECT owner_principal_id FROM patchit.assets WHERE tenant_id = ? AND asset_id = ?
+                """, UUID.class, admin.tenantId(), asset.assetId()));
+    }
+
+    private static int ownershipEvents(SessionPrincipal actor, UUID assetId) {
+        return jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.asset_ownership_events WHERE tenant_id = ? AND asset_id = ?
+                """, Integer.class, actor.tenantId(), assetId);
+    }
+
+    private static UUID newTeam(UUID tenant) {
+        UUID team = UUID.randomUUID();
+        jdbc.update("INSERT INTO patchit.asset_owner_teams (tenant_id, team_id) VALUES (?, ?)", tenant, team);
+        return team;
     }
 
     private static int claimAlias(CountDownLatch start, SessionPrincipal actor, UUID assetId)

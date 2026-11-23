@@ -981,3 +981,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Maven compiled with OpenJDK 21 and ran 5/5, exit 0. Spring Boot started on native PostgreSQL 16.16 and applied Flyway V1–V6 on each disposable DB. Existing import replay, rollback and upload 401 regression passed. V6 adds a tenant-owned team directory, full tuples and append-only history. No new HTTP operation or ticket writes. Ownership-specific acceptance follows.
 - **GitHub:** work/patchit-phase-05, parent 772b1380ce4f757326651f4ce95e97a93d8fceab. This entry is in the JR-088 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-089.
+
+### 2026-11-23T02:10:56.877Z | Session 09 | JR-089 | IN REVIEW
+- **What / files:** Verify audited team transfer and ticket provenance. backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java
+- **Status:** NOT STARTED → IN PROGRESS → IN REVIEW.
+- **Evidence:** Maven JUnit on native PostgreSQL 16.16 and Flyway V1–V6 passed 4/4, exit 0. A synthetic administrator assigned and transferred an asset, read back all fields and verified exact previous/new tuple, actor and no duplicate audit on replay. Ticket state, asset and JudgeIt provenance and legacy principal were preserved. Signed ticket reassignment policy and corresponding acceptance remain open.
+- **GitHub:** work/patchit-phase-05, parent abaeeeec2caaee09e0ced2038185678a0dc9915f. This entry is in the JR-089 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-090.
