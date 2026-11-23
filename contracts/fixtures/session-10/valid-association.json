@@ -1,0 +1,16 @@
+{
+  "tenantId": "00000000-0000-4000-8000-000000000001",
+  "assetId": "00000000-0000-4000-8000-000000000002",
+  "importBatchId": "00000000-0000-4000-8000-000000000003",
+  "exportId": "00000000-0000-4000-8000-000000000004",
+  "sourceFindingId": "00000000-0000-4000-8000-000000000005",
+  "reviewedBy": "00000000-0000-4000-8000-000000000006",
+  "contractVersion": "patchit-asset-finding/0",
+  "sourceIssuer": "judgeit-synthetic",
+  "assetRef": "inventory:one",
+  "sourceLogIds": [
+    "00000000-0000-4000-8000-000000000007"
+  ],
+  "recordSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reviewedAt": "2026-11-23T12:00:00Z"
+}

@@ -1,8 +1,8 @@
 # PatchIt Session 10 handoff
 
 - Branch `work/patchit-phase-05` stacks on unmerged Phase 04 `d5fa3d83e98cf6ebbd70c5dd79063432621fa665`. Draft PR #5 targets Phase 04.
-- Latest JR-091 DONE. At Phase 05 head 8b4833cf, V1 and V4, explicit in-memory mapping and source staging exist. The proposed domain link returned GitHub 404. DEC-02 approves core cardinality. DEC-03 and DEC-04 and a signed producer contract are pending. Source inventory only.
-- Next JR-092, define exact journal-row provenance and validation.
+- Latest JR-092 IN REVIEW. Python Draft202012Validator with FormatChecker exited 0: valid readback accepted and empty sourceLogIds rejected with minItems. Draft local schema awaits reviewer and production binding approval.
+- Next JR-093, add guarded persistence using existing journal rows.
 - DEC-03 and DEC-04, signed JudgeIt output and binding, independent review, mandatory CI and V2 applied checksum remain open. Production and phase acceptance remain pending.
 
 <!-- session10-handoff-end -->

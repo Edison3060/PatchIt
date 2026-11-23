@@ -121,3 +121,7 @@ PatchIt-local patchit-asset-identity/0 and patchit-asset-ownership/0 use separat
 
 ### INT-010 verification update | JR-090
 Native disposable PostgreSQL 16.16 and real Spring transactions verified local asset identity, team history, denied scope and rollback. Existing import regression retained source IDs and created zero tickets. The tested ticket transfer fixture preserves the original ticket; signed reassignment rules, source-attested inventory, trusted binding, and authentic JudgeIt/GaugeIt interoperability remain unverified.
+
+### INT-011 | PROVISIONAL | JR-091–JR-095 | Exact JudgeIt revision binding
+
+GitHub returned 404 for the expected `contracts/remediation-tasks.schema.json` on JudgeIt `main` and `work/judgeit-phase-04`. PatchIt uses the existing V4 synthetic journal and defines local `patchit-asset-finding/0` readback. An explicit tenant reviewer links an opaque durable asset to one exact immutable batch and finding/reference row. Issuer, export, hash and ordered log UUIDs come from the journal. JSON fixtures are local only. Python Draft 2020-12 accepted the valid association and rejected empty evidence. JudgeIt exporter and PatchIt importer must verify signed real export identifiers, revision lineage, and source-binding authority before production use. DEC-03 and DEC-04 remain open.

@@ -1003,3 +1003,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Paths** `docs/phase-05/ASSET-FINDING-INVENTORY.md`.
 - **Revision and owner** Parent `8b4833cfe4cfcf27a2f7e85e181cd82a09dc8917` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-091 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
 - **Next** JR-092, define exact journal-row provenance and validation.
+
+### 2026-11-23T14:02:25Z | Session 10 | JR-092 | IN REVIEW
+
+- **Work** Specify provisional reviewed finding provenance. 
+- **Evidence** Python Draft202012Validator with FormatChecker exited 0: valid readback accepted and empty sourceLogIds rejected with minItems. Draft local schema awaits reviewer and production binding approval.
+- **Paths** `docs/phase-05/ASSET-FINDING-CONTRACT.md`, `contracts/patchit-asset-finding-v0.schema.json`, `contracts/fixtures/session-10/valid-association.json`, `contracts/fixtures/session-10/invalid-association.json`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- **Revision and owner** Parent `564588d3776aba0debf53f3c188c0157e01ee700` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-092 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
+- **Next** JR-093, add guarded persistence using existing journal rows.
