@@ -1051,3 +1051,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Paths** `docs/phase-05/ASSET-LIFECYCLE-CONTRACT.md`, `contracts/patchit-asset-retirement-v0.schema.json`, `contracts/fixtures/session-10/valid-retirement.json`, `contracts/fixtures/session-10/invalid-retirement.json`, `docs/junior-execution/DECISIONS.md`.
 - **Revision and owner** Parent `9da8fa4ec58de4d0ae617795b3eb4c1b41f49222` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-097 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
 - **Next** JR-098, implement an append-only retirement marker and serialize review with retirement.
+
+### 2026-11-23T14:09:43Z | Session 10 | JR-098 | IN REVIEW
+
+- **Work** Implement immutable asset retirement history. V8 serializes retirement and association writes on the same enrolled asset row and rejects new links after retirement. The append-only retirement receipt records the actor, reason and database timestamp. Exact approved association replay remains available.
+- **Evidence** Maven test-compile and JUnit Console passed 10/10, exit 0. Spring Boot 4.1.2 and PostgreSQL 16.16 applied Flyway V1–V8 to two fresh databases. Existing source import, ownership and association tests passed. Retirement-specific tests follow. Merge and replacement authority remains pending.
+- **Paths** `backend/src/main/java/io/muzoo/ssc/patchit/domain/AssetRetirement.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/AssetLifecycleService.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/AssetFindingService.java`, `backend/src/main/resources/db/migration/V8__asset_retirement.sql`, `backend/src/test/java/io/muzoo/ssc/patchit/ImportJournalDatabaseTest.java`.
+- **Revision and owner** Parent `918a10e385ff5599957e857fae8f4224ca3e7c9c` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-098 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
+- **Next** JR-099, trace both open and closed tickets through retirement.

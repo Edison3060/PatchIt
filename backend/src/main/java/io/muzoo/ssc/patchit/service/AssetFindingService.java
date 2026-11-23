@@ -28,12 +28,14 @@ public class AssetFindingService {
         jdbc.update("""
                 INSERT INTO patchit.asset_finding_links
                     (tenant_id, asset_id, import_batch_id, source_finding_id, asset_ref, reviewed_by)
-                SELECT tenant_id, ?, import_batch_id, source_finding_id, asset_ref, ?
-                FROM patchit.source_import_records
-                WHERE tenant_id = ? AND import_batch_id = ? AND source_finding_id = ? AND asset_ref = ?
+                SELECT r.tenant_id, ?, r.import_batch_id, r.source_finding_id, r.asset_ref, ?
+                FROM patchit.source_import_records r
+                WHERE r.tenant_id = ? AND r.import_batch_id = ? AND r.source_finding_id = ? AND r.asset_ref = ?
+                    AND NOT EXISTS (SELECT 1 FROM patchit.asset_retirements d
+                                    WHERE d.tenant_id = r.tenant_id AND d.asset_id = ?)
                 ON CONFLICT (tenant_id, asset_id, import_batch_id, source_finding_id) DO NOTHING
                 """, assetId, actor.principalId(), actor.tenantId(), source.importBatchId(),
-                source.sourceFindingId(), source.assetRef());
+                source.sourceFindingId(), source.assetRef(), assetId);
         var rows = jdbc.query("""
                 SELECT r.source_issuer, p.source_export_id, r.asset_ref, r.record_sha256,
                        ARRAY(SELECT entry FROM jsonb_array_elements_text(r.source_log_ids)

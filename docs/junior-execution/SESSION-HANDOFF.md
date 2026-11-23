@@ -1,8 +1,8 @@
 # PatchIt Session 10 handoff
 
 - Branch `work/patchit-phase-05` stacks on unmerged Phase 04 `d5fa3d83e98cf6ebbd70c5dd79063432621fa665`. Draft PR #5 targets Phase 04.
-- Latest JR-097 IN REVIEW. Draft 2020-12 and FormatChecker accepted the retirement receipt and rejected merged status and destination asset data, exit 0. Local receipt is provisional pending role, lifecycle and reviewer approval.
-- Next JR-098, implement an append-only retirement marker and serialize review with retirement.
+- Latest JR-098 IN REVIEW. Maven test-compile and JUnit Console passed 10/10, exit 0. Spring Boot 4.1.2 and PostgreSQL 16.16 applied Flyway V1–V8 to two fresh databases. Existing source import, ownership and association tests passed. Retirement-specific tests follow. Merge and replacement authority remains pending.
+- Next JR-099, trace both open and closed tickets through retirement.
 - DEC-03 and DEC-04, signed JudgeIt output and binding, independent review, mandatory CI and V2 applied checksum remain open. Production and phase acceptance remain pending.
 
 <!-- session10-handoff-end -->
