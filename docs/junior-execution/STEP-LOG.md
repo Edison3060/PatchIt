@@ -995,3 +995,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Maven JUnit 8/8, exit 0 on native PostgreSQL 16.16, Spring Boot 4.1.2 and Flyway V1–V6. Ordinary and revoked actors, foreign asset/team and disabled feature denied, HTTP PATCH 401, no data exposed or mutated. Composite FK and append-only history blocked direct invalid changes. Injected audit failure rolled back ownership and timestamp. Frontend 24/24, build/lint, schema and inherited regressions passed. Draft PR #5. READY WITH PROVISIONAL INTEGRATION for Session 10 once controller is saved.
 - **GitHub:** work/patchit-phase-05, parent 4798ade89df83e232a315cf118dc6e8dafb9173c. This entry is in the JR-090 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** Session 10 JR-091–JR-100, on the same Phase 05 branch after controller advancement.
+
+### 2026-11-23T14:01:31Z | Session 10 | JR-091 | DONE
+
+- **Work** Inventory asset-to-finding association inputs. 
+- **Evidence** At Phase 05 head 8b4833cf, V1 and V4, explicit in-memory mapping and source staging exist. The proposed domain link returned GitHub 404. DEC-02 approves core cardinality. DEC-03 and DEC-04 and a signed producer contract are pending. Source inventory only.
+- **Paths** `docs/phase-05/ASSET-FINDING-INVENTORY.md`.
+- **Revision and owner** Parent `8b4833cfe4cfcf27a2f7e85e181cd82a09dc8917` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-091 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
+- **Next** JR-092, define exact journal-row provenance and validation.
