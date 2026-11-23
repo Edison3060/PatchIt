@@ -1,8 +1,8 @@
 # PatchIt Session 10 handoff
 
 - Branch `work/patchit-phase-05` stacks on unmerged Phase 04 `d5fa3d83e98cf6ebbd70c5dd79063432621fa665`. Draft PR #5 targets Phase 04.
-- Latest JR-095 IN REVIEW. JUnit Console on native PostgreSQL 16.16 passed 10/10, exit 0. Exact import replay and re-review returned the original receipt. Conflicting reference, ordinary member, foreign asset and a foreign batch were denied. Composite FK and append-only trigger rejected direct invalid changes. Original audit and link count were unchanged. External binding and security review remain pending.
-- Next JR-096, inventory lifecycle authority and open-ticket dependencies.
+- Latest JR-096 DONE. GitHub path check returned 404 for the proposed AssetMergeService. V1 locks ticket asset and source identity, V5 locks durable asset keys, V6 stores operational ownership status, and V7 stores reviewed provenance. No authoritative active-SLA database model or cross-asset approval exists. DEC-04 remains pending.
+- Next JR-097, specify safe retirement and deferred reidentity behavior.
 - DEC-03 and DEC-04, signed JudgeIt output and binding, independent review, mandatory CI and V2 applied checksum remain open. Production and phase acceptance remain pending.
 
 <!-- session10-handoff-end -->
