@@ -988,3 +988,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Maven JUnit on native PostgreSQL 16.16 and Flyway V1–V6 passed 4/4, exit 0. A synthetic administrator assigned and transferred an asset, read back all fields and verified exact previous/new tuple, actor and no duplicate audit on replay. Ticket state, asset and JudgeIt provenance and legacy principal were preserved. Signed ticket reassignment policy and corresponding acceptance remain open.
 - **GitHub:** work/patchit-phase-05, parent abaeeeec2caaee09e0ced2038185678a0dc9915f. This entry is in the JR-089 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-090.
+
+### 2026-11-23T02:12:43.999Z | Session 09 | JR-090 | IN REVIEW
+- **What / files:** Verify ownership denials and close Session 09. backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java, docs/phase-05/SESSION-09-REVIEW.md
+- **Status:** NOT STARTED → IN PROGRESS → IN REVIEW.
+- **Evidence:** Maven JUnit 8/8, exit 0 on native PostgreSQL 16.16, Spring Boot 4.1.2 and Flyway V1–V6. Ordinary and revoked actors, foreign asset/team and disabled feature denied, HTTP PATCH 401, no data exposed or mutated. Composite FK and append-only history blocked direct invalid changes. Injected audit failure rolled back ownership and timestamp. Frontend 24/24, build/lint, schema and inherited regressions passed. Draft PR #5. READY WITH PROVISIONAL INTEGRATION for Session 10 once controller is saved.
+- **GitHub:** work/patchit-phase-05, parent 4798ade89df83e232a315cf118dc6e8dafb9173c. This entry is in the JR-090 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** Session 10 JR-091–JR-100, on the same Phase 05 branch after controller advancement.

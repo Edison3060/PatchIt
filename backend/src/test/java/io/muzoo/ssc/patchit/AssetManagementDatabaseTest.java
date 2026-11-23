@@ -7,11 +7,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.muzoo.ssc.patchit.domain.AssetOwnership;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Classification;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Status;
+import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
 import io.muzoo.ssc.patchit.service.AssetIdentityService;
 import io.muzoo.ssc.patchit.service.AssetService;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.sql.DriverManager;
+import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
@@ -23,9 +29,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 @EnabledIfEnvironmentVariable(named = "PATCHIT_ASSET_TEST_DATABASE_URL",
         matches = "jdbc:postgresql://127\\.0\\.0\\.1:[0-9]+/patchit_test_session09_[a-z0-9]+")
@@ -191,6 +199,85 @@ class AssetManagementDatabaseTest {
         assertEquals(admin.principalId(), jdbc.queryForObject("""
                 SELECT owner_principal_id FROM patchit.assets WHERE tenant_id = ? AND asset_id = ?
                 """, UUID.class, admin.tenantId(), asset.assetId()));
+    }
+
+    @Test
+    void deniesUnprivilegedAndForeignOwnershipChanges() throws Exception {
+        var admin = newAdmin();
+        var foreignAdmin = newAdmin();
+        var member = newMember(admin.tenantId(), TenantRole.TEAM_MEMBER);
+        var asset = identity.create(admin, "opaque:guarded", "Source", "production");
+        var foreignAsset = identity.create(foreignAdmin, "opaque:foreign", "Foreign", "production");
+        var oldTeam = newTeam(admin.tenantId());
+        var newTeam = newTeam(admin.tenantId());
+        var foreignTeam = newTeam(foreignAdmin.tenantId());
+        var current = assets.transferOwnership(admin, asset.assetId(), oldTeam, Classification.INTERNAL, Status.ACTIVE);
+
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> assets.transferOwnership(member, asset.assetId(), newTeam,
+                        Classification.INTERNAL, Status.ACTIVE)).getMessage());
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> assets.transferOwnership(admin, foreignAsset.assetId(), newTeam,
+                        Classification.INTERNAL, Status.ACTIVE)).getMessage());
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> assets.transferOwnership(admin, asset.assetId(), foreignTeam,
+                        Classification.INTERNAL, Status.ACTIVE)).getMessage());
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> assets.getOwnership(admin, foreignAsset.assetId())).getMessage());
+
+        var revoked = newMember(admin.tenantId(), TenantRole.ADMINISTRATOR);
+        jdbc.update("UPDATE patchit.memberships SET active = false WHERE tenant_id = ? AND principal_id = ?",
+                admin.tenantId(), revoked.principalId());
+        assertEquals(401, assertThrows(ResponseStatusException.class,
+                () -> assets.transferOwnership(revoked, asset.assetId(), newTeam,
+                        Classification.INTERNAL, Status.ACTIVE)).getStatusCode().value());
+
+        var disabledIdentity = new AssetIdentityService(jdbc, context.getBean(ActiveMembership.class), false);
+        assertThrows(SecurityException.class, () -> new AssetService(jdbc, disabledIdentity)
+                .transferOwnership(admin, asset.assetId(), newTeam, Classification.INTERNAL, Status.ACTIVE));
+
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.assets SET owner_team_id = ? WHERE tenant_id = ? AND asset_id = ?
+                """, foreignTeam, admin.tenantId(), asset.assetId()));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                DELETE FROM patchit.asset_ownership_events WHERE tenant_id = ? AND asset_id = ?
+                """, admin.tenantId(), asset.assetId()));
+
+        int port = ((ServletWebServerApplicationContext) context).getWebServer().getPort();
+        try (var client = HttpClient.newHttpClient()) {
+            var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/assets/" + asset.assetId()))
+                    .timeout(Duration.ofSeconds(5))
+                    .method("PATCH", HttpRequest.BodyPublishers.ofString("{}")).header("Content-Type", "application/json")
+                    .build();
+            var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            assertEquals(401, response.statusCode());
+            assertTrue(!response.body().contains(foreignTeam.toString()));
+            assertTrue(!response.body().contains("ownerTeamId"));
+        }
+
+        assertEquals(current, assets.getOwnership(admin, asset.assetId()).orElseThrow());
+        assertEquals(foreignAsset, identity.get(foreignAdmin, foreignAsset.assetId()));
+        assertEquals(1, ownershipEvents(admin, asset.assetId()));
+        assertEquals(0, ownershipEvents(foreignAdmin, foreignAsset.assetId()));
+    }
+
+    @Test
+    void rollsBackOwnershipAndTimestampWhenAuditFails() {
+        var admin = newAdmin();
+        var asset = identity.create(admin, "opaque:rollback", "Source", "production");
+        var previous = assets.transferOwnership(admin, asset.assetId(), newTeam(admin.tenantId()),
+                Classification.INTERNAL, Status.ACTIVE);
+        var before = identity.get(admin, asset.assetId());
+        var rejected = newTeam(admin.tenantId());
+        jdbc.execute("""
+                ALTER TABLE patchit.asset_ownership_events ADD CONSTRAINT session09_fail_transfer_audit
+                CHECK (new_team_id <> '%s'::uuid)
+                """.formatted(rejected));
+        assertThrows(DataIntegrityViolationException.class, () -> assets.transferOwnership(admin,
+                asset.assetId(), rejected, Classification.RESTRICTED, Status.INACTIVE));
+        assertEquals(previous, assets.getOwnership(admin, asset.assetId()).orElseThrow());
+        assertEquals(before, identity.get(admin, asset.assetId()));
+        assertEquals(1, ownershipEvents(admin, asset.assetId()));
     }
 
     private static int ownershipEvents(SessionPrincipal actor, UUID assetId) {

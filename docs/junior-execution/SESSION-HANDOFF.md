@@ -1,8 +1,8 @@
 # PatchIt Session 09 handoff
 
 - Branch work/patchit-phase-05 stacks on Phase 04 at d5fa3d83e98cf6ebbd70c5dd79063432621fa665. Phase 04 PR #4 remains draft.
-- Latest JR-089 IN REVIEW. Maven JUnit on native PostgreSQL 16.16 and Flyway V1–V6 passed 4/4, exit 0. A synthetic administrator assigned and transferred an asset, read back all fields and verified exact previous/new tuple, actor and no duplicate audit on replay. Ticket state, asset and JudgeIt provenance and legacy principal were preserved. Signed ticket reassignment policy and corresponding acceptance remain open.
-- Next JR-090. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
+- Latest JR-090 IN REVIEW. Maven JUnit 8/8, exit 0 on native PostgreSQL 16.16, Spring Boot 4.1.2 and Flyway V1–V6. Ordinary and revoked actors, foreign asset/team and disabled feature denied, HTTP PATCH 401, no data exposed or mutated. Composite FK and append-only history blocked direct invalid changes. Injected audit failure rolled back ownership and timestamp. Frontend 24/24, build/lint, schema and inherited regressions passed. Draft PR #5. READY WITH PROVISIONAL INTEGRATION for Session 10 once controller is saved.
+- Next Session 10 JR-091–JR-100, on the same Phase 05 branch after controller advancement. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
 
 <!-- session09-handoff-end -->
 # Session05 JR-050 GitHub final review follow-up

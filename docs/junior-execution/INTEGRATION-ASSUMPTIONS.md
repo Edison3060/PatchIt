@@ -118,3 +118,6 @@ The internal preview and React fixtures passed locally. Real Spring/PostgreSQL o
 
 ### INT-010 | PROVISIONAL | Session 09 asset identity and team ownership
 PatchIt-local patchit-asset-identity/0 and patchit-asset-ownership/0 use separately supplied opaque inventory keys and tenant-scoped UUIDs. PatchIt owns the local asset/team data. No JudgeIt assetRef is interpreted as a PatchIt key or alias, and no source IDs, producer schema, or GaugeIt export fields change. The direct schema path on JudgeIt main and work/judgeit-phase-04 returned 404. Replace the inventory authority handoff when approved and verify explicit persisted binding against signed files with JudgeIt and PatchIt data/security owners. Session 09 JSON fixtures and native persistence tests are local only. See JR-082–JR-090.
+
+### INT-010 verification update | JR-090
+Native disposable PostgreSQL 16.16 and real Spring transactions verified local asset identity, team history, denied scope and rollback. Existing import regression retained source IDs and created zero tickets. The tested ticket transfer fixture preserves the original ticket; signed reassignment rules, source-attested inventory, trusted binding, and authentic JudgeIt/GaugeIt interoperability remain unverified.
