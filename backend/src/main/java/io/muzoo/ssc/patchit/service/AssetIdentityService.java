@@ -78,8 +78,7 @@ public class AssetIdentityService {
 
     @Transactional(readOnly = true)
     public Asset get(SessionPrincipal actor, UUID assetId) {
-        requireEnabledAdministrator(actor);
-        memberships.verify(actor);
+        requireReadAdministrator(actor);
         return snapshot(actor, assetId);
     }
 
@@ -89,7 +88,12 @@ public class AssetIdentityService {
         }
     }
 
-    private void requireAdministrator(SessionPrincipal actor) {
+    void requireReadAdministrator(SessionPrincipal actor) {
+        requireEnabledAdministrator(actor);
+        memberships.verify(actor);
+    }
+
+    void requireAdministrator(SessionPrincipal actor) {
         requireEnabledAdministrator(actor);
         memberships.verifyForUpdate(actor);
     }

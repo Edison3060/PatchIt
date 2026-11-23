@@ -1,8 +1,8 @@
 # PatchIt Session 09 handoff
 
 - Branch work/patchit-phase-05 stacks on Phase 04 at d5fa3d83e98cf6ebbd70c5dd79063432621fa665. Phase 04 PR #4 remains draft.
-- Latest JR-087 IN REVIEW. Draft 2020-12 validation with jsonschema 4.26.0 accepted the complete owner tuple and rejected a null owner team, exit 0. Documented current and previous state, provisional fields, server-side checks and atomic history. Reviewer approval and signed ticket policy remain pending.
-- Next JR-088. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
+- Latest JR-088 IN REVIEW. Maven compiled with OpenJDK 21 and ran 5/5, exit 0. Spring Boot started on native PostgreSQL 16.16 and applied Flyway V1–V6 on each disposable DB. Existing import replay, rollback and upload 401 regression passed. V6 adds a tenant-owned team directory, full tuples and append-only history. No new HTTP operation or ticket writes. Ownership-specific acceptance follows.
+- Next JR-089. See the register and append-only log for all Session 09 checkpoints. DEC-03, signed JudgeIt evidence, independent security review, CI and V2 applied history remain open.
 
 <!-- session09-handoff-end -->
 # Session05 JR-050 GitHub final review follow-up

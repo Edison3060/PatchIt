@@ -974,3 +974,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Draft 2020-12 validation with jsonschema 4.26.0 accepted the complete owner tuple and rejected a null owner team, exit 0. Documented current and previous state, provisional fields, server-side checks and atomic history. Reviewer approval and signed ticket policy remain pending.
 - **GitHub:** work/patchit-phase-05, parent 8e7a182e62290723c5ab19f633f5b511cc4cadf0. This entry is in the JR-087 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-088.
+
+### 2026-11-23T02:09:55.370Z | Session 09 | JR-088 | IN REVIEW
+- **What / files:** Persist scoped asset team ownership and history. backend/src/main/java/io/muzoo/ssc/patchit/domain/AssetOwnership.java, backend/src/main/java/io/muzoo/ssc/patchit/service/AssetIdentityService.java, backend/src/main/java/io/muzoo/ssc/patchit/service/AssetService.java, backend/src/main/resources/db/migration/V6__asset_team_ownership.sql, backend/src/test/java/io/muzoo/ssc/patchit/ImportJournalDatabaseTest.java
+- **Status:** NOT STARTED → IN PROGRESS → IN REVIEW.
+- **Evidence:** Maven compiled with OpenJDK 21 and ran 5/5, exit 0. Spring Boot started on native PostgreSQL 16.16 and applied Flyway V1–V6 on each disposable DB. Existing import replay, rollback and upload 401 regression passed. V6 adds a tenant-owned team directory, full tuples and append-only history. No new HTTP operation or ticket writes. Ownership-specific acceptance follows.
+- **GitHub:** work/patchit-phase-05, parent 772b1380ce4f757326651f4ce95e97a93d8fceab. This entry is in the JR-088 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-089.
