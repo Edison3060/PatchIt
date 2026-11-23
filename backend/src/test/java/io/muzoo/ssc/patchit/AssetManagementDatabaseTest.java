@@ -1,6 +1,7 @@
 package io.muzoo.ssc.patchit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
@@ -9,6 +10,9 @@ import io.muzoo.ssc.patchit.service.AssetIdentityService;
 import java.sql.DriverManager;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -16,6 +20,7 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 @EnabledIfEnvironmentVariable(named = "PATCHIT_ASSET_TEST_DATABASE_URL",
@@ -78,6 +83,70 @@ class AssetManagementDatabaseTest {
                 SELECT event_type FROM patchit.asset_identity_events
                 WHERE tenant_id = ? AND asset_id = ? AND actor_principal_id = ? ORDER BY event_type
                 """, String.class, admin.tenantId(), created.assetId(), admin.principalId()));
+    }
+
+    @Test
+    void rejectsIdentityCollisionsAndForeignReferencesWithoutChangingAssets() throws Exception {
+        var admin = newAdmin();
+        var foreign = newAdmin();
+        var first = identity.create(admin, "opaque:1", "First", "production");
+        var second = identity.create(admin, "opaque:2", "Second", "production");
+        var other = identity.create(foreign, "opaque:1", "Foreign", "production");
+        var duplicate = assertThrows(IllegalArgumentException.class,
+                () -> identity.create(admin, "opaque:1", "Duplicate", "production"));
+        assertEquals("Asset key is unavailable", duplicate.getMessage());
+
+        try (var workers = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var left = workers.submit(() -> claimAlias(start, admin, first.assetId()));
+            var right = workers.submit(() -> claimAlias(start, admin, second.assetId()));
+            start.countDown();
+            assertEquals(1, left.get(10, TimeUnit.SECONDS) + right.get(10, TimeUnit.SECONDS));
+        }
+
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> identity.addAlias(admin, other.assetId(), "hidden")).getMessage());
+        assertEquals(other, identity.get(foreign, other.assetId()));
+        assertEquals(List.of("same-alias"), identity.addAlias(foreign, other.assetId(), "same-alias").aliases());
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.assets SET external_key = 'different' WHERE tenant_id = ? AND asset_id = ?
+                """, admin.tenantId(), first.assetId()));
+        assertEquals("opaque:1", identity.get(admin, first.assetId()).externalKey());
+        assertEquals(2, jdbc.queryForObject("SELECT count(*) FROM patchit.assets WHERE tenant_id = ?",
+                Integer.class, admin.tenantId()));
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM patchit.asset_aliases WHERE tenant_id = ?",
+                Integer.class, admin.tenantId()));
+        assertEquals(3, jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.asset_identity_events WHERE tenant_id = ?
+                """, Integer.class, admin.tenantId()));
+    }
+
+    @Test
+    void rollsBackAliasAndTimestampWhenAuditCannotBeWritten() {
+        var admin = newAdmin();
+        var before = identity.create(admin, "opaque:before", "Original", "production");
+        jdbc.execute("""
+                ALTER TABLE patchit.asset_identity_events ADD CONSTRAINT session09_fail_alias_audit
+                CHECK (event_type <> 'ALIAS_ADDED' OR asset_id <> '%s'::uuid)
+                """.formatted(before.assetId()));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> identity.addAlias(admin, before.assetId(), "rolled-back"));
+        assertEquals(before, identity.get(admin, before.assetId()));
+        assertEquals(1, jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.asset_identity_events WHERE tenant_id = ? AND asset_id = ?
+                """, Integer.class, admin.tenantId(), before.assetId()));
+    }
+
+    private static int claimAlias(CountDownLatch start, SessionPrincipal actor, UUID assetId)
+            throws InterruptedException {
+        start.await();
+        try {
+            identity.addAlias(actor, assetId, "same-alias");
+            return 1;
+        } catch (IllegalArgumentException conflict) {
+            assertEquals("Asset alias is unavailable", conflict.getMessage());
+            return 0;
+        }
     }
 
     private static SessionPrincipal newAdmin() {

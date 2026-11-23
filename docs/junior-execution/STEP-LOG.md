@@ -953,3 +953,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** Guarded Maven 3.9.11 JUnit test exit 0 on Spring Boot 4.1.2, native PostgreSQL 16.16 and fresh Flyway V1–V5. Synthetic Billing asset retained tenant, UUID, external key and created time across alias and rename; exact readback and three audit types matched; repeated rename added no event. Public HTTP/independent acceptance pending.
 - **GitHub:** work/patchit-phase-05, parent 465476e6019ab769c304ab805492fa470e8e327f. This entry is in the JR-084 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-085.
+
+### 2026-11-23T02:07:53.416Z | Session 09 | JR-085 | IN REVIEW
+- **What / files:** Verify asset collisions and transaction rollback. backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java
+- **Status:** NOT STARTED → IN PROGRESS → IN REVIEW.
+- **Evidence:** Guarded Maven JUnit exit 0, 3/3 on PostgreSQL 16.16 and Flyway V1–V5. Duplicate key denied, concurrent same-tenant alias collision produced exactly one change, cross-tenant target denied with generic response, and each tenant can reuse the token. Database rejected key rewrite. Injected audit failure rolled back both alias and timestamp. No unsigned route was enabled.
+- **GitHub:** work/patchit-phase-05, parent cf75ffa0ae079bd9930d651a46dc276957c00328. This entry is in the JR-085 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-086.
