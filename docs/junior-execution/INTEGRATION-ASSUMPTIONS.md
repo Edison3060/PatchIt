@@ -115,3 +115,6 @@ PatchIt-local patchit-import-preview/0 uses the Session 07 synthetic JudgeIt env
 
 ### INT-009 verification update | JR-080
 The internal preview and React fixtures passed locally. Real Spring/PostgreSQL on a newly migrated isolated database confirmed transaction proxy, replay, evidence ID preservation and rollback using the synthetic source fixture. An unauthenticated upload returned HTTP 401 and did not mutate the DB. Provisional status remains for genuine JudgeIt data and authorization, persisted mapping and operator audit, authenticated browser and prior V2 checksums.
+
+### INT-010 | PROVISIONAL | Session 09 asset identity and team ownership
+PatchIt-local patchit-asset-identity/0 and patchit-asset-ownership/0 use separately supplied opaque inventory keys and tenant-scoped UUIDs. PatchIt owns the local asset/team data. No JudgeIt assetRef is interpreted as a PatchIt key or alias, and no source IDs, producer schema, or GaugeIt export fields change. The direct schema path on JudgeIt main and work/judgeit-phase-04 returned 404. Replace the inventory authority handoff when approved and verify explicit persisted binding against signed files with JudgeIt and PatchIt data/security owners. Session 09 JSON fixtures and native persistence tests are local only. See JR-082–JR-090.

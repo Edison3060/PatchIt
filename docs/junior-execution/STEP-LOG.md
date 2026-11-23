@@ -967,3 +967,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Evidence:** GitHub contents returned HTTP 404 for AssetService.java and AssetController.java. V1 assets only have a principal owner, V2 has membership roles, V3 has ticket/membership audit, V5 adds identity audit and the public asset read is unchanged. No team directory, asset team transfer or ticket assignee found. DEC-03 and signed transfer/reassignment policy remain pending.
 - **GitHub:** work/patchit-phase-05, parent 0a2fb40334c81cd34c0ba1f21fc4956bb0df72d3. This entry is in the JR-086 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
 - **Next:** JR-087.
+
+### 2026-11-23T02:08:23.344Z | Session 09 | JR-087 | IN REVIEW
+- **What / files:** Specify provisional asset team ownership. contracts/patchit-asset-ownership-v0.schema.json, contracts/fixtures/session-09/valid-ownership.json, contracts/fixtures/session-09/invalid-ownership.json, docs/phase-05/ASSET-OWNERSHIP-CONTRACT.md
+- **Status:** NOT STARTED → IN PROGRESS → IN REVIEW.
+- **Evidence:** Draft 2020-12 validation with jsonschema 4.26.0 accepted the complete owner tuple and rejected a null owner team, exit 0. Documented current and previous state, provisional fields, server-side checks and atomic history. Reviewer approval and signed ticket policy remain pending.
+- **GitHub:** work/patchit-phase-05, parent 8e7a182e62290723c5ab19f633f5b511cc4cadf0. This entry is in the JR-087 checkpoint. Source-only rollback on this unmerged branch. Applied migrations require a forward change.
+- **Next:** JR-088.
