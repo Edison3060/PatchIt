@@ -149,3 +149,7 @@ Use a tenant-scoped opaque UUID plus a separately supplied immutable exact exter
 
 ### DEC-2026-11-23-23 | JR-087 | Provisional asset team ownership
 Track an independent owner-team tuple for enrolled PatchIt assets with a tenant-scoped team catalog, locked same-tenant admin changes, and transactional append-only history. Recommend seeking explicit assignment rules before any ticket reassignment or team-based authority. Keep the current owner principal boundary and default-disabled internal seam. DEC-03 remains pending.
+
+### 2026-11-23 | Engineering choice | JR-097–JR-100 | Preserve retired asset identity
+
+Use a default-disabled, tenant-scoped retirement event with an immutable actor, reason and timestamp. Keep aliases and tickets on the original asset and deny new finding links after retirement. Operational ownership status remains distinct. Keep replacement, merge and SLA transfer pending DEC-04 and signed authority. A due timestamp in a staged source record is not evidence that all SLA obligations can be moved. Verify with synthetic PostgreSQL tests. Applied database changes require forward migrations.

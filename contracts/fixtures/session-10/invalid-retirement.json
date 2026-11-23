@@ -1,0 +1,10 @@
+{
+  "contractVersion": "patchit-asset-retirement/0",
+  "tenantId": "00000000-0000-4000-8000-000000000001",
+  "assetId": "00000000-0000-4000-8000-000000000002",
+  "status": "MERGED",
+  "retiredBy": "00000000-0000-4000-8000-000000000003",
+  "retiredAt": "2026-11-23T12:00:00Z",
+  "reason": "Inventory retirement approved",
+  "destinationAssetId": "00000000-0000-4000-8000-000000000004"
+}

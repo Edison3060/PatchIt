@@ -1043,3 +1043,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Paths** `docs/phase-05/ASSET-LIFECYCLE-INVENTORY.md`.
 - **Revision and owner** Parent `ed7df20178e45f106ab0b8d650eb535c686033c4` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-096 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
 - **Next** JR-097, specify safe retirement and deferred reidentity behavior.
+
+### 2026-11-23T14:08:32Z | Session 10 | JR-097 | IN REVIEW
+
+- **Work** Specify retirement while preserving asset history. 
+- **Evidence** Draft 2020-12 and FormatChecker accepted the retirement receipt and rejected merged status and destination asset data, exit 0. Local receipt is provisional pending role, lifecycle and reviewer approval.
+- **Paths** `docs/phase-05/ASSET-LIFECYCLE-CONTRACT.md`, `contracts/patchit-asset-retirement-v0.schema.json`, `contracts/fixtures/session-10/valid-retirement.json`, `contracts/fixtures/session-10/invalid-retirement.json`, `docs/junior-execution/DECISIONS.md`.
+- **Revision and owner** Parent `9da8fa4ec58de4d0ae617795b3eb4c1b41f49222` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-097 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
+- **Next** JR-098, implement an append-only retirement marker and serialize review with retirement.
