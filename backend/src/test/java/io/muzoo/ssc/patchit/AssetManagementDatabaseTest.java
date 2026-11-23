@@ -4,18 +4,25 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.muzoo.ssc.patchit.domain.AssetFindingLink;
+import io.muzoo.ssc.patchit.domain.AssetFindingLink.SourceRevision;
 import io.muzoo.ssc.patchit.domain.AssetOwnership;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Classification;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Status;
+import io.muzoo.ssc.patchit.ingest.TaskParser;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
+import io.muzoo.ssc.patchit.service.AssetFindingService;
 import io.muzoo.ssc.patchit.service.AssetIdentityService;
 import io.muzoo.ssc.patchit.service.AssetService;
+import io.muzoo.ssc.patchit.service.TaskImportService;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.DriverManager;
 import java.time.Duration;
 import java.util.List;
@@ -59,7 +66,7 @@ class AssetManagementDatabaseTest {
                 "--spring.datasource.hikari.data-source-properties.socketTimeout=10",
                 "--APP_SESSION_SECRET=" + UUID.randomUUID(), "--APP_CORS_ORIGINS=http://127.0.0.1",
                 "--server.address=127.0.0.1", "--server.port=0",
-                "--patchit.asset-management.internal-enabled=true");
+                "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true");
         jdbc = context.getBean(JdbcTemplate.class);
         identity = context.getBean(AssetIdentityService.class);
         assertTrue(AopUtils.isAopProxy(identity));
@@ -290,6 +297,58 @@ class AssetManagementDatabaseTest {
         UUID team = UUID.randomUUID();
         jdbc.update("INSERT INTO patchit.asset_owner_teams (tenant_id, team_id) VALUES (?, ?)", tenant, team);
         return team;
+    }
+
+    @Test
+    void associatesTwoAssetsWithTheirExactSourceEvidence() throws Exception {
+        var reviewer = newAdmin();
+        var first = identity.create(reviewer, "inventory:one", "First", "production");
+        var second = identity.create(reviewer, "inventory:two", "Second", "production");
+        var importer = context.getBean(TaskImportService.class);
+        var associations = context.getBean(AssetFindingService.class);
+        assertTrue(AopUtils.isAopProxy(associations));
+        var raw = twoAssetExport(reviewer.tenantId());
+        var imported = importer.importValidatedInternal(reviewer.tenantId(), "judgeit.provisional", raw);
+        var finding = UUID.fromString("33333333-3333-4333-8333-333333333333");
+        var firstSource = new SourceRevision(imported.importBatchId(), finding, "CMDB:asset-001");
+        var secondSource = new SourceRevision(imported.importBatchId(), finding, "CMDB:asset-002");
+        var firstLink = associations.associate(reviewer, first.assetId(), firstSource);
+        var secondLink = associations.associate(reviewer, second.assetId(), secondSource);
+
+        assertEquals(List.of(UUID.fromString("77777777-7777-4777-8777-777777777777"),
+                UUID.fromString("55555555-5555-4555-8555-555555555555")), firstLink.sourceLogIds());
+        assertEquals(List.of(UUID.fromString("66666666-6666-4666-8666-666666666666")),
+                secondLink.sourceLogIds());
+        var parsed = new TaskParser().parse(raw, reviewer.tenantId(), "judgeit.provisional");
+        assertEquals(parsed.tasks().get(0).recordSha256(), firstLink.recordSha256());
+        assertEquals(parsed.tasks().get(1).recordSha256(), secondLink.recordSha256());
+        for (var link : List.of(firstLink, secondLink)) {
+            assertEquals(AssetFindingLink.VERSION, link.contractVersion());
+            assertEquals(reviewer.tenantId(), link.tenantId());
+            assertEquals(reviewer.principalId(), link.reviewedBy());
+            assertEquals(imported.exportId(), link.exportId());
+            assertEquals(imported.importBatchId(), link.importBatchId());
+            assertEquals("judgeit.provisional", link.sourceIssuer());
+            assertEquals(finding, link.sourceFindingId());
+            assertEquals(link.reviewedAt(), jdbc.queryForObject("""
+                    SELECT reviewed_at FROM patchit.asset_finding_links WHERE tenant_id = ? AND asset_id = ?
+                    """, java.sql.Timestamp.class, reviewer.tenantId(), link.assetId()).toInstant());
+        }
+        assertEquals(first.assetId(), firstLink.assetId());
+        assertEquals(second.assetId(), secondLink.assetId());
+        assertEquals(2, countLinks(reviewer.tenantId()));
+        assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM patchit.tickets WHERE tenant_id = ?",
+                Integer.class, reviewer.tenantId()));
+    }
+
+    private static String twoAssetExport(UUID tenantId) throws Exception {
+        return Files.readString(Path.of("../contracts/fixtures/session-10/two-asset-remediation.json"))
+                .replace("11111111-1111-4111-8111-111111111111", tenantId.toString());
+    }
+
+    private static int countLinks(UUID tenantId) {
+        return jdbc.queryForObject("SELECT count(*) FROM patchit.asset_finding_links WHERE tenant_id = ?",
+                Integer.class, tenantId);
     }
 
     private static int claimAlias(CountDownLatch start, SessionPrincipal actor, UUID assetId)

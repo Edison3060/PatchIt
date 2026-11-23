@@ -1019,3 +1019,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Paths** `backend/src/main/java/io/muzoo/ssc/patchit/domain/AssetFindingLink.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/AssetFindingService.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/AssetIdentityService.java`, `backend/src/main/resources/db/migration/V7__asset_finding_associations.sql`, `backend/src/test/java/io/muzoo/ssc/patchit/ImportJournalDatabaseTest.java`, `contracts/patchit-asset-finding-v0.schema.json`, `contracts/fixtures/session-10/invalid-association.json`, `docs/phase-05/ASSET-FINDING-CONTRACT.md`.
 - **Revision and owner** Parent `fa372fa1e25e978ffc5eca82c24bf27b5b95529a` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-093 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
 - **Next** JR-094, verify one source finding binds to two assets without mixing evidence.
+
+### 2026-11-23T14:06:15Z | Session 10 | JR-094 | IN REVIEW
+
+- **Work** Verify provenance for two assets on one finding. 
+- **Evidence** JUnit Console 6.0.3 on Spring Boot 4.1.2 and PostgreSQL 16.16 passed 9/9, exit 0. One original finding UUID produced exactly two reviewed links, each with the expected asset, ordered distinct evidence, original issuer/export, record digest, reviewer and saved timestamp. No tickets were written. Trusted producer and reviewer acceptance remain pending.
+- **Paths** `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `contracts/fixtures/session-10/two-asset-remediation.json`.
+- **Revision and owner** Parent `759d8854a0899ba122b4172df05aac54e84aefad` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-094 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
+- **Next** JR-095, verify replay, scope denial and append-only enforcement.
