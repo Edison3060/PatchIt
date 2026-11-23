@@ -9,12 +9,15 @@ import io.muzoo.ssc.patchit.domain.AssetFindingLink.SourceRevision;
 import io.muzoo.ssc.patchit.domain.AssetOwnership;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Classification;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Status;
+import io.muzoo.ssc.patchit.domain.AssetRetirement;
 import io.muzoo.ssc.patchit.ingest.TaskParser;
+import io.muzoo.ssc.patchit.repository.TenantScopedRepository;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
 import io.muzoo.ssc.patchit.service.AssetFindingService;
 import io.muzoo.ssc.patchit.service.AssetIdentityService;
+import io.muzoo.ssc.patchit.service.AssetLifecycleService;
 import io.muzoo.ssc.patchit.service.AssetService;
 import io.muzoo.ssc.patchit.service.TaskImportService;
 import java.net.URI;
@@ -383,6 +386,77 @@ class AssetManagementDatabaseTest {
         assertEquals(1, countLinks(admin.tenantId()));
         assertEquals(0, countLinks(foreign.tenantId()));
         assertEquals(reviewed, association.associate(admin, asset.assetId(), source));
+    }
+
+    @Test
+    void retainsOpenAndResolvedTicketsAndSourceHistoryAfterRetirement() throws Exception {
+        var admin = newAdmin();
+        var nextReviewer = newMember(admin.tenantId(), TenantRole.ADMINISTRATOR);
+        var asset = identity.create(admin, "inventory:retirement", "Original", "production");
+        var history = identity.addAlias(admin, asset.assetId(), "prior-name");
+        var assetOwner = assets.transferOwnership(admin, asset.assetId(), newTeam(admin.tenantId()),
+                Classification.INTERNAL, Status.ACTIVE);
+        var importer = context.getBean(TaskImportService.class);
+        var associations = context.getBean(AssetFindingService.class);
+        var lifecycle = context.getBean(AssetLifecycleService.class);
+        var repository = context.getBean(TenantScopedRepository.class);
+        assertTrue(AopUtils.isAopProxy(lifecycle));
+        var imported = importer.importValidatedInternal(admin.tenantId(), "judgeit.provisional",
+                twoAssetExport(admin.tenantId()));
+        var finding = UUID.fromString("33333333-3333-4333-8333-333333333333");
+        var source = new SourceRevision(imported.importBatchId(), finding, "CMDB:asset-001");
+        var association = associations.associate(admin, asset.assetId(), source);
+        UUID closedFinding = UUID.fromString("44444444-4444-4444-8444-444444444444");
+        var open = ticket(admin, asset.assetId(), imported.importBatchId(), finding, "TRIAGE");
+        String closedExport = twoAssetExport(admin.tenantId())
+                .replace("22222222-2222-4222-8222-222222222222", "88888888-8888-4888-8888-888888888888")
+                .replace(finding.toString(), closedFinding.toString());
+        var closedBatch = importer.importValidatedInternal(admin.tenantId(), "judgeit.provisional", closedExport);
+        var closedSource = new SourceRevision(closedBatch.importBatchId(), closedFinding, "CMDB:asset-002");
+        var closedAssociation = associations.associate(admin, asset.assetId(), closedSource);
+        var resolved = ticket(admin, asset.assetId(), closedBatch.importBatchId(), closedFinding, "RESOLVED");
+
+        assertTrue(lifecycle.retirement(admin, asset.assetId()).isEmpty());
+        String reason = "Inventory retirement approved";
+        var event = lifecycle.retire(admin, asset.assetId(), reason);
+        assertEquals(event, lifecycle.retire(nextReviewer, asset.assetId(), reason));
+        assertEquals(event, lifecycle.retirement(nextReviewer, asset.assetId()).orElseThrow());
+        assertEquals(AssetRetirement.VERSION, event.contractVersion());
+        assertEquals("RETIRED", event.status());
+        assertEquals(admin.tenantId(), event.tenantId());
+        assertEquals(asset.assetId(), event.assetId());
+        assertEquals(admin.principalId(), event.retiredBy());
+        assertEquals(reason, event.reason());
+        assertEquals(event.retiredAt(), jdbc.queryForObject("""
+                SELECT retired_at FROM patchit.asset_retirements WHERE tenant_id = ? AND asset_id = ?
+                """, java.sql.Timestamp.class, admin.tenantId(), asset.assetId()).toInstant());
+        assertEquals(history.aliases(), identity.get(admin, asset.assetId()).aliases());
+        assertEquals(assetOwner, assets.getOwnership(admin, asset.assetId()).orElseThrow());
+        assertEquals(association, associations.associate(nextReviewer, asset.assetId(), source));
+        assertEquals(closedAssociation, associations.associate(nextReviewer, asset.assetId(), closedSource));
+        assertEquals(new TenantScopedRepository.TicketRow(open, asset.assetId(), "TRIAGE"),
+                repository.ticket(admin, open).orElseThrow());
+        assertEquals(new TenantScopedRepository.TicketRow(resolved, asset.assetId(), "RESOLVED"),
+                repository.ticket(admin, resolved).orElseThrow());
+        for (var reference : List.of(List.of(open, finding, imported.importBatchId()),
+                List.of(resolved, closedFinding, closedBatch.importBatchId()))) {
+            assertEquals(List.of(reference.get(1), reference.get(2), "judgeit.provisional"),
+                    jdbc.queryForObject("""
+                        SELECT source_finding_id, import_batch_id, source_issuer FROM patchit.tickets
+                        WHERE tenant_id = ? AND ticket_id = ?
+                        """, (rs, row) -> List.of(rs.getObject(1), rs.getObject(2), rs.getString(3)),
+                        admin.tenantId(), reference.getFirst()));
+        }
+    }
+
+    private static UUID ticket(SessionPrincipal actor, UUID assetId, UUID batch, UUID finding, String state) {
+        UUID ticket = UUID.randomUUID();
+        jdbc.update("""
+                INSERT INTO patchit.tickets
+                    (tenant_id, ticket_id, asset_id, import_batch_id, source_issuer, source_finding_id, state)
+                VALUES (?, ?, ?, ?, 'judgeit.provisional', ?, ?)
+                """, actor.tenantId(), ticket, assetId, batch, finding, state);
+        return ticket;
     }
 
     private static String twoAssetExport(UUID tenantId) throws Exception {

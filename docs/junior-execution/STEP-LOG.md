@@ -1059,3 +1059,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - **Paths** `backend/src/main/java/io/muzoo/ssc/patchit/domain/AssetRetirement.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/AssetLifecycleService.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/AssetFindingService.java`, `backend/src/main/resources/db/migration/V8__asset_retirement.sql`, `backend/src/test/java/io/muzoo/ssc/patchit/ImportJournalDatabaseTest.java`.
 - **Revision and owner** Parent `918a10e385ff5599957e857fae8f4224ca3e7c9c` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-098 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
 - **Next** JR-099, trace both open and closed tickets through retirement.
+
+### 2026-11-23T14:11:16Z | Session 10 | JR-099 | IN REVIEW
+
+- **Work** Trace open and resolved tickets after retirement. 
+- **Evidence** JUnit Console on PostgreSQL 16.16 passed 11/11, exit 0. Exact retirement replay preserved the first actor and timestamp. Original alias, ownership, two durable finding revisions, and TRIAGE and RESOLVED ticket links remained readable with unchanged source IDs, batch IDs and states. Approved reviewer workflow remains pending.
+- **Paths** `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`.
+- **Revision and owner** Parent `07beafc25256fc4c01b3813feb67fa7870968f39` on `work/patchit-phase-05`. PatchIt Builder Lead. This entry is part of the JR-099 checkpoint in draft PR #5. Revert the source checkpoint on an unmerged branch. Use a forward migration for a database with the migration applied.
+- **Next** JR-100, verify negative lifecycle behavior and assess the Phase 05 gate.
