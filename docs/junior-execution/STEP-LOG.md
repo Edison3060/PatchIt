@@ -1140,3 +1140,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Ran Maven -Dtest=ImportJournalDatabaseTest,AssetManagementDatabaseTest#createsTicketFromOneExactReviewedPair on PostgreSQL 16.16 and Flyway V1–V10. Exit 0, 2/2. The creation projection and import journal regressed successfully. Actual work edges are exercised in JR-109/110. No HTTP mutation route is present.
 
 - Tested base or checkpoint parent `e889614ea01860259c847a0ca3b536dd69b70e70`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.
+
+
+### 2026-11-24T02:17:14.346Z · JR-109 · IN REVIEW
+
+- Maven -Dtest=AssetManagementDatabaseTest#assignedAssetOwnerStartsWorkAndClaimsFixWithAudit exited 0, 1/1 on V1–V10. The synthetic fixture assigns an active ASSET_OWNER before creation. The assigned principal received the exact TRIAGE to IN_PROGRESS and IN_PROGRESS to AWAITING_RETEST receipts. Persisted audit recorded both ordered state pairs under that principal.
+- Real loopback CSRF/login and authenticated GET produced HTTP 200 before and after the two operations as asserted for the readbacks after each transition. Exact creation replay preserved assignee and returned the current AWAITING_RETEST state. No browser or independent retest execution. Changed AssetManagementDatabaseTest.
+
+- Tested base or checkpoint parent `6c1e86a97bbd3427a4dd1f6f5f90e2ed8734d038`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.

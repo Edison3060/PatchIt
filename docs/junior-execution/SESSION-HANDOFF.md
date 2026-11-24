@@ -1,8 +1,8 @@
 # PatchIt Session 11 handoff
 
 - Phase 06 stacks on the unmerged Phase 05 head `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Controller Session 11 claim `af3da4a04c632aafdcda26804e5e3c5362c82061`.
-- Latest JR-108 IN REVIEW. Implement scoped assignee transitions and V10 audit. PostgreSQL and authenticated readback regressions 2/2
-- Next JR-109, exercise both edges and audit with an assigned operator.
+- Latest JR-109 IN REVIEW. Verify assigned owner starts work and submits a fix claim. PostgreSQL audit and HTTP 200 readbacks passed
+- Next JR-110, verify denied and stale edges, audit rollback and the complete regression set.
 - DEC-03, DEC-04, signed JudgeIt provenance, independent review, required CI, and applied V2 history remain open. See the register and log for all JR evidence.
 
 <!-- session11-handoff-end -->

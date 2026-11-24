@@ -25,6 +25,8 @@ import io.muzoo.ssc.patchit.service.AssetLifecycleService;
 import io.muzoo.ssc.patchit.service.AssetService;
 import io.muzoo.ssc.patchit.service.TaskImportService;
 import io.muzoo.ssc.patchit.service.TicketCreationService;
+import io.muzoo.ssc.patchit.service.TicketWorkflowService;
+import io.muzoo.ssc.patchit.service.TicketWorkflowService.Transition;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -670,6 +672,45 @@ class AssetManagementDatabaseTest {
         assertEquals("Resource unavailable", assertThrows(SecurityException.class,
                 () -> service.create(owner, asset.assetId(), revision)).getMessage());
         assertEquals(0, countTickets(owner.tenantId()));
+    }
+
+    @Test
+    void assignedAssetOwnerStartsWorkAndClaimsFixWithAudit() throws Exception {
+        var admin = newAdmin();
+        var assignee = newMember(admin.tenantId(), TenantRole.ASSET_OWNER);
+        var asset = identity.create(admin, "inventory:workflow", "Workflow asset", "production");
+        jdbc.update("UPDATE patchit.assets SET owner_principal_id = ? WHERE tenant_id = ? AND asset_id = ?",
+                assignee.principalId(), admin.tenantId(), asset.assetId());
+        var revision = bindTicketRevision(admin, asset.assetId(), "22222222-2222-4222-8222-222222222222");
+        var tickets = context.getBean(TicketCreationService.class);
+        var created = tickets.create(admin, asset.assetId(), revision);
+        assertEquals(assignee.principalId(), created.assigneePrincipalId());
+        var workflow = context.getBean(TicketWorkflowService.class);
+        assertTrue(AopUtils.isAopProxy(workflow));
+
+        try (var client = HttpClient.newHttpClient()) {
+            var cookie = login(client, assignee);
+            assertEquals(new Transition(TicketWorkflowService.VERSION, created.ticketId(),
+                    State.TRIAGE, State.IN_PROGRESS),
+                    workflow.transition(assignee, created.ticketId(), State.TRIAGE, State.IN_PROGRESS));
+            assertTicketReadback(client, cookie, created, State.IN_PROGRESS);
+            assertEquals(new Transition(TicketWorkflowService.VERSION, created.ticketId(),
+                    State.IN_PROGRESS, State.AWAITING_RETEST),
+                    workflow.transition(assignee, created.ticketId(), State.IN_PROGRESS, State.AWAITING_RETEST));
+            assertTicketReadback(client, cookie, created, State.AWAITING_RETEST);
+        }
+        assertEquals(List.of("TICKET_CREATED", "TICKET_STATE_CHANGED", "TICKET_STATE_CHANGED"),
+                ticketEvents(admin.tenantId(), created.ticketId()));
+        assertEquals(List.of("TRIAGE:IN_PROGRESS", "IN_PROGRESS:AWAITING_RETEST"), jdbc.queryForList("""
+                SELECT from_state || ':' || to_state FROM patchit.audit_events
+                WHERE tenant_id = ? AND ticket_id = ? AND actor_principal_id = ?
+                ORDER BY occurred_at, event_id
+                """, String.class, admin.tenantId(), created.ticketId(), assignee.principalId()));
+        var replay = tickets.create(admin, asset.assetId(), revision);
+        assertEquals(State.AWAITING_RETEST, replay.state());
+        assertEquals(created.ticketId(), replay.ticketId());
+        assertEquals(assignee.principalId(), replay.assigneePrincipalId());
+        assertEquals(CreationOutcome.REPLAYED, replay.outcome());
     }
 
     private static String login(HttpClient client, SessionPrincipal actor) throws Exception {
