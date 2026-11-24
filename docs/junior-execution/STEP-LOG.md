@@ -1100,3 +1100,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Checked PostgreSQL 16 INSERT and explicit row-lock semantics and Spring rollback guidance on 2026-11-24. https://www.postgresql.org/docs/16/sql-insert.html https://www.postgresql.org/docs/16/explicit-locking.html https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html
 
 - Tested base or checkpoint parent `3bc6e7d1f6b09abebebd04ba58d9f2166de36b90`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.
+
+
+### 2026-11-24T02:13:57.291Z · JR-104 · IN REVIEW
+
+- Added createsTicketFromOneExactReviewedPair to AssetManagementDatabaseTest. Maven -Dtest=AssetManagementDatabaseTest#createsTicketFromOneExactReviewedPair exited 0 (1/1) against PostgreSQL 16.16, Flyway V1–V9 and real Spring transactions. The synthetic two-asset source fixture yielded one ticket for the selected pair with independent UUID, exact batch/finding/issuer, ordered evidence, asset owner assignment, TRIAGE and one creation event attributed to the reviewer.
+- A loopback HTTP CSRF and login exchange returned 200 then 204. Authenticated ticket GET returned 200 and no-store with exactly ticketId, assetId and state. This used controlled test cookies over loopback and did not exercise TLS or a browser. Genuine producer acceptance remains pending.
+
+- Tested base or checkpoint parent `07fdd993d64fdf3a49e26c1371968409aca4ed5c`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.

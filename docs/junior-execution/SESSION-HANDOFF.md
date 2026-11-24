@@ -1,8 +1,8 @@
 # PatchIt Session 11 handoff
 
 - Phase 06 stacks on the unmerged Phase 05 head `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Controller Session 11 claim `af3da4a04c632aafdcda26804e5e3c5362c82061`.
-- Latest JR-103 IN REVIEW. Implement reviewed ticket creation and Flyway V9. Maven import regression 1/1 on PostgreSQL 16.16
-- Next JR-104, verify creation, journal readback and audit with isolated data.
+- Latest JR-104 IN REVIEW. Verify reviewed ticket creation. PostgreSQL, audit and authenticated HTTP 200 assertions passed
+- Next JR-105, exercise duplicate races, conflicting revisions and transaction rollback.
 - DEC-03, DEC-04, signed JudgeIt provenance, independent review, required CI, and applied V2 history remain open. See the register and log for all JR evidence.
 
 <!-- session11-handoff-end -->

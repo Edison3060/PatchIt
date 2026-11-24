@@ -1,6 +1,7 @@
 package io.muzoo.ssc.patchit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -10,6 +11,9 @@ import io.muzoo.ssc.patchit.domain.AssetOwnership;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Classification;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Status;
 import io.muzoo.ssc.patchit.domain.AssetRetirement;
+import io.muzoo.ssc.patchit.domain.Ticket;
+import io.muzoo.ssc.patchit.domain.Ticket.CreationOutcome;
+import io.muzoo.ssc.patchit.domain.Ticket.State;
 import io.muzoo.ssc.patchit.ingest.TaskParser;
 import io.muzoo.ssc.patchit.repository.TenantScopedRepository;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
@@ -20,6 +24,7 @@ import io.muzoo.ssc.patchit.service.AssetIdentityService;
 import io.muzoo.ssc.patchit.service.AssetLifecycleService;
 import io.muzoo.ssc.patchit.service.AssetService;
 import io.muzoo.ssc.patchit.service.TaskImportService;
+import io.muzoo.ssc.patchit.service.TicketCreationService;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -44,7 +49,9 @@ import org.springframework.boot.web.server.servlet.context.ServletWebServerAppli
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
+import tools.jackson.databind.json.JsonMapper;
 
 @EnabledIfEnvironmentVariable(named = "PATCHIT_ASSET_TEST_DATABASE_URL",
         matches = "jdbc:postgresql://127\\.0\\.0\\.1:[0-9]+/patchit_test_session09_[a-z0-9]+")
@@ -70,7 +77,8 @@ class AssetManagementDatabaseTest {
                 "--spring.datasource.hikari.data-source-properties.socketTimeout=10",
                 "--APP_SESSION_SECRET=" + UUID.randomUUID(), "--APP_CORS_ORIGINS=http://127.0.0.1",
                 "--server.address=127.0.0.1", "--server.port=0",
-                "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true");
+                "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
+                "--patchit.ticket-workflow.internal-enabled=true");
         jdbc = context.getBean(JdbcTemplate.class);
         identity = context.getBean(AssetIdentityService.class);
         assertTrue(AopUtils.isAopProxy(identity));
@@ -536,6 +544,114 @@ class AssetManagementDatabaseTest {
                 assertThrows(SecurityException.class, () -> associations.associate(reviewer, asset.assetId(), revision));
             }
         }
+    }
+
+    @Test
+    void createsTicketFromOneExactReviewedPair() throws Exception {
+        var admin = newAdmin();
+        var reviewer = newMember(admin.tenantId(), TenantRole.ADMINISTRATOR);
+        var asset = identity.create(admin, "inventory:ticket", "Ticket asset", "production");
+        var revision = bindTicketRevision(admin, asset.assetId(), "22222222-2222-4222-8222-222222222222");
+        var service = context.getBean(TicketCreationService.class);
+        assertTrue(AopUtils.isAopProxy(service));
+
+        var created = service.create(reviewer, asset.assetId(), revision);
+        assertEquals(CreationOutcome.CREATED, created.outcome());
+        assertEquals(Ticket.CREATION_VERSION, created.contractVersion());
+        assertEquals(State.TRIAGE, created.state());
+        assertEquals(admin.tenantId(), created.tenantId());
+        assertEquals(admin.principalId(), created.assigneePrincipalId());
+        assertEquals(asset.assetId(), created.assetId());
+        assertEquals(revision.importBatchId(), created.importBatchId());
+        assertEquals(revision.sourceFindingId(), created.sourceFindingId());
+        assertEquals(revision.assetRef(), created.assetRef());
+        assertEquals("judgeit.provisional", created.sourceIssuer());
+        assertNotEquals(revision.sourceFindingId(), created.ticketId());
+
+        assertEquals(1, countTickets(admin.tenantId()));
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(admin.tenantId(), created.ticketId()));
+        assertEquals(reviewer.principalId(), jdbc.queryForObject("""
+                SELECT actor_principal_id FROM patchit.audit_events WHERE tenant_id = ? AND ticket_id = ?
+                """, UUID.class, admin.tenantId(), created.ticketId()));
+        assertEquals(new TenantScopedRepository.TicketRow(created.ticketId(), asset.assetId(), "TRIAGE"),
+                context.getBean(TenantScopedRepository.class).ticket(admin, created.ticketId()).orElseThrow());
+        assertEquals(List.of("77777777-7777-4777-8777-777777777777", "55555555-5555-4555-8555-555555555555"),
+                jdbc.queryForList("""
+                    SELECT jsonb_array_elements_text(r.source_log_ids)
+                    FROM patchit.tickets t JOIN patchit.source_import_records r
+                        ON t.tenant_id = r.tenant_id AND t.import_batch_id = r.import_batch_id
+                        AND t.source_issuer = r.source_issuer AND t.source_finding_id = r.source_finding_id
+                        AND t.binding_asset_ref = r.asset_ref
+                    WHERE t.tenant_id = ? AND t.ticket_id = ?
+                    """, String.class, admin.tenantId(), created.ticketId()));
+        try (var client = HttpClient.newHttpClient()) {
+            assertTicketReadback(client, login(client, reviewer), created, State.TRIAGE);
+        }
+    }
+
+    private static String login(HttpClient client, SessionPrincipal actor) throws Exception {
+        String password = UUID.randomUUID().toString();
+        jdbc.update("UPDATE patchit.principals SET password_hash = ? WHERE principal_id = ?",
+                context.getBean(PasswordEncoder.class).encode(password), actor.principalId());
+        var csrf = client.send(ticketRequest("/api/auth/csrf").GET().build(), HttpResponse.BodyHandlers.ofString());
+        assertEquals(200, csrf.statusCode());
+        var token = new JsonMapper().readTree(csrf.body());
+        var authenticated = client.send(ticketRequest("/api/auth/login")
+                .header("Cookie", sessionCookie(csrf))
+                .header(token.get("headerName").asString(), token.get("token").asString())
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString("username=" + actor.tenantId() + "%2F"
+                        + actor.principalId() + "&password=" + password))
+                .build(), HttpResponse.BodyHandlers.ofString());
+        assertEquals(204, authenticated.statusCode());
+        return sessionCookie(authenticated);
+    }
+
+    private static HttpRequest.Builder ticketRequest(String path) {
+        int port = ((ServletWebServerApplicationContext) context).getWebServer().getPort();
+        return HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
+                .timeout(Duration.ofSeconds(5));
+    }
+
+    private static String sessionCookie(HttpResponse<String> response) {
+        return response.headers().allValues("Set-Cookie").stream()
+                .filter(value -> value.startsWith("JSESSIONID=")).findFirst().orElseThrow().split(";", 2)[0];
+    }
+
+    private static void assertTicketReadback(HttpClient client, String cookie, Ticket ticket, State state)
+            throws Exception {
+        var response = client.send(ticketRequest("/api/tickets/" + ticket.ticketId())
+                .header("Cookie", cookie).GET().build(), HttpResponse.BodyHandlers.ofString());
+        assertEquals(200, response.statusCode());
+        assertEquals("no-store", response.headers().firstValue("Cache-Control").orElseThrow());
+        var projection = new JsonMapper().readTree(response.body());
+        assertEquals(3, projection.size());
+        assertEquals(ticket.ticketId().toString(), projection.get("ticketId").asString());
+        assertEquals(ticket.assetId().toString(), projection.get("assetId").asString());
+        assertEquals(state.name(), projection.get("state").asString());
+    }
+
+    private static SourceRevision bindTicketRevision(SessionPrincipal admin, UUID assetId, String exportId)
+            throws Exception {
+        var raw = twoAssetExport(admin.tenantId()).replace("22222222-2222-4222-8222-222222222222", exportId);
+        var imported = context.getBean(TaskImportService.class)
+                .importValidatedInternal(admin.tenantId(), "judgeit.provisional", raw);
+        var revision = new SourceRevision(imported.importBatchId(),
+                UUID.fromString("33333333-3333-4333-8333-333333333333"), "CMDB:asset-001");
+        context.getBean(AssetFindingService.class).associate(admin, assetId, revision);
+        return revision;
+    }
+
+    private static int countTickets(UUID tenantId) {
+        return jdbc.queryForObject("SELECT count(*) FROM patchit.tickets WHERE tenant_id = ?",
+                Integer.class, tenantId);
+    }
+
+    private static List<String> ticketEvents(UUID tenantId, UUID ticketId) {
+        return jdbc.queryForList("""
+                SELECT event_type FROM patchit.audit_events WHERE tenant_id = ? AND ticket_id = ?
+                ORDER BY occurred_at, event_id
+                """, String.class, tenantId, ticketId);
     }
 
     private static UUID ticket(SessionPrincipal actor, UUID assetId, UUID batch, UUID finding, String state) {
