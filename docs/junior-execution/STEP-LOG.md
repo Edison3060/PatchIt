@@ -1197,3 +1197,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Used PostgreSQL 16.16 with V1–V11 already applied in patchit_test_session12_v11. Ran a disposable libpq fixture inserting a note and metadata with corresponding events, querying both rows by ascending feed sequence, and asserting unchanged TRIAGE. Exit 0, observed two rows with the expected IDs, actor linkage and timestamps. Real browser and reviewer evidence remains pending.
 
 - Tested checkpoint parent `c34bb8d08b57d7aaf598206365bf58f2ccb06684`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:12:07Z · JR-115 · IN REVIEW
+
+- Added deniesInvalidOrUnauthorizedActivityWithoutPartialAudit in AssetManagementDatabaseTest. It checks bounded metadata, unassigned and foreign principals, revocation, retirement, disabled behavior and transactional rollback. Used only inert formatting markup to exercise the defensive text validator. The full Spring suite is pending at this checkpoint.
+- Native PostgreSQL 16.16 against the V1–V11 disposable fixture observed two check violations and one foreign-key violation as expected, no partial audit and the original two committed rows. Exit 0. No storage reference field or deletion operation is available through the internal contract.
+
+- Tested checkpoint parent `f0c47adf8c3d6c9d92d61cdebf674e867edfaf9e`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.

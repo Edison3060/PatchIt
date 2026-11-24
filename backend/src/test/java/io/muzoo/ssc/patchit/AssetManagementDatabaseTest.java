@@ -842,6 +842,51 @@ class AssetManagementDatabaseTest {
         }
     }
 
+    @Test
+    void deniesInvalidOrUnauthorizedActivityWithoutPartialAudit() throws Exception {
+        var owner = newAdmin();
+        var other = newMember(owner.tenantId(), TenantRole.ASSET_OWNER);
+        var foreign = newAdmin();
+        var ticket = activityTicket(owner);
+        var activity = context.getBean(TicketActivityService.class);
+        var note = new Command(TicketActivity.VERSION, Kind.WORK_NOTE, "Recorded validation.", null, null);
+        assertThrows(IllegalArgumentException.class, () ->
+                new Command(TicketActivity.VERSION, Kind.WORK_NOTE, "<b>Markup</b>", null, null));
+        assertThrows(IllegalArgumentException.class, () ->
+                new Command(TicketActivity.VERSION, Kind.ATTACHMENT_METADATA, null, "reports/result.txt", 640L));
+        assertThrows(IllegalArgumentException.class, () -> activity.feed(owner, ticket.ticketId(), -1));
+        for (var actor : List.of(other, foreign)) {
+            assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                    () -> activity.append(actor, ticket.ticketId(), note)).getMessage());
+            assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                    () -> activity.feed(actor, ticket.ticketId(), 0)).getMessage());
+        }
+        var disabled = new TicketActivityService(jdbc, context.getBean(ActiveMembership.class), false);
+        assertThrows(SecurityException.class, () -> disabled.append(owner, ticket.ticketId(), note));
+        jdbc.execute("""
+                ALTER TABLE patchit.ticket_activities ADD CONSTRAINT session12_reject_activity
+                CHECK (tenant_id <> '%s'::uuid) NOT VALID
+                """.formatted(owner.tenantId()));
+        try {
+            assertThrows(DataIntegrityViolationException.class, () -> activity.append(owner, ticket.ticketId(), note));
+        } finally {
+            jdbc.execute("ALTER TABLE patchit.ticket_activities DROP CONSTRAINT session12_reject_activity");
+        }
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+        assertEquals(List.of(), activity.feed(owner, ticket.ticketId(), 0));
+        var good = activity.append(owner, ticket.ticketId(), note);
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                DELETE FROM patchit.ticket_activities WHERE tenant_id = ? AND activity_id = ?
+                """, owner.tenantId(), good.activityId()));
+        context.getBean(AssetLifecycleService.class).retire(owner, ticket.assetId(), "Inventory retirement");
+        assertThrows(SecurityException.class, () -> activity.append(owner, ticket.ticketId(), note));
+        assertEquals(List.of(good), activity.feed(owner, ticket.ticketId(), 0));
+        jdbc.update("UPDATE patchit.memberships SET active = false WHERE tenant_id = ? AND principal_id = ?",
+                owner.tenantId(), owner.principalId());
+        assertEquals(401, assertThrows(ResponseStatusException.class,
+                () -> activity.feed(owner, ticket.ticketId(), 0)).getStatusCode().value());
+    }
+
     private static Ticket activityTicket(SessionPrincipal owner) throws Exception {
         var asset = identity.create(owner, "inventory:ticket-worklog", "Work log asset", "production");
         var revision = bindTicketRevision(owner, asset.assetId(), "22222222-2222-4222-8222-222222222222");
