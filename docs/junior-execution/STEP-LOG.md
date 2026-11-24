@@ -1205,3 +1205,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Native PostgreSQL 16.16 against the V1–V11 disposable fixture observed two check violations and one foreign-key violation as expected, no partial audit and the original two committed rows. Exit 0. No storage reference field or deletion operation is available through the internal contract.
 
 - Tested checkpoint parent `f0c47adf8c3d6c9d92d61cdebf674e867edfaf9e`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:12:36Z · JR-116 · DONE
+
+- Searched actual UPDATE patchit.tickets owners, membership, assignment, V1/V4/V9/V10, audit SQL and the ticket controller. Both managed workflow and historical start update state. No current assignment or active SLA edit route exists. Source searches and the audit event check returned exit 0.
+- Added TICKET-CONCURRENCY-INVENTORY.md. The revision guard must cover both state writers. Future owner/SLA handlers need reviewed authority and explicit participation in revisioning. DEC-03/04 and genuine producer review remain open.
+
+- Tested checkpoint parent `db2b5cdb8390aed700fe3d3ca7d67f22e09ad15c`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.

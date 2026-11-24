@@ -1,8 +1,8 @@
 # PatchIt Session 12 handoff
 
 - Phase 06 continues from `c7360138942936269ef04447c4467e65c4bbaf73` and stacks on Phase 05 `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Draft PR #6. Controller claim `8549ff6c05e6a467e2a0a4ff3dba45fb699cf677`.
-- Latest JR-115 IN REVIEW. Native PostgreSQL rejected markup, orphan metadata and deletion, preserving the committed feed and audit.
-- Continue JR-116 on this same branch. See the exact register rows and append-only log for evidence.
+- Latest JR-116 DONE. Verified all current ticket mutators, audit fields and the missing revision and request receipt.
+- Continue JR-117 on this same branch. See the exact register rows and append-only log for evidence.
 - DEC-03/04, actual signed JudgeIt provenance and binding, browser/TLS, independent review, required CI and historical V2 checksums remain pending.
 
 <!-- session12-handoff-end -->
