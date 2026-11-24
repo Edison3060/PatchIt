@@ -132,3 +132,6 @@ Local Spring/PostgreSQL tests verified two distinct associations with ordered ev
 
 
 ### INT-012 | PROVISIONAL | JR-102 | Ticket creation from a reviewed local binding\nPatchIt consumes its own V7 link and V4 journal record. The internal patchit-ticket-creation/0 receipt is local, with tenant, asset, ticket, issuer, batch, finding, asset reference, assignee, state, and creation/replay outcome. Draft 2020-12 accepted the synthetic valid receipt and rejected null assignee. No GaugeIt projection changes. The expected JudgeIt schema path on main and Phase 04 returned 404. The JudgeIt exporter and PatchIt reviewer must reconcile signed issuer, tenant and exact revision authority under DEC-03/04 before enabling this path.
+
+
+### 2026-11-24 | INT-012 evidence update | JR-104–JR-110\nNative PostgreSQL 16.16, Flyway V1–V10 and Spring transactions verified internal creation, stable replay, source identity, exact binding, ordered evidence, assignee-only work transitions and audit rollback. Loopback authentication and ticket GET validated the existing read projection. The test uses a local synthetic JudgeIt envelope. Signed source lineage, approved role and revision policies, external inventory authority and genuine interoperability remain pending with PatchIt and JudgeIt owners. No GaugeIt contract changed.

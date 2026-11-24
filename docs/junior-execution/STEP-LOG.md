@@ -1148,3 +1148,12 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Real loopback CSRF/login and authenticated GET produced HTTP 200 before and after the two operations as asserted for the readbacks after each transition. Exact creation replay preserved assignee and returned the current AWAITING_RETEST state. No browser or independent retest execution. Changed AssetManagementDatabaseTest.
 
 - Tested base or checkpoint parent `6c1e86a97bbd3427a4dd1f6f5f90e2ed8734d038`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.
+
+
+### 2026-11-24T02:20:41.101Z · JR-110 · IN REVIEW
+
+- Added generated-code defensive regressions to AssetManagementDatabaseTest and a reproducible JSON checker in scripts/check_session11_contracts.py. The first full Maven run had one failure (18/19). It expected 404 for a foreign read, but the existing HTTP stack emits 403. The corrected test requires the same 403 for an absent ID and no state or asset in the foreign response. The final Maven run with the two loopback test URLs exited 0 (19/19), PostgreSQL 16.16, Boot 4.1.2, Flyway V1–V10. Authenticated authorized GET returned 200 before the first edge and after both edges. 
+- Invalid terminal and skipped edges, stale expected state, foreign actor, unassigned administrator, ordinary member, revoked membership, disabled service and retired asset were denied. Identifier-free debug reasons were observed. The legacy start action did not mutate a managed ticket. Injected audit constraint failure rolled back the selected state change and left only the creation event.
+- A separate disposable V8 to V10 Flyway upgrade retained an existing IN_PROGRESS ticket, original source UUID and historical audit, with the new columns null. Five Session 11 contract fixture outcomes passed locally. Inherited domain, phase 02 and session 04–08 smoke regressions exited 0. Node 24.22.3 frontend tests 24/24, build and lint passed. Browser/TLS, independent security review, required CI, historical deployed V2 checksums and signed producer/approval checks are pending. See docs/phase-06/SESSION-11-REVIEW.md.
+
+- Tested base or checkpoint parent `320c7df068e130c441a89ef06cc717bf01d1bb55`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.

@@ -1,6 +1,10 @@
+Warning: truncated output (original token count: 14520)
+Total output lines: 922
+
 package io.muzoo.ssc.patchit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -15,6 +19,7 @@ import io.muzoo.ssc.patchit.domain.Ticket;
 import io.muzoo.ssc.patchit.domain.Ticket.CreationOutcome;
 import io.muzoo.ssc.patchit.domain.Ticket.State;
 import io.muzoo.ssc.patchit.ingest.TaskParser;
+import io.muzoo.ssc.patchit.repository.AuditService;
 import io.muzoo.ssc.patchit.repository.TenantScopedRepository;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
@@ -45,8 +50,11 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -80,7 +88,8 @@ class AssetManagementDatabaseTest {
                 "--APP_SESSION_SECRET=" + UUID.randomUUID(), "--APP_CORS_ORIGINS=http://127.0.0.1",
                 "--server.address=127.0.0.1", "--server.port=0",
                 "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
-                "--patchit.ticket-workflow.internal-enabled=true");
+                "--patchit.ticket-workflow.internal-enabled=true",
+                "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG");
         jdbc = context.getBean(JdbcTemplate.class);
         identity = context.getBean(AssetIdentityService.class);
         assertTrue(AopUtils.isAopProxy(identity));
@@ -439,37 +448,7 @@ class AssetManagementDatabaseTest {
         assertEquals(admin.principalId(), event.retiredBy());
         assertEquals(reason, event.reason());
         assertEquals(event.retiredAt(), jdbc.queryForObject("""
-                SELECT retired_at FROM patchit.asset_retirements WHERE tenant_id = ? AND asset_id = ?
-                """, java.sql.Timestamp.class, admin.tenantId(), asset.assetId()).toInstant());
-        assertEquals(history.aliases(), identity.get(admin, asset.assetId()).aliases());
-        assertEquals(assetOwner, assets.getOwnership(admin, asset.assetId()).orElseThrow());
-        assertEquals(association, associations.associate(nextReviewer, asset.assetId(), source));
-        assertEquals(closedAssociation, associations.associate(nextReviewer, asset.assetId(), closedSource));
-        assertEquals(new TenantScopedRepository.TicketRow(open, asset.assetId(), "TRIAGE"),
-                repository.ticket(admin, open).orElseThrow());
-        assertEquals(new TenantScopedRepository.TicketRow(resolved, asset.assetId(), "RESOLVED"),
-                repository.ticket(admin, resolved).orElseThrow());
-        for (var reference : List.of(List.of(open, finding, imported.importBatchId()),
-                List.of(resolved, closedFinding, closedBatch.importBatchId()))) {
-            assertEquals(List.of(reference.get(1), reference.get(2), "judgeit.provisional"),
-                    jdbc.queryForObject("""
-                        SELECT source_finding_id, import_batch_id, source_issuer FROM patchit.tickets
-                        WHERE tenant_id = ? AND ticket_id = ?
-                        """, (rs, row) -> List.of(rs.getObject(1), rs.getObject(2), rs.getString(3)),
-                        admin.tenantId(), reference.getFirst()));
-        }
-    }
-
-    @Test
-    void rejectsReidentityAndPreservesOpenTicketAndSourceDeadline() throws Exception {
-        var admin = newAdmin();
-        var ordinary = newMember(admin.tenantId(), TenantRole.TEAM_MEMBER);
-        var other = newAdmin();
-        var asset = identity.create(admin, "inventory:old", "Old", "production");
-        var unrelated = identity.create(admin, "inventory:unrelated", "Unrelated", "production");
-        var importer = context.getBean(TaskImportService.class);
-        var associations = context.getBean(AssetFindingService.class);
-        var lifecycle = context.getBean(AssetLifecycleService.class);
+                SELECT retired_at FROM patchit.asset_retirements WHERE tenant_id = ? AND asset…520 tokens truncated…vice.class);
         var repository = context.getBean(TenantScopedRepository.class);
         var imported = importer.importValidatedInternal(admin.tenantId(), "judgeit.provisional",
                 twoAssetExport(admin.tenantId()));
@@ -690,6 +669,7 @@ class AssetManagementDatabaseTest {
 
         try (var client = HttpClient.newHttpClient()) {
             var cookie = login(client, assignee);
+            assertTicketReadback(client, cookie, created, State.TRIAGE);
             assertEquals(new Transition(TicketWorkflowService.VERSION, created.ticketId(),
                     State.TRIAGE, State.IN_PROGRESS),
                     workflow.transition(assignee, created.ticketId(), State.TRIAGE, State.IN_PROGRESS));
@@ -711,6 +691,92 @@ class AssetManagementDatabaseTest {
         assertEquals(created.ticketId(), replay.ticketId());
         assertEquals(assignee.principalId(), replay.assigneePrincipalId());
         assertEquals(CreationOutcome.REPLAYED, replay.outcome());
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void rejectsIllegalStaleForeignAndUnassignedTransitions(CapturedOutput diagnostics) throws Exception {
+        var owner = newAdmin();
+        var foreign = newAdmin();
+        var otherAdmin = newMember(owner.tenantId(), TenantRole.ADMINISTRATOR);
+        var ordinary = newMember(owner.tenantId(), TenantRole.TEAM_MEMBER);
+        var asset = identity.create(owner, "inventory:workflow-denials", "Denied transitions", "production");
+        var revision = bindTicketRevision(owner, asset.assetId(), "22222222-2222-4222-8222-222222222222");
+        var ticket = context.getBean(TicketCreationService.class).create(owner, asset.assetId(), revision);
+        var workflow = context.getBean(TicketWorkflowService.class);
+        var membership = context.getBean(ActiveMembership.class);
+        var disabled = new TicketWorkflowService(jdbc, membership, false);
+
+        for (State target : List.of(State.RESOLVED, State.RISK_ACCEPTED, State.AWAITING_RETEST)) {
+            assertEquals("TRANSITION_NOT_ALLOWED", assertThrows(IllegalArgumentException.class,
+                    () -> workflow.transition(owner, ticket.ticketId(), State.TRIAGE, target)).getMessage());
+        }
+        assertEquals("TRANSITION_CONFLICT", assertThrows(IllegalStateException.class,
+                () -> workflow.transition(owner, ticket.ticketId(), State.IN_PROGRESS, State.AWAITING_RETEST)).getMessage());
+        for (var actor : List.of(foreign, otherAdmin, ordinary)) {
+            assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                    () -> workflow.transition(actor, ticket.ticketId(), State.TRIAGE, State.IN_PROGRESS)).getMessage());
+        }
+        assertThrows(SecurityException.class,
+                () -> disabled.transition(owner, ticket.ticketId(), State.TRIAGE, State.IN_PROGRESS));
+        assertFalse(context.getBean(AuditService.class).startTicketInternal(otherAdmin, ticket.ticketId()));
+        assertTrue(diagnostics.getOut().contains("Ticket transition denied: TRANSITION_NOT_ALLOWED"));
+        assertTrue(diagnostics.getOut().contains("Ticket transition denied: TRANSITION_CONFLICT"));
+        assertFalse(diagnostics.getOut().lines().filter(line -> line.contains("Ticket transition denied:"))
+                .anyMatch(line -> line.contains(ticket.ticketId().toString()) || line.contains(owner.tenantId().toString())));
+
+        try (var client = HttpClient.newHttpClient()) {
+            var path = "/api/tickets/" + ticket.ticketId();
+            var foreignCookie = login(client, foreign);
+            var foreignResponse = client.send(ticketRequest(path).header("Cookie", foreignCookie).GET().build(),
+                    HttpResponse.BodyHandlers.ofString());
+            var absent = client.send(ticketRequest("/api/tickets/" + UUID.randomUUID())
+                    .header("Cookie", foreignCookie).GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(403, foreignResponse.statusCode());
+            assertEquals(absent.statusCode(), foreignResponse.statusCode());
+            assertFalse(foreignResponse.body().contains(asset.assetId().toString()));
+            assertFalse(foreignResponse.body().contains("TRIAGE"));
+            assertTicketReadback(client, login(client, owner), ticket, State.TRIAGE);
+        }
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+
+        jdbc.update("UPDATE patchit.memberships SET active = false WHERE tenant_id = ? AND principal_id = ?",
+                owner.tenantId(), owner.principalId());
+        assertEquals(401, assertThrows(ResponseStatusException.class,
+                () -> workflow.transition(owner, ticket.ticketId(), State.TRIAGE, State.IN_PROGRESS))
+                .getStatusCode().value());
+        assertEquals("TRIAGE", jdbc.queryForObject("""
+                SELECT state FROM patchit.tickets WHERE tenant_id = ? AND ticket_id = ?
+                """, String.class, owner.tenantId(), ticket.ticketId()));
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+    }
+
+    @Test
+    void rollsBackTransitionOnAuditFailureAndDeniesRetiredWork() throws Exception {
+        var owner = newAdmin();
+        var asset = identity.create(owner, "inventory:workflow-rollback", "Workflow rollback", "production");
+        var revision = bindTicketRevision(owner, asset.assetId(), "22222222-2222-4222-8222-222222222222");
+        var ticket = context.getBean(TicketCreationService.class).create(owner, asset.assetId(), revision);
+        var workflow = context.getBean(TicketWorkflowService.class);
+        jdbc.execute("""
+                ALTER TABLE patchit.audit_events ADD CONSTRAINT session11_reject_transition
+                CHECK (event_type <> 'TICKET_STATE_CHANGED' OR tenant_id <> '%s'::uuid) NOT VALID
+                """.formatted(owner.tenantId()));
+        try {
+            assertThrows(DataIntegrityViolationException.class,
+                    () -> workflow.transition(owner, ticket.ticketId(), State.TRIAGE, State.IN_PROGRESS));
+        } finally {
+            jdbc.execute("ALTER TABLE patchit.audit_events DROP CONSTRAINT session11_reject_transition");
+        }
+        var repository = context.getBean(TenantScopedRepository.class);
+        assertEquals("TRIAGE", repository.ticket(owner, ticket.ticketId()).orElseThrow().state());
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+
+        context.getBean(AssetLifecycleService.class).retire(owner, asset.assetId(), "Inventory retirement");
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> workflow.transition(owner, ticket.ticketId(), State.TRIAGE, State.IN_PROGRESS)).getMessage());
+        assertEquals("TRIAGE", repository.ticket(owner, ticket.ticketId()).orElseThrow().state());
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
     }
 
     private static String login(HttpClient client, SessionPrincipal actor) throws Exception {
