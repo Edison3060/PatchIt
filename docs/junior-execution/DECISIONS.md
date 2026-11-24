@@ -156,3 +156,6 @@ Use a default-disabled, tenant-scoped retirement event with an immutable actor, 
 
 
 ### 2026-11-24 | JR-102 | Ticket creation and replay\nUse the existing issuer-qualified unique key plus one exact reviewed journal binding. Snapshot the asset owner as initial assignee and preserve the first source link on replay. Keep creation internal and default-disabled pending DEC-03. A different revision or unbound historical row requires explicit review under DEC-04. Prior applied migrations stay unchanged.
+
+
+### 2026-11-24 | JR-107 | Assignee work transitions\nUse the persisted owner snapshot and current active membership and require the exact assigned principal. Permit TRIAGE to IN_PROGRESS and IN_PROGRESS to AWAITING_RETEST. Keep the legacy start seam confined to unassigned historical rows. Reserve verification, risk, reassignment, optimistic revisions and public mutation routing for their designated gates. This prototype is default-disabled under DEC-03.
