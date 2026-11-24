@@ -1,8 +1,8 @@
 # PatchIt Session 12 handoff
 
 - Phase 06 continues from `c7360138942936269ef04447c4467e65c4bbaf73` and stacks on Phase 05 `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Draft PR #6. Controller claim `8549ff6c05e6a467e2a0a4ff3dba45fb699cf677`.
-- Latest JR-113 IN REVIEW. Added internal activity, tenant-bound audit and bounded ordered reads. Java type and native PostgreSQL DDL verified.
-- Continue JR-114 on this same branch. See the exact register rows and append-only log for evidence.
+- Latest JR-114 IN REVIEW. Native PostgreSQL verified feed sequence, audit actor, timestamps and unchanged ticket state.
+- Continue JR-115 on this same branch. See the exact register rows and append-only log for evidence.
 - DEC-03/04, actual signed JudgeIt provenance and binding, browser/TLS, independent review, required CI and historical V2 checksums remain pending.
 
 <!-- session12-handoff-end -->

@@ -1189,3 +1189,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed PostgreSQL 16 locking and Spring transaction rollback guidance, accessed 2026-11-24. https://www.postgresql.org/docs/16/explicit-locking.html https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html
 
 - Tested checkpoint parent `fafad86189275037ad89d260099863d037b2cf0d`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:11:24Z · JR-114 · IN REVIEW
+
+- Added appendsWorkAndEvidenceMetadataInOrder in AssetManagementDatabaseTest, using the existing two-asset synthetic JudgeIt import, assigned owner, note, proposed fix and a 640-byte metadata declaration. The Spring test checks cursor handling, generated IDs, time and actor, event linkage and existing HTTP readback. It is pending the full Maven run at this checkpoint.
+- Used PostgreSQL 16.16 with V1–V11 already applied in patchit_test_session12_v11. Ran a disposable libpq fixture inserting a note and metadata with corresponding events, querying both rows by ascending feed sequence, and asserting unchanged TRIAGE. Exit 0, observed two rows with the expected IDs, actor linkage and timestamps. Real browser and reviewer evidence remains pending.
+
+- Tested checkpoint parent `c34bb8d08b57d7aaf598206365bf58f2ccb06684`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.

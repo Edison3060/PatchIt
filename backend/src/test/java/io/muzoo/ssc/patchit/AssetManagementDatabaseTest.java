@@ -15,6 +15,9 @@ import io.muzoo.ssc.patchit.domain.AssetRetirement;
 import io.muzoo.ssc.patchit.domain.Ticket;
 import io.muzoo.ssc.patchit.domain.Ticket.CreationOutcome;
 import io.muzoo.ssc.patchit.domain.Ticket.State;
+import io.muzoo.ssc.patchit.domain.TicketActivity;
+import io.muzoo.ssc.patchit.domain.TicketActivity.Command;
+import io.muzoo.ssc.patchit.domain.TicketActivity.Kind;
 import io.muzoo.ssc.patchit.ingest.TaskParser;
 import io.muzoo.ssc.patchit.repository.AuditService;
 import io.muzoo.ssc.patchit.repository.TenantScopedRepository;
@@ -26,6 +29,7 @@ import io.muzoo.ssc.patchit.service.AssetIdentityService;
 import io.muzoo.ssc.patchit.service.AssetLifecycleService;
 import io.muzoo.ssc.patchit.service.AssetService;
 import io.muzoo.ssc.patchit.service.TaskImportService;
+import io.muzoo.ssc.patchit.service.TicketActivityService;
 import io.muzoo.ssc.patchit.service.TicketCreationService;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService.Transition;
@@ -804,6 +808,44 @@ class AssetManagementDatabaseTest {
                 () -> workflow.transition(owner, ticket.ticketId(), State.TRIAGE, State.IN_PROGRESS)).getMessage());
         assertEquals("TRIAGE", repository.ticket(owner, ticket.ticketId()).orElseThrow().state());
         assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+    }
+
+    @Test
+    void appendsWorkAndEvidenceMetadataInOrder() throws Exception {
+        var owner = newAdmin();
+        var ticket = activityTicket(owner);
+        var activity = context.getBean(TicketActivityService.class);
+        assertTrue(AopUtils.isAopProxy(activity));
+        var first = activity.append(owner, ticket.ticketId(),
+                new Command(TicketActivity.VERSION, Kind.WORK_NOTE, "Recorded the patch.", null, null));
+        var second = activity.append(owner, ticket.ticketId(),
+                new Command(TicketActivity.VERSION, Kind.PROPOSED_FIX, "Apply the approved update.", null, null));
+        var third = activity.append(owner, ticket.ticketId(),
+                new Command(TicketActivity.VERSION, Kind.ATTACHMENT_METADATA, null, "validation-summary.txt", 640L));
+        assertTrue(first.sequence() < second.sequence() && second.sequence() < third.sequence());
+        assertEquals(List.of(first, second, third), activity.feed(owner, ticket.ticketId(), 0));
+        assertEquals(List.of(second, third), activity.feed(owner, ticket.ticketId(), first.sequence()));
+        assertEquals(List.of(), activity.feed(owner, ticket.ticketId(), third.sequence()));
+        assertEquals(owner.principalId(), third.actorPrincipalId());
+        assertFalse(third.recordedAt().isBefore(first.recordedAt()));
+        assertEquals("validation-summary.txt", third.filename());
+        assertEquals(640L, third.sizeBytes());
+        assertEquals(List.of(first.activityId(), second.activityId(), third.activityId()), jdbc.queryForList("""
+                SELECT a.activity_id FROM patchit.ticket_activities a
+                JOIN patchit.audit_events e ON (e.tenant_id, e.event_id, e.ticket_id, e.actor_principal_id)
+                    = (a.tenant_id, a.activity_id, a.ticket_id, a.actor_principal_id)
+                WHERE a.tenant_id = ? AND a.ticket_id = ? AND e.event_type = 'TICKET_ACTIVITY_ADDED'
+                ORDER BY a.feed_sequence
+                """, UUID.class, owner.tenantId(), ticket.ticketId()));
+        try (var client = HttpClient.newHttpClient()) {
+            assertTicketReadback(client, login(client, owner), ticket, State.TRIAGE);
+        }
+    }
+
+    private static Ticket activityTicket(SessionPrincipal owner) throws Exception {
+        var asset = identity.create(owner, "inventory:ticket-worklog", "Work log asset", "production");
+        var revision = bindTicketRevision(owner, asset.assetId(), "22222222-2222-4222-8222-222222222222");
+        return context.getBean(TicketCreationService.class).create(owner, asset.assetId(), revision);
     }
 
     private static String login(HttpClient client, SessionPrincipal actor) throws Exception {
