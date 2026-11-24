@@ -1221,3 +1221,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Recorded DECISIONS and INT-013. Require revision and request identity, key receipts within tenant and ticket, preserve current grants and use a fixed internal 409. The active SLA handler remains a later owner. No new producer or consumer contract.
 
 - Tested checkpoint parent `0242e7338be33f44e95f237dd8281e51c87b5b4b`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:15:04Z · JR-118 · IN REVIEW
+
+- Updated TicketWorkflowService and ImportJournalDatabaseTest, and added V12__ticket_revisions.sql. Both workflow overloads keep the assignee/tenant/asset guard and use a revision compare-and-set. A request UUID and receipt are written with the state change. The legacy overload retains its previous return and error types. A database trigger increments revisions on all existing state and assignee changes.
+- Applied V12 to the disposable PostgreSQL 16.16 V11 database containing a historical TRIAGE ticket and two activity entries. Exit 0. The ticket started at revision zero and both historical audits survived with null request IDs. Initial direct javac reported missing Spring Security crypto dependencies in the local toolchain. Full Spring and runtime tests remain pending at this checkpoint.
+
+- Tested checkpoint parent `07dcdfcd1c0b9da1687e6c19d0fb86c634158f7c`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.

@@ -121,7 +121,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-115 | Test Notes, artifacts and work log failure case | 12 | IN REVIEW | Native PostgreSQL rejected markup, orphan metadata and deletion, preserving the committed feed and audit. | 2026-11-24 |
 | JR-116 | Inventory Concurrent edits and audit inputs | 12 | DONE | Verified all current ticket mutators, audit fields and the missing revision and request receipt. | 2026-11-24 |
 | JR-117 | Freeze Concurrent edits and audit interface | 12 | IN REVIEW | Local contract accepted a numbered operation and rejected negative revision. Reviewer and permission approval pending. | 2026-11-24 |
-| JR-118 | Implement Concurrent edits and audit owner | 12 | NOT STARTED | — | — |
+| JR-118 | Implement Concurrent edits and audit owner | 12 | IN REVIEW | Added V12 revision guard and actor-bound idempotent audit receipts. Native V11 upgrade passed. | 2026-11-24 |
 | JR-119 | Test Concurrent edits and audit happy case | 12 | NOT STARTED | — | — |
 | JR-120 | Test Concurrent edits and audit failure case | 12 | NOT STARTED | — | — |
 | JR-121 | Inventory Imported SLA provenance inputs | 13 | NOT STARTED | — | — |
