@@ -1,3 +1,11 @@
+# PatchIt Session 12 handoff
+
+- Phase 06 continues from `c7360138942936269ef04447c4467e65c4bbaf73` and stacks on Phase 05 `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Draft PR #6. Controller claim `8549ff6c05e6a467e2a0a4ff3dba45fb699cf677`.
+- Latest JR-111 DONE. Inventory confirmed the existing read path and audit journal and missing work activity and attachment store.
+- Continue JR-112 on this same branch. See the exact register rows and append-only log for evidence.
+- DEC-03/04, actual signed JudgeIt provenance and binding, browser/TLS, independent review, required CI and historical V2 checksums remain pending.
+
+<!-- session12-handoff-end -->
 # PatchIt Session 11 handoff
 
 - Phase 06 stacks on the unmerged Phase 05 head `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Controller Session 11 claim `af3da4a04c632aafdcda26804e5e3c5362c82061`.
