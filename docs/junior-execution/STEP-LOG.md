@@ -1172,3 +1172,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Added docs/phase-06/TICKET-ACTIVITY-INVENTORY.md with ownership and prerequisite evidence. Next define the bounded local activity contract in JR-112.
 
 - Tested checkpoint parent `c7360138942936269ef04447c4467e65c4bbaf73`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:07:17Z · JR-112 · IN REVIEW
+
+- Added TICKET-ACTIVITY-CONTRACT.md, patchit-ticket-activity-v0.schema.json and three fixtures under fixtures/session-12. Python jsonschema 4.26.0 Draft 2020-12 accepted the note and bounded metadata, and rejected a supplied storage reference. Exit 0.
+- Reuse current assigned work roles while DEC-03 is open. Keep the interface default-disabled and internal. Evidence storage, genuine reviewer approval and integrations remain pending. See the activity inventory for external dependencies.
+
+- Tested checkpoint parent `9d392a9489586643f12bb4cc067bf0c5ca26a8c5`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
