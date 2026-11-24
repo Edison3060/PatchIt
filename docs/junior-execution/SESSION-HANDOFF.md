@@ -1,3 +1,11 @@
+# PatchIt Session 11 handoff
+
+- Phase 06 stacks on the unmerged Phase 05 head `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Controller Session 11 claim `af3da4a04c632aafdcda26804e5e3c5362c82061`.
+- Latest JR-101 DONE. Inventory existing ticket identity and persistence. V1/V4/V7/V8 and missing ticket owner verified at ca8280ba
+- Next JR-102, specify the internal ticket identity contract and fixtures.
+- DEC-03, DEC-04, signed JudgeIt provenance, independent review, required CI, and applied V2 history remain open. See the register and log for all JR evidence.
+
+<!-- session11-handoff-end -->
 # PatchIt Session 10 handoff
 
 - Branch `work/patchit-phase-05` stacks on unmerged Phase 04 `d5fa3d83e98cf6ebbd70c5dd79063432621fa665`. Draft PR #5 targets Phase 04.
