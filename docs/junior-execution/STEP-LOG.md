@@ -1237,3 +1237,13 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Ran two concurrent libpq transactions against the seeded PostgreSQL 16.16 V12 fixture. Both expected revision zero and used distinct request UUIDs. Exit 0. The affected journal row counts were 0 and 1, the resulting state was IN_PROGRESS and the stored revision was 1. The two independently authorized actors scenario requires a role policy decision. The internal 409 and HTTP GET are checked by the Spring test.
 
 - Tested checkpoint parent `9cf93113e267b8b97740d9a8c7e9214847098859`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:20:08Z · JR-120 · IN REVIEW
+
+- Added two tests in AssetManagementDatabaseTest for duplicate operations, delayed replay, stale or mismatched requests, denied access, failed journal rollback and same-key retry. Tightened the activity schema regex so blank or unsupported trailing characters agree with the Java validator.
+- OpenJDK 21.0.13 compiled all application and test source. JUnit Platform Console 6.0.3 executed the guarded suite. Exit 0, 24/24 on Spring Boot 4.1.2, PostgreSQL 16.16 and Flyway 12.4.0 with V1–V12. This also verifies JR-113–115 and JR-118–119 service behavior. In JR-119 one request succeeded and one produced 409 at the internal boundary. In JR-120 one duplicate applied and one replayed at the original revision, stale and mismatched requests returned 409, and audit failure left no increment or partial event. A successful retry then advanced exactly once. Browser, TLS and a public mutation response were outside the executed checks.
+- Separate Flyway V10 to V12 upgrade and validation passed on a disposable historical ticket with source UUID and audit data. Native SQL negative tests also passed. Frontend 24/24, build/lint, eleven inherited smoke commands and Session 11/12 JSON checks passed. The tooling attempts and phase gates are recorded in docs/phase-06/SESSION-12-REVIEW.md.
+- READY WITH PROVISIONAL INTEGRATION after successful verification and controller save. Keep draft PR #6 unmerged. The next separately authorized work is Session 13 JR-121–JR-130 on Phase 07 stacked on Phase 06.
+
+- Tested checkpoint parent `9a66e86c4a2f4096d9d68e35ba00753124bd9bc2`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.

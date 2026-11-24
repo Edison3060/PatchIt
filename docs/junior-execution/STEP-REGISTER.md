@@ -123,7 +123,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-117 | Freeze Concurrent edits and audit interface | 12 | IN REVIEW | Local contract accepted a numbered operation and rejected negative revision. Reviewer and permission approval pending. | 2026-11-24 |
 | JR-118 | Implement Concurrent edits and audit owner | 12 | IN REVIEW | Added V12 revision guard and actor-bound idempotent audit receipts. Native V11 upgrade passed. | 2026-11-24 |
 | JR-119 | Test Concurrent edits and audit happy case | 12 | IN REVIEW | Two native database requests produced one revision-1 state update and one zero-row conflict. | 2026-11-24 |
-| JR-120 | Test Concurrent edits and audit failure case | 12 | NOT STARTED | — | — |
+| JR-120 | Test Concurrent edits and audit failure case | 12 | IN REVIEW | 24/24 real backend tests, V10 upgrade, frontend 24/24 and local regressions passed. Phase 06 review gates remain open. | 2026-11-24 |
 | JR-121 | Inventory Imported SLA provenance inputs | 13 | NOT STARTED | — | — |
 | JR-122 | Freeze Imported SLA provenance interface | 13 | NOT STARTED | — | — |
 | JR-123 | Implement Imported SLA provenance owner | 13 | NOT STARTED | — | — |

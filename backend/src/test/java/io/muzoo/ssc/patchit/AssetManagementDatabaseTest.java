@@ -949,6 +949,91 @@ class AssetManagementDatabaseTest {
                 """, Long.class, owner.tenantId(), ticketId);
     }
 
+    @Test
+    void returnsOriginalReceiptForDuplicateAndRejectsMismatchedReuse() throws Exception {
+        var owner = newAdmin();
+        var ticket = activityTicket(owner);
+        var workflow = context.getBean(TicketWorkflowService.class);
+        var first = transitionCommand(0, State.TRIAGE, State.IN_PROGRESS);
+        try (var tasks = Executors.newFixedThreadPool(2)) {
+            var ready = new CountDownLatch(2);
+            var start = new CountDownLatch(1);
+            var left = tasks.submit(() -> submitTransition(ready, start, workflow, owner, ticket.ticketId(), first));
+            var right = tasks.submit(() -> submitTransition(ready, start, workflow, owner, ticket.ticketId(), first));
+            try {
+                assertTrue(ready.await(10, TimeUnit.SECONDS));
+            } finally {
+                start.countDown();
+            }
+            var leftResult = left.get(10, TimeUnit.SECONDS);
+            var rightResult = right.get(10, TimeUnit.SECONDS);
+            assertNotEquals(leftResult.replayed(), rightResult.replayed());
+            for (var result : List.of(leftResult, rightResult)) {
+                assertEquals(1L, result.revision());
+                assertEquals(first.requestId(), result.requestId());
+                assertEquals(ticket.ticketId(), result.ticketId());
+            }
+        }
+        var second = transitionCommand(1, State.IN_PROGRESS, State.AWAITING_RETEST);
+        assertEquals(2L, workflow.transition(owner, ticket.ticketId(), second).revision());
+        assertEquals(new TransitionReceipt(ticket.ticketId(), first.requestId(), 1L,
+                State.TRIAGE, State.IN_PROGRESS, true), workflow.transition(owner, ticket.ticketId(), first));
+        var reused = new TransitionCommand(TicketWorkflowService.COMMAND_VERSION, first.requestId(), 1L,
+                State.IN_PROGRESS, State.AWAITING_RETEST);
+        var stale = transitionCommand(0, State.TRIAGE, State.IN_PROGRESS);
+        for (var rejected : List.of(reused, stale)) {
+            var conflict = assertThrows(ResponseStatusException.class,
+                    () -> workflow.transition(owner, ticket.ticketId(), rejected));
+            assertEquals(409, conflict.getStatusCode().value());
+            assertEquals("TRANSITION_CONFLICT", conflict.getReason());
+        }
+        assertThrows(SecurityException.class, () -> workflow.transition(newAdmin(), ticket.ticketId(), first));
+        assertEquals(2L, ticketRevision(owner, ticket.ticketId()));
+        assertEquals(List.of(first.requestId(), second.requestId()), jdbc.queryForList("""
+                SELECT request_id FROM patchit.audit_events
+                WHERE tenant_id = ? AND ticket_id = ? AND request_id IS NOT NULL
+                ORDER BY revision_after
+                """, UUID.class, owner.tenantId(), ticket.ticketId()));
+    }
+
+    @Test
+    void restoresRevisionWhenJournalFailsAndAllowsRetry() throws Exception {
+        var owner = newAdmin();
+        var ticket = activityTicket(owner);
+        var workflow = context.getBean(TicketWorkflowService.class);
+        var command = transitionCommand(0, State.TRIAGE, State.IN_PROGRESS);
+        jdbc.execute("""
+                ALTER TABLE patchit.audit_events ADD CONSTRAINT session12_reject_receipt
+                CHECK (request_id IS DISTINCT FROM '%s'::uuid) NOT VALID
+                """.formatted(command.requestId()));
+        try {
+            assertThrows(DataIntegrityViolationException.class, () -> workflow.transition(owner, ticket.ticketId(), command));
+        } finally {
+            jdbc.execute("ALTER TABLE patchit.audit_events DROP CONSTRAINT session12_reject_receipt");
+        }
+        assertEquals(0L, ticketRevision(owner, ticket.ticketId()));
+        assertEquals("TRIAGE", context.getBean(TenantScopedRepository.class)
+                .ticket(owner, ticket.ticketId()).orElseThrow().state());
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+        var applied = workflow.transition(owner, ticket.ticketId(), command);
+        assertFalse(applied.replayed());
+        assertEquals(1L, applied.revision());
+        assertTrue(workflow.transition(owner, ticket.ticketId(), command).replayed());
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.tickets SET revision = 0 WHERE tenant_id = ? AND ticket_id = ?
+                """, owner.tenantId(), ticket.ticketId()));
+        assertEquals(1L, ticketRevision(owner, ticket.ticketId()));
+        assertEquals(List.of("TICKET_CREATED", "TICKET_STATE_CHANGED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+    }
+
+    private static TransitionReceipt submitTransition(CountDownLatch ready, CountDownLatch start,
+            TicketWorkflowService workflow, SessionPrincipal actor, UUID ticketId, TransitionCommand command)
+            throws InterruptedException {
+        ready.countDown();
+        start.await();
+        return workflow.transition(actor, ticketId, command);
+    }
+
     private static Ticket activityTicket(SessionPrincipal owner) throws Exception {
         var asset = identity.create(owner, "inventory:ticket-worklog", "Work log asset", "production");
         var revision = bindTicketRevision(owner, asset.assetId(), "22222222-2222-4222-8222-222222222222");
