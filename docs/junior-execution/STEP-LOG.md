@@ -1229,3 +1229,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Applied V12 to the disposable PostgreSQL 16.16 V11 database containing a historical TRIAGE ticket and two activity entries. Exit 0. The ticket started at revision zero and both historical audits survived with null request IDs. Initial direct javac reported missing Spring Security crypto dependencies in the local toolchain. Full Spring and runtime tests remain pending at this checkpoint.
 
 - Tested checkpoint parent `07dcdfcd1c0b9da1687e6c19d0fb86c634158f7c`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:16:00Z · JR-119 · IN REVIEW
+
+- Added grantsOneRevisionAndOneConflictForTwoConcurrentRequests to AssetManagementDatabaseTest. Two concurrent authorized requests from the assigned principal compete at revision zero. The different same-tenant administrator is denied, preserving the existing single-assignee rule. The runtime test also asserts the internal 409, exactly one actor-bound audit row and existing HTTP GET readback.
+- Ran two concurrent libpq transactions against the seeded PostgreSQL 16.16 V12 fixture. Both expected revision zero and used distinct request UUIDs. Exit 0. The affected journal row counts were 0 and 1, the resulting state was IN_PROGRESS and the stored revision was 1. The two independently authorized actors scenario requires a role policy decision. The internal 409 and HTTP GET are checked by the Spring test.
+
+- Tested checkpoint parent `9cf93113e267b8b97740d9a8c7e9214847098859`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.

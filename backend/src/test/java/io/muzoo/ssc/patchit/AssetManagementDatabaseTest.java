@@ -33,6 +33,8 @@ import io.muzoo.ssc.patchit.service.TicketActivityService;
 import io.muzoo.ssc.patchit.service.TicketCreationService;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService.Transition;
+import io.muzoo.ssc.patchit.service.TicketWorkflowService.TransitionCommand;
+import io.muzoo.ssc.patchit.service.TicketWorkflowService.TransitionReceipt;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -885,6 +887,66 @@ class AssetManagementDatabaseTest {
                 owner.tenantId(), owner.principalId());
         assertEquals(401, assertThrows(ResponseStatusException.class,
                 () -> activity.feed(owner, ticket.ticketId(), 0)).getStatusCode().value());
+    }
+
+    @Test
+    void grantsOneRevisionAndOneConflictForTwoConcurrentRequests() throws Exception {
+        var owner = newAdmin();
+        var other = newMember(owner.tenantId(), TenantRole.ADMINISTRATOR);
+        var ticket = activityTicket(owner);
+        var workflow = context.getBean(TicketWorkflowService.class);
+        var first = transitionCommand(0, State.TRIAGE, State.IN_PROGRESS);
+        var second = transitionCommand(0, State.TRIAGE, State.IN_PROGRESS);
+        assertThrows(SecurityException.class, () -> workflow.transition(other, ticket.ticketId(), first));
+        try (var tasks = Executors.newFixedThreadPool(2)) {
+            var ready = new CountDownLatch(2);
+            var start = new CountDownLatch(1);
+            var left = tasks.submit(() -> transitionStatus(ready, start, workflow, owner, ticket.ticketId(), first));
+            var right = tasks.submit(() -> transitionStatus(ready, start, workflow, owner, ticket.ticketId(), second));
+            try {
+                assertTrue(ready.await(10, TimeUnit.SECONDS));
+            } finally {
+                start.countDown();
+            }
+            assertEquals(List.of(200, 409), List.of(left.get(10, TimeUnit.SECONDS),
+                    right.get(10, TimeUnit.SECONDS)).stream().sorted().toList());
+        }
+        assertEquals(1L, ticketRevision(owner, ticket.ticketId()));
+        assertEquals(List.of(1L), jdbc.queryForList("""
+                SELECT revision_after FROM patchit.audit_events
+                WHERE tenant_id = ? AND ticket_id = ? AND actor_principal_id = ?
+                    AND from_state = 'TRIAGE' AND to_state = 'IN_PROGRESS'
+                """, Long.class, owner.tenantId(), ticket.ticketId(), owner.principalId()));
+        try (var client = HttpClient.newHttpClient()) {
+            assertTicketReadback(client, login(client, owner), ticket, State.IN_PROGRESS);
+        }
+    }
+
+    private static int transitionStatus(CountDownLatch ready, CountDownLatch start, TicketWorkflowService workflow,
+            SessionPrincipal actor, UUID ticketId, TransitionCommand command) throws InterruptedException {
+        ready.countDown();
+        start.await();
+        try {
+            var result = workflow.transition(actor, ticketId, command);
+            assertEquals(command.requestId(), result.requestId());
+            assertFalse(result.replayed());
+            assertEquals(1L, result.revision());
+            return 200;
+        } catch (ResponseStatusException error) {
+            assertEquals("TRANSITION_CONFLICT", error.getReason());
+            return error.getStatusCode().value();
+        }
+    }
+
+    private static TransitionCommand transitionCommand(long expectedRevision, State from, State to) {
+        return new TransitionCommand(TicketWorkflowService.COMMAND_VERSION, UUID.randomUUID(),
+                expectedRevision, from, to);
+    }
+
+    private static long ticketRevision(SessionPrincipal owner, UUID ticketId) {
+        return jdbc.queryForObject("""
+                SELECT revision FROM patchit.tickets WHERE tenant_id = ? AND ticket_id = ?
+                """, Long.class, owner.tenantId(), ticketId);
     }
 
     private static Ticket activityTicket(SessionPrincipal owner) throws Exception {
