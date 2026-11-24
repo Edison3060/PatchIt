@@ -111,7 +111,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-105 | Test Ticket identity and uniqueness failure case | 11 | IN REVIEW | Verify duplicate creation race and denial. PostgreSQL 2/2 including failure rollback | 2026-11-24 |
 | JR-106 | Inventory State machine and assignments inputs | 11 | DONE | Inventory persisted states and legacy start action. Missing managed workflow verified | 2026-11-24 |
 | JR-107 | Freeze State machine and assignments interface | 11 | IN REVIEW | Define internal assignee workflow. Two valid edge receipts and terminal shortcut rejection validated | 2026-11-24 |
-| JR-108 | Implement State machine and assignments owner | 11 | NOT STARTED | — | — |
+| JR-108 | Implement State machine and assignments owner | 11 | IN REVIEW | Implement scoped assignee transitions and V10 audit. PostgreSQL and authenticated readback regressions 2/2 | 2026-11-24 |
 | JR-109 | Test State machine and assignments happy case | 11 | NOT STARTED | — | — |
 | JR-110 | Test State machine and assignments failure case | 11 | NOT STARTED | — | — |
 | JR-111 | Inventory Notes, artifacts and work log inputs | 12 | NOT STARTED | — | — |

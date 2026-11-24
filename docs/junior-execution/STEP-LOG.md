@@ -1132,3 +1132,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Scope is the current active assignee with a work role and unchanged tenant. Retest and risk approval paths remain separate. The reviewable typed interface and final permissions require independent reviewer and DEC-03 sign-off.
 
 - Tested base or checkpoint parent `a1f04bb4892e7438c608e44d7985dd170e48d5f9`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.
+
+
+### 2026-11-24T02:16:24.163Z · JR-108 · IN REVIEW
+
+- Added TicketWorkflowService and V10__ticket_workflow_audit.sql, keeping V1–V9 intact. The default-disabled transactional service checks active membership and assigned principal and shares the asset-row lock with retirement. It accepts only the two scoped edges, and writes both states in the same transaction. Denials have fixed, identifier-free messages. Restricted the old internal start action to unassigned historical tickets.
+- Ran Maven -Dtest=ImportJournalDatabaseTest,AssetManagementDatabaseTest#createsTicketFromOneExactReviewedPair on PostgreSQL 16.16 and Flyway V1–V10. Exit 0, 2/2. The creation projection and import journal regressed successfully. Actual work edges are exercised in JR-109/110. No HTTP mutation route is present.
+
+- Tested base or checkpoint parent `e889614ea01860259c847a0ca3b536dd69b70e70`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.

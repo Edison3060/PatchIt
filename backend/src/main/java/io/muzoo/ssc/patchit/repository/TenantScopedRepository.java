@@ -72,6 +72,7 @@ public class TenantScopedRepository {
         return jdbc.update("""
                 UPDATE patchit.tickets AS t SET state = 'IN_PROGRESS'
                 WHERE t.tenant_id = ? AND t.ticket_id = ? AND t.state = 'TRIAGE'
+                AND t.assignee_principal_id IS NULL
                 AND EXISTS (SELECT 1 FROM patchit.assets AS a
                    WHERE a.tenant_id = t.tenant_id AND a.asset_id = t.asset_id
                    AND ((? AND a.owner_principal_id = ?) OR ?))
