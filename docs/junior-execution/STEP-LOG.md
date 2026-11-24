@@ -1108,3 +1108,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - A loopback HTTP CSRF and login exchange returned 200 then 204. Authenticated ticket GET returned 200 and no-store with exactly ticketId, assetId and state. This used controlled test cookies over loopback and did not exercise TLS or a browser. Genuine producer acceptance remains pending.
 
 - Tested base or checkpoint parent `07fdd993d64fdf3a49e26c1371968409aca4ed5c`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.
+
+
+### 2026-11-24T02:14:37.838Z · JR-105 · IN REVIEW
+
+- Maven -Dtest=AssetManagementDatabaseTest#serializesDuplicateTicketCreationAndRejectsConflictingRevision+rollsBackTicketWhenCreationAuditFailsAndPreventsRetiredCreation exited 0, 2/2 on fresh V1–V9. Two concurrent same-key transactions yielded CREATED and REPLAYED with one stable UUID and assignee and one audit event. A second reviewed batch returned SOURCE_REVISION_CONFLICT; foreign tenant, ordinary member and unbound asset reference returned Resource unavailable. PostgreSQL rejected local UUID changes and a foreign assignee.
+- A fixture rejected the creation audit INSERT and Spring rolled back the ticket. A previously bound retired asset could not receive a new ticket. The test used the synthetic two-asset export and an alternate export UUID. Changed AssetManagementDatabaseTest. Externally signed source and revision review remain pending.
+
+- Tested base or checkpoint parent `705d6e1fe967b0174082b3018ebf17fd1b1fe9fe`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.

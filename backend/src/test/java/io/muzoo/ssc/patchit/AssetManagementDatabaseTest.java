@@ -589,6 +589,89 @@ class AssetManagementDatabaseTest {
         }
     }
 
+    @Test
+    void serializesDuplicateTicketCreationAndRejectsConflictingRevision() throws Exception {
+        var owner = newAdmin();
+        var reviewer = newMember(owner.tenantId(), TenantRole.ADMINISTRATOR);
+        var asset = identity.create(owner, "inventory:ticket-race", "Ticket race", "production");
+        var revision = bindTicketRevision(owner, asset.assetId(), "22222222-2222-4222-8222-222222222222");
+        var service = context.getBean(TicketCreationService.class);
+
+        Ticket created;
+        try (var tasks = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var first = tasks.submit(() -> {
+                start.await();
+                return service.create(owner, asset.assetId(), revision);
+            });
+            var second = tasks.submit(() -> {
+                start.await();
+                return service.create(reviewer, asset.assetId(), revision);
+            });
+            start.countDown();
+            var left = first.get(10, TimeUnit.SECONDS);
+            var right = second.get(10, TimeUnit.SECONDS);
+            assertNotEquals(left.outcome(), right.outcome());
+            assertEquals(left.ticketId(), right.ticketId());
+            assertEquals(left.assigneePrincipalId(), right.assigneePrincipalId());
+            created = left.outcome() == CreationOutcome.CREATED ? left : right;
+        }
+        assertEquals(owner.principalId(), created.assigneePrincipalId());
+        var conflicting = bindTicketRevision(owner, asset.assetId(), "88888888-8888-4888-8888-888888888888");
+        assertEquals("SOURCE_REVISION_CONFLICT", assertThrows(IllegalStateException.class,
+                () -> service.create(reviewer, asset.assetId(), conflicting)).getMessage());
+
+        var foreign = newAdmin();
+        var ordinary = newMember(owner.tenantId(), TenantRole.TEAM_MEMBER);
+        var unbound = new SourceRevision(revision.importBatchId(), revision.sourceFindingId(), "CMDB:asset-002");
+        for (var actor : List.of(foreign, ordinary)) {
+            assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                    () -> service.create(actor, asset.assetId(), revision)).getMessage());
+        }
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> service.create(owner, asset.assetId(), unbound)).getMessage());
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.tickets SET ticket_id = ? WHERE tenant_id = ? AND ticket_id = ?
+                """, UUID.randomUUID(), owner.tenantId(), created.ticketId()));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.tickets SET assignee_principal_id = ? WHERE tenant_id = ? AND ticket_id = ?
+                """, foreign.principalId(), owner.tenantId(), created.ticketId()));
+        var replay = service.create(reviewer, asset.assetId(), revision);
+        assertEquals(CreationOutcome.REPLAYED, replay.outcome());
+        assertEquals(created.ticketId(), replay.ticketId());
+        assertEquals(created.importBatchId(), replay.importBatchId());
+        assertEquals(created.assigneePrincipalId(), replay.assigneePrincipalId());
+        assertEquals(1, countTickets(owner.tenantId()));
+        assertEquals(0, countTickets(foreign.tenantId()));
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), created.ticketId()));
+    }
+
+    @Test
+    void rollsBackTicketWhenCreationAuditFailsAndPreventsRetiredCreation() throws Exception {
+        var owner = newAdmin();
+        var asset = identity.create(owner, "inventory:ticket-rollback", "Ticket rollback", "production");
+        var revision = bindTicketRevision(owner, asset.assetId(), "22222222-2222-4222-8222-222222222222");
+        var service = context.getBean(TicketCreationService.class);
+
+        jdbc.execute("""
+                ALTER TABLE patchit.audit_events ADD CONSTRAINT session11_reject_creation
+                CHECK (event_type <> 'TICKET_CREATED' OR tenant_id <> '%s'::uuid) NOT VALID
+                """.formatted(owner.tenantId()));
+        try {
+            assertThrows(DataIntegrityViolationException.class, () -> service.create(owner, asset.assetId(), revision));
+        } finally {
+            jdbc.execute("ALTER TABLE patchit.audit_events DROP CONSTRAINT session11_reject_creation");
+        }
+        assertEquals(0, countTickets(owner.tenantId()));
+        assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM patchit.audit_events WHERE tenant_id = ?",
+                Integer.class, owner.tenantId()));
+
+        context.getBean(AssetLifecycleService.class).retire(owner, asset.assetId(), "Inventory retirement");
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> service.create(owner, asset.assetId(), revision)).getMessage());
+        assertEquals(0, countTickets(owner.tenantId()));
+    }
+
     private static String login(HttpClient client, SessionPrincipal actor) throws Exception {
         String password = UUID.randomUUID().toString();
         jdbc.update("UPDATE patchit.principals SET password_hash = ? WHERE principal_id = ?",
