@@ -1157,3 +1157,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - A separate disposable V8 to V10 Flyway upgrade retained an existing IN_PROGRESS ticket, original source UUID and historical audit, with the new columns null. Five Session 11 contract fixture outcomes passed locally. Inherited domain, phase 02 and session 04–08 smoke regressions exited 0. Node 24.22.3 frontend tests 24/24, build and lint passed. Browser/TLS, independent security review, required CI, historical deployed V2 checksums and signed producer/approval checks are pending. See docs/phase-06/SESSION-11-REVIEW.md.
 
 - Tested base or checkpoint parent `320c7df068e130c441a89ef06cc717bf01d1bb55`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.
+
+
+### 2026-11-24T02:21:44.746Z · JR-110 · IN REVIEW
+
+- Final blob verification caught transport truncation in AssetManagementDatabaseTest.java at JR-110 checkpoint 3dc9f2f4437ed7a5632e876b23489b4b44c10101. Restored the complete, already-tested source with local Git blob 8ce0215dcf1c9df645df79bd1ea4eb51a2270588. This follow-up corrects the published bytes and preserves the previous evidence history. No product code changes. All suite results refer to the complete source. See Session 11 review for commands and remaining release gates.
+
+- Tested base or checkpoint parent `3dc9f2f4437ed7a5632e876b23489b4b44c10101`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.

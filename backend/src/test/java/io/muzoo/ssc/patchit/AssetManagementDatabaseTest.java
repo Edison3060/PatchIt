@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 14520)
-Total output lines: 922
-
 package io.muzoo.ssc.patchit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -448,7 +445,37 @@ class AssetManagementDatabaseTest {
         assertEquals(admin.principalId(), event.retiredBy());
         assertEquals(reason, event.reason());
         assertEquals(event.retiredAt(), jdbc.queryForObject("""
-                SELECT retired_at FROM patchit.asset_retirements WHERE tenant_id = ? AND asset…520 tokens truncated…vice.class);
+                SELECT retired_at FROM patchit.asset_retirements WHERE tenant_id = ? AND asset_id = ?
+                """, java.sql.Timestamp.class, admin.tenantId(), asset.assetId()).toInstant());
+        assertEquals(history.aliases(), identity.get(admin, asset.assetId()).aliases());
+        assertEquals(assetOwner, assets.getOwnership(admin, asset.assetId()).orElseThrow());
+        assertEquals(association, associations.associate(nextReviewer, asset.assetId(), source));
+        assertEquals(closedAssociation, associations.associate(nextReviewer, asset.assetId(), closedSource));
+        assertEquals(new TenantScopedRepository.TicketRow(open, asset.assetId(), "TRIAGE"),
+                repository.ticket(admin, open).orElseThrow());
+        assertEquals(new TenantScopedRepository.TicketRow(resolved, asset.assetId(), "RESOLVED"),
+                repository.ticket(admin, resolved).orElseThrow());
+        for (var reference : List.of(List.of(open, finding, imported.importBatchId()),
+                List.of(resolved, closedFinding, closedBatch.importBatchId()))) {
+            assertEquals(List.of(reference.get(1), reference.get(2), "judgeit.provisional"),
+                    jdbc.queryForObject("""
+                        SELECT source_finding_id, import_batch_id, source_issuer FROM patchit.tickets
+                        WHERE tenant_id = ? AND ticket_id = ?
+                        """, (rs, row) -> List.of(rs.getObject(1), rs.getObject(2), rs.getString(3)),
+                        admin.tenantId(), reference.getFirst()));
+        }
+    }
+
+    @Test
+    void rejectsReidentityAndPreservesOpenTicketAndSourceDeadline() throws Exception {
+        var admin = newAdmin();
+        var ordinary = newMember(admin.tenantId(), TenantRole.TEAM_MEMBER);
+        var other = newAdmin();
+        var asset = identity.create(admin, "inventory:old", "Old", "production");
+        var unrelated = identity.create(admin, "inventory:unrelated", "Unrelated", "production");
+        var importer = context.getBean(TaskImportService.class);
+        var associations = context.getBean(AssetFindingService.class);
+        var lifecycle = context.getBean(AssetLifecycleService.class);
         var repository = context.getBean(TenantScopedRepository.class);
         var imported = importer.importValidatedInternal(admin.tenantId(), "judgeit.provisional",
                 twoAssetExport(admin.tenantId()));

@@ -1,8 +1,8 @@
 # PatchIt Session 11 handoff
 
 - Phase 06 stacks on the unmerged Phase 05 head `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Controller Session 11 claim `af3da4a04c632aafdcda26804e5e3c5362c82061`.
-- Latest JR-110 IN REVIEW. Verify forbidden ticket edges and audit rollback. Final Maven 19/19, frontend 24/24 and V8–V10 upgrade passed
-- READY WITH PROVISIONAL INTEGRATION once the controller is saved. Next separately authorized Session 12 JR-111–JR-120 on this same branch, beginning with the ticket activity inventory. Phase 06 remains under review.
+- Latest JR-110 IN REVIEW. Follow up with exact tested source. Maven 19/19, frontend 24/24 and V8–V10 upgrade verified locally
+- READY WITH PROVISIONAL INTEGRATION once the controller is saved. Next separately authorized Session 12 JR-111–JR-120 on this branch. Maven 19/19, Flyway V1–V10 and V8 upgrade, frontend 24/24/build/lint, five local schema fixtures and inherited smoke commands passed.
 - DEC-03, DEC-04, signed JudgeIt provenance, independent review, required CI, and applied V2 history remain open. See the register and log for all JR evidence.
 
 <!-- session11-handoff-end -->

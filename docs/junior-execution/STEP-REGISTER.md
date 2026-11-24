@@ -113,7 +113,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-107 | Freeze State machine and assignments interface | 11 | IN REVIEW | Define internal assignee workflow. Two valid edge receipts and terminal shortcut rejection validated | 2026-11-24 |
 | JR-108 | Implement State machine and assignments owner | 11 | IN REVIEW | Implement scoped assignee transitions and V10 audit. PostgreSQL and authenticated readback regressions 2/2 | 2026-11-24 |
 | JR-109 | Test State machine and assignments happy case | 11 | IN REVIEW | Verify assigned owner starts work and submits a fix claim. PostgreSQL audit and HTTP 200 readbacks passed | 2026-11-24 |
-| JR-110 | Test State machine and assignments failure case | 11 | IN REVIEW | Verify forbidden ticket edges and audit rollback. Final Maven 19/19, frontend 24/24 and V8–V10 upgrade passed | 2026-11-24 |
+| JR-110 | Test State machine and assignments failure case | 11 | IN REVIEW | Follow up with exact tested source. Maven 19/19, frontend 24/24 and V8–V10 upgrade verified locally | 2026-11-24 |
 | JR-111 | Inventory Notes, artifacts and work log inputs | 12 | NOT STARTED | — | — |
 | JR-112 | Freeze Notes, artifacts and work log interface | 12 | NOT STARTED | — | — |
 | JR-113 | Implement Notes, artifacts and work log owner | 12 | NOT STARTED | — | — |
