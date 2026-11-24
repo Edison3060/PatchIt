@@ -1213,3 +1213,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Added TICKET-CONCURRENCY-INVENTORY.md. The revision guard must cover both state writers. Future owner/SLA handlers need reviewed authority and explicit participation in revisioning. DEC-03/04 and genuine producer review remain open.
 
 - Tested checkpoint parent `db2b5cdb8390aed700fe3d3ca7d67f22e09ad15c`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:13:24Z · JR-117 · IN REVIEW
+
+- Added the concurrency contract, command schema and two synthetic fixtures. Draft 2020-12 with UUID format enforcement accepted the valid command and rejected negative revision. Exit 0.
+- Recorded DECISIONS and INT-013. Require revision and request identity, key receipts within tenant and ticket, preserve current grants and use a fixed internal 409. The active SLA handler remains a later owner. No new producer or consumer contract.
+
+- Tested checkpoint parent `0242e7338be33f44e95f237dd8281e51c87b5b4b`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.

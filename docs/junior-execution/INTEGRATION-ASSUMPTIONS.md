@@ -135,3 +135,7 @@ Local Spring/PostgreSQL tests verified two distinct associations with ordered ev
 
 
 ### 2026-11-24 | INT-012 evidence update | JR-104–JR-110\nNative PostgreSQL 16.16, Flyway V1–V10 and Spring transactions verified internal creation, stable replay, source identity, exact binding, ordered evidence, assignee-only work transitions and audit rollback. Loopback authentication and ticket GET validated the existing read projection. The test uses a local synthetic JudgeIt envelope. Signed source lineage, approved role and revision policies, external inventory authority and genuine interoperability remain pending with PatchIt and JudgeIt owners. No GaugeIt contract changed.
+
+### INT-013 | PROVISIONAL | JR-112 and JR-117 | Local ticket work contracts
+
+The activity and revision command versions are PatchIt-local and use the existing synthetic reviewed binding. Neither changes JudgeIt IDs, imported due dates, or the GaugeIt aggregation contract. An activity description carries no upstream or managed file identity. JudgeIt exporter and PatchIt security owner still need to verify signed import binding, and PatchIt product/security owners must approve storage retention, role grants, and any later exposure. Phase 07 must reconcile active clock mutation with revision semantics. See the Phase 06 contracts and Session 12 logs for local fixture and runtime evidence.

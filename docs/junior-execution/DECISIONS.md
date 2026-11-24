@@ -159,3 +159,7 @@ Use a default-disabled, tenant-scoped retirement event with an immutable actor, 
 
 
 ### 2026-11-24 | JR-107 | Assignee work transitions\nUse the persisted owner snapshot and current active membership and require the exact assigned principal. Permit TRIAGE to IN_PROGRESS and IN_PROGRESS to AWAITING_RETEST. Keep the legacy start seam confined to unassigned historical rows. Reserve verification, risk, reassignment, optimistic revisions and public mutation routing for their designated gates. This prototype is default-disabled under DEC-03.
+
+### 2026-11-24 | JR-112 and JR-117 | Ticket activity and operation receipts
+
+Keep activity text and attachment descriptions local and append-only. Use the current assigned operator model and existing default-disabled workflow switch while DEC-03 is open. Reuse the audit journal for versioned transition receipts, expose an internal conflict without altering the public GET shape, and keep historical revision zero on migration without reconstructing past operations. The migration guard covers current state and assignee changes. Phase 07 must review which active SLA updates participate in versioning. Retention, managed artifact reference intake, public routes and new authorization grants remain review items.
