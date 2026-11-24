@@ -1091,3 +1091,12 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - The tenant/issuer-qualified immutable key follows DEC-02. Exact reviewed revision and asset owner are server-derived. Review of the typed interface, permissions and producer binding remains pending.
 
 - Tested base or checkpoint parent `85530300e9b8b80003bf793598259c7517c006aa`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.
+
+
+### 2026-11-24T02:12:22.472Z · JR-103 · IN REVIEW
+
+- Added Ticket.java, TicketCreationService.java and V9__reviewed_ticket_creation.sql. Updated the current schema-history assertion in ImportJournalDatabaseTest. Kept V1–V8 intact. The transaction accepts only the reviewed, exact tenant-bound association and inserts at most one ticket and audit event. The service derives the source issuer and eligible initial owner. V9 retains historic unbound rows and protects local ID, creation time and binding on update.
+- Ran Maven 3.9.11 with Java 21 source/target and -Dtest=ImportJournalDatabaseTest against fresh PostgreSQL 16.16, Spring Boot 4.1.2 and Flyway V1–V9. Exit 0, 1/1. The inherited fixture still stages source rows privately and preserves replay and rollback. Ticket creation itself is tested in JR-104 and JR-105.
+- Checked PostgreSQL 16 INSERT and explicit row-lock semantics and Spring rollback guidance on 2026-11-24. https://www.postgresql.org/docs/16/sql-insert.html https://www.postgresql.org/docs/16/explicit-locking.html https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html
+
+- Tested base or checkpoint parent `3bc6e7d1f6b09abebebd04ba58d9f2166de36b90`. Owner PatchIt Builder Lead. Unapplied work may be reverted on the draft branch. Applied schema changes require a reviewed forward migration.

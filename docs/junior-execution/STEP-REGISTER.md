@@ -106,7 +106,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-100 | Test Asset lifecycle and reidentity failure case | 10 | IN REVIEW | Maven test passed 13/13, exit 0, on Spring Boot 4.1.2, PostgreSQL 16.16 and Flyway V1–V8. Foreign and ordinary actors, retirement edits, new retired-asset associations and ticket reassignment were denied. A concurrent association and retirement completed consistently. The original open ticket and imported due date were unchanged. All 24 frontend tests passed, and build/lint and inherited regressions passed after restoring the legacy smoke harness. DEC-03, DEC-04 and Phase 05 acceptance remain open. | 2026-11-23 |
 | JR-101 | Inventory Ticket identity and uniqueness inputs | 11 | DONE | Inventory existing ticket identity and persistence. V1/V4/V7/V8 and missing ticket owner verified at ca8280ba | 2026-11-24 |
 | JR-102 | Freeze Ticket identity and uniqueness interface | 11 | IN REVIEW | Define internal ticket identity contract. Draft 2020-12 accepted created receipt and rejected null assignee | 2026-11-24 |
-| JR-103 | Implement Ticket identity and uniqueness owner | 11 | NOT STARTED | — | — |
+| JR-103 | Implement Ticket identity and uniqueness owner | 11 | IN REVIEW | Implement reviewed ticket creation and Flyway V9. Maven import regression 1/1 on PostgreSQL 16.16 | 2026-11-24 |
 | JR-104 | Test Ticket identity and uniqueness happy case | 11 | NOT STARTED | — | — |
 | JR-105 | Test Ticket identity and uniqueness failure case | 11 | NOT STARTED | — | — |
 | JR-106 | Inventory State machine and assignments inputs | 11 | NOT STARTED | — | — |
