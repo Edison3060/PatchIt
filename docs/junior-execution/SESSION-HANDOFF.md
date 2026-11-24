@@ -1,8 +1,8 @@
 # PatchIt Session 11 handoff
 
 - Phase 06 stacks on the unmerged Phase 05 head `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Controller Session 11 claim `af3da4a04c632aafdcda26804e5e3c5362c82061`.
-- Latest JR-101 DONE. Inventory existing ticket identity and persistence. V1/V4/V7/V8 and missing ticket owner verified at ca8280ba
-- Next JR-102, specify the internal ticket identity contract and fixtures.
+- Latest JR-102 IN REVIEW. Define internal ticket identity contract. Draft 2020-12 accepted created receipt and rejected null assignee
+- Next JR-103, implement the default-disabled owner and additive migration.
 - DEC-03, DEC-04, signed JudgeIt provenance, independent review, required CI, and applied V2 history remain open. See the register and log for all JR evidence.
 
 <!-- session11-handoff-end -->

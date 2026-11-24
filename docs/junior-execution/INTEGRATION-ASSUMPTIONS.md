@@ -129,3 +129,6 @@ GitHub returned 404 for the expected `contracts/remediation-tasks.schema.json` o
 ### 2026-11-23 | INT-011 evidence update | JR-094–JR-100
 
 Local Spring/PostgreSQL tests verified two distinct associations with ordered evidence, exact replay, conflicting references and tenant isolation. A retirement leaves original source rows, alias, tickets, and due timestamps available for history. The V4 adapter permits an empty sourceLogIds array. Malformed UUIDs remain invalid. Real JudgeIt conformance, revision reconciliation and approved binding authority remain pending. The tests do not validate a live SLA engine or an approved transfer. See Phase 05B review and the per-JR log.
+
+
+### INT-012 | PROVISIONAL | JR-102 | Ticket creation from a reviewed local binding\nPatchIt consumes its own V7 link and V4 journal record. The internal patchit-ticket-creation/0 receipt is local, with tenant, asset, ticket, issuer, batch, finding, asset reference, assignee, state, and creation/replay outcome. Draft 2020-12 accepted the synthetic valid receipt and rejected null assignee. No GaugeIt projection changes. The expected JudgeIt schema path on main and Phase 04 returned 404. The JudgeIt exporter and PatchIt reviewer must reconcile signed issuer, tenant and exact revision authority under DEC-03/04 before enabling this path.

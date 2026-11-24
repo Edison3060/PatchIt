@@ -153,3 +153,6 @@ Track an independent owner-team tuple for enrolled PatchIt assets with a tenant-
 ### 2026-11-23 | Engineering choice | JR-097–JR-100 | Preserve retired asset identity
 
 Use a default-disabled, tenant-scoped retirement event with an immutable actor, reason and timestamp. Keep aliases and tickets on the original asset and deny new finding links after retirement. Operational ownership status remains distinct. Keep replacement, merge and SLA transfer pending DEC-04 and signed authority. A due timestamp in a staged source record is not evidence that all SLA obligations can be moved. Verify with synthetic PostgreSQL tests. Applied database changes require forward migrations.
+
+
+### 2026-11-24 | JR-102 | Ticket creation and replay\nUse the existing issuer-qualified unique key plus one exact reviewed journal binding. Snapshot the asset owner as initial assignee and preserve the first source link on replay. Keep creation internal and default-disabled pending DEC-03. A different revision or unbound historical row requires explicit review under DEC-04. Prior applied migrations stay unchanged.
