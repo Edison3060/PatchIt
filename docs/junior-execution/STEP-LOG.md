@@ -1180,3 +1180,12 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reuse current assigned work roles while DEC-03 is open. Keep the interface default-disabled and internal. Evidence storage, genuine reviewer approval and integrations remain pending. See the activity inventory for external dependencies.
 
 - Tested checkpoint parent `9d392a9489586643f12bb4cc067bf0c5ca26a8c5`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+
+### 2026-11-24T14:09:44Z · JR-113 · IN REVIEW
+
+- Added TicketActivity.java, TicketActivityService.java and V11__ticket_work_activity.sql. Updated ImportJournalDatabaseTest Flyway expectations. Existing migrations are byte-identical. The current assigned principal and membership are checked under transaction locks. Append generates and links an event to immutable activity metadata. No HTTP mutation surface was introduced.
+- OpenJDK 21.0.13 javac compiled the activity type. Applied exact V1 through V11 SQL in sequence with native PostgreSQL 16.16 against a disposable database. Server reported 16.16 and to_regclass returned patchit.ticket_activities. Both checks exited 0. Spring transaction behavior is covered in the subsequent test JRs.
+- Reviewed PostgreSQL 16 locking and Spring transaction rollback guidance, accessed 2026-11-24. https://www.postgresql.org/docs/16/explicit-locking.html https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html
+
+- Tested checkpoint parent `fafad86189275037ad89d260099863d037b2cf0d`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
