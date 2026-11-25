@@ -355,3 +355,7 @@
 ### 2026-11-25T02:13:56.985Z · Session 13 JR-124
 
 - Spring Boot 4.1.2 and JUnit Console 6.0.3: `--select-method io.muzoo.ssc.patchit.AssetManagementDatabaseTest#preservesExactTicketSlaAndServerReceiptAcrossReplay` 1/1, exit 0. PostgreSQL 16.16 applied Flyway V1–V13. The valid session-13 fixture matched due instant 2026-12-01T00:00:00Z, source event, opaque policy and identity; the server receipt agreed with the journal and stayed fixed across replay. One ticket-created audit survived and the second ticket retained an unknown deadline. Authenticated HTTP GET still returned 200 with the existing tenant-scoped ticket fields. Next checkpoint JR-125. See STEP-LOG for exact checks and open gates.
+
+### 2026-11-25T02:15:42.692Z · Session 13 JR-125
+
+- Spring/PostgreSQL focused JUnit test rejects both missing source-event timezone and missing dueAt timezone without inserting batch, payload or record. Changed exact export replay conflicts; the append-only journal rejected an in-place UPDATE. Cross-tenant read returned empty and the disabled internal flag denied access. Next checkpoint JR-126. See STEP-LOG for exact checks and open gates.

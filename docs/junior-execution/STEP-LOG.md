@@ -1278,3 +1278,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Changed AssetManagementDatabaseTest, SlaDeadline.tsx and sla-deadline.test.mjs. Initial isolated runtime attempts failed on Unix socket and relative classpath setup, then passed with a fresh TCP-only loopback cluster and absolute dependencies.
 
 - Source/checkpoint parent `89d8f4604f62723db70f52777007af3b5fc216d3`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:15:42.692Z · JR-125 · IN REVIEW
+
+- Spring/PostgreSQL focused JUnit test rejects both missing source-event timezone and missing dueAt timezone without inserting batch, payload or record. Changed exact export replay conflicts; the append-only journal rejected an in-place UPDATE. Cross-tenant read returned empty and the disabled internal flag denied access.
+- Authenticated CSRF-backed PATCH of dueAt returned HTTP 403 and did not expose source identifiers. The first test expected 405 after the MVC resolver rejected PATCH; the actual secured external response was 403. Rerun with observed public contract: 1/1, exit 0. Exact source receipt, two source rows and sole TICKET_CREATED event remained unchanged.
+- Added a fixed DEBUG code with format guidance and no payload or IDs in TaskImportService, and runtime coverage in AssetManagementDatabaseTest. Signed producer, policy override approval and independent review remain pending.
+
+- Source/checkpoint parent `3a1d5a20fd898a8b1c28b7dc7114d8a1251df3b1`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.

@@ -96,7 +96,8 @@ class AssetManagementDatabaseTest {
                 "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
                 "--patchit.ticket-workflow.internal-enabled=true",
                 "--patchit.sla-provenance.internal-enabled=true",
-                "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG");
+                "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG",
+                "--logging.level.io.muzoo.ssc.patchit.service.TaskImportService=DEBUG");
         jdbc = context.getBean(JdbcTemplate.class);
         identity = context.getBean(AssetIdentityService.class);
         assertTrue(AopUtils.isAopProxy(identity));
@@ -1072,6 +1073,67 @@ class AssetManagementDatabaseTest {
         context.getBean(AssetFindingService.class).associate(owner, withoutDeadline.assetId(), unknownRevision);
         var unknown = creator.create(owner, withoutDeadline.assetId(), unknownRevision);
         assertNull(reader.find(owner, unknown.ticketId()).orElseThrow().dueAt());
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void rejectsInvalidOrRewrittenSlaWithoutMutatingSource(CapturedOutput output) throws Exception {
+        var owner = newAdmin();
+        var foreign = newAdmin();
+        var asset = identity.create(owner, "inventory:sla-negative", "SLA asset", "production");
+        var importer = context.getBean(TaskImportService.class);
+        var invalid = slaExport("import-sla-invalid.json", owner.tenantId());
+        assertThrows(IllegalArgumentException.class,
+                () -> importer.importValidatedInternal(owner.tenantId(), "judgeit.provisional", invalid));
+        String valid = slaExport("import-sla-valid.json", owner.tenantId());
+        assertThrows(IllegalArgumentException.class, () -> importer.importValidatedInternal(
+                owner.tenantId(), "judgeit.provisional", valid.replace("2026-12-01T00:00:00Z", "2026-12-01T00:00:00")));
+        assertEquals(0, sourceSlaCount(owner, "import_batches"));
+        assertEquals(0, sourceSlaCount(owner, "source_import_payloads"));
+        assertEquals(0, sourceSlaCount(owner, "source_import_records"));
+        assertTrue(output.getAll().contains("IMPORT_VALIDATION_REJECTED"));
+        assertFalse(output.getAll().contains("CMDB:asset-001"));
+
+        var imported = importer.importValidatedInternal(owner.tenantId(), "judgeit.provisional", valid);
+        var revision = new SourceRevision(imported.importBatchId(),
+                UUID.fromString("33333333-3333-4333-8333-333333333333"), "CMDB:asset-001");
+        context.getBean(AssetFindingService.class).associate(owner, asset.assetId(), revision);
+        var ticket = context.getBean(TicketCreationService.class).create(owner, asset.assetId(), revision);
+        var reader = context.getBean(ImportedSlaService.class);
+        var before = reader.find(owner, ticket.ticketId()).orElseThrow();
+        assertTrue(reader.find(foreign, ticket.ticketId()).isEmpty());
+        assertThrows(SecurityException.class, () -> new ImportedSlaService(jdbc,
+                context.getBean(ActiveMembership.class), false).find(owner, ticket.ticketId()));
+        assertThrows(IllegalStateException.class, () -> importer.importValidatedInternal(
+                owner.tenantId(), "judgeit.provisional", valid.replace("2026-12-01T00:00:00Z", "2026-12-03T00:00:00Z")));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.source_import_records SET due_at = CURRENT_TIMESTAMP
+                WHERE tenant_id = ? AND import_batch_id = ?
+                """, owner.tenantId(), imported.importBatchId()));
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            var cookie = login(client, owner);
+            var csrf = client.send(ticketRequest("/api/auth/csrf").header("Cookie", cookie).GET().build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, csrf.statusCode());
+            var token = new JsonMapper().readTree(csrf.body());
+            var denied = client.send(ticketRequest("/api/tickets/" + ticket.ticketId())
+                    .header("Cookie", cookie)
+                    .header(token.get("headerName").asString(), token.get("token").asString())
+                    .header("Content-Type", "application/json")
+                    .method("PATCH", HttpRequest.BodyPublishers.ofString("{\"dueAt\":\"2026-12-03T00:00:00Z\"}"))
+                    .build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(403, denied.statusCode());
+            assertFalse(denied.body().contains("CMDB:asset-001"));
+        }
+        assertEquals(before, reader.find(owner, ticket.ticketId()).orElseThrow());
+        assertEquals(1, sourceSlaCount(owner, "source_import_payloads"));
+        assertEquals(2, sourceSlaCount(owner, "source_import_records"));
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+    }
+
+    private static int sourceSlaCount(SessionPrincipal owner, String table) {
+        return jdbc.queryForObject("SELECT count(*) FROM patchit." + table + " WHERE tenant_id = ?",
+                Integer.class, owner.tenantId());
     }
 
     private static String slaExport(String fixture, UUID tenantId) throws Exception {
