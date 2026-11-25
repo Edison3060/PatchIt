@@ -3,6 +3,7 @@ package io.muzoo.ssc.patchit;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -28,6 +29,7 @@ import io.muzoo.ssc.patchit.service.AssetFindingService;
 import io.muzoo.ssc.patchit.service.AssetIdentityService;
 import io.muzoo.ssc.patchit.service.AssetLifecycleService;
 import io.muzoo.ssc.patchit.service.AssetService;
+import io.muzoo.ssc.patchit.service.ImportedSlaService;
 import io.muzoo.ssc.patchit.service.TaskImportService;
 import io.muzoo.ssc.patchit.service.TicketActivityService;
 import io.muzoo.ssc.patchit.service.TicketCreationService;
@@ -43,6 +45,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.DriverManager;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -92,6 +95,7 @@ class AssetManagementDatabaseTest {
                 "--server.address=127.0.0.1", "--server.port=0",
                 "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
                 "--patchit.ticket-workflow.internal-enabled=true",
+                "--patchit.sla-provenance.internal-enabled=true",
                 "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG");
         jdbc = context.getBean(JdbcTemplate.class);
         identity = context.getBean(AssetIdentityService.class);
@@ -1024,6 +1028,55 @@ class AssetManagementDatabaseTest {
                 """, owner.tenantId(), ticket.ticketId()));
         assertEquals(1L, ticketRevision(owner, ticket.ticketId()));
         assertEquals(List.of("TICKET_CREATED", "TICKET_STATE_CHANGED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+    }
+
+    @Test
+    void preservesExactTicketSlaAndServerReceiptAcrossReplay() throws Exception {
+        SessionPrincipal owner = newAdmin();
+        var asset = identity.create(owner, "inventory:sla", "SLA asset", "production");
+        String input = slaExport("import-sla-valid.json", owner.tenantId());
+        var importer = context.getBean(TaskImportService.class);
+        var imported = importer.importValidatedInternal(owner.tenantId(), "judgeit.provisional", input);
+        var finding = UUID.fromString("33333333-3333-4333-8333-333333333333");
+        var revision = new SourceRevision(imported.importBatchId(), finding, "CMDB:asset-001");
+        context.getBean(AssetFindingService.class).associate(owner, asset.assetId(), revision);
+        var creator = context.getBean(TicketCreationService.class);
+        var ticket = creator.create(owner, asset.assetId(), revision);
+        var reader = context.getBean(ImportedSlaService.class);
+        var sla = reader.find(owner, ticket.ticketId()).orElseThrow();
+        var task = new JsonMapper().readTree(input).get("tasks").get(0);
+        assertEquals(Instant.parse(task.get("dueAt").asString()), sla.dueAt());
+        assertEquals(Instant.parse(task.get("sourceEventAt").asString()), sla.sourceEventAt());
+        assertEquals(task.get("policyVersion").asString(), sla.policyVersion());
+        assertEquals(finding, sla.sourceFindingId());
+        assertEquals(imported.importBatchId(), sla.importBatchId());
+        assertEquals(owner.tenantId(), sla.tenantId());
+        assertEquals("judgeit.provisional", sla.sourceIssuer());
+        assertEquals("CMDB:asset-001", sla.assetRef());
+        assertEquals(jdbc.queryForObject("""
+                SELECT received_at FROM patchit.source_import_records
+                WHERE tenant_id = ? AND import_batch_id = ? AND source_finding_id = ? AND asset_ref = ?
+                """, java.sql.Timestamp.class, owner.tenantId(), sla.importBatchId(), finding, sla.assetRef())
+                .toInstant(), sla.importedAt());
+        assertEquals(ticket.ticketId(), creator.create(owner, asset.assetId(), revision).ticketId());
+        assertTrue(importer.importValidatedInternal(owner.tenantId(), "judgeit.provisional", input).replayed());
+        assertEquals(sla, reader.find(owner, ticket.ticketId()).orElseThrow());
+        assertEquals(List.of("TICKET_CREATED"), ticketEvents(owner.tenantId(), ticket.ticketId()));
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            assertTicketReadback(client, login(client, owner), ticket, State.TRIAGE);
+        }
+
+        var withoutDeadline = identity.create(owner, "inventory:sla-unknown", "SLA unknown", "production");
+        var unknownRevision = new SourceRevision(imported.importBatchId(),
+                UUID.fromString("44444444-4444-4444-8444-444444444444"), "CMDB:asset-002");
+        context.getBean(AssetFindingService.class).associate(owner, withoutDeadline.assetId(), unknownRevision);
+        var unknown = creator.create(owner, withoutDeadline.assetId(), unknownRevision);
+        assertNull(reader.find(owner, unknown.ticketId()).orElseThrow().dueAt());
+    }
+
+    private static String slaExport(String fixture, UUID tenantId) throws Exception {
+        return Files.readString(Path.of("../contracts/fixtures/session-13", fixture))
+                .replace("11111111-1111-4111-8111-111111111111", tenantId.toString());
     }
 
     private static TransitionReceipt submitTransition(CountDownLatch ready, CountDownLatch start,

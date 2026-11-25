@@ -1270,3 +1270,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Changed TaskParser, JdbcImportBatchRepository, SlaRecord, ImportedSlaService and V13. Kept the public ticket API shape and role grants unchanged. Signed producer data and independent review are pending.
 
 - Source/checkpoint parent `61a0ded205cb893edc3a39748f9f25067b23c3bd`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:13:56.985Z · JR-124 · IN REVIEW
+
+- Spring Boot 4.1.2 and JUnit Console 6.0.3: `--select-method io.muzoo.ssc.patchit.AssetManagementDatabaseTest#preservesExactTicketSlaAndServerReceiptAcrossReplay` 1/1, exit 0. PostgreSQL 16.16 applied Flyway V1–V13. The valid session-13 fixture matched due instant 2026-12-01T00:00:00Z, source event, opaque policy and identity; the server receipt agreed with the journal and stayed fixed across replay. One ticket-created audit survived and the second ticket retained an unknown deadline. Authenticated HTTP GET still returned 200 with the existing tenant-scoped ticket fields.
+- `npm --prefix frontend test` 25/25, exit 0. React server-rendered the same instant in UTC and en-GB / Asia-Bangkok (07:00 GMT+7); null rendered unknown. First combined run emitted a Vite websocket-port warning; disabling WS for the presentation test removed it. The component has no live route and browser or signed producer acceptance remains pending.
+- Changed AssetManagementDatabaseTest, SlaDeadline.tsx and sla-deadline.test.mjs. Initial isolated runtime attempts failed on Unix socket and relative classpath setup, then passed with a fresh TCP-only loopback cluster and absolute dependencies.
+
+- Source/checkpoint parent `89d8f4604f62723db70f52777007af3b5fc216d3`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
