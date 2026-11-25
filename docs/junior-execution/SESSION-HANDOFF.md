@@ -363,3 +363,7 @@
 ### 2026-11-25T02:15:46.293Z · Session 13 JR-126
 
 - Inspected the Phase 01 SlaVerificationPolicy, its smoke fixtures, ticket workflow/revision rules, V13 journal and suite specifications. The inherited policy compares source dueAt against an as-of argument, and intentionally rejects pause and reopen. No SlaClockService, FakeClock suite, durable clock history or approved calendar exists in the inspected phase tree. Next checkpoint JR-127. See STEP-LOG for exact checks and open gates.
+
+### 2026-11-25T02:16:31.158Z · Session 13 JR-127
+
+- Added a provisional typed design and Draft 2020-12 offline calendar shape with explicit version, mode, zone, workdays, opening and closing times and holidays. `python scripts/check_session13_contracts.py` accepted a complete business fixture and rejected the business fixture without a calendar; all four cases passed, exit 0. Next checkpoint JR-128. See STEP-LOG for exact checks and open gates.

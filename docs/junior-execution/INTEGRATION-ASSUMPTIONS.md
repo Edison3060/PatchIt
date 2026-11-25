@@ -143,3 +143,7 @@ The activity and revision command versions are PatchIt-local and use the existin
 ### 2026-11-25 · JR-122 · PROVISIONAL
 
 INT-014. PatchIt-local patchit-judgeit/1 adds policyVersion and sourceEventAt to the existing offline envelope. importedAt is server-owned journal receipt time. A null dueAt represents unknown. Source repository inspection found no authoritative producer contract. JudgeIt exporter and PatchIt security/data owners must reconcile signed schema, tenant binding, timestamps and policy IDs before enabling real intake.
+
+### 2026-11-25 · JR-127 · PROVISIONAL
+
+INT-015. patchit-sla-clock-policy/0 is PatchIt-local. The source deadline and JudgeIt policy version remain untouched; neither JudgeIt nor GaugeIt consumes this calculator state. Review accrual and calendar semantics with PatchIt owners and reconcile later GaugeIt methodology before any operational export.

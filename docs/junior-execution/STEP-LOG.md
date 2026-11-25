@@ -1293,3 +1293,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - DEC-05 and the suite handoff leave calendar, pause and reopen policy pending. PatchIt owns operational timing, JudgeIt owns the immutable deadline and producer policy identity. Production wiring needs approved tenant-scoped grants, clock event persistence and revision participation. Inventory complete; no runtime change in this checkpoint.
 
 - Source/checkpoint parent `39be4e2681564a8b638dca70463c64cb0fdf61fc`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:16:31.158Z · JR-127 · IN REVIEW
+
+- Added a provisional typed design and Draft 2020-12 offline calendar shape with explicit version, mode, zone, workdays, opening and closing times and holidays. `python scripts/check_session13_contracts.py` accepted a complete business fixture and rejected the business fixture without a calendar; all four cases passed, exit 0.
+- Immutable state design uses one server Clock read per transition, an expiring version-bound permit and no source deadline edits. Checked Java 21 LocalDateTime.atZone overlap/gap behavior on 2026-11-25 at https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDateTime.html#atZone(java.time.ZoneId). Owner calendar, authorization and independent contract review remain pending.
+
+- Source/checkpoint parent `72313d69615edb5fc0357c1d7f41dc071473ddba`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.

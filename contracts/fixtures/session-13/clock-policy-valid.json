@@ -1,0 +1,12 @@
+{
+  "contractVersion": "patchit-sla-clock-policy/0",
+  "policyVersion": "patchit-calendar/synthetic-01",
+  "mode": "BUSINESS",
+  "calendar": {
+    "zoneId": "UTC",
+    "workingDays": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+    "opensAt": "09:00",
+    "closesAt": "17:00",
+    "holidays": ["2026-11-30"]
+  }
+}

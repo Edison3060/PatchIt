@@ -167,3 +167,7 @@ Keep activity text and attachment descriptions local and append-only. Use the cu
 ### 2026-11-25 · JR-122
 
 Version the provisional intake separately, preserve exact UTC whole-second deadlines and source IDs, and keep v0 unknown metadata null. Read through the immutable reviewed ticket binding under a separate default-disabled switch. No new public privileges.
+
+### 2026-11-25 · JR-127
+
+Keep provisional server-clock calculation isolated from ticket writes. Use explicit versioned calendars, actual elapsed time within local windows, expiring pause permits and monotonic transitions. Owner decisions on operational rules and actor authority are pending.
