@@ -1,6 +1,7 @@
 package io.muzoo.ssc.patchit.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import io.muzoo.ssc.patchit.service.SlaClockService.BusinessCalendar;
 import io.muzoo.ssc.patchit.service.SlaClockService.Mode;
@@ -94,6 +95,75 @@ class SlaClockServiceTest {
         var autumn = service.start(policy);
         clock.set("2026-11-01T10:00:00Z");
         assertEquals(Duration.ofHours(4), service.snapshot(autumn).accrued());
+    }
+
+    @Test
+    void rejectsAnActiveDoublePauseAndKeepsTheOriginalAccrual() {
+        var clock = new FakeClock("2026-11-24T08:00:00Z");
+        var service = new SlaClockService(clock);
+        var policy = new Policy("elapsed/synthetic-01", Mode.ELAPSED, null);
+        var started = service.start(policy);
+        clock.set("2026-11-24T09:00:00Z");
+        var permit = new PausePermit(policy.version(), clock.instant(), Instant.parse("2026-11-24T10:00:00Z"));
+        var paused = service.pause(started, permit);
+
+        clock.set("2026-11-24T09:30:00Z");
+        var before = service.snapshot(paused);
+        var replacement = new PausePermit(policy.version(), clock.instant(), Instant.parse("2026-11-24T13:00:00Z"));
+        assertEquals("CLOCK_TRANSITION_UNAVAILABLE", assertThrows(IllegalStateException.class,
+                () -> service.pause(paused, replacement)).getMessage());
+        assertEquals(before, service.snapshot(paused));
+        assertEquals(Duration.ofHours(1), before.accrued());
+        assertEquals(permit.expiresAt(), paused.pauseExpiresAt());
+    }
+
+    @Test
+    void rejectsBackwardTimeAndNegativeState() {
+        var clock = new FakeClock("2026-11-24T08:00:00Z");
+        var service = new SlaClockService(clock);
+        var policy = new Policy("elapsed/synthetic-01", Mode.ELAPSED, null);
+        var started = service.start(policy);
+        clock.set("2026-11-24T09:00:00Z");
+        var stopped = service.stop(started);
+        clock.set("2026-11-24T08:59:59Z");
+        assertEquals("CLOCK_BEFORE_LAST_TRANSITION", assertThrows(IllegalStateException.class,
+                () -> service.reopen(stopped)).getMessage());
+        assertEquals("CLOCK_BEFORE_LAST_TRANSITION", assertThrows(IllegalStateException.class,
+                () -> service.snapshot(stopped)).getMessage());
+        assertEquals("INVALID_CLOCK_STATE", assertThrows(IllegalArgumentException.class,
+                () -> new SlaClockService.State(policy, Status.STOPPED, Duration.ofNanos(-1), clock.instant(),
+                        null)).getMessage());
+        clock.set("2026-11-24T09:00:00Z");
+        assertEquals(Duration.ofHours(1), service.snapshot(stopped).accrued());
+    }
+
+    @Test
+    void expiredPermitCannotPauseOrEraseTimeAccruedBeforeDelayedResume() {
+        var clock = new FakeClock("2026-11-24T08:00:00Z");
+        var service = new SlaClockService(clock);
+        var policy = new Policy("elapsed/synthetic-01", Mode.ELAPSED, null);
+        var started = service.start(policy);
+        clock.set("2026-11-24T09:00:00Z");
+        var permit = new PausePermit(policy.version(), clock.instant(), Instant.parse("2026-11-24T10:00:00Z"));
+        var paused = service.pause(started, permit);
+
+        clock.set("2026-11-24T10:00:00Z");
+        assertEquals(Status.RUNNING, service.snapshot(paused).status());
+        assertEquals("PAUSE_PERMIT_UNAVAILABLE", assertThrows(IllegalArgumentException.class,
+                () -> service.pause(paused, permit)).getMessage());
+        clock.set("2026-11-24T11:00:00Z");
+        var before = service.snapshot(paused);
+        var otherVersion = new PausePermit("elapsed/other", clock.instant(), Instant.parse("2026-11-24T13:00:00Z"));
+        var future = new PausePermit(policy.version(), Instant.parse("2026-11-24T12:00:00Z"),
+                Instant.parse("2026-11-24T13:00:00Z"));
+        assertThrows(IllegalArgumentException.class, () -> service.pause(paused, otherVersion));
+        assertThrows(IllegalArgumentException.class, () -> service.pause(paused, future));
+        assertEquals(Duration.ofHours(2), before.accrued());
+        assertEquals(before, service.snapshot(paused));
+        var resumed = service.resume(paused);
+        assertEquals(before, service.snapshot(resumed));
+        clock.set("2026-11-24T11:30:00Z");
+        assertEquals(Duration.ofMinutes(150), service.snapshot(resumed).accrued());
     }
 
     private static final class FakeClock extends Clock {

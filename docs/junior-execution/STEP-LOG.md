@@ -1316,3 +1316,12 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Added SlaClockServiceTest. Calculation passes for the synthetic fixture; owner-approved calendar, live actor and ticket wiring, persisted audit and independent review remain pending.
 
 - Source/checkpoint parent `ee183c0b106844aa60f596a0ae3c9d5af6401fb5`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:23:08.082Z · JR-130 · IN REVIEW
+
+- Six clock tests and the full backend suite passed, 32/32, exit 0, on OpenJDK 21.0.13.1, JUnit Console 6.0.3 and PostgreSQL 16.16 with Flyway V1–V13. Double-pause, negative state, backwards clock and expired, future or wrong-version permits returned fixed errors without altering input state. Delayed resume preserved accrual from expiry. No live clock write or audit path is wired.
+- Separate Flyway V12 to V13 migration and validation preserved the synthetic legacy finding, digest, deadline and receipt. Frontend 25/25, build/lint, four Session-13 JSON outcomes, Session-11 contracts and eleven inherited offline commands passed. Session-05 HTTPS verification exited 2 for missing local HTTPS fixture.
+- The inherited DB expectation still listed V1–V12 on the first full run. Updated it to V13 and confirmed the full suite. Used the Java logger after the Session-07 isolated smoke exposed a new SLF4J dependency. The final smoke passed (30 service + 20 JDBC checks), and the runtime debug assertion still passed.
+- Changed SlaClockServiceTest, ImportJournalDatabaseTest, TaskImportService and docs/phase-07/SESSION-13-REVIEW.md. Phase 06, signed JudgeIt provenance, approved SLA policy, CI, independent security review and browser/TLS acceptance remain pending. READY WITH PROVISIONAL INTEGRATION for separately initiated Session 14, after repository and controller verification.
+
+- Source/checkpoint parent `aeca6936e35a0cb9da82853ed5900afe5173aecf`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
