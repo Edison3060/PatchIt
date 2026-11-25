@@ -1354,3 +1354,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - The first run failed to connect after its database process exited, then passed with a TCP-only loopback cluster kept in the same test process. No operational provider or UI acceptance.
 
 - Source/checkpoint parent `a68e8d21bff11a002559384ec1a60886f52d1536`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:10:55.508Z · JR-135 · IN REVIEW
+
+- `bash runtime/test-backend.sh --select-class io.muzoo.ssc.patchit.service.SlaDatabaseTest` ran 2/2 JUnit Console tests, exit 0, against Spring Boot 4.1.2 / PostgreSQL 16.16 and Flyway V1–V14. A two-thread barrier produced one ID. A null source deadline, wrong delivery ID, wrong tenant policy, foreign tenant, stale attempt counters and early retries performed no write. Three due transient results exhausted the same key. Five repeated ticks and failure receipts produced zero additional attempts. Direct reroute and delete statements raised integrity errors. The final tenant counts were 1 and 0, and the item remained EXHAUSTED with no retry timestamp.
+- The service emits fixed debug codes for unavailable scope and non-due attempts, with no route or identifiers in those messages. Delivery side effects, recipient and provider policy remain pending.
+
+- Source/checkpoint parent `d1f3de1a43dd4fcd74fe6492c82a0ce902fa52e1`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.

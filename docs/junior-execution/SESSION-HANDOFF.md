@@ -397,3 +397,7 @@ Implemented V14 and an isolated tenant-scoped escalation owner with exact deadli
 ### 2026-11-25T14:10:08.720Z · Session 14 JR-134
 
 Verified a single escalation at the delayed threshold, a scheduled retry and acknowledgement with the same delivery ID. Next JR-135 on work/patchit-phase-07. See STEP-LOG for verification and open gates.
+
+### 2026-11-25T14:10:55.508Z · Session 14 JR-135
+
+Concurrent ticks produced one row, and three failures exhausted the item while tenant and rewrite denials preserved state. Next JR-136 on work/patchit-phase-07. See STEP-LOG for verification and open gates.

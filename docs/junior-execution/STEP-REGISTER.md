@@ -138,7 +138,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-132 | Freeze Escalation and notifications interface | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Defined a tenant-bound synthetic policy, opaque route, stable delivery key and bounded retry contract. |
 | JR-133 | Implement Escalation and notifications owner | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Implemented V14 and an isolated tenant-scoped escalation owner with exact deadline and bounded retry state. |
 | JR-134 | Test Escalation and notifications happy case | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Verified a single escalation at the delayed threshold, a scheduled retry and acknowledgement with the same delivery ID. |
-| JR-135 | Test Escalation and notifications failure case | 14 | NOT STARTED | — | — |
+| JR-135 | Test Escalation and notifications failure case | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Concurrent ticks produced one row, and three failures exhausted the item while tenant and rewrite denials preserved state. |
 | JR-136 | Inventory Breach history and reporting inputs | 14 | NOT STARTED | — | — |
 | JR-137 | Freeze Breach history and reporting interface | 14 | NOT STARTED | — | — |
 | JR-138 | Implement Breach history and reporting owner | 14 | NOT STARTED | — | — |

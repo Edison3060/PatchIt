@@ -1,6 +1,7 @@
 package io.muzoo.ssc.patchit.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.muzoo.ssc.patchit.PatchItApplication;
@@ -17,12 +18,16 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -92,6 +97,67 @@ class SlaDatabaseTest {
                 SlaEscalationService.Result.ACKNOWLEDGED).isEmpty());
         assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM patchit.sla_outbox WHERE tenant_id = ?",
                 Integer.class, admin.tenantId()));
+    }
+
+    @Test
+    void concurrentTicksAndRepeatedTransientFailuresAreBounded() throws Exception {
+        var admin = newAdmin();
+        var foreign = newAdmin();
+        var ticketId = importedTicket(admin, true);
+        var unknownId = importedTicket(admin, false);
+        var clock = new TestClock(DUE.plusSeconds(30));
+        var escalation = new SlaEscalationService(scope(clock));
+        var policy = policy(admin);
+        assertTrue(escalation.enqueue(admin, unknownId, policy).isEmpty());
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> escalation.enqueue(foreign, ticketId, policy(foreign))).getMessage());
+        assertThrows(SecurityException.class, () -> escalation.enqueue(admin, ticketId, policy(foreign)));
+        UUID deliveryId;
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var left = executor.submit(() -> {
+                start.await();
+                return escalation.enqueue(admin, ticketId, policy);
+            });
+            var right = executor.submit(() -> {
+                start.await();
+                return escalation.enqueue(admin, ticketId, policy);
+            });
+            start.countDown();
+            var leftResult = left.get(10, TimeUnit.SECONDS);
+            var rightResult = right.get(10, TimeUnit.SECONDS);
+            assertTrue(leftResult.isPresent() ^ rightResult.isPresent());
+            deliveryId = leftResult.or(() -> rightResult).orElseThrow();
+        }
+        var failure = SlaEscalationService.Result.TRANSIENT_FAILURE;
+        assertThrows(SecurityException.class, () -> escalation.recordAttempt(foreign, ticketId, deliveryId, 0, failure));
+        assertTrue(escalation.recordAttempt(admin, ticketId, UUID.randomUUID(), 0, failure).isEmpty());
+        for (int count = 0; count < 3; count++) {
+            var attempt = escalation.recordAttempt(admin, ticketId, deliveryId, count, failure).orElseThrow();
+            assertEquals(deliveryId, attempt.id());
+            assertEquals(count + 1, attempt.attempts());
+            assertTrue(escalation.recordAttempt(admin, ticketId, deliveryId, count, failure).isEmpty());
+            assertEquals(count == 2 ? SlaEscalationService.State.EXHAUSTED : SlaEscalationService.State.PENDING,
+                    attempt.state());
+            clock.now = clock.now.plusSeconds(60);
+        }
+        for (int repeat = 0; repeat < 5; repeat++) {
+            assertTrue(escalation.recordAttempt(admin, ticketId, deliveryId, 3, failure).isEmpty());
+            assertTrue(escalation.enqueue(admin, ticketId, policy).isEmpty());
+        }
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.sla_outbox SET route_key = 'new-route' WHERE delivery_id = ?
+                """, deliveryId));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("DELETE FROM patchit.sla_outbox WHERE delivery_id = ?", deliveryId));
+        assertEquals("EXHAUSTED:3:true", jdbc.queryForObject("""
+                SELECT state || ':' || attempts || ':' || (next_attempt_at IS NULL)
+                FROM patchit.sla_outbox WHERE tenant_id = ? AND ticket_id = ?
+                """, String.class, admin.tenantId(), ticketId));
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM patchit.sla_outbox WHERE tenant_id = ?",
+                Integer.class, admin.tenantId()));
+        assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM patchit.sla_outbox WHERE tenant_id = ?",
+                Integer.class, foreign.tenantId()));
     }
 
     private static SlaTicketScope scope(Clock clock) {
