@@ -1347,3 +1347,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - ECJ 3.42.0 on OpenJDK 21.0.13.1 compiled the full backend main/test sources with project dependency classpath and three inherited warnings. The first focused runtime attempt reached disposable PostgreSQL connection setup and failed because the earlier server process had exited. JR-134 records the runtime check. No transport or public route is registered.
 
 - Source/checkpoint parent `eabefc10e72e73ca19e29d6f1f47501078510085`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:10:08.720Z · JR-134 · IN REVIEW
+
+- `bash runtime/test-backend.sh --select-method io.muzoo.ssc.patchit.service.SlaDatabaseTest#queuesExactlyAtThresholdAndAcknowledgesWithSameId` compiled with ECJ 3.42.0 and ran JUnit Console 6.0.3, 1/1 exit 0 on Spring Boot 4.1.2 / PostgreSQL 16.16 and Flyway V1–V14. The test imported the existing synthetic Session 13 fixture and created its bound ticket through the real services. At due +29s there was no item. At due +30s exactly one row held the source deadline and selected route. A transient result scheduled due +90s, early acknowledgement did nothing, and the next eligible acknowledgement terminated the same key without creating a second row.
+- The first run failed to connect after its database process exited, then passed with a TCP-only loopback cluster kept in the same test process. No operational provider or UI acceptance.
+
+- Source/checkpoint parent `a68e8d21bff11a002559384ec1a60886f52d1536`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.

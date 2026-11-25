@@ -1,0 +1,160 @@
+package io.muzoo.ssc.patchit.service;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import io.muzoo.ssc.patchit.PatchItApplication;
+import io.muzoo.ssc.patchit.domain.AssetFindingLink.SourceRevision;
+import io.muzoo.ssc.patchit.security.ActiveMembership;
+import io.muzoo.ssc.patchit.security.SessionPrincipal;
+import io.muzoo.ssc.patchit.security.TenantRole;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.DriverManager;
+import java.sql.Timestamp;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.util.UUID;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.springframework.boot.SpringApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.support.TransactionTemplate;
+
+@EnabledIfEnvironmentVariable(named = "PATCHIT_SLA_TEST_DATABASE_URL",
+        matches = "jdbc:postgresql://127\\.0\\.0\\.1:[0-9]+/patchit_test_session14_[a-z0-9]+")
+class SlaDatabaseTest {
+    private static final Instant DUE = Instant.parse("2026-12-01T00:00:00Z");
+    private static ConfigurableApplicationContext context;
+    private static JdbcTemplate jdbc;
+
+    @BeforeAll
+    static void start() throws Exception {
+        String url = System.getenv("PATCHIT_SLA_TEST_DATABASE_URL");
+        String password = UUID.randomUUID().toString();
+        try (var connection = DriverManager.getConnection(url, "patchit_test", password);
+                var statement = connection.createStatement();
+                var rows = statement.executeQuery("SELECT to_regnamespace('patchit') IS NULL")) {
+            assertTrue(rows.next() && rows.getBoolean(1), "Database must be fresh and disposable");
+        }
+        context = SpringApplication.run(PatchItApplication.class,
+                "--spring.datasource.url=" + url, "--spring.datasource.username=patchit_test",
+                "--spring.datasource.password=" + password,
+                "--spring.datasource.hikari.data-source-properties.socketTimeout=10",
+                "--APP_SESSION_SECRET=" + UUID.randomUUID(), "--APP_CORS_ORIGINS=http://127.0.0.1",
+                "--server.address=127.0.0.1", "--server.port=0",
+                "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
+                "--patchit.ticket-workflow.internal-enabled=true");
+        jdbc = context.getBean(JdbcTemplate.class);
+        assertTrue(context.getBeansOfType(SlaEscalationService.class).isEmpty());
+    }
+
+    @AfterAll
+    static void stop() {
+        if (context != null) {
+            context.close();
+        }
+    }
+
+    @Test
+    void queuesExactlyAtThresholdAndAcknowledgesWithSameId() throws Exception {
+        var admin = newAdmin();
+        var ticketId = importedTicket(admin, true);
+        var clock = new TestClock(DUE.plusSeconds(29));
+        var escalation = new SlaEscalationService(scope(clock));
+        var policy = policy(admin);
+        assertTrue(escalation.enqueue(admin, ticketId, policy).isEmpty());
+        clock.now = DUE.plusSeconds(30);
+        var deliveryId = escalation.enqueue(admin, ticketId, policy).orElseThrow();
+        assertTrue(escalation.enqueue(admin, ticketId, policy).isEmpty());
+        assertEquals(DUE, jdbc.queryForObject("""
+                SELECT due_at FROM patchit.sla_outbox WHERE tenant_id = ? AND ticket_id = ?
+                """, Timestamp.class, admin.tenantId(), ticketId).toInstant());
+        assertEquals("synthetic/1:review-team", jdbc.queryForObject("""
+                SELECT policy_version || ':' || route_key FROM patchit.sla_outbox
+                WHERE tenant_id = ? AND ticket_id = ?
+                """, String.class, admin.tenantId(), ticketId));
+        assertEquals(new SlaEscalationService.Item(deliveryId, SlaEscalationService.State.PENDING,
+                1, DUE.plusSeconds(90)), escalation.recordAttempt(admin, ticketId, deliveryId, 0,
+                        SlaEscalationService.Result.TRANSIENT_FAILURE).orElseThrow());
+        assertTrue(escalation.recordAttempt(admin, ticketId, deliveryId, 1,
+                SlaEscalationService.Result.ACKNOWLEDGED).isEmpty());
+        clock.now = DUE.plusSeconds(90);
+        assertEquals(new SlaEscalationService.Item(deliveryId, SlaEscalationService.State.ACKNOWLEDGED,
+                2, null), escalation.recordAttempt(admin, ticketId, deliveryId, 1,
+                        SlaEscalationService.Result.ACKNOWLEDGED).orElseThrow());
+        assertTrue(escalation.recordAttempt(admin, ticketId, deliveryId, 2,
+                SlaEscalationService.Result.ACKNOWLEDGED).isEmpty());
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM patchit.sla_outbox WHERE tenant_id = ?",
+                Integer.class, admin.tenantId()));
+    }
+
+    private static SlaTicketScope scope(Clock clock) {
+        return new SlaTicketScope(jdbc, context.getBean(TransactionTemplate.class),
+                context.getBean(ActiveMembership.class), clock);
+    }
+
+    private static SlaEscalationService.Policy policy(SessionPrincipal admin) {
+        return new SlaEscalationService.Policy(admin.tenantId(), "synthetic/1", "review-team", 30, 60, 3);
+    }
+
+    private static SessionPrincipal newAdmin() {
+        UUID tenant = UUID.randomUUID();
+        UUID principal = UUID.randomUUID();
+        String login = principal.toString();
+        String hash = "$2a$12$" + "x".repeat(53);
+        jdbc.update("INSERT INTO patchit.tenants (tenant_id, tenant_key) VALUES (?, ?)", tenant, tenant.toString());
+        jdbc.update("INSERT INTO patchit.principals (principal_id, login_name, password_hash) VALUES (?, ?, ?)",
+                principal, login, hash);
+        jdbc.update("INSERT INTO patchit.memberships (tenant_id, principal_id, role, active) VALUES (?, ?, ?, true)",
+                tenant, principal, TenantRole.ADMINISTRATOR.name());
+        return new SessionPrincipal(principal, tenant, login, hash, TenantRole.ADMINISTRATOR);
+    }
+
+    private static UUID importedTicket(SessionPrincipal admin, boolean hasDeadline) throws Exception {
+        var asset = context.getBean(AssetIdentityService.class).create(admin,
+                "inventory:" + UUID.randomUUID(), "Synthetic SLA asset", "test");
+        String input = Files.readString(Path.of("../contracts/fixtures/session-13/import-sla-valid.json"))
+                .replace("11111111-1111-4111-8111-111111111111", admin.tenantId().toString());
+        var imported = context.getBean(TaskImportService.class).importValidatedInternal(
+                admin.tenantId(), "judgeit.provisional", input);
+        var revision = hasDeadline
+                ? new SourceRevision(imported.importBatchId(),
+                        UUID.fromString("33333333-3333-4333-8333-333333333333"), "CMDB:asset-001")
+                : new SourceRevision(imported.importBatchId(),
+                        UUID.fromString("44444444-4444-4444-8444-444444444444"), "CMDB:asset-002");
+        context.getBean(AssetFindingService.class).associate(admin, asset.assetId(), revision);
+        return context.getBean(TicketCreationService.class).create(admin, asset.assetId(), revision).ticketId();
+    }
+
+    private static final class TestClock extends Clock {
+        private Instant now;
+
+        TestClock(Instant now) {
+            this.now = now;
+        }
+
+        @Override
+        public ZoneId getZone() {
+            return ZoneOffset.UTC;
+        }
+
+        @Override
+        public Clock withZone(ZoneId zone) {
+            if (!ZoneOffset.UTC.equals(zone)) {
+                throw new UnsupportedOperationException();
+            }
+            return this;
+        }
+
+        @Override
+        public Instant instant() {
+            return now;
+        }
+    }
+}

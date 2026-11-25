@@ -393,3 +393,7 @@ Defined a tenant-bound synthetic policy, opaque route, stable delivery key and b
 ### 2026-11-25T14:09:47.321Z · Session 14 JR-133
 
 Implemented V14 and an isolated tenant-scoped escalation owner with exact deadline and bounded retry state. Next JR-134 on work/patchit-phase-07. See STEP-LOG for verification and open gates.
+
+### 2026-11-25T14:10:08.720Z · Session 14 JR-134
+
+Verified a single escalation at the delayed threshold, a scheduled retry and acknowledgement with the same delivery ID. Next JR-135 on work/patchit-phase-07. See STEP-LOG for verification and open gates.
