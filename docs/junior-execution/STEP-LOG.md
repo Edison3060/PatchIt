@@ -1300,3 +1300,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Immutable state design uses one server Clock read per transition, an expiring version-bound permit and no source deadline edits. Checked Java 21 LocalDateTime.atZone overlap/gap behavior on 2026-11-25 at https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDateTime.html#atZone(java.time.ZoneId). Owner calendar, authorization and independent contract review remain pending.
 
 - Source/checkpoint parent `72313d69615edb5fc0357c1d7f41dc071473ddba`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:17:42.094Z · JR-128 · IN REVIEW
+
+- Implemented package-local SlaClockService using a Java Clock, immutable policy and state, elapsed/business calendars, expiring pauses, resume, stop and reopen. Each action reads server time once. Scope is an isolated calculator with no route, Spring registration or database mutation. Imported SLA values stay immutable.
+- `javac -source 21 -target 21 -d <classes> backend/src/main/java/io/muzoo/ssc/patchit/service/SlaClockService.java`, OpenJDK 21.0.13.1, exit 0. Session-13 schema checker passed four fixtures. Behavioral and regression checks follow in JR-129/130.
+- Changed SlaClockService only. No clock migration. Operational rule approval, tenant-scoped persistence and independent review remain pending.
+
+- Source/checkpoint parent `573266391c4df55452c8757b6a7204d1b98ecd80`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.

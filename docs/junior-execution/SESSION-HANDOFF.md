@@ -367,3 +367,7 @@
 ### 2026-11-25T02:16:31.158Z · Session 13 JR-127
 
 - Added a provisional typed design and Draft 2020-12 offline calendar shape with explicit version, mode, zone, workdays, opening and closing times and holidays. `python scripts/check_session13_contracts.py` accepted a complete business fixture and rejected the business fixture without a calendar; all four cases passed, exit 0. Next checkpoint JR-128. See STEP-LOG for exact checks and open gates.
+
+### 2026-11-25T02:17:42.094Z · Session 13 JR-128
+
+- Implemented package-local SlaClockService using a Java Clock, immutable policy and state, elapsed/business calendars, expiring pauses, resume, stop and reopen. Each action reads server time once. Scope is an isolated calculator with no route, Spring registration or database mutation. Imported SLA values stay immutable. Next checkpoint JR-129. See STEP-LOG for exact checks and open gates.
