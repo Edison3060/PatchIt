@@ -140,7 +140,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-134 | Test Escalation and notifications happy case | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Verified a single escalation at the delayed threshold, a scheduled retry and acknowledgement with the same delivery ID. |
 | JR-135 | Test Escalation and notifications failure case | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Concurrent ticks produced one row, and three failures exhausted the item while tenant and rewrite denials preserved state. |
 | JR-136 | Inventory Breach history and reporting inputs | 14 | DONE | [Step log](STEP-LOG.md) | Inventoried the provisional DTO, breach counter, policy model and missing durable history and report owner. |
-| JR-137 | Freeze Breach history and reporting interface | 14 | NOT STARTED | — | — |
+| JR-137 | Freeze Breach history and reporting interface | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Defined a tenant ticket report with observed breach, server-time intervals and separate remedial outcomes. |
 | JR-138 | Implement Breach history and reporting owner | 14 | NOT STARTED | — | — |
 | JR-139 | Test Breach history and reporting happy case | 14 | NOT STARTED | — | — |
 | JR-140 | Test Breach history and reporting failure case | 14 | NOT STARTED | — | — |

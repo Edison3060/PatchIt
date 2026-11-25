@@ -1368,3 +1368,9 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Applicable exact source records and ticket guards exist locally. Authentic JudgeIt format and owner policy remain pending. GaugeIt aggregation and period/cutoff semantics are still open in the suite handoff. Continue with an isolated append-only read model using report knowledge as-of, active/pause intervals, and distinct outcomes. No endpoint or GaugeIt export change.
 
 - Source/checkpoint parent `870acda71a0d7299d7b3f92c7567d6212fe49243`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:12:10.796Z · JR-137 · IN REVIEW
+
+- `python3 scripts/check_session14_contracts.py`, jsonschema 4.26.0, exit 0. Four fixture outcomes matched. The valid history includes one breach and closed ACTIVE and PAUSE intervals. The invalid fixture failed cutoff timezone, count and breach timestamp checks. Defined inclusive knowledge cutoff and stable event ordering, no inferred historical status, and a provisional single observed source-deadline breach per ticket. Independent review and authoritative policy remain pending.
+
+- Source/checkpoint parent `5b06a1605f3e9031f9310dc586c9b8d7d2912702`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.

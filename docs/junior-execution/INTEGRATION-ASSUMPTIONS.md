@@ -151,3 +151,7 @@ INT-015. patchit-sla-clock-policy/0 is PatchIt-local. The source deadline and Ju
 ### INT-016 · PROVISIONAL · JR-132
 
 patchit-sla-escalation-policy/0 is a PatchIt-local fixture. It uses the existing exact source deadline binding and a synthetic tenant and route key. JudgeIt does not supply these routing rules. GaugeIt has no consumer for outbox data. PatchIt product/security and provider owners must approve policy and reconcile effective calendar and idempotency before operational activation.
+
+### INT-017 · PROVISIONAL · JR-137
+
+patchit-sla-history/0 projects one tenant ticket's recorded evidence locally. It preserves the exact stored source deadline and distinguishes recorded time from the logical source-deadline boundary, active/pause intervals and terminal outcomes. The timeline is neither a JudgeIt envelope nor a GaugeIt export. Reconcile effective deadline, reopen cycles, source revisions, retest/outcome authority and period methodology with PatchIt product/security and GaugeIt owners before integration.
