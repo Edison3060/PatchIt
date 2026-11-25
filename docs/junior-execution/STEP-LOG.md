@@ -1247,3 +1247,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - READY WITH PROVISIONAL INTEGRATION after successful verification and controller save. Keep draft PR #6 unmerged. The next separately authorized work is Session 13 JR-121–JR-130 on Phase 07 stacked on Phase 06.
 
 - Tested checkpoint parent `9a66e86c4a2f4096d9d68e35ba00753124bd9bc2`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Use a reviewed forward migration for applied schema.
+
+### 2026-11-25T02:06:20.803Z · JR-121 · DONE
+
+- Pinned Phase 06 tree at c748bacb. TaskParser accepts nullable dueAt in whole-second UTC; JdbcImportBatchRepository stores due_at and the database supplies received_at. V4 records and V9 reviewed links are append-only. TicketCreationService binds the exact source row; no SlaRecord, policy version/source event fields or ticket SLA reader exist in this tree.
+- GitHub ref and recursive tree reads succeeded for JudgeIt main and Phase 07 (4e1962717781f57f15c9865736a64f8577c280b7). Neither contains the approved producer-owned remediation export schema. The suite handoff lists tentative fields. A signed producer sample, token-to-tenant trust and policy authority remain pending under DEC-03/04. PatchIt importer and JudgeIt exporter own reconciliation.
+- Phase 06 is stacked in draft PR #6 with zero observed reviews/check runs. Inventory is complete at this revision. No runtime behavior was tested for this inventory.
+
+- Source/checkpoint parent `c748bacba5b3329337579d05964a18ca3bafc2a6`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.

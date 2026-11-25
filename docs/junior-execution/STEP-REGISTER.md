@@ -124,7 +124,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-118 | Implement Concurrent edits and audit owner | 12 | IN REVIEW | Added V12 revision guard and actor-bound idempotent audit receipts. Native V11 upgrade passed. | 2026-11-24 |
 | JR-119 | Test Concurrent edits and audit happy case | 12 | IN REVIEW | Two native database requests produced one revision-1 state update and one zero-row conflict. | 2026-11-24 |
 | JR-120 | Test Concurrent edits and audit failure case | 12 | IN REVIEW | 24/24 real backend tests, V10 upgrade, frontend 24/24 and local regressions passed. Phase 06 review gates remain open. | 2026-11-24 |
-| JR-121 | Inventory Imported SLA provenance inputs | 13 | NOT STARTED | — | — |
+| JR-121 | Inventory Imported SLA provenance inputs | 13 | DONE | Pinned Phase 06 tree at c748bacb. TaskParser accepts nullable dueAt in whole-second UTC; JdbcImportBatchRepository stores due_at and the database supplies received_at. V4 records and V9 reviewed links are append-only. TicketCreationService binds the exact source row; no SlaRecord, policy version/source event fields or ticket SLA reader exist in this tree. | 2026-11-25 |
 | JR-122 | Freeze Imported SLA provenance interface | 13 | NOT STARTED | — | — |
 | JR-123 | Implement Imported SLA provenance owner | 13 | NOT STARTED | — | — |
 | JR-124 | Test Imported SLA provenance happy case | 13 | NOT STARTED | — | — |
