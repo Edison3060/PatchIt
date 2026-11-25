@@ -171,3 +171,7 @@ Version the provisional intake separately, preserve exact UTC whole-second deadl
 ### 2026-11-25 · JR-127
 
 Keep provisional server-clock calculation isolated from ticket writes. Use explicit versioned calendars, actual elapsed time within local windows, expiring pause permits and monotonic transitions. Owner decisions on operational rules and actor authority are pending.
+
+### Session 14 · Escalation and history preview
+
+Use an isolated tenant-scoped outbox for one immutable routing decision per ticket and a bounded retry state machine. Reuse exact source record joins and the active-membership check. Keep the service unregistered and ship no delivery provider or worker while clock persistence, authorization and routing approval are pending.

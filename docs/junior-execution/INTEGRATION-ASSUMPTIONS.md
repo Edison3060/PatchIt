@@ -147,3 +147,7 @@ INT-014. PatchIt-local patchit-judgeit/1 adds policyVersion and sourceEventAt to
 ### 2026-11-25 · JR-127 · PROVISIONAL
 
 INT-015. patchit-sla-clock-policy/0 is PatchIt-local. The source deadline and JudgeIt policy version remain untouched; neither JudgeIt nor GaugeIt consumes this calculator state. Review accrual and calendar semantics with PatchIt owners and reconcile later GaugeIt methodology before any operational export.
+
+### INT-016 · PROVISIONAL · JR-132
+
+patchit-sla-escalation-policy/0 is a PatchIt-local fixture. It uses the existing exact source deadline binding and a synthetic tenant and route key. JudgeIt does not supply these routing rules. GaugeIt has no consumer for outbox data. PatchIt product/security and provider owners must approve policy and reconcile effective calendar and idempotency before operational activation.

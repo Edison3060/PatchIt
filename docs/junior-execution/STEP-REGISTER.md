@@ -135,7 +135,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-129 | Test Server clock and pause semantics happy case | 13 | IN REVIEW | JUnit Console 6.0.3 `execute --select-class io.muzoo.ssc.patchit.service.SlaClockServiceTest`, 3/3, exit 0. The synthetic business fixture accrues one hour on Friday, no new hours over the weekend or Monday holiday, and reaches three hours Tuesday at 11:00 UTC. | 2026-11-25 |
 | JR-130 | Test Server clock and pause semantics failure case | 13 | IN REVIEW | Six clock tests and the full backend suite passed, 32/32, exit 0, on OpenJDK 21.0.13.1, JUnit Console 6.0.3 and PostgreSQL 16.16 with Flyway V1–V13. Double-pause, negative state, backwards clock and expired, future or wrong-version permits returned fixed errors without altering input state. Delayed resume preserved accrual from expiry. No live clock write or audit path is wired. | 2026-11-25 |
 | JR-131 | Inventory Escalation and notifications inputs | 14 | DONE | [Step log](STEP-LOG.md) | Inventoried exact deadline provenance, clock calculator, missing outbox, and pending routing and calendar approvals. |
-| JR-132 | Freeze Escalation and notifications interface | 14 | NOT STARTED | — | — |
+| JR-132 | Freeze Escalation and notifications interface | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Defined a tenant-bound synthetic policy, opaque route, stable delivery key and bounded retry contract. |
 | JR-133 | Implement Escalation and notifications owner | 14 | NOT STARTED | — | — |
 | JR-134 | Test Escalation and notifications happy case | 14 | NOT STARTED | — | — |
 | JR-135 | Test Escalation and notifications failure case | 14 | NOT STARTED | — | — |

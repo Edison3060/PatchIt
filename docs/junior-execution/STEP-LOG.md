@@ -1333,3 +1333,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Keep a PatchIt-local, unregistered preview with explicit synthetic policy and opaque route. Require approved operational policy, durable active clock state and provider review before adding any scheduler or notification transport. Inventory changes only.
 
 - Source/checkpoint parent `bca37b14fbdc45420c74c7453430eb0f9bf8fb32`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:06:28.980Z · JR-132 · IN REVIEW
+
+- Python jsonschema Draft 2020-12 with format checking, exit 0. Expected and observed zero validation errors for escalation-valid.json and exactly routeKey, retrySeconds and maxAttempts errors for escalation-invalid.json.
+- Added SLA-ESCALATION-CONTRACT.md, the versioned policy schema and two synthetic fixtures. Authoritative operational approvals for calendars, routing and delivery are pending.
+
+- Source/checkpoint parent `56c69021417165dd17b9fbcacc02ba8557e37fb4`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
