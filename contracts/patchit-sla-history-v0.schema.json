@@ -19,8 +19,9 @@
     "event": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "recordedAt", "dueAt", "breachAt", "interval"],
+      "required": ["eventId", "kind", "recordedAt", "dueAt", "breachAt", "interval"],
       "properties": {
+        "eventId": {"type": "string", "format": "uuid"},
         "kind": {"enum": ["BREACHED", "RUNNING", "PAUSED", "STOPPED", "RESOLVED", "RISK_ACCEPTED"]},
         "recordedAt": {"$ref": "#/$defs/instant"},
         "dueAt": {"oneOf": [{"$ref": "#/$defs/instant"}, {"type": "null"}]},

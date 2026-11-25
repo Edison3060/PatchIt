@@ -1374,3 +1374,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - `python3 scripts/check_session14_contracts.py`, jsonschema 4.26.0, exit 0. Four fixture outcomes matched. The valid history includes one breach and closed ACTIVE and PAUSE intervals. The invalid fixture failed cutoff timezone, count and breach timestamp checks. Defined inclusive knowledge cutoff and stable event ordering, no inferred historical status, and a provisional single observed source-deadline breach per ticket. Independent review and authoritative policy remain pending.
 
 - Source/checkpoint parent `5b06a1605f3e9031f9310dc586c9b8d7d2912702`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:14:09.545Z · JR-138 · IN REVIEW
+
+- Added SlaEvent, SlaHistoryService and V15, with a composite tenant ticket and actor scope, server-owned ordering, backdated-insert guard and update/delete/truncate refusal. The report uses one inclusive query for timeline and count. UTC cutoffs use database microsecond resolution without rounding up. The internal fixture schema now includes the stored event UUID and the import regression expects V15.
+- Full backend sources compiled with ECJ 3.42.0 on Java 21. `bash runtime/test-backend.sh --select-class io.muzoo.ssc.patchit.service.SlaDatabaseTest`, 2/2 exit 0, applied V1–V15 on PostgreSQL 16.16. The four contract fixtures passed. Direct history behavioral tests are recorded in JR-139 and JR-140. No REST controller, GaugeIt integration or separately authorized outcome writer is registered.
+
+- Source/checkpoint parent `dc59aae7847c61a2e94a62b967ec5651013aaf6d`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.

@@ -4,11 +4,11 @@
   "asOf": "2026-12-01T00:00:50Z",
   "breachCount": 1,
   "events": [
-    {"kind": "RUNNING", "recordedAt": "2026-11-30T23:59:00Z", "dueAt": null, "breachAt": null, "interval": null},
-    {"kind": "BREACHED", "recordedAt": "2026-12-01T00:00:01Z", "dueAt": "2026-12-01T00:00:00Z", "breachAt": "2026-12-01T00:00:00Z", "interval": null},
-    {"kind": "PAUSED", "recordedAt": "2026-12-01T00:00:30Z", "dueAt": null, "breachAt": null,
+    {"eventId": "10000000-0000-4000-8000-000000000003", "kind": "RUNNING", "recordedAt": "2026-11-30T23:59:00Z", "dueAt": null, "breachAt": null, "interval": null},
+    {"eventId": "10000000-0000-4000-8000-000000000004", "kind": "BREACHED", "recordedAt": "2026-12-01T00:00:01Z", "dueAt": "2026-12-01T00:00:00Z", "breachAt": "2026-12-01T00:00:00Z", "interval": null},
+    {"eventId": "10000000-0000-4000-8000-000000000005", "kind": "PAUSED", "recordedAt": "2026-12-01T00:00:30Z", "dueAt": null, "breachAt": null,
      "interval": {"kind": "ACTIVE", "from": "2026-11-30T23:59:00Z", "to": "2026-12-01T00:00:30Z"}},
-    {"kind": "RUNNING", "recordedAt": "2026-12-01T00:00:50Z", "dueAt": null, "breachAt": null,
+    {"eventId": "10000000-0000-4000-8000-000000000007", "kind": "RUNNING", "recordedAt": "2026-12-01T00:00:50Z", "dueAt": null, "breachAt": null,
      "interval": {"kind": "PAUSE", "from": "2026-12-01T00:00:30Z", "to": "2026-12-01T00:00:50Z"}}
   ]
 }
