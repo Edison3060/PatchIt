@@ -343,3 +343,7 @@
 ### 2026-11-25T02:06:20.803Z · Session 13 JR-121
 
 - Pinned Phase 06 tree at c748bacb. TaskParser accepts nullable dueAt in whole-second UTC; JdbcImportBatchRepository stores due_at and the database supplies received_at. V4 records and V9 reviewed links are append-only. TicketCreationService binds the exact source row; no SlaRecord, policy version/source event fields or ticket SLA reader exist in this tree. Next checkpoint JR-122. See STEP-LOG for exact checks and open gates.
+
+### 2026-11-25T02:07:50.158Z · Session 13 JR-122
+
+- Draft 2020-12 accepted the complete v1 fixture and rejected a task missing its UTC timezone. `python scripts/check_session13_contracts.py` exited 0 after correcting an initial fixture-schema mismatch, where sourceEventAt referenced the nullable dueAt branch. Next checkpoint JR-123. See STEP-LOG for exact checks and open gates.

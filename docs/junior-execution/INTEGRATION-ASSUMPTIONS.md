@@ -139,3 +139,7 @@ Local Spring/PostgreSQL tests verified two distinct associations with ordered ev
 ### INT-013 | PROVISIONAL | JR-112 and JR-117 | Local ticket work contracts
 
 The activity and revision command versions are PatchIt-local and use the existing synthetic reviewed binding. Neither changes JudgeIt IDs, imported due dates, or the GaugeIt aggregation contract. An activity description carries no upstream or managed file identity. JudgeIt exporter and PatchIt security owner still need to verify signed import binding, and PatchIt product/security owners must approve storage retention, role grants, and any later exposure. Phase 07 must reconcile active clock mutation with revision semantics. See the Phase 06 contracts and Session 12 logs for local fixture and runtime evidence.
+
+### 2026-11-25 · JR-122 · PROVISIONAL
+
+INT-014. PatchIt-local patchit-judgeit/1 adds policyVersion and sourceEventAt to the existing offline envelope. importedAt is server-owned journal receipt time. A null dueAt represents unknown. Source repository inspection found no authoritative producer contract. JudgeIt exporter and PatchIt security/data owners must reconcile signed schema, tenant binding, timestamps and policy IDs before enabling real intake.

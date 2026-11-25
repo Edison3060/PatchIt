@@ -163,3 +163,7 @@ Use a default-disabled, tenant-scoped retirement event with an immutable actor, 
 ### 2026-11-24 | JR-112 and JR-117 | Ticket activity and operation receipts
 
 Keep activity text and attachment descriptions local and append-only. Use the current assigned operator model and existing default-disabled workflow switch while DEC-03 is open. Reuse the audit journal for versioned transition receipts, expose an internal conflict without altering the public GET shape, and keep historical revision zero on migration without reconstructing past operations. The migration guard covers current state and assignee changes. Phase 07 must review which active SLA updates participate in versioning. Retention, managed artifact reference intake, public routes and new authorization grants remain review items.
+
+### 2026-11-25 · JR-122
+
+Version the provisional intake separately, preserve exact UTC whole-second deadlines and source IDs, and keep v0 unknown metadata null. Read through the immutable reviewed ticket binding under a separate default-disabled switch. No new public privileges.

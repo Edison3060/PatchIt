@@ -1255,3 +1255,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Phase 06 is stacked in draft PR #6 with zero observed reviews/check runs. Inventory is complete at this revision. No runtime behavior was tested for this inventory.
 
 - Source/checkpoint parent `c748bacba5b3329337579d05964a18ca3bafc2a6`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:07:50.158Z · JR-122 · IN REVIEW
+
+- Draft 2020-12 accepted the complete v1 fixture and rejected a task missing its UTC timezone. `python scripts/check_session13_contracts.py` exited 0 after correcting an initial fixture-schema mismatch, where sourceEventAt referenced the nullable dueAt branch.
+- Changed docs/phase-07/IMPORTED-SLA-CONTRACT.md, contracts/patchit-judgeit-sla-v1.schema.json, two session-13 fixtures and the contract checking script. Typed service and independent reviewer approval remain pending.
+
+- Source/checkpoint parent `738f1b0b5cf351ab2291acb132b26f0e9a5e2835`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
