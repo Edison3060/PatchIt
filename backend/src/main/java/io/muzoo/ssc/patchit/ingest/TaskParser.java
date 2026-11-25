@@ -5,7 +5,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
@@ -19,6 +18,7 @@ import java.util.UUID;
 
 public final class TaskParser {
     public static final String VERSION = "patchit-judgeit/0";
+    public static final String SLA_VERSION = "patchit-judgeit/1";
     public static final int MAX_BYTES = 1_000_000;
     private static final int MAX_SCORE_SCALE = 16_383;
     private static final String UUID_PATTERN = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
@@ -27,10 +27,13 @@ public final class TaskParser {
     private static final DateTimeFormatter UTC_FORMAT = DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss'Z'").withResolverStyle(ResolverStyle.STRICT);
     private static final Set<String> ROOT_FIELDS = Set.of("schemaVersion", "sourceApp", "producerNamespace", "tenantId", "exportId", "tasks");
     private static final Set<String> TASK_FIELDS = Set.of("sourceFindingId", "sourceLogIds", "assetRef", "cvssVector", "cvssScore", "severity", "dueAt");
+    private static final Set<String> SLA_TASK_FIELDS = Set.of("sourceFindingId", "sourceLogIds", "assetRef",
+            "cvssVector", "cvssScore", "severity", "dueAt", "policyVersion", "sourceEventAt");
     private static final Set<String> SEVERITIES = Set.of("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO");
 
     public record SourceTask(UUID sourceFindingId, List<UUID> sourceLogIds, String assetRef,
-            String cvssVector, BigDecimal cvssScore, String severity, String dueAt, String recordSha256) {
+            String cvssVector, BigDecimal cvssScore, String severity, String dueAt, String recordSha256,
+            String policyVersion, String sourceEventAt) {
         public SourceTask {
             sourceLogIds = List.copyOf(sourceLogIds);
         }
@@ -53,7 +56,9 @@ public final class TaskParser {
             throw new IllegalArgumentException("Invalid import payload size");
         }
         Map<String, Object> root = object(new Decoder(raw).parse(), ROOT_FIELDS);
-        if (!VERSION.equals(root.get("schemaVersion")) || !"JudgeIt".equals(root.get("sourceApp"))) {
+        Object version = root.get("schemaVersion");
+        boolean includesSla = SLA_VERSION.equals(version);
+        if ((!VERSION.equals(version) && !includesSla) || !"JudgeIt".equals(root.get("sourceApp"))) {
             throw new IllegalArgumentException("Unsupported import contract");
         }
         if (!trustedIssuer.equals(root.get("producerNamespace"))) {
@@ -71,7 +76,7 @@ public final class TaskParser {
         List<SourceTask> tasks = new ArrayList<>();
         Set<String> identities = new HashSet<>();
         for (Object item : values) {
-            Map<String, Object> row = object(item, TASK_FIELDS);
+            Map<String, Object> row = object(item, includesSla ? SLA_TASK_FIELDS : TASK_FIELDS);
             UUID findingId = uuid(row.get("sourceFindingId"));
             List<Object> sourceIds = array(row.get("sourceLogIds"), 100);
             List<UUID> logs = new ArrayList<>();
@@ -90,25 +95,34 @@ public final class TaskParser {
             if (!SEVERITIES.contains(severity)) {
                 throw new IllegalArgumentException("Invalid upstream severity");
             }
-            String dueAt = null;
-            if (row.get("dueAt") != null) {
-                dueAt = string(row.get("dueAt"), UTC_PATTERN);
-                try {
-                    LocalDateTime.parse(dueAt, UTC_FORMAT).toInstant(ZoneOffset.UTC);
-                } catch (DateTimeParseException exception) {
-                    throw new IllegalArgumentException("Invalid UTC due date");
-                }
-            }
+            String dueAt = row.get("dueAt") == null ? null : utc(row.get("dueAt"), includesSla);
+            String policyVersion = includesSla ? string(row.get("policyVersion"), "[A-Za-z0-9._/-]{1,80}") : null;
+            String sourceEventAt = includesSla ? utc(row.get("sourceEventAt"), true) : null;
             if (!identities.add(findingId + "|" + assetRef)) {
                 throw new IllegalArgumentException("Duplicate source finding asset reference");
             }
             String canonical = findingId + "|" + assetRef + "|" + vector + "|"
                     + score.stripTrailingZeros().toPlainString() + "|" + severity + "|"
                     + (dueAt == null ? "NULL" : dueAt) + "|" + logs;
+            if (includesSla) {
+                canonical += "|" + SLA_VERSION + "|" + policyVersion + "|" + sourceEventAt;
+            }
             tasks.add(new SourceTask(findingId, logs, assetRef, vector, score, severity, dueAt,
-                    sha256(canonical)));
+                    sha256(canonical), policyVersion, sourceEventAt));
         }
-        return new ParsedBatch(tenantId, trustedIssuer, exportId, VERSION, tasks, sha256(raw), raw);
+        return new ParsedBatch(tenantId, trustedIssuer, exportId, includesSla ? SLA_VERSION : VERSION, tasks, sha256(raw), raw);
+    }
+
+    private static String utc(Object input, boolean requiresPositiveYear) {
+        String value = string(input, UTC_PATTERN);
+        try {
+            if (LocalDateTime.parse(value, UTC_FORMAT).getYear() == 0 && requiresPositiveYear) {
+                throw new IllegalArgumentException("Invalid UTC SLA timestamp");
+            }
+        } catch (DateTimeParseException exception) {
+            throw new IllegalArgumentException("Invalid UTC SLA timestamp");
+        }
+        return value;
     }
 
     public static String sha256(String text) {

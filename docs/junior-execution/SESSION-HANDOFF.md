@@ -347,3 +347,7 @@
 ### 2026-11-25T02:07:50.158Z · Session 13 JR-122
 
 - Draft 2020-12 accepted the complete v1 fixture and rejected a task missing its UTC timezone. `python scripts/check_session13_contracts.py` exited 0 after correcting an initial fixture-schema mismatch, where sourceEventAt referenced the nullable dueAt branch. Next checkpoint JR-123. See STEP-LOG for exact checks and open gates.
+
+### 2026-11-25T02:11:07.950Z · Session 13 JR-123
+
+- Added additive Flyway V13, v1 parsing and persistence, and a default-disabled internal administrator ticket-provenance reader using the exact tenant/issuer/batch/finding/asset binding. The existing journal trigger protects new fields from rewrites. v0 record digests are unchanged. Applied V1–V12 files are untouched. Next checkpoint JR-124. See STEP-LOG for exact checks and open gates.

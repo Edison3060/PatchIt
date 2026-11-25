@@ -53,14 +53,19 @@ public class JdbcImportBatchRepository implements ImportBatchRepository {
         int inserted = jdbc.update("""
                 INSERT INTO patchit.source_import_records
                     (tenant_id, import_batch_id, source_issuer, source_finding_id, asset_ref,
-                     source_log_ids, record_sha256, cvss_vector, cvss_score, severity, due_at)
-                VALUES (?, ?, ?, ?, ?, CAST(? AS jsonb), ?, ?, ?, ?, ?)
+                     source_log_ids, record_sha256, cvss_vector, cvss_score, severity, due_at,
+                     source_policy_version, source_event_at)
+                VALUES (?, ?, ?, ?, ?, CAST(? AS jsonb), ?, ?, ?, ?, ?, ?, ?)
                 """, batch.tenantId(), importBatchId, batch.sourceIssuer(), task.sourceFindingId(), task.assetRef(),
                 logIds, task.recordSha256(), task.cvssVector(), task.cvssScore(), task.severity(),
-                task.dueAt() == null ? null : Timestamp.from(Instant.parse(task.dueAt())));
+                timestamp(task.dueAt()), task.policyVersion(), timestamp(task.sourceEventAt()));
         if (inserted != 1) {
             throw new IllegalStateException("Import candidate write failed");
         }
+    }
+
+    private static Timestamp timestamp(String value) {
+        return value == null ? null : Timestamp.from(Instant.parse(value));
     }
 
     @Override

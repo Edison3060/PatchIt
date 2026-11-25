@@ -1262,3 +1262,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Changed docs/phase-07/IMPORTED-SLA-CONTRACT.md, contracts/patchit-judgeit-sla-v1.schema.json, two session-13 fixtures and the contract checking script. Typed service and independent reviewer approval remain pending.
 
 - Source/checkpoint parent `738f1b0b5cf351ab2291acb132b26f0e9a5e2835`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:11:07.950Z · JR-123 · IN REVIEW
+
+- Added additive Flyway V13, v1 parsing and persistence, and a default-disabled internal administrator ticket-provenance reader using the exact tenant/issuer/batch/finding/asset binding. The existing journal trigger protects new fields from rewrites. v0 record digests are unchanged. Applied V1–V12 files are untouched.
+- OpenJDK 21.0.13.1 compiled all backend application and current test sources, exit 0, using `javac -proc:none -parameters -encoding UTF-8 -source 21 -target 21 -cp <resolved jars> -d <classes> @<sources>`. Maven compiler attempts with the runtime-only JDK failed at release 21; a direct compiler-module run passed. Contract fixture validation exited 0. Native Flyway and service behavior are checked in JR-124–125.
+- Changed TaskParser, JdbcImportBatchRepository, SlaRecord, ImportedSlaService and V13. Kept the public ticket API shape and role grants unchanged. Signed producer data and independent review are pending.
+
+- Source/checkpoint parent `61a0ded205cb893edc3a39748f9f25067b23c3bd`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
