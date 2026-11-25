@@ -1388,3 +1388,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - A later synthetic fixture set the ticket's terminal state and recorded RISK_ACCEPTED after stopping the clock. The outcome stayed distinct from resolution and the breach remained counted. The earlier report was byte-equivalent as a typed value. Both SLA services are absent from the Spring application context. The direct synthetic terminal-state setup does not verify risk authority.
 
 - Source/checkpoint parent `90e3f8def9052a3baafee6bedfa30c53fa5dbbd4`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:17:30.660Z · JR-140 · IN REVIEW
+
+- `bash runtime/test-backend.sh` ran the full JUnit Console 6.0.3 scan with ECJ 3.42.0 on Java 21.0.13.1, Spring Boot 4.1.2, PostgreSQL 16.16 and Flyway V1–V15. Expected and observed 36/36 pass with zero skips, exit 0. A two-thread breach observation wrote one event. Cross-tenant reads/writes and revoked reads failed generically. Attempted risk acceptance while still in TRIAGE was rejected, the clock reversal returned a fixed error, and direct backdated INSERT, UPDATE, DELETE and TRUNCATE were refused on the disposable database. The original typed report and ticket state were equal after rejection. Captured debug codes had no ticket or tenant identifiers.
+- V13-to-V15 upgrade and Flyway validation passed and preserved exact source metadata. Session 11, 13 and 14 fixture checks and eleven smoke scripts passed. Frontend 25/25 with build and lint passed after reinstalling dependencies from the version ranges because the branch has no lockfile. See Session 14 review for commands and scope.
+- Roll forward only after review if a migration was ever applied to a shared environment. Required CI, phase approvals, provider and owner SLA policies, genuine interoperability and operational clock persistence are still pending.
+
+- Source/checkpoint parent `365f9ee23b387599b086d415c1c5b228c8c7bb5f`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.

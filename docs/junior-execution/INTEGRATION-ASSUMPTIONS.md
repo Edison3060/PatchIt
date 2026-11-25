@@ -155,3 +155,7 @@ patchit-sla-escalation-policy/0 is a PatchIt-local fixture. It uses the existing
 ### INT-017 · PROVISIONAL · JR-137
 
 patchit-sla-history/0 projects one tenant ticket's recorded evidence locally. It preserves the exact stored source deadline and distinguishes recorded time from the logical source-deadline boundary, active/pause intervals and terminal outcomes. The timeline is neither a JudgeIt envelope nor a GaugeIt export. Reconcile effective deadline, reopen cycles, source revisions, retest/outcome authority and period methodology with PatchIt product/security and GaugeIt owners before integration.
+
+### INT-016 and INT-017 · Session 14 verification
+
+Spring/PostgreSQL V1–V15 and synthetic JudgeIt ingestion verified local outbox deduplication, bounded simulated outcomes, exact provenance, immutable timeline cutoffs and tenant denial. Sender/recipient policy, approved clock/source revision semantics, signed JudgeIt verification and genuine GaugeIt interoperability remain pending. Neither services nor fixtures create a new live cross-application link.

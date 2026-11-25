@@ -417,3 +417,7 @@ Implemented V15, immutable tenant SLA evidence and a bounded report from the sto
 ### 2026-11-25T14:14:59.042Z · Session 14 JR-139
 
 The persisted timeline and count reconciled at the exact observation cutoff, including active/pause durations and a distinct risk outcome. Next JR-140 on work/patchit-phase-07. See STEP-LOG for verification and open gates.
+
+### 2026-11-25T14:17:30.660Z · Session 14 JR-140
+
+Rejected backdated writes, unauthorized exceptions and history edits. All 36 backend and 25 frontend tests passed locally. Session 14 boundary reached. Verify the saved controller before starting Session 15 JR-141–JR-150 on Phase 08 stacked on this unmerged Phase 07 branch. See docs/phase-07/SESSION-14-REVIEW.md for regression evidence and remaining acceptance gates.

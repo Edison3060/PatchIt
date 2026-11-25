@@ -29,7 +29,10 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -58,7 +61,9 @@ class SlaDatabaseTest {
                 "--APP_SESSION_SECRET=" + UUID.randomUUID(), "--APP_CORS_ORIGINS=http://127.0.0.1",
                 "--server.address=127.0.0.1", "--server.port=0",
                 "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
-                "--patchit.ticket-workflow.internal-enabled=true");
+                "--patchit.ticket-workflow.internal-enabled=true",
+                "--logging.level.io.muzoo.ssc.patchit.service.SlaTicketScope=DEBUG",
+                "--logging.level.io.muzoo.ssc.patchit.service.SlaHistoryService=DEBUG");
         jdbc = context.getBean(JdbcTemplate.class);
         assertTrue(context.getBeansOfType(SlaEscalationService.class).isEmpty());
         assertTrue(context.getBeansOfType(SlaHistoryService.class).isEmpty());
@@ -226,6 +231,69 @@ class SlaDatabaseTest {
         assertEquals(List.of(admin.principalId()), jdbc.queryForList("""
                 SELECT DISTINCT actor_id FROM patchit.sla_history WHERE tenant_id = ? AND ticket_id = ?
                 """, UUID.class, admin.tenantId(), ticketId));
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void rejectsBackdatingAndUnauthorizedOutcomeWithoutRewritingHistory(CapturedOutput output) throws Exception {
+        var admin = newAdmin();
+        var foreign = newAdmin();
+        var ticketId = importedTicket(admin, true);
+        var now = DUE.plusSeconds(1);
+        var clock = new TestClock(now);
+        var history = new SlaHistoryService(scope(clock));
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var first = executor.submit(() -> {
+                start.await();
+                return history.observeBreach(admin, ticketId);
+            });
+            var second = executor.submit(() -> {
+                start.await();
+                return history.observeBreach(admin, ticketId);
+            });
+            start.countDown();
+            assertTrue(first.get(10, TimeUnit.SECONDS) ^ second.get(10, TimeUnit.SECONDS));
+        }
+        var before = history.report(admin, ticketId, now);
+        var eventId = before.events().getFirst().eventId();
+
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> history.recordOutcome(foreign, ticketId, Kind.RISK_ACCEPTED)).getMessage());
+        assertThrows(SecurityException.class, () -> history.report(foreign, ticketId, now));
+        assertEquals("SLA_OUTCOME_UNAVAILABLE", assertThrows(IllegalStateException.class,
+                () -> history.recordOutcome(admin, ticketId, Kind.RISK_ACCEPTED)).getMessage());
+        assertEquals("SLA_CUTOFF_IN_FUTURE", assertThrows(IllegalStateException.class,
+                () -> history.report(admin, ticketId, now.plusSeconds(1))).getMessage());
+        clock.now = DUE;
+        assertEquals("SLA_HISTORY_CLOCK_REVERSED", assertThrows(IllegalStateException.class,
+                () -> history.recordClock(admin, ticketId, SlaClockService.Status.RUNNING)).getMessage());
+        clock.now = now;
+
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.sla_history SET breach_at = ? WHERE tenant_id = ? AND event_id = ?
+                """, SlaTicketScope.timestamp(now), admin.tenantId(), eventId));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                INSERT INTO patchit.sla_history (tenant_id, ticket_id, event_id, actor_id, kind, recorded_at)
+                VALUES (?, ?, ?, ?, 'RUNNING', ?)
+                """, admin.tenantId(), ticketId, UUID.randomUUID(), admin.principalId(),
+                SlaTicketScope.timestamp(DUE)));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                DELETE FROM patchit.sla_history WHERE tenant_id = ? AND event_id = ?
+                """, admin.tenantId(), eventId));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.execute("TRUNCATE patchit.sla_history"));
+        assertEquals(before, history.report(admin, ticketId, now));
+        assertEquals("TRIAGE", jdbc.queryForObject("""
+                SELECT state FROM patchit.tickets WHERE tenant_id = ? AND ticket_id = ?
+                """, String.class, admin.tenantId(), ticketId));
+        jdbc.update("UPDATE patchit.memberships SET active = false WHERE tenant_id = ? AND principal_id = ?",
+                admin.tenantId(), admin.principalId());
+        assertThrows(SecurityException.class, () -> history.report(admin, ticketId, now));
+        var diagnostics = output.getAll().lines().filter(line -> line.contains("SLA_")).toList();
+        assertTrue(diagnostics.stream().anyMatch(line -> line.contains("SLA_HISTORY_CLOCK_REVERSED")));
+        assertTrue(diagnostics.stream().anyMatch(line -> line.contains("SLA_TICKET_SCOPE_UNAVAILABLE")));
+        assertFalse(diagnostics.stream().anyMatch(line -> line.contains(ticketId.toString())
+                || line.contains(admin.tenantId().toString())));
     }
 
     private static SlaTicketScope scope(Clock clock) {
