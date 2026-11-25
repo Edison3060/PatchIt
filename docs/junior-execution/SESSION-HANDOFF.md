@@ -413,3 +413,7 @@ Defined a tenant ticket report with observed breach, server-time intervals and s
 ### 2026-11-25T14:14:09.545Z · Session 14 JR-138
 
 Implemented V15, immutable tenant SLA evidence and a bounded report from the stored timeline. Next JR-139 on work/patchit-phase-07. See STEP-LOG for verification and open gates.
+
+### 2026-11-25T14:14:59.042Z · Session 14 JR-139
+
+The persisted timeline and count reconciled at the exact observation cutoff, including active/pause durations and a distinct risk outcome. Next JR-140 on work/patchit-phase-07. See STEP-LOG for verification and open gates.

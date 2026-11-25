@@ -142,7 +142,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-136 | Inventory Breach history and reporting inputs | 14 | DONE | [Step log](STEP-LOG.md) | Inventoried the provisional DTO, breach counter, policy model and missing durable history and report owner. |
 | JR-137 | Freeze Breach history and reporting interface | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Defined a tenant ticket report with observed breach, server-time intervals and separate remedial outcomes. |
 | JR-138 | Implement Breach history and reporting owner | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Implemented V15, immutable tenant SLA evidence and a bounded report from the stored timeline. |
-| JR-139 | Test Breach history and reporting happy case | 14 | NOT STARTED | — | — |
+| JR-139 | Test Breach history and reporting happy case | 14 | IN REVIEW | [Step log](STEP-LOG.md) | The persisted timeline and count reconciled at the exact observation cutoff, including active/pause durations and a distinct risk outcome. |
 | JR-140 | Test Breach history and reporting failure case | 14 | NOT STARTED | — | — |
 | JR-141 | Inventory Fix submission and retest request inputs | 15 | NOT STARTED | — | — |
 | JR-142 | Freeze Fix submission and retest request interface | 15 | NOT STARTED | — | — |

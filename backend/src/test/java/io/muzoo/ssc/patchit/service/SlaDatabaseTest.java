@@ -1,11 +1,14 @@
 package io.muzoo.ssc.patchit.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.muzoo.ssc.patchit.PatchItApplication;
 import io.muzoo.ssc.patchit.domain.AssetFindingLink.SourceRevision;
+import io.muzoo.ssc.patchit.domain.SlaEvent;
+import io.muzoo.ssc.patchit.domain.SlaEvent.Kind;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
@@ -17,6 +20,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
@@ -57,6 +61,7 @@ class SlaDatabaseTest {
                 "--patchit.ticket-workflow.internal-enabled=true");
         jdbc = context.getBean(JdbcTemplate.class);
         assertTrue(context.getBeansOfType(SlaEscalationService.class).isEmpty());
+        assertTrue(context.getBeansOfType(SlaHistoryService.class).isEmpty());
     }
 
     @AfterAll
@@ -158,6 +163,69 @@ class SlaDatabaseTest {
                 Integer.class, admin.tenantId()));
         assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM patchit.sla_outbox WHERE tenant_id = ?",
                 Integer.class, foreign.tenantId()));
+    }
+
+    @Test
+    void reconcilesBreachCountAndClockIntervalsAtAnAsOfCutoff() throws Exception {
+        var admin = newAdmin();
+        var ticketId = importedTicket(admin, true);
+        var unknownId = importedTicket(admin, false);
+        var start = DUE.minusSeconds(60);
+        var observed = DUE.plusSeconds(1);
+        var paused = DUE.plusSeconds(30);
+        var resumed = DUE.plusSeconds(50);
+        var clock = new TestClock(start);
+        var history = new SlaHistoryService(scope(clock));
+        history.recordClock(admin, ticketId, SlaClockService.Status.RUNNING);
+
+        clock.now = DUE;
+        assertFalse(history.observeBreach(admin, ticketId));
+        clock.now = observed;
+        assertTrue(history.observeBreach(admin, ticketId));
+        assertFalse(history.observeBreach(admin, ticketId));
+        assertFalse(history.observeBreach(admin, unknownId));
+
+        clock.now = paused;
+        history.recordClock(admin, ticketId, SlaClockService.Status.PAUSED);
+        clock.now = resumed;
+        history.recordClock(admin, ticketId, SlaClockService.Status.RUNNING);
+        var report = history.report(admin, ticketId, resumed);
+        assertEquals("patchit-sla-history/0", report.schemaVersion());
+        assertEquals(ticketId, report.ticketId());
+        assertEquals(resumed, report.asOf());
+        assertEquals(1L, report.breachCount());
+        assertEquals(List.of(Kind.RUNNING, Kind.BREACHED, Kind.PAUSED, Kind.RUNNING),
+                report.events().stream().map(SlaEvent::kind).toList());
+        var breach = report.events().get(1);
+        assertEquals(DUE, breach.dueAt());
+        assertEquals(DUE, breach.breachAt());
+        assertEquals(observed, breach.recordedAt());
+        assertEquals(new SlaEvent.Interval(SlaEvent.IntervalKind.ACTIVE, start, paused),
+                report.events().get(2).interval());
+        assertEquals(new SlaEvent.Interval(SlaEvent.IntervalKind.PAUSE, paused, resumed),
+                report.events().get(3).interval());
+
+        var before = history.report(admin, ticketId, observed.minusNanos(1));
+        assertEquals(0L, before.breachCount());
+        assertEquals(List.of(report.events().getFirst()), before.events());
+        var atObservation = history.report(admin, ticketId, observed);
+        assertEquals(1L, atObservation.breachCount());
+        assertEquals(report.events().subList(0, 2), atObservation.events());
+        assertEquals(0L, history.report(admin, unknownId, resumed).breachCount());
+
+        clock.now = resumed.plusSeconds(1);
+        jdbc.update("UPDATE patchit.tickets SET state = 'RISK_ACCEPTED' WHERE tenant_id = ? AND ticket_id = ?",
+                admin.tenantId(), ticketId);
+        history.recordClock(admin, ticketId, SlaClockService.Status.STOPPED);
+        assertTrue(history.recordOutcome(admin, ticketId, Kind.RISK_ACCEPTED));
+        assertFalse(history.recordOutcome(admin, ticketId, Kind.RISK_ACCEPTED));
+        var later = history.report(admin, ticketId, clock.now);
+        assertEquals(Kind.RISK_ACCEPTED, later.events().getLast().kind());
+        assertEquals(1L, later.breachCount());
+        assertEquals(report, history.report(admin, ticketId, resumed));
+        assertEquals(List.of(admin.principalId()), jdbc.queryForList("""
+                SELECT DISTINCT actor_id FROM patchit.sla_history WHERE tenant_id = ? AND ticket_id = ?
+                """, UUID.class, admin.tenantId(), ticketId));
     }
 
     private static SlaTicketScope scope(Clock clock) {

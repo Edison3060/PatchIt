@@ -1381,3 +1381,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Full backend sources compiled with ECJ 3.42.0 on Java 21. `bash runtime/test-backend.sh --select-class io.muzoo.ssc.patchit.service.SlaDatabaseTest`, 2/2 exit 0, applied V1–V15 on PostgreSQL 16.16. The four contract fixtures passed. Direct history behavioral tests are recorded in JR-139 and JR-140. No REST controller, GaugeIt integration or separately authorized outcome writer is registered.
 
 - Source/checkpoint parent `dc59aae7847c61a2e94a62b967ec5651013aaf6d`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:14:59.042Z · JR-139 · IN REVIEW
+
+- `bash runtime/test-backend.sh --select-class io.muzoo.ssc.patchit.service.SlaDatabaseTest`, 3/3 exit 0, on the local Spring/PostgreSQL/Flyway V1–V15 stack. Before and exactly at the deadline there was no breach. One nanosecond before the first recorded observation the report counted 0, and at observation it counted 1 with the canonical deadline and server timestamp. A second observation and a null deadline created no breach. The report closed exact 90-second ACTIVE and 20-second PAUSE intervals. The actor UUID was verified in the database.
+- A later synthetic fixture set the ticket's terminal state and recorded RISK_ACCEPTED after stopping the clock. The outcome stayed distinct from resolution and the breach remained counted. The earlier report was byte-equivalent as a typed value. Both SLA services are absent from the Spring application context. The direct synthetic terminal-state setup does not verify risk authority.
+
+- Source/checkpoint parent `90e3f8def9052a3baafee6bedfa30c53fa5dbbd4`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
