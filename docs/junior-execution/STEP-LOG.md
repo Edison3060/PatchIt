@@ -1308,3 +1308,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Changed SlaClockService only. No clock migration. Operational rule approval, tenant-scoped persistence and independent review remain pending.
 
 - Source/checkpoint parent `573266391c4df55452c8757b6a7204d1b98ecd80`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:18:39.541Z · JR-129 · IN REVIEW
+
+- JUnit Console 6.0.3 `execute --select-class io.muzoo.ssc.patchit.service.SlaClockServiceTest`, 3/3, exit 0. The synthetic business fixture accrues one hour on Friday, no new hours over the weekend or Monday holiday, and reaches three hours Tuesday at 11:00 UTC.
+- Early pause and resume excluded the approved synthetic pause period. Stop and reopen preserved the previous two hours, then accrued a third. America/New_York spring/fall windows counted two and four actual hours. The clock output retains the version and underlying server as-of instant.
+- Added SlaClockServiceTest. Calculation passes for the synthetic fixture; owner-approved calendar, live actor and ticket wiring, persisted audit and independent review remain pending.
+
+- Source/checkpoint parent `ee183c0b106844aa60f596a0ae3c9d5af6401fb5`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.

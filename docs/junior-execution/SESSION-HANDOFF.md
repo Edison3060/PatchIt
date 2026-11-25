@@ -371,3 +371,7 @@
 ### 2026-11-25T02:17:42.094Z · Session 13 JR-128
 
 - Implemented package-local SlaClockService using a Java Clock, immutable policy and state, elapsed/business calendars, expiring pauses, resume, stop and reopen. Each action reads server time once. Scope is an isolated calculator with no route, Spring registration or database mutation. Imported SLA values stay immutable. Next checkpoint JR-129. See STEP-LOG for exact checks and open gates.
+
+### 2026-11-25T02:18:39.541Z · Session 13 JR-129
+
+- JUnit Console 6.0.3 `execute --select-class io.muzoo.ssc.patchit.service.SlaClockServiceTest`, 3/3, exit 0. The synthetic business fixture accrues one hour on Friday, no new hours over the weekend or Monday holiday, and reaches three hours Tuesday at 11:00 UTC. Next checkpoint JR-130. See STEP-LOG for exact checks and open gates.
