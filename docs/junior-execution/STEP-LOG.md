@@ -1340,3 +1340,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Added SLA-ESCALATION-CONTRACT.md, the versioned policy schema and two synthetic fixtures. Authoritative operational approvals for calendars, routing and delivery are pending.
 
 - Source/checkpoint parent `56c69021417165dd17b9fbcacc02ba8557e37fb4`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:09:47.321Z · JR-133 · IN REVIEW
+
+- Added SlaTicketScope, SlaEscalationService and Flyway V14. Checks verified for active tenant administration, exact source joins, transaction locks, single tenant-ticket queue record, stable route snapshot and conditional attempt advancement. ImportJournalDatabaseTest expects V14.
+- ECJ 3.42.0 on OpenJDK 21.0.13.1 compiled the full backend main/test sources with project dependency classpath and three inherited warnings. The first focused runtime attempt reached disposable PostgreSQL connection setup and failed because the earlier server process had exited. JR-134 records the runtime check. No transport or public route is registered.
+
+- Source/checkpoint parent `eabefc10e72e73ca19e29d6f1f47501078510085`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
