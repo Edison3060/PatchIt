@@ -1361,3 +1361,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - The service emits fixed debug codes for unavailable scope and non-due attempts, with no route or identifiers in those messages. Delivery side effects, recipient and provider policy remain pending.
 
 - Source/checkpoint parent `d1f3de1a43dd4fcd74fe6492c82a0ce902fa52e1`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-25T14:11:05.259Z · JR-136 · DONE
+
+- `rg -ni 'sla|breach' backend/src/main/java/io/muzoo/ssc/patchit/{domain,web,repository}` at the current branch showed SlaRecord and the provisional DomainDtoEnvelope.SLAEvent, an in-memory SlaVerificationPolicy, and PostureMetricsAdapter's snapshot calculation. Read the controller and source migration inventory, suite handoff, product spec and Session 13 review. No tenant-scoped persisted SLA event timeline or SlaController was present. V14 stores queue state, with a distinct purpose from breach history.
+- Applicable exact source records and ticket guards exist locally. Authentic JudgeIt format and owner policy remain pending. GaugeIt aggregation and period/cutoff semantics are still open in the suite handoff. Continue with an isolated append-only read model using report knowledge as-of, active/pause intervals, and distinct outcomes. No endpoint or GaugeIt export change.
+
+- Source/checkpoint parent `870acda71a0d7299d7b3f92c7567d6212fe49243`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
