@@ -1286,3 +1286,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Added a fixed DEBUG code with format guidance and no payload or IDs in TaskImportService, and runtime coverage in AssetManagementDatabaseTest. Signed producer, policy override approval and independent review remain pending.
 
 - Source/checkpoint parent `3a1d5a20fd898a8b1c28b7dc7114d8a1251df3b1`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.
+
+### 2026-11-25T02:15:46.293Z · JR-126 · DONE
+
+- Inspected the Phase 01 SlaVerificationPolicy, its smoke fixtures, ticket workflow/revision rules, V13 journal and suite specifications. The inherited policy compares source dueAt against an as-of argument, and intentionally rejects pause and reopen. No SlaClockService, FakeClock suite, durable clock history or approved calendar exists in the inspected phase tree.
+- DEC-05 and the suite handoff leave calendar, pause and reopen policy pending. PatchIt owns operational timing, JudgeIt owns the immutable deadline and producer policy identity. Production wiring needs approved tenant-scoped grants, clock event persistence and revision participation. Inventory complete; no runtime change in this checkpoint.
+
+- Source/checkpoint parent `39be4e2681564a8b638dca70463c64cb0fdf61fc`. Owner PatchIt Builder Lead. Revert unapplied changes on the draft branch. Applied schema requires a reviewed forward migration.

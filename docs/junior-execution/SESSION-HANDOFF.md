@@ -359,3 +359,7 @@
 ### 2026-11-25T02:15:42.692Z · Session 13 JR-125
 
 - Spring/PostgreSQL focused JUnit test rejects both missing source-event timezone and missing dueAt timezone without inserting batch, payload or record. Changed exact export replay conflicts; the append-only journal rejected an in-place UPDATE. Cross-tenant read returned empty and the disabled internal flag denied access. Next checkpoint JR-126. See STEP-LOG for exact checks and open gates.
+
+### 2026-11-25T02:15:46.293Z · Session 13 JR-126
+
+- Inspected the Phase 01 SlaVerificationPolicy, its smoke fixtures, ticket workflow/revision rules, V13 journal and suite specifications. The inherited policy compares source dueAt against an as-of argument, and intentionally rejects pause and reopen. No SlaClockService, FakeClock suite, durable clock history or approved calendar exists in the inspected phase tree. Next checkpoint JR-127. See STEP-LOG for exact checks and open gates.
