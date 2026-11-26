@@ -162,7 +162,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-156 | Inventory Risk exception with expiry inputs | 16 | DONE | [Step log](STEP-LOG.md) | Inventory risk policy and missing persistence |
 | JR-157 | Freeze Risk exception with expiry interface | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Define a bounded risk exception command and fixtures |
 | JR-158 | Implement Risk exception with expiry owner | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Implement append-only expiring risk exceptions |
-| JR-159 | Test Risk exception with expiry happy case | 16 | NOT STARTED | — | — |
+| JR-159 | Test Risk exception with expiry happy case | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Verify risk expiry and explicit recertification |
 | JR-160 | Test Risk exception with expiry failure case | 16 | NOT STARTED | — | — |
 | JR-161 | Inventory Ticket Kanban board inputs | 17 | NOT STARTED | — | — |
 | JR-162 | Freeze Ticket Kanban board interface | 17 | NOT STARTED | — | — |

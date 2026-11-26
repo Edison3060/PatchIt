@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.muzoo.ssc.patchit.PatchItApplication;
 import io.muzoo.ssc.patchit.domain.AssetFindingLink.SourceRevision;
 import io.muzoo.ssc.patchit.domain.RetestRequest;
+import io.muzoo.ssc.patchit.domain.RiskAcceptance;
 import io.muzoo.ssc.patchit.domain.Ticket.State;
 import io.muzoo.ssc.patchit.domain.TicketRecurrence;
 import io.muzoo.ssc.patchit.domain.Verification;
@@ -17,7 +18,9 @@ import io.muzoo.ssc.patchit.security.TenantRole;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.DriverManager;
+import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
@@ -65,7 +68,8 @@ class RetestDatabaseTest {
                 "--patchit.ticket-workflow.internal-enabled=true",
                 "--patchit.ticket-recurrence.internal-enabled=true",
                 "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG",
-                "--logging.level.io.muzoo.ssc.patchit.service.RetestService=DEBUG");
+                "--logging.level.io.muzoo.ssc.patchit.service.RetestService=DEBUG",
+                "--logging.level.io.muzoo.ssc.patchit.service.RiskAcceptanceService=DEBUG");
         jdbc = context.getBean(JdbcTemplate.class);
         assertTrue(context.getBeansOfType(RetestService.class).isEmpty());
         service = new RetestService(jdbc, context.getBean(ActiveMembership.class),
@@ -396,6 +400,77 @@ class RetestDatabaseTest {
         assertFalse(workflow.reopen(sample.verifier(), sample.ticket(), command).replayed());
         assertEquals("IN_PROGRESS:4:" + FINDING, ticketState(sample));
         assertEquals(1, recurrences(sample));
+    }
+
+    @Test
+    void riskAcceptanceExpiresIndependentlyOfVerifiedResolution() throws Exception {
+        var sample = sample();
+        var verifiedSample = sample();
+        resolve(verifiedSample);
+        UUID tenant = sample.assignee().tenantId();
+        var approver = member(tenant, TenantRole.RISK_APPROVER);
+        var starts = Instant.parse("2026-11-26T00:00:00Z");
+        var expires = starts.plusSeconds(3600);
+        var risk = riskAt(starts);
+        var command = exceptionFor(sample, expires);
+        String originalSla = importedSla(sample);
+        assertTrue(context.getBeansOfType(RiskAcceptanceService.class).isEmpty());
+        assertFalse(risk.hasActiveException(approver, sample.ticket()));
+
+        var receipt = risk.accept(approver, sample.ticket(), command);
+        var expected = new RiskAcceptance(sample.ticket(), command.acceptanceId(), 1L,
+                approver.principalId(), sample.assignee().principalId(), starts, expires);
+        assertEquals(new RiskAcceptance.Receipt(expected, false), receipt);
+        assertEquals(new RiskAcceptance.Receipt(expected, true), risk.accept(approver, sample.ticket(), command));
+        assertEquals(expires, receipt.acceptance().recertificationDueAt());
+        assertFalse(riskAt(starts.minusSeconds(1)).hasActiveException(approver, sample.ticket()));
+        assertTrue(risk.hasActiveException(approver, sample.ticket()));
+        assertTrue(riskAt(expires.minusNanos(1_000)).hasActiveException(approver, sample.ticket()));
+        assertFalse(riskAt(expires).hasActiveException(approver, sample.ticket()));
+        assertFalse(riskAt(expires.plusSeconds(1)).hasActiveException(approver, sample.ticket()));
+        assertEquals(1, riskRecords(sample));
+        assertEquals(1, riskAudit(sample));
+        assertEquals(0, transitions(sample, "RESOLVED"));
+        assertEquals("IN_PROGRESS:1:" + FINDING, ticketState(sample));
+        assertEquals("RESOLVED:3:" + FINDING, ticketState(verifiedSample));
+        assertEquals(1, transitions(verifiedSample, "RESOLVED"));
+        assertEquals(originalSla, importedSla(sample));
+        assertEquals(command.reason(), jdbc.queryForObject("""
+                SELECT reason FROM patchit.risk_acceptances
+                WHERE tenant_id = ? AND ticket_id = ? AND acceptance_id = ?
+                """, String.class, tenant, sample.ticket(), command.acceptanceId()));
+
+        var renewal = riskAt(expires);
+        var newCommand = exceptionFor(sample, expires.plusSeconds(3600));
+        assertFalse(renewal.accept(approver, sample.ticket(), newCommand).replayed());
+        assertTrue(renewal.hasActiveException(approver, sample.ticket()));
+        service.submit(sample.assignee(), sample.ticket(), request(sample.verifier()));
+        assertFalse(renewal.hasActiveException(approver, sample.ticket()));
+        assertEquals(2, riskRecords(sample));
+        assertEquals(2, riskAudit(sample));
+    }
+
+    private static RiskAcceptanceService riskAt(Instant instant) {
+        return new RiskAcceptanceService(jdbc, context.getBean(ActiveMembership.class),
+                context.getBean(TransactionTemplate.class), Clock.fixed(instant, ZoneOffset.UTC));
+    }
+
+    private static RiskAcceptance.Command exceptionFor(Sample sample, Instant expiry) {
+        return new RiskAcceptance.Command(RiskAcceptance.VERSION, UUID.randomUUID(), 1L,
+                sample.assignee().principalId(), "Temporary synthetic maintenance exception.", expiry);
+    }
+
+    private static int riskRecords(Sample sample) {
+        return jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.risk_acceptances WHERE tenant_id = ? AND ticket_id = ?
+                """, Integer.class, sample.assignee().tenantId(), sample.ticket());
+    }
+
+    private static int riskAudit(Sample sample) {
+        return jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.audit_events WHERE tenant_id = ? AND ticket_id = ?
+                    AND event_type = 'RISK_EXCEPTION_RECORDED'
+                """, Integer.class, sample.assignee().tenantId(), sample.ticket());
     }
 
     private static Verification resolve(Sample sample) {
