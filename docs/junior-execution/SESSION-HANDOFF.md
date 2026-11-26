@@ -1,8 +1,8 @@
 # PatchIt Session 16 handoff
 
 - Branch `work/patchit-phase-08`, draft PR #8, stacked on unmerged Phase 07. Controller claim `8dd9ec7e67987b10d49eda5535ec616267a518a8`.
-- Latest JR-159 IN REVIEW. Verify risk expiry and explicit recertification. See the append-only log for evidence.
-- Continue with JR-160 on this branch.
+- Latest JR-160 IN REVIEW. Verify denial expiry and full Phase 08 regression. See the append-only log for evidence.
+- Reconcile all ten pushed checkpoints and the phase gate with the authoritative controller before beginning another session.
 - Pending DEC-03/04/07, evidence custody, signed JudgeIt tenant binding, GaugeIt aggregation, applicable CI and independent security review.
 
 <!-- session16-handoff-end -->

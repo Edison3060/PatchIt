@@ -22,6 +22,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.UUID;
+import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -254,7 +255,8 @@ class RetestDatabaseTest {
                         sample.ticket()));
         assertThrows(DataIntegrityViolationException.class,
                 () -> jdbc.update("DELETE FROM patchit.verifications WHERE ticket_id = ?", sample.ticket()));
-        assertThrows(DataIntegrityViolationException.class, () -> jdbc.execute("TRUNCATE patchit.verifications"));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.execute("TRUNCATE patchit.verifications, patchit.ticket_recurrences"));
         assertEquals("FAILED", jdbc.queryForObject("""
                 SELECT outcome FROM patchit.verifications WHERE tenant_id = ? AND ticket_id = ?
                 """, String.class, sample.assignee().tenantId(), sample.ticket()));
@@ -336,7 +338,7 @@ class RetestDatabaseTest {
 
         try (var executor = Executors.newFixedThreadPool(2)) {
             var start = new CountDownLatch(1);
-            var reopen = (java.util.concurrent.Callable<TicketRecurrence.Receipt>) () -> {
+            var reopen = (Callable<TicketRecurrence.Receipt>) () -> {
                 start.await();
                 return workflow.reopen(sample.verifier(), sample.ticket(), command);
             };
@@ -448,6 +450,112 @@ class RetestDatabaseTest {
         assertFalse(renewal.hasActiveException(approver, sample.ticket()));
         assertEquals(2, riskRecords(sample));
         assertEquals(2, riskAudit(sample));
+    }
+
+    @Test
+    void invalidRiskAcceptanceLeavesTheTicketAndAuditUnchanged(CapturedOutput output) throws Exception {
+        var sample = sample();
+        var foreign = sample();
+        var starts = Instant.parse("2026-11-26T00:00:00Z");
+        var risk = riskAt(starts);
+        UUID tenant = sample.assignee().tenantId();
+        var approver = member(tenant, TenantRole.RISK_APPROVER);
+        var foreignApprover = member(foreign.assignee().tenantId(), TenantRole.RISK_APPROVER);
+        var valid = exceptionFor(sample, starts.plusSeconds(3600));
+
+        for (var actor : new SessionPrincipal[] {null, sample.assignee(), foreignApprover}) {
+            assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                    () -> risk.accept(actor, sample.ticket(), valid)).getMessage());
+        }
+        assertEquals("INVALID_RISK_COMMAND", assertThrows(IllegalArgumentException.class,
+                () -> risk.accept(approver, sample.ticket(), null)).getMessage());
+        for (String reason : new String[] {"", "  ", "too short", "Synthetic <markup> reason"}) {
+            assertEquals("INVALID_RISK_COMMAND", assertThrows(IllegalArgumentException.class,
+                    () -> new RiskAcceptance.Command(RiskAcceptance.VERSION, UUID.randomUUID(), 1L,
+                            valid.ownerId(), reason, valid.expiresAt())).getMessage());
+        }
+        for (Instant expiry : new Instant[] {starts.minusSeconds(1), starts,
+                starts.plus(RiskAcceptance.MAX_DURATION).plusSeconds(1)}) {
+            assertEquals("RISK_EXPIRY_OUT_OF_RANGE", assertThrows(IllegalArgumentException.class,
+                    () -> risk.accept(approver, sample.ticket(), exceptionFor(sample, expiry))).getMessage());
+        }
+        var wrongOwner = new RiskAcceptance.Command(RiskAcceptance.VERSION, UUID.randomUUID(), 1L,
+                foreign.assignee().principalId(), valid.reason(), valid.expiresAt());
+        assertEquals(HttpStatus.CONFLICT, assertThrows(ResponseStatusException.class,
+                () -> risk.accept(approver, sample.ticket(), wrongOwner)).getStatusCode());
+        jdbc.update("UPDATE patchit.memberships SET active = false WHERE tenant_id = ? AND principal_id = ?",
+                tenant, approver.principalId());
+        assertEquals(HttpStatus.UNAUTHORIZED, assertThrows(ResponseStatusException.class,
+                () -> risk.accept(approver, sample.ticket(), valid)).getStatusCode());
+        var replacement = member(tenant, TenantRole.RISK_APPROVER);
+        assertFalse(risk.hasActiveException(replacement, sample.ticket()));
+        assertEquals("IN_PROGRESS:1:" + FINDING, ticketState(sample));
+        assertEquals(0, riskRecords(sample));
+        assertEquals(0, riskAudit(sample));
+        var diagnostics = output.getAll().lines().filter(line -> line.contains("Risk exception denied")).toList();
+        assertTrue(diagnostics.stream().anyMatch(line -> line.endsWith("RISK_EXPIRY_OUT_OF_RANGE")));
+        assertTrue(diagnostics.stream().anyMatch(line -> line.endsWith("RESOURCE_UNAVAILABLE")));
+        assertFalse(diagnostics.stream().anyMatch(line -> line.contains(sample.ticket().toString())
+                || line.contains(tenant.toString()) || line.contains(valid.reason())));
+    }
+
+    @Test
+    void competingRiskApprovalsWriteOneAuditAndKeepTheAcceptedHistoryImmutable() throws Exception {
+        var sample = sample();
+        var starts = Instant.parse("2026-11-26T00:00:00Z");
+        var risk = riskAt(starts);
+        var approver = member(sample.assignee().tenantId(), TenantRole.RISK_APPROVER);
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            Callable<Boolean> accept = () -> {
+                start.await();
+                try {
+                    return !risk.accept(approver, sample.ticket(),
+                            exceptionFor(sample, starts.plusSeconds(3600))).replayed();
+                } catch (ResponseStatusException conflict) {
+                    assertEquals(HttpStatus.CONFLICT, conflict.getStatusCode());
+                    return false;
+                }
+            };
+            var left = executor.submit(accept);
+            var right = executor.submit(accept);
+            start.countDown();
+            assertTrue(left.get(10, TimeUnit.SECONDS) ^ right.get(10, TimeUnit.SECONDS));
+        }
+        assertTrue(risk.hasActiveException(approver, sample.ticket()));
+        assertEquals(1, riskRecords(sample));
+        assertEquals(1, riskAudit(sample));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                UPDATE patchit.risk_acceptances SET reason = 'Another synthetic reason' WHERE ticket_id = ?
+                """, sample.ticket()));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.execute("TRUNCATE patchit.risk_acceptances"));
+        assertFalse(riskAt(starts.plusSeconds(3600)).hasActiveException(approver, sample.ticket()));
+        assertEquals("IN_PROGRESS:1:" + FINDING, ticketState(sample));
+    }
+
+    @Test
+    void riskPersistenceFailureRollsBackTheAuditAndCanBeRetried() throws Exception {
+        var sample = sample();
+        var starts = Instant.parse("2026-11-26T00:00:00Z");
+        var risk = riskAt(starts);
+        var approver = member(sample.assignee().tenantId(), TenantRole.RISK_APPROVER);
+        var command = exceptionFor(sample, starts.plusSeconds(3600));
+        jdbc.execute("""
+                ALTER TABLE patchit.risk_acceptances ADD CONSTRAINT risk_test_failure
+                    CHECK (reason <> 'Temporary synthetic maintenance exception.') NOT VALID
+                """);
+        try {
+            assertThrows(DataIntegrityViolationException.class,
+                    () -> risk.accept(approver, sample.ticket(), command));
+        } finally {
+            jdbc.execute("ALTER TABLE patchit.risk_acceptances DROP CONSTRAINT risk_test_failure");
+        }
+        assertEquals(0, riskAudit(sample));
+        assertEquals(0, riskRecords(sample));
+        assertFalse(risk.hasActiveException(approver, sample.ticket()));
+        assertFalse(risk.accept(approver, sample.ticket(), command).replayed());
+        assertEquals(1, riskAudit(sample));
+        assertEquals(1, riskRecords(sample));
     }
 
     private static RiskAcceptanceService riskAt(Instant instant) {
