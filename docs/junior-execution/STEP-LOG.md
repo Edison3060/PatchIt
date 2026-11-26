@@ -1404,3 +1404,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Preserve imported IDs and existing API. Prototype an isolated PatchIt workflow, using synthetic permission and evidence identifiers. This is an inventory and scoping checkpoint.
 
 - Checkpoint parent `4e6036198793757a34f077fe211203f0e6fd6a5b`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
+
+### 2026-11-26T02:09:07Z · JR-142 · IN REVIEW
+
+- Wrote the internal command contract, a strict Draft 2020-12 schema and two synthetic fixtures. Defined the actor as the authenticated assignee, distinct active same-tenant VERIFIER, exact revision, local opaque evidence token and transaction-owned receipt.
+- python3 scripts/check_session15_contracts.py exited 0. Expected and observed zero errors for retest-request-valid.json and exactly expectedRevision and evidenceRef errors for retest-request-invalid.json. The fixtures carry no authentic source or evidence bytes. Reviewer approval, verifier grants and evidence custody remain pending.
+
+- Checkpoint parent `8f35ac4613d06a2e8cad34ccefea8f1e4bfd39f3`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
