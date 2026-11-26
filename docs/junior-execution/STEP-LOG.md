@@ -1460,3 +1460,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - The ticket reached RESOLVED at revision 3 with the same JudgeIt finding ID. Exact replay yielded the original receipt and one verdict, one request and one resolution audit. The fixture supplies no real evidence custody or policy approval.
 
 - Checkpoint parent `fe4fbd58a22b6bcecfcf88289fc4839168262e9a`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
+
+### 2026-11-26T02:19:25Z · JR-150 · IN REVIEW
+
+- The full run-tools/test-backend.sh scan passed 43/43, no skips, exit 0 using Spring Boot 4.1.2, PostgreSQL 16.16 and Flyway V1–V17. Two concurrent FAILED commands produced one verdict and one return-to-open audit. A later PASSED command conflicted and the original finding and IN_PROGRESS state remained. Direct mutation and truncation were rejected.
+- The claimant, an unselected same-tenant verifier, a foreign verifier and a revoked verifier could not write. Future and pre-submission timestamps and a reused fix token were rejected. Debug output used fixed codes. A disposable database constraint forced verification insert failure and rolled back audit and revision. A retry after removing the test constraint resolved once.
+- The V15-to-V17 upgrade and Flyway validation preserved a legacy Awaiting Retest ticket and source ID without creating retrospective evidence. All 25 frontend tests, build and lint, four Session 15 fixture outcomes and inherited smoke/contract checks passed. Added the branch review, decisions and INT-018. Scope remains an unregistered local prototype.
+
+- Checkpoint parent `6d9ea38699349a7b63a467d279213365a757f168`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.

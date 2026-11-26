@@ -175,3 +175,7 @@ Keep provisional server-clock calculation isolated from ticket writes. Use expli
 ### Session 14 · Escalation and history preview
 
 Use an isolated tenant-scoped outbox for one immutable routing decision per ticket and a bounded retry state machine. Reuse exact source record joins and the active-membership check. Keep the service unregistered and ship no delivery provider or worker while clock persistence, authorization and routing approval are pending.
+
+### 2026-11-26 · JR-142 and JR-147 · Independent retry and verdict prototype
+
+Keep the new flow unregistered. Bind fix evidence to the current assignee and an active, different tenant verifier. Bind the verifier's judgment to that exact request and revision and keep one immutable result. Use an explicit provisional policy, separate evidence references and separate observation and receipt times. Failed judgments return to IN_PROGRESS. A pass resolves with a version increment and audit in the same transaction. Exact retries return the original evidence and revision. Retain historical tickets without inventing verification. Before routing, approve DEC-03, reconcile the older evidence-free Awaiting Retest transition and obtain approved method, evidence custody, retention and SLA outcome integration. See the Session 15 review.

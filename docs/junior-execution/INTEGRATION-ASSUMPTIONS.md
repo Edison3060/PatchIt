@@ -159,3 +159,7 @@ patchit-sla-history/0 projects one tenant ticket's recorded evidence locally. It
 ### INT-016 and INT-017 · Session 14 verification
 
 Spring/PostgreSQL V1–V15 and synthetic JudgeIt ingestion verified local outbox deduplication, bounded simulated outcomes, exact provenance, immutable timeline cutoffs and tenant denial. Sender/recipient policy, approved clock/source revision semantics, signed JudgeIt verification and genuine GaugeIt interoperability remain pending. Neither services nor fixtures create a new live cross-application link.
+
+### INT-018 · PROVISIONAL · JR-142–JR-150
+
+PatchIt-local patchit-retest-request/0 and patchit-independent-verification/0 reuse the existing exact tenant ticket binding. Commands carry opaque evidence tokens, and verdicts use the provisional patchit-retest-policy/0 identifier. V16–V17 store local events and leave offline cross-app schemas and source JudgeIt identifiers as they were. JudgeIt Phase 08's OfflineAppHandoff returns curated bytes and does not establish a signed producer schema or evidence binding. The expected schema path returned 404 on JudgeIt main and Phase 08. PostgreSQL and Draft 2020-12 checks use synthetic evidence. PatchIt product/security owners must approve DEC-03, method, evidence custody and retention. PatchIt and JudgeIt owners must reconcile the authentic signed source binding, and GaugeIt and PatchIt owners must attest how durable verified resolutions count without conflating them with failed retests or risk acceptance.

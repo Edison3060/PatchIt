@@ -16,6 +16,7 @@ import io.muzoo.ssc.patchit.security.TenantRole;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.DriverManager;
+import java.time.Instant;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
@@ -183,10 +184,120 @@ class RetestDatabaseTest {
                         """, String.class, sample.assignee().tenantId(), sample.ticket(), submitted.requestId()));
     }
 
+    @Test
+    void wrongVerifiersAndInvalidObservationDoNotWrite(CapturedOutput output) throws Exception {
+        var sample = sample();
+        var foreign = sample();
+        var anotherVerifier = member(sample.assignee().tenantId(), TenantRole.VERIFIER);
+        var submitted = service.submit(sample.assignee(), sample.ticket(), request(sample.verifier())).request();
+        var command = verdict(submitted, Verification.Outcome.PASSED);
+        for (var actor : new SessionPrincipal[] {sample.assignee(), anotherVerifier, foreign.verifier()}) {
+            assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                    () -> service.recordVerification(actor, sample.ticket(), command)).getMessage());
+        }
+        for (var observedAt : new Instant[] {submitted.submittedAt().minusSeconds(1),
+                submitted.submittedAt().plusSeconds(600)}) {
+            assertEquals("INVALID_VERIFICATION_EVIDENCE", assertThrows(IllegalArgumentException.class,
+                    () -> service.recordVerification(sample.verifier(), sample.ticket(),
+                            new Verification.Command(Verification.VERSION, command.verificationId(),
+                                    command.requestId(), command.expectedRevision(), command.method(), observedAt,
+                                    command.outcome(), command.evidenceRef(), command.policyVersion()))).getMessage());
+        }
+        assertEquals("INVALID_VERIFICATION_EVIDENCE", assertThrows(IllegalArgumentException.class,
+                () -> service.recordVerification(sample.verifier(), sample.ticket(),
+                        verdict(submitted, Verification.Outcome.PASSED, submitted.evidenceRef()))).getMessage());
+        jdbc.update("UPDATE patchit.memberships SET active = false WHERE tenant_id = ? AND principal_id = ?",
+                sample.verifier().tenantId(), sample.verifier().principalId());
+        assertEquals(HttpStatus.UNAUTHORIZED, assertThrows(ResponseStatusException.class,
+                () -> service.recordVerification(sample.verifier(), sample.ticket(), command)).getStatusCode());
+        assertEquals("AWAITING_RETEST:2:" + FINDING, ticketState(sample));
+        assertEquals(1, requests(sample));
+        assertEquals(0, verifications(sample));
+        assertEquals(0, transitions(sample, "RESOLVED"));
+
+        var diagnostics = output.getAll().lines().filter(line -> line.contains("Retest denied")).toList();
+        assertTrue(diagnostics.stream().anyMatch(line -> line.endsWith("INVALID_VERIFICATION_EVIDENCE")));
+        assertTrue(diagnostics.stream().anyMatch(line -> line.endsWith("RESOURCE_UNAVAILABLE")));
+        assertFalse(diagnostics.stream().anyMatch(line -> line.contains(sample.ticket().toString())
+                || line.contains(sample.verifier().principalId().toString()) || line.contains("ev_retest_01")));
+    }
+
+    @Test
+    void competingFailuresLeaveTheTicketOpenAndConflictingPassDoesNotOverwrite() throws Exception {
+        var sample = sample();
+        var submitted = service.submit(sample.assignee(), sample.ticket(), request(sample.verifier())).request();
+        var left = verdict(submitted, Verification.Outcome.FAILED);
+        var right = verdict(submitted, Verification.Outcome.FAILED, "ev_retest_02");
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var first = executor.submit(() -> verifyAfter(start, sample, left));
+            var second = executor.submit(() -> verifyAfter(start, sample, right));
+            start.countDown();
+            assertTrue(first.get(10, TimeUnit.SECONDS) ^ second.get(10, TimeUnit.SECONDS));
+        }
+        var pass = verdict(submitted, Verification.Outcome.PASSED);
+        assertEquals(HttpStatus.CONFLICT, assertThrows(ResponseStatusException.class,
+                () -> service.recordVerification(sample.verifier(), sample.ticket(), pass)).getStatusCode());
+        assertEquals("IN_PROGRESS:3:" + FINDING, ticketState(sample));
+        assertEquals(0, transitions(sample, "RESOLVED"));
+        assertEquals(2, transitions(sample, "IN_PROGRESS"));
+        assertEquals(1, verifications(sample));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("UPDATE patchit.verifications SET outcome = 'PASSED' WHERE ticket_id = ?",
+                        sample.ticket()));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("DELETE FROM patchit.verifications WHERE ticket_id = ?", sample.ticket()));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.execute("TRUNCATE patchit.verifications"));
+        assertEquals("FAILED", jdbc.queryForObject("""
+                SELECT outcome FROM patchit.verifications WHERE tenant_id = ? AND ticket_id = ?
+                """, String.class, sample.assignee().tenantId(), sample.ticket()));
+    }
+
+    @Test
+    void verificationPersistenceFailureRollsBackTransitionAndAudit() throws Exception {
+        var sample = sample();
+        var submitted = service.submit(sample.assignee(), sample.ticket(), request(sample.verifier())).request();
+        var failing = verdict(submitted, Verification.Outcome.PASSED, "ev_force_rollback");
+        jdbc.execute("""
+                ALTER TABLE patchit.verifications ADD CONSTRAINT verification_test_failure
+                    CHECK (evidence_ref <> 'ev_force_rollback') NOT VALID
+                """);
+        try {
+            assertThrows(DataIntegrityViolationException.class,
+                    () -> service.recordVerification(sample.verifier(), sample.ticket(), failing));
+        } finally {
+            jdbc.execute("ALTER TABLE patchit.verifications DROP CONSTRAINT verification_test_failure");
+        }
+        assertEquals("AWAITING_RETEST:2:" + FINDING, ticketState(sample));
+        assertEquals(0, transitions(sample, "RESOLVED"));
+        assertEquals(1, requests(sample));
+        assertEquals(0, verifications(sample));
+        assertFalse(service.recordVerification(sample.verifier(), sample.ticket(), failing).replayed());
+        assertEquals("RESOLVED:3:" + FINDING, ticketState(sample));
+        assertEquals(1, verifications(sample));
+        assertEquals(1, transitions(sample, "RESOLVED"));
+    }
+
+    private static boolean verifyAfter(CountDownLatch start, Sample sample, Verification.Command command)
+            throws InterruptedException {
+        start.await();
+        try {
+            return !service.recordVerification(sample.verifier(), sample.ticket(), command).replayed();
+        } catch (ResponseStatusException conflict) {
+            assertEquals(HttpStatus.CONFLICT, conflict.getStatusCode());
+            return false;
+        }
+    }
+
     private static Verification.Command verdict(RetestRequest submission, Verification.Outcome outcome) {
+        return verdict(submission, outcome, "ev_retest_01");
+    }
+
+    private static Verification.Command verdict(RetestRequest submission, Verification.Outcome outcome,
+            String evidenceRef) {
         return new Verification.Command(Verification.VERSION, UUID.randomUUID(), submission.requestId(),
                 submission.revision(), Verification.Method.RETEST_REPORT, submission.submittedAt(), outcome,
-                "ev_retest_01", Verification.POLICY_VERSION);
+                evidenceRef, Verification.POLICY_VERSION);
     }
 
     private static int verifications(Sample sample) {
