@@ -2,6 +2,7 @@ package io.muzoo.ssc.patchit.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.muzoo.ssc.patchit.PatchItApplication;
@@ -15,17 +16,27 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.DriverManager;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 @EnabledIfEnvironmentVariable(named = "PATCHIT_RETEST_TEST_DATABASE_URL",
         matches = "jdbc:postgresql://127\\.0\\.0\\.1:[0-9]+/patchit_test_session15_[a-z0-9]+")
+@ExtendWith(OutputCaptureExtension.class)
 class RetestDatabaseTest {
     private static final UUID FINDING = UUID.fromString("33333333-3333-4333-8333-333333333333");
     private static ConfigurableApplicationContext context;
@@ -82,6 +93,77 @@ class RetestDatabaseTest {
         assertEquals("IN_PROGRESS:AWAITING_RETEST:2:" + record.submitterId(),
                 audit(sample, record.requestId()));
         assertEquals(1, requests(sample));
+    }
+
+    @Test
+    void missingEvidenceSelfReviewAndForeignSelectionLeaveTicketUnchanged(CapturedOutput output) throws Exception {
+        var sample = sample();
+        var foreign = sample();
+        String initial = ticketState(sample);
+        UUID requestId = UUID.randomUUID();
+        assertEquals("INVALID_RETEST_REQUEST", assertThrows(IllegalArgumentException.class,
+                () -> new RetestRequest.Command(RetestRequest.VERSION, requestId, 1L,
+                        sample.verifier().principalId(), null)).getMessage());
+        assertEquals("REVIEWER_MUST_BE_INDEPENDENT", assertThrows(IllegalArgumentException.class,
+                () -> service.submit(sample.assignee(), sample.ticket(), request(sample.assignee()))).getMessage());
+        assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                () -> service.submit(foreign.assignee(), sample.ticket(), request(foreign.verifier()))).getMessage());
+        assertEquals(HttpStatus.UNAUTHORIZED, assertThrows(ResponseStatusException.class,
+                () -> service.submit(sample.assignee(), sample.ticket(), request(foreign.verifier()))).getStatusCode());
+        assertEquals(HttpStatus.CONFLICT, assertThrows(ResponseStatusException.class,
+                () -> service.submit(sample.assignee(), sample.ticket(),
+                        new RetestRequest.Command(RetestRequest.VERSION, requestId, 0L,
+                                sample.verifier().principalId(), "ev_fix_01"))).getStatusCode());
+        assertEquals(initial, ticketState(sample));
+        assertEquals(0, requests(sample));
+        assertEquals(0, transitions(sample, "AWAITING_RETEST"));
+        assertEquals(0, transitions(sample, "RESOLVED"));
+
+        var diagnostics = output.getAll().lines().filter(line -> line.contains("Retest denied")).toList();
+        assertTrue(diagnostics.stream().anyMatch(line -> line.endsWith("REVIEWER_MUST_BE_INDEPENDENT")));
+        assertTrue(diagnostics.stream().anyMatch(line -> line.endsWith("RESOURCE_UNAVAILABLE")));
+        assertFalse(diagnostics.stream().anyMatch(line -> line.contains(sample.ticket().toString())
+                || line.contains(sample.assignee().tenantId().toString()) || line.contains("ev_fix_01")));
+    }
+
+    @Test
+    void competingRequestsWriteOneReceiptAndLeaveItImmutable() throws Exception {
+        var sample = sample();
+        var first = request(sample.verifier());
+        var second = request(sample.verifier());
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var left = executor.submit(() -> submitAfter(start, sample, first));
+            var right = executor.submit(() -> submitAfter(start, sample, second));
+            start.countDown();
+            assertTrue(left.get(10, TimeUnit.SECONDS) ^ right.get(10, TimeUnit.SECONDS));
+        }
+        assertEquals("AWAITING_RETEST:2:" + FINDING, ticketState(sample));
+        assertEquals(1, requests(sample));
+        assertEquals(1, transitions(sample, "AWAITING_RETEST"));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("UPDATE patchit.retest_requests SET evidence_ref = 'ev_changed' WHERE ticket_id = ?",
+                        sample.ticket()));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("DELETE FROM patchit.retest_requests WHERE ticket_id = ?", sample.ticket()));
+        assertEquals(1, requests(sample));
+    }
+
+    private static boolean submitAfter(CountDownLatch start, Sample sample, RetestRequest.Command command)
+            throws InterruptedException {
+        start.await();
+        try {
+            return !service.submit(sample.assignee(), sample.ticket(), command).replayed();
+        } catch (ResponseStatusException conflict) {
+            assertEquals(HttpStatus.CONFLICT, conflict.getStatusCode());
+            return false;
+        }
+    }
+
+    private static int transitions(Sample sample, String state) {
+        return jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.audit_events WHERE tenant_id = ? AND ticket_id = ? AND to_state = ?
+                """, Integer.class, sample.assignee().tenantId(), sample.ticket(), state);
     }
 
     private static String ticketState(Sample sample) {

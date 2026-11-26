@@ -1425,3 +1425,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Initial harness runs failed because initdb was given a nonempty directory and Tomcat could not write to /tmp. Both were corrected by moving the local logs and temporary files into scratch paths. No browser route exists for the prototype.
 
 - Checkpoint parent `7cbe4ed0bc49de6eebfd19e81588ca37cdb7949e`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
+
+### 2026-11-26T02:13:28Z · JR-145 · IN REVIEW
+
+- run-tools/test-backend.sh --select-class io.muzoo.ssc.patchit.service.RetestDatabaseTest expected and observed 3/3 exit 0 on PostgreSQL 16.16 and Flyway V1–V16. Missing evidence, self-selection, a foreign actor, foreign verifier and stale revision were rejected. Ticket state, finding ID, request count and Awaiting Retest/Resolved audit counts were unchanged.
+- Two concurrent commands for the same revision had one winner, one conflict, one request and one Awaiting Retest audit. Direct UPDATE and DELETE were rejected. Debug reasons included fixed codes without evidence tokens, ticket IDs or tenant IDs. Public HTTP and independent acceptance remain pending.
+
+- Checkpoint parent `55aea7f2feb6548102431b3607b59d4bbe55254f`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
