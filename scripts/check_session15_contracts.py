@@ -19,3 +19,4 @@ def check(name, expected_invalid):
 
 
 check("retest-request", {("expectedRevision",), ("evidenceRef",)})
+check("independent-verification", {("method",), ("observedAt",), ("policyVersion",)})

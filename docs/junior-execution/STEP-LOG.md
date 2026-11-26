@@ -1439,3 +1439,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Current role enum has VERIFIER, but DEC-03 is unsigned. The suite handoff and JudgeIt Phase 08 curated-bytes helper establish no approved verification authority or custody. Keep the prototype unregistered and use tenant-bound append-only storage, opaque fixture evidence, fixed provisional policy and separate decision evidence.
 
 - Checkpoint parent `8051e7da1a85ef737f16abd6601f4323f0e80f2a`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
+
+### 2026-11-26T02:14:16Z · JR-147 · IN REVIEW
+
+- Added the typed contract documentation, Draft 2020-12 schema and synthetic positive/negative fixtures. Bound verdict to the selected verifier and exact request revision, with explicit method and policy version, observed and receipt time, and separate evidence token. A failed verdict returns IN_PROGRESS and an exact replay retains the original receipt.
+- python3 scripts/check_session15_contracts.py ran jsonschema 4.26.0, exit 0. Both positive commands had zero validation errors. The invalid verification command produced exactly method, observedAt and policyVersion errors. Semantic tests run through the internal service. Owner policy and independent typed contract review remain open.
+
+- Checkpoint parent `e22fe431755c995684a6c48ddae692884b511dd3`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.

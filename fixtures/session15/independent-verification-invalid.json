@@ -1,0 +1,11 @@
+{
+  "contractVersion": "patchit-independent-verification/0",
+  "verificationId": "00000000-0000-4000-8000-000000000043",
+  "requestId": "00000000-0000-4000-8000-000000000041",
+  "expectedRevision": 2,
+  "method": "UNKNOWN",
+  "observedAt": "2026-11-26T02:00:05.1234567Z",
+  "outcome": "PASSED",
+  "evidenceRef": "ev_retest_01",
+  "policyVersion": "unreviewed"
+}
