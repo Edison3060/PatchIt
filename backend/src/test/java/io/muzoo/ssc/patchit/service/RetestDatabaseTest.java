@@ -9,6 +9,7 @@ import io.muzoo.ssc.patchit.PatchItApplication;
 import io.muzoo.ssc.patchit.domain.AssetFindingLink.SourceRevision;
 import io.muzoo.ssc.patchit.domain.RetestRequest;
 import io.muzoo.ssc.patchit.domain.Ticket.State;
+import io.muzoo.ssc.patchit.domain.TicketRecurrence;
 import io.muzoo.ssc.patchit.domain.Verification;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
@@ -62,6 +63,8 @@ class RetestDatabaseTest {
                 "--server.address=127.0.0.1", "--server.port=0",
                 "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
                 "--patchit.ticket-workflow.internal-enabled=true",
+                "--patchit.ticket-recurrence.internal-enabled=true",
+                "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG",
                 "--logging.level.io.muzoo.ssc.patchit.service.RetestService=DEBUG");
         jdbc = context.getBean(JdbcTemplate.class);
         assertTrue(context.getBeansOfType(RetestService.class).isEmpty());
@@ -276,6 +279,58 @@ class RetestDatabaseTest {
         assertEquals("RESOLVED:3:" + FINDING, ticketState(sample));
         assertEquals(1, verifications(sample));
         assertEquals(1, transitions(sample, "RESOLVED"));
+    }
+
+    @Test
+    void verifiedTicketReopensWithTheSameIdentitySlaAndHistory() throws Exception {
+        var sample = sample();
+        var passed = resolve(sample);
+        var workflow = context.getBean(TicketWorkflowService.class);
+        var command = recurrence(passed, "ev_recurrence_01");
+        String originalSla = importedSla(sample);
+        assertTrue(originalSla.endsWith(":judgeit-synthetic/2026-11"));
+        assertEquals("RESOLVED:3:" + FINDING, ticketState(sample));
+
+        var receipt = workflow.reopen(sample.verifier(), sample.ticket(), command);
+        assertEquals(new TicketRecurrence.Receipt(sample.ticket(), command.occurrenceId(),
+                passed.verificationId(), 4L, false), receipt);
+        assertEquals("IN_PROGRESS:4:" + FINDING, ticketState(sample));
+        assertEquals(originalSla, importedSla(sample));
+        assertEquals("RESOLVED:IN_PROGRESS:4:" + sample.verifier().principalId(),
+                audit(sample, command.occurrenceId()));
+        assertEquals(1, requests(sample));
+        assertEquals(1, verifications(sample));
+        assertEquals(1, recurrences(sample));
+        assertEquals("PASSED:ev_retest_01", jdbc.queryForObject("""
+                SELECT outcome || ':' || evidence_ref FROM patchit.verifications
+                WHERE tenant_id = ? AND ticket_id = ?
+                """, String.class, sample.assignee().tenantId(), sample.ticket()));
+    }
+
+    private static Verification resolve(Sample sample) {
+        var request = service.submit(sample.assignee(), sample.ticket(), request(sample.verifier())).request();
+        return service.recordVerification(sample.verifier(), sample.ticket(),
+                verdict(request, Verification.Outcome.PASSED)).verification();
+    }
+
+    private static TicketRecurrence.Command recurrence(Verification passed, String evidence) {
+        return new TicketRecurrence.Command(TicketRecurrence.VERSION, UUID.randomUUID(),
+                passed.verificationId(), passed.revision(), evidence);
+    }
+
+    private static int recurrences(Sample sample) {
+        return jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.ticket_recurrences WHERE tenant_id = ? AND ticket_id = ?
+                """, Integer.class, sample.assignee().tenantId(), sample.ticket());
+    }
+
+    private static String importedSla(Sample sample) {
+        return jdbc.queryForObject("""
+                SELECT r.import_batch_id || ':' || r.asset_ref || ':' || r.due_at || ':' || r.source_policy_version
+                FROM patchit.tickets t
+                JOIN patchit.source_import_records r USING (tenant_id, import_batch_id, source_finding_id)
+                WHERE t.tenant_id = ? AND t.ticket_id = ? AND r.asset_ref = t.binding_asset_ref
+                """, String.class, sample.assignee().tenantId(), sample.ticket());
     }
 
     private static boolean verifyAfter(CountDownLatch start, Sample sample, Verification.Command command)

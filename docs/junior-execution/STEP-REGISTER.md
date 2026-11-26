@@ -157,7 +157,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-151 | Inventory Reopen and recurrence inputs | 16 | DONE | [Step log](STEP-LOG.md) | Inventory existing recurrence and source history |
 | JR-152 | Freeze Reopen and recurrence interface | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Define an internal recurrence command and fixtures |
 | JR-153 | Implement Reopen and recurrence owner | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Implement a durable recurrence transition |
-| JR-154 | Test Reopen and recurrence happy case | 16 | NOT STARTED | — | — |
+| JR-154 | Test Reopen and recurrence happy case | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Verify recurrence preserves ticket identity and evidence |
 | JR-155 | Test Reopen and recurrence failure case | 16 | NOT STARTED | — | — |
 | JR-156 | Inventory Risk exception with expiry inputs | 16 | NOT STARTED | — | — |
 | JR-157 | Freeze Risk exception with expiry interface | 16 | NOT STARTED | — | — |
