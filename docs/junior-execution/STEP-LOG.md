@@ -1475,3 +1475,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `8914caf781f54224c6c5bb3db5d0c14fe19ebe48`. Paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Read TicketWorkflowService, RetestService, V12/V16/V17, the product and suite specifications and DEC-03/04. The current failed verdict returns the ticket to work. Neither generic workflow nor JudgeIt import reopens resolved tickets. JudgeIt Phase 09 OfflineAppHandoff.java blob 032024d1de3f075f8f26cad67775b084a7ee6094 stages curated offline bytes without a published recurrence schema. Reopen authorization and upstream linkage remain owner decisions. This source inventory has no HTTP surface or runtime assertion.
 - Owner: PatchIt Builder Lead. Rollback: revert the draft checkpoint before any release. For an applied migration, use a separately reviewed forward migration.
+
+### 2026-11-26T14:08:50.819Z · JR-152 · IN REVIEW
+
+- Define an internal recurrence command and fixtures.
+- Reviewed parent `b519b86732bb37a2ec01c4265e38a62cbddd5d14`. Paths: `docs/phase-08/RECURRENCE-CONTRACT.md`, `contracts/patchit-ticket-recurrence-v0.schema.json`, `fixtures/session16/ticket-recurrence-valid.json`, `fixtures/session16/ticket-recurrence-invalid.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Draft 2020-12 schema and Python jsonschema FormatChecker accepted the valid fixture and rejected the invalid revision and evidence reference (exit 0). Typed implementation follows in JR-153. DEC-03/04 and reviewer approval remain pending.
+- Owner: PatchIt Builder Lead. Rollback: revert the draft checkpoint before any release. For an applied migration, use a separately reviewed forward migration.

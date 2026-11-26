@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provisional PatchIt ticket recurrence command",
+  "type": "object",
+  "properties": {
+    "contractVersion": {
+      "const": "patchit-ticket-recurrence/0"
+    },
+    "occurrenceId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "verificationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 9007199254740990
+    },
+    "evidenceRef": {
+      "type": "string",
+      "pattern": "^ev_[A-Za-z0-9_-]{1,64}$",
+      "maxLength": 67
+    }
+  },
+  "required": [
+    "contractVersion",
+    "occurrenceId",
+    "verificationId",
+    "expectedRevision",
+    "evidenceRef"
+  ],
+  "additionalProperties": false
+}
