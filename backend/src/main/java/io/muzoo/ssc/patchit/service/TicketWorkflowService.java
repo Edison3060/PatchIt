@@ -1,6 +1,7 @@
 package io.muzoo.ssc.patchit.service;
 
 import io.muzoo.ssc.patchit.domain.Ticket.State;
+import io.muzoo.ssc.patchit.domain.TicketRecurrence;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
@@ -24,6 +25,9 @@ public class TicketWorkflowService {
     private final JdbcTemplate jdbc;
     private final ActiveMembership memberships;
     private final boolean enabled;
+
+    @Value("${patchit.ticket-recurrence.internal-enabled:false}")
+    private boolean recurrenceEnabled;
 
     public TicketWorkflowService(JdbcTemplate jdbc, ActiveMembership memberships,
             @Value("${patchit.ticket-workflow.internal-enabled:false}") boolean enabled) {
@@ -105,8 +109,10 @@ public class TicketWorkflowService {
             throw unavailable();
         }
         memberships.verifyForUpdate(actor);
-        UUID tenantId = actor.tenantId();
-        UUID principalId = actor.principalId();
+        return lockTicket(actor.tenantId(), ticketId, actor.principalId());
+    }
+
+    private TicketVersion lockTicket(UUID tenantId, UUID ticketId, UUID principalId) {
         UUID assetId = jdbc.query("""
                 SELECT a.asset_id FROM patchit.tickets t
                 JOIN patchit.assets a USING (tenant_id, asset_id)
@@ -150,6 +156,105 @@ public class TicketWorkflowService {
             throw new IllegalStateException("Ticket transition audit failed");
         }
         return new TransitionReceipt(ticketId, command.requestId(), revision, command.fromState(), command.toState(), false);
+    }
+
+    private record VerifiedFix(UUID assigneeId, long revision, String fixEvidence, String verificationEvidence) {
+    }
+
+    private record Recurrence(UUID occurrenceId, UUID verificationId, UUID actorId, String evidenceRef,
+                              long revision) {
+        boolean matches(UUID principalId, TicketRecurrence.Command command) {
+            return occurrenceId.equals(command.occurrenceId()) && verificationId.equals(command.verificationId())
+                    && actorId.equals(principalId) && evidenceRef.equals(command.evidenceRef())
+                    && revision - 1 == command.expectedRevision();
+        }
+
+        TicketRecurrence.Receipt receipt(UUID ticketId, boolean replayed) {
+            return new TicketRecurrence.Receipt(ticketId, occurrenceId, verificationId, revision, replayed);
+        }
+    }
+
+    @Transactional
+    public TicketRecurrence.Receipt reopen(SessionPrincipal actor, UUID ticketId, TicketRecurrence.Command command) {
+        if (!recurrenceEnabled || actor == null || actor.role() != TenantRole.VERIFIER) {
+            throw unavailable();
+        }
+        if (command == null) {
+            LOG.debug("Ticket recurrence denied: INVALID_RECURRENCE_COMMAND");
+            throw new IllegalArgumentException("INVALID_RECURRENCE_COMMAND");
+        }
+        memberships.verifyForUpdate(actor);
+        UUID tenantId = actor.tenantId();
+        UUID principalId = actor.principalId();
+        var fix = jdbc.query("""
+                SELECT r.submitter_id, v.ticket_revision, r.evidence_ref AS fix_evidence,
+                       v.evidence_ref AS verification_evidence
+                FROM patchit.verifications v
+                JOIN patchit.retest_requests r USING (tenant_id, ticket_id, request_id)
+                WHERE v.tenant_id = ? AND v.ticket_id = ? AND v.verification_id = ?
+                    AND v.verifier_id = ? AND v.outcome = 'PASSED'
+                """, (rs, row) -> new VerifiedFix(rs.getObject("submitter_id", UUID.class),
+                rs.getLong("ticket_revision"), rs.getString("fix_evidence"), rs.getString("verification_evidence")),
+                tenantId, ticketId, command.verificationId(), principalId).stream()
+                .findFirst().orElseThrow(TicketWorkflowService::unavailable);
+        var current = lockTicket(tenantId, ticketId, fix.assigneeId());
+        var recorded = jdbc.query("""
+                SELECT occurrence_id, verification_id, actor_principal_id, evidence_ref, ticket_revision
+                FROM patchit.ticket_recurrences
+                WHERE tenant_id = ? AND ticket_id = ? AND occurrence_id = ?
+                """, (rs, row) -> new Recurrence(rs.getObject("occurrence_id", UUID.class),
+                rs.getObject("verification_id", UUID.class), rs.getObject("actor_principal_id", UUID.class),
+                rs.getString("evidence_ref"), rs.getLong("ticket_revision")), tenantId, ticketId,
+                command.occurrenceId()).stream().findFirst();
+        if (recorded.isPresent()) {
+            var prior = recorded.get();
+            if (prior.matches(principalId, command)) {
+                return prior.receipt(ticketId, true);
+            }
+            throw recurrenceConflict();
+        }
+        if (current.state() != State.RESOLVED || current.revision() != fix.revision()
+                || current.revision() != command.expectedRevision()
+                || command.evidenceRef().equals(fix.fixEvidence())
+                || command.evidenceRef().equals(fix.verificationEvidence())) {
+            throw recurrenceConflict();
+        }
+        if (Boolean.TRUE.equals(jdbc.queryForObject("""
+                SELECT EXISTS (SELECT 1 FROM patchit.audit_events
+                    WHERE tenant_id = ? AND ticket_id = ? AND request_id = ?)
+                OR EXISTS (SELECT 1 FROM patchit.ticket_recurrences
+                    WHERE tenant_id = ? AND ticket_id = ? AND evidence_ref = ?)
+                """, Boolean.class, tenantId, ticketId, command.occurrenceId(), tenantId, ticketId,
+                command.evidenceRef()))) {
+            throw recurrenceConflict();
+        }
+        long revision = jdbc.query("""
+                UPDATE patchit.tickets SET state = 'IN_PROGRESS'
+                WHERE tenant_id = ? AND ticket_id = ? AND revision = ? AND state = 'RESOLVED'
+                RETURNING revision
+                """, (rs, row) -> rs.getLong("revision"), tenantId, ticketId, current.revision())
+                .stream().findFirst().orElseThrow(TicketWorkflowService::recurrenceConflict);
+        UUID auditId = UUID.randomUUID();
+        jdbc.update("""
+                INSERT INTO patchit.audit_events
+                    (tenant_id, event_id, actor_principal_id, ticket_id, event_type,
+                     from_state, to_state, request_id, revision_after)
+                VALUES (?, ?, ?, ?, 'TICKET_STATE_CHANGED', 'RESOLVED', 'IN_PROGRESS', ?, ?)
+                """, tenantId, auditId, principalId, ticketId, command.occurrenceId(), revision);
+        jdbc.update("""
+                INSERT INTO patchit.ticket_recurrences
+                    (tenant_id, ticket_id, occurrence_id, verification_id, actor_principal_id,
+                     audit_event_id, evidence_ref, ticket_revision)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """, tenantId, ticketId, command.occurrenceId(), command.verificationId(), principalId,
+                auditId, command.evidenceRef(), revision);
+        return new Recurrence(command.occurrenceId(), command.verificationId(), principalId, command.evidenceRef(),
+                revision).receipt(ticketId, false);
+    }
+
+    private static ResponseStatusException recurrenceConflict() {
+        LOG.debug("Ticket recurrence denied: RECURRENCE_CONFLICT");
+        return new ResponseStatusException(HttpStatus.CONFLICT, "RECURRENCE_CONFLICT");
     }
 
     private static boolean legal(State from, State to) {

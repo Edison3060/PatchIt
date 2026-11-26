@@ -1482,3 +1482,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `b519b86732bb37a2ec01c4265e38a62cbddd5d14`. Paths: `docs/phase-08/RECURRENCE-CONTRACT.md`, `contracts/patchit-ticket-recurrence-v0.schema.json`, `fixtures/session16/ticket-recurrence-valid.json`, `fixtures/session16/ticket-recurrence-invalid.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Draft 2020-12 schema and Python jsonschema FormatChecker accepted the valid fixture and rejected the invalid revision and evidence reference (exit 0). Typed implementation follows in JR-153. DEC-03/04 and reviewer approval remain pending.
 - Owner: PatchIt Builder Lead. Rollback: revert the draft checkpoint before any release. For an applied migration, use a separately reviewed forward migration.
+
+### 2026-11-26T14:11:40.187Z · JR-153 · IN REVIEW
+
+- Implement a durable recurrence transition.
+- Reviewed parent `4af035240abf7a433a43667a7e15de85079800c2`. Paths: `backend/src/main/java/io/muzoo/ssc/patchit/domain/TicketRecurrence.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/TicketWorkflowService.java`, `backend/src/main/resources/db/migration/V18__ticket_recurrence.sql`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- ECJ 3.42.0 compiled all backend main and test sources with Java 21 and three inherited warnings, exit 0. V18 adds a tenant-scoped immutable receipt and ties it to the anchored verification and audit. The disabled-by-default workflow preserves the original object and separates review of stale or reused evidence. Lock choice follows PostgreSQL 16 explicit-locking documentation checked 2026-11-26 at https://www.postgresql.org/docs/16/explicit-locking.html. JR-154 exercises the transaction.
+- Owner: PatchIt Builder Lead. Rollback: revert the draft checkpoint before any release. For an applied migration, use a separately reviewed forward migration.
