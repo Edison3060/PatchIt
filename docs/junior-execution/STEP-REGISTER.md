@@ -147,7 +147,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-141 | Inventory Fix submission and retest request inputs | 15 | DONE | [Step log](STEP-LOG.md) | Inventory fix submission and retest request inputs |
 | JR-142 | Freeze Fix submission and retest request interface | 15 | IN REVIEW | [Step log](STEP-LOG.md) | Define the provisional fix submission contract |
 | JR-143 | Implement Fix submission and retest request owner | 15 | IN REVIEW | [Step log](STEP-LOG.md) | Persist fix submissions and audited retest requests |
-| JR-144 | Test Fix submission and retest request happy case | 15 | NOT STARTED | — | — |
+| JR-144 | Test Fix submission and retest request happy case | 15 | IN REVIEW | [Step log](STEP-LOG.md) | Verify the awaiting retest transition and exact replay |
 | JR-145 | Test Fix submission and retest request failure case | 15 | NOT STARTED | — | — |
 | JR-146 | Inventory Independent validation record inputs | 15 | NOT STARTED | — | — |
 | JR-147 | Freeze Independent validation record interface | 15 | NOT STARTED | — | — |
