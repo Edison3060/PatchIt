@@ -307,6 +307,97 @@ class RetestDatabaseTest {
                 """, String.class, sample.assignee().tenantId(), sample.ticket()));
     }
 
+    @Test
+    void recurrenceRejectsUnauthorizedAndStaleCommandsAndReplaysOnlyOnce(CapturedOutput output)
+            throws Exception {
+        var sample = sample();
+        var foreign = sample();
+        var passed = resolve(sample);
+        var workflow = context.getBean(TicketWorkflowService.class);
+        var command = recurrence(passed, "ev_recurrence_01");
+        var sameTenantVerifier = member(sample.assignee().tenantId(), TenantRole.VERIFIER);
+        for (var actor : new SessionPrincipal[] {sample.assignee(), foreign.verifier(), sameTenantVerifier}) {
+            assertEquals("Resource unavailable", assertThrows(SecurityException.class,
+                    () -> workflow.reopen(actor, sample.ticket(), command)).getMessage());
+        }
+        var stale = new TicketRecurrence.Command(TicketRecurrence.VERSION, UUID.randomUUID(),
+                passed.verificationId(), 2L, "ev_stale");
+        for (var rejected : new TicketRecurrence.Command[] {stale, recurrence(passed, "ev_retest_01")}) {
+            assertEquals(HttpStatus.CONFLICT, assertThrows(ResponseStatusException.class,
+                    () -> workflow.reopen(sample.verifier(), sample.ticket(), rejected)).getStatusCode());
+        }
+        assertEquals("RESOLVED:3:" + FINDING, ticketState(sample));
+        assertEquals(0, recurrences(sample));
+        assertEquals(1, transitions(sample, "IN_PROGRESS"));
+
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var reopen = (java.util.concurrent.Callable<TicketRecurrence.Receipt>) () -> {
+                start.await();
+                return workflow.reopen(sample.verifier(), sample.ticket(), command);
+            };
+            var left = executor.submit(reopen);
+            var right = executor.submit(reopen);
+            start.countDown();
+            var first = left.get(10, TimeUnit.SECONDS);
+            var second = right.get(10, TimeUnit.SECONDS);
+            assertTrue(first.replayed() ^ second.replayed());
+            assertEquals(first.ticketId(), second.ticketId());
+            assertEquals(first.revision(), second.revision());
+        }
+        var changed = new TicketRecurrence.Command(TicketRecurrence.VERSION, command.occurrenceId(),
+                command.verificationId(), command.expectedRevision(), "ev_changed");
+        for (var rejected : new TicketRecurrence.Command[] {changed, recurrence(passed, "ev_new_id")}) {
+            assertEquals(HttpStatus.CONFLICT, assertThrows(ResponseStatusException.class,
+                    () -> workflow.reopen(sample.verifier(), sample.ticket(), rejected)).getStatusCode());
+        }
+
+        UUID tenant = sample.assignee().tenantId();
+        var importer = context.getBean(TaskImportService.class);
+        String raw = inputFor(tenant);
+        assertTrue(importer.importValidatedInternal(tenant, "judgeit.provisional", raw).replayed());
+        assertEquals("Conflicting source export requires review", assertThrows(IllegalStateException.class,
+                () -> importer.importValidatedInternal(tenant, "judgeit.provisional",
+                        raw.replace("2026-12-01T00:00:00Z", "2026-12-02T00:00:00Z"))).getMessage());
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM patchit.tickets WHERE tenant_id = ?",
+                Integer.class, tenant));
+        assertEquals("IN_PROGRESS:4:" + FINDING, ticketState(sample));
+        assertEquals(1, recurrences(sample));
+        assertEquals(2, transitions(sample, "IN_PROGRESS"));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("DELETE FROM patchit.ticket_recurrences WHERE ticket_id = ?", sample.ticket()));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.execute("TRUNCATE patchit.ticket_recurrences"));
+
+        var diagnostics = output.getAll().lines().filter(line -> line.contains("Ticket recurrence denied")).toList();
+        assertTrue(diagnostics.stream().anyMatch(line -> line.endsWith("RECURRENCE_CONFLICT")));
+        assertFalse(diagnostics.stream().anyMatch(line -> line.contains(sample.ticket().toString())
+                || line.contains(tenant.toString()) || line.contains("ev_retest_01")));
+    }
+
+    @Test
+    void failedRecurrencePersistenceRollsBackItsStateAndAudit() throws Exception {
+        var sample = sample();
+        var passed = resolve(sample);
+        var workflow = context.getBean(TicketWorkflowService.class);
+        var command = recurrence(passed, "ev_recurrence_rollback");
+        jdbc.execute("""
+                ALTER TABLE patchit.ticket_recurrences ADD CONSTRAINT recurrence_test_failure
+                    CHECK (evidence_ref <> 'ev_recurrence_rollback') NOT VALID
+                """);
+        try {
+            assertThrows(DataIntegrityViolationException.class,
+                    () -> workflow.reopen(sample.verifier(), sample.ticket(), command));
+        } finally {
+            jdbc.execute("ALTER TABLE patchit.ticket_recurrences DROP CONSTRAINT recurrence_test_failure");
+        }
+        assertEquals("RESOLVED:3:" + FINDING, ticketState(sample));
+        assertEquals(1, transitions(sample, "IN_PROGRESS"));
+        assertEquals(0, recurrences(sample));
+        assertFalse(workflow.reopen(sample.verifier(), sample.ticket(), command).replayed());
+        assertEquals("IN_PROGRESS:4:" + FINDING, ticketState(sample));
+        assertEquals(1, recurrences(sample));
+    }
+
     private static Verification resolve(Sample sample) {
         var request = service.submit(sample.assignee(), sample.ticket(), request(sample.verifier())).request();
         return service.recordVerification(sample.verifier(), sample.ticket(),
@@ -410,8 +501,7 @@ class RetestDatabaseTest {
         var verifier = member(tenant, TenantRole.VERIFIER);
         var asset = context.getBean(AssetIdentityService.class).create(assignee,
                 "inventory:" + UUID.randomUUID(), "Synthetic retest asset", "test");
-        String input = Files.readString(Path.of("../contracts/fixtures/session-13/import-sla-valid.json"))
-                .replace("11111111-1111-4111-8111-111111111111", tenant.toString());
+        String input = inputFor(tenant);
         var imported = context.getBean(TaskImportService.class).importValidatedInternal(
                 tenant, "judgeit.provisional", input);
         var source = new SourceRevision(imported.importBatchId(), FINDING, "CMDB:asset-001");
@@ -419,6 +509,11 @@ class RetestDatabaseTest {
         UUID ticket = context.getBean(TicketCreationService.class).create(assignee, asset.assetId(), source).ticketId();
         context.getBean(TicketWorkflowService.class).transition(assignee, ticket, State.TRIAGE, State.IN_PROGRESS);
         return new Sample(assignee, verifier, ticket);
+    }
+
+    private static String inputFor(UUID tenant) throws Exception {
+        return Files.readString(Path.of("../contracts/fixtures/session-13/import-sla-valid.json"))
+                .replace("11111111-1111-4111-8111-111111111111", tenant.toString());
     }
 
     private static SessionPrincipal member(UUID tenant, TenantRole role) {
