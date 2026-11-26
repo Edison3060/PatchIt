@@ -1453,3 +1453,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - run-tools/test-backend.sh --select-class io.muzoo.ssc.patchit.service.RetestDatabaseTest compiled via ECJ and ran 3/3 exit 0 against PostgreSQL 16.16 with all 17 migrations. This checkpoint verifies compilation, V17 application and submission regression. JR-149 and JR-150 exercise verdict behavior.
 
 - Checkpoint parent `c3ee28f1064d8bd3f0cfabca6accb77d147a300b`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
+
+### 2026-11-26T02:16:28Z · JR-149 · IN REVIEW
+
+- run-tools/test-backend.sh --select-class io.muzoo.ssc.patchit.service.RetestDatabaseTest ran 4/4 exit 0 on PostgreSQL 16.16 and Flyway V1–V17. A selected verifier recorded a PASSED result against the fixture-backed submitted request. The receipt, database record and audit agreed on the request and verifier, method, observed and receipt time, separate evidence, provisional policy and transition revision.
+- The ticket reached RESOLVED at revision 3 with the same JudgeIt finding ID. Exact replay yielded the original receipt and one verdict, one request and one resolution audit. The fixture supplies no real evidence custody or policy approval.
+
+- Checkpoint parent `fe4fbd58a22b6bcecfcf88289fc4839168262e9a`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.

@@ -9,6 +9,7 @@ import io.muzoo.ssc.patchit.PatchItApplication;
 import io.muzoo.ssc.patchit.domain.AssetFindingLink.SourceRevision;
 import io.muzoo.ssc.patchit.domain.RetestRequest;
 import io.muzoo.ssc.patchit.domain.Ticket.State;
+import io.muzoo.ssc.patchit.domain.Verification;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
@@ -147,6 +148,51 @@ class RetestDatabaseTest {
         assertThrows(DataIntegrityViolationException.class,
                 () -> jdbc.update("DELETE FROM patchit.retest_requests WHERE ticket_id = ?", sample.ticket()));
         assertEquals(1, requests(sample));
+    }
+
+    @Test
+    void selectedVerifierResolvesOnceWithTraceableEvidence() throws Exception {
+        var sample = sample();
+        var submitted = service.submit(sample.assignee(), sample.ticket(), request(sample.verifier())).request();
+        var command = verdict(submitted, Verification.Outcome.PASSED);
+        var receipt = service.recordVerification(sample.verifier(), sample.ticket(), command);
+        var result = receipt.verification();
+        assertFalse(receipt.replayed());
+        assertEquals(sample.ticket(), result.ticketId());
+        assertEquals(submitted.requestId(), result.requestId());
+        assertEquals(command.verificationId(), result.verificationId());
+        assertEquals(sample.verifier().principalId(), result.verifierId());
+        assertEquals(command.observedAt(), result.observedAt());
+        assertTrue(!result.recordedAt().isBefore(result.observedAt()));
+        assertEquals(Verification.Method.RETEST_REPORT, result.method());
+        assertEquals(Verification.Outcome.PASSED, result.outcome());
+        assertEquals("ev_retest_01", result.evidenceRef());
+        assertEquals(Verification.POLICY_VERSION, result.policyVersion());
+        assertEquals(3L, result.revision());
+        assertEquals(new Verification.Receipt(result, true),
+                service.recordVerification(sample.verifier(), sample.ticket(), command));
+        assertEquals("RESOLVED:3:" + FINDING, ticketState(sample));
+        assertEquals("AWAITING_RETEST:RESOLVED:3:" + result.verifierId(), audit(sample, result.verificationId()));
+        assertEquals(1, transitions(sample, "RESOLVED"));
+        assertEquals(1, requests(sample));
+        assertEquals(1, verifications(sample));
+        assertEquals("RETEST_REPORT:PASSED:ev_retest_01:" + Verification.POLICY_VERSION,
+                jdbc.queryForObject("""
+                        SELECT method || ':' || outcome || ':' || evidence_ref || ':' || policy_version
+                        FROM patchit.verifications WHERE tenant_id = ? AND ticket_id = ? AND request_id = ?
+                        """, String.class, sample.assignee().tenantId(), sample.ticket(), submitted.requestId()));
+    }
+
+    private static Verification.Command verdict(RetestRequest submission, Verification.Outcome outcome) {
+        return new Verification.Command(Verification.VERSION, UUID.randomUUID(), submission.requestId(),
+                submission.revision(), Verification.Method.RETEST_REPORT, submission.submittedAt(), outcome,
+                "ev_retest_01", Verification.POLICY_VERSION);
+    }
+
+    private static int verifications(Sample sample) {
+        return jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.verifications WHERE tenant_id = ? AND ticket_id = ?
+                """, Integer.class, sample.assignee().tenantId(), sample.ticket());
     }
 
     private static boolean submitAfter(CountDownLatch start, Sample sample, RetestRequest.Command command)
