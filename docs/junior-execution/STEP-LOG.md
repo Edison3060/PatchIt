@@ -1446,3 +1446,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - python3 scripts/check_session15_contracts.py ran jsonschema 4.26.0, exit 0. Both positive commands had zero validation errors. The invalid verification command produced exactly method, observedAt and policyVersion errors. Semantic tests run through the internal service. Owner policy and independent typed contract review remain open.
 
 - Checkpoint parent `e22fe431755c995684a6c48ddae692884b511dd3`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
+
+### 2026-11-26T02:15:39Z · JR-148 · IN REVIEW
+
+- Added domain/Verification.java, repository/VerificationRepository.java and V17. The tenant, ticket, request and selected-verifier composite FK and one-row primary key bind the append-only result. The unregistered RetestService rechecks the active verifier, locks against retirement and ticket changes, validates observation time and separate evidence, then writes the verdict, state revision and audit together. Existing public DTO and GaugeIt adapter stay as previously versioned.
+- run-tools/test-backend.sh --select-class io.muzoo.ssc.patchit.service.RetestDatabaseTest compiled via ECJ and ran 3/3 exit 0 against PostgreSQL 16.16 with all 17 migrations. This checkpoint verifies compilation, V17 application and submission regression. JR-149 and JR-150 exercise verdict behavior.
+
+- Checkpoint parent `c3ee28f1064d8bd3f0cfabca6accb77d147a300b`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.

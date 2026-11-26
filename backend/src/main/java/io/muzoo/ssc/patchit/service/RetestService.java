@@ -2,6 +2,8 @@ package io.muzoo.ssc.patchit.service;
 
 import io.muzoo.ssc.patchit.domain.RetestRequest;
 import io.muzoo.ssc.patchit.domain.Ticket.State;
+import io.muzoo.ssc.patchit.domain.Verification;
+import io.muzoo.ssc.patchit.repository.VerificationRepository;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
@@ -21,14 +23,16 @@ public final class RetestService {
     private final JdbcTemplate jdbc;
     private final ActiveMembership memberships;
     private final TransactionTemplate transactions;
+    private final VerificationRepository verifications;
 
     public RetestService(JdbcTemplate jdbc, ActiveMembership memberships, TransactionTemplate transactions) {
         this.jdbc = jdbc;
         this.memberships = memberships;
         this.transactions = transactions;
+        this.verifications = new VerificationRepository(jdbc);
     }
 
-    private record TicketVersion(State state, long revision, UUID assigneeId) {
+    private record TicketVersion(State state, long revision) {
     }
 
     public RetestRequest.Receipt submit(SessionPrincipal actor, UUID ticketId, RetestRequest.Command command) {
@@ -75,6 +79,57 @@ public final class RetestService {
                 command.verifierId(), command.evidenceRef(), time.toInstant(), revision), false);
     }
 
+    public Verification.Receipt recordVerification(SessionPrincipal actor, UUID ticketId, Verification.Command command) {
+        if (actor == null || actor.role() != TenantRole.VERIFIER) {
+            throw unavailable();
+        }
+        if (command == null) {
+            LOG.debug("Retest denied: INVALID_VERIFICATION_COMMAND");
+            throw new IllegalArgumentException("INVALID_VERIFICATION_COMMAND");
+        }
+        return transactions.execute(transaction -> verifyLocked(actor, ticketId, command));
+    }
+
+    private Verification.Receipt verifyLocked(SessionPrincipal actor, UUID ticketId, Verification.Command command) {
+        memberships.verifyForUpdate(actor);
+        UUID tenantId = actor.tenantId();
+        UUID verifierId = actor.principalId();
+        RetestRequest request = request(tenantId, ticketId, command.requestId())
+                .filter(submission -> submission.verifierId().equals(verifierId)
+                        && !submission.submitterId().equals(verifierId))
+                .orElseThrow(RetestService::unavailable);
+        TicketVersion ticket = lockTicket(actor, ticketId, request.submitterId());
+        Optional<Verification> previous = verifications.find(tenantId, ticketId, request.requestId(), verifierId);
+        if (previous.isPresent()) {
+            Verification prior = previous.get();
+            if (prior.verificationId().equals(command.verificationId())
+                    && prior.revision() - 1 == command.expectedRevision() && prior.method() == command.method()
+                    && prior.observedAt().equals(command.observedAt()) && prior.outcome() == command.outcome()
+                    && prior.evidenceRef().equals(command.evidenceRef())
+                    && prior.policyVersion().equals(command.policyVersion())) {
+                return new Verification.Receipt(prior, true);
+            }
+            throw conflict();
+        }
+        if (ticket.state() != State.AWAITING_RETEST || ticket.revision() != request.revision()
+                || ticket.revision() != command.expectedRevision()) {
+            throw conflict();
+        }
+        var recordedAt = jdbc.queryForObject("SELECT clock_timestamp()", OffsetDateTime.class).toInstant();
+        if (request.evidenceRef().equals(command.evidenceRef()) || command.observedAt().isBefore(request.submittedAt())
+                || command.observedAt().isAfter(recordedAt)) {
+            LOG.debug("Retest denied: INVALID_VERIFICATION_EVIDENCE");
+            throw new IllegalArgumentException("INVALID_VERIFICATION_EVIDENCE");
+        }
+        State target = command.outcome() == Verification.Outcome.PASSED ? State.RESOLVED : State.IN_PROGRESS;
+        long revision = transition(actor, ticketId, ticket, target, command.verificationId());
+        var result = new Verification(ticketId, request.requestId(), command.verificationId(), verifierId,
+                command.method(), command.observedAt(), recordedAt, command.outcome(), command.evidenceRef(),
+                command.policyVersion(), revision);
+        verifications.insert(tenantId, result);
+        return new Verification.Receipt(result, false);
+    }
+
     private TicketVersion lockTicket(SessionPrincipal actor, UUID ticketId, UUID assigneeId) {
         UUID tenantId = actor.tenantId();
         UUID assetId = jdbc.query("""
@@ -85,13 +140,13 @@ public final class RetestService {
                 """, (rs, row) -> rs.getObject("asset_id", UUID.class), tenantId, ticketId, assigneeId)
                 .stream().findFirst().orElseThrow(RetestService::unavailable);
         return jdbc.query("""
-                SELECT t.state, t.revision, t.assignee_principal_id FROM patchit.tickets t
+                SELECT t.state, t.revision FROM patchit.tickets t
                 WHERE t.tenant_id = ? AND t.ticket_id = ? AND t.assignee_principal_id = ?
                     AND NOT EXISTS (SELECT 1 FROM patchit.asset_retirements r
                         WHERE r.tenant_id = t.tenant_id AND r.asset_id = ?)
                 FOR NO KEY UPDATE OF t
                 """, (rs, row) -> new TicketVersion(State.valueOf(rs.getString("state")),
-                rs.getLong("revision"), rs.getObject("assignee_principal_id", UUID.class)),
+                rs.getLong("revision")),
                 tenantId, ticketId, assigneeId, assetId).stream().findFirst().orElseThrow(RetestService::unavailable);
     }
 
