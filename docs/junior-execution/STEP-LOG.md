@@ -1510,3 +1510,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `6385c49e690a16bf11c14896ec443b618dded524`. Paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - At Session 16 intake, the V17 baseline had an in-memory SlaVerificationPolicy.RiskAcceptance prototype, a reserved RISK_APPROVER role and SLA history event semantics, with no durable owner-scoped risk acceptance model or service. Checked the application and suite specifications, JudgeIt Phase 09 offline custodian and DEC-03/07. Duration, scope, recertification, approved grants, custody and GaugeIt semantics remain pending. This source inventory has no public endpoint or runtime assertion.
 - Owner: PatchIt Builder Lead. Rollback: revert the draft checkpoint before any release. For an applied migration, use a separately reviewed forward migration.
+
+### 2026-11-26T14:15:59.540Z · JR-157 · IN REVIEW
+
+- Define a bounded risk exception command and fixtures.
+- Reviewed parent `19274ab188fa6184fe1c54f1fc889c823eb6c87d`. Paths: `docs/phase-08/RISK-ACCEPTANCE-CONTRACT.md`, `contracts/patchit-risk-acceptance-v0.schema.json`, `fixtures/session16/risk-acceptance-valid.json`, `fixtures/session16/risk-acceptance-invalid.json`, `scripts/check_session16_contracts.py`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- python3 scripts/check_session16_contracts.py exited 0 with four expected outcomes. Risk command binds an acceptance ID and ticket revision to the assigned owner and active designated approver. It requires a rationale and finite expiry with explicit recertification. Local 90-day limit and revision scope are provisional. DEC-03/07 and review remain pending.
+- Owner: PatchIt Builder Lead. Rollback: revert the draft checkpoint before any release. For an applied migration, use a separately reviewed forward migration.

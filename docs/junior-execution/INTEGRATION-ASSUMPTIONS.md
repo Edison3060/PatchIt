@@ -167,3 +167,7 @@ PatchIt-local patchit-retest-request/0 and patchit-independent-verification/0 re
 ### INT-SESSION16-A | PROVISIONAL | JR-151–JR-155 | JudgeIt replay and local recurrence
 - JudgeIt Phase 09 OfflineAppHandoff.java blob 032024d1de3f075f8f26cad67775b084a7ee6094 stages selected opaque JSON bytes. The reviewed source supplies no recurrence contract or trusted mapping. Keep recurrence exclusively local through patchit-ticket-recurrence/0 and leave the importer independent. Local fixtures are under fixtures/session16.
 - Reconcile signed tenant binding, source revision identity and recur-versus-new rules with JudgeIt and DEC-04. Run a real producer replay before external acceptance. Carry recurrence reporting into GaugeIt aggregation review.
+
+### INT-SESSION16-B | PROVISIONAL | JR-156–JR-160 | Risk exceptions and future GaugeIt aggregation
+- PatchIt Product Spec and Suite Handoff Contracts describe time-bound exceptions and separate historical posture measures. The local patchit-risk-acceptance/0 contract keeps risk exceptions separate from ticket resolution and SLA. Classification applies to an open ticket's current revision and a trusted time strictly before expiry.
+- Keep reason and actor details inside PatchIt. Reconcile time windows, renewal/expiry and resolution counting with the eventual GaugeIt implementation and DEC-03/07 before any aggregation or real consumer conformance claim. The command schema and fixtures exercise only local behavior.

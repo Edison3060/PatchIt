@@ -183,3 +183,7 @@ Keep the new flow unregistered. Bind fix evidence to the current assignee and an
 ### 2026-11-26 | Engineering choice | JR-152–JR-155 | Explicit recurrence anchored to verification
 - A separately disabled internal command provisionally requires the original active independent verifier, the latest passed verification and a distinct observation reference. Preserve the original ticket UUID, imported SLA and provenance.
 - DEC-03/04 approval, authorized replacement-verifier policy, evidence custody and trusted upstream linkage remain pending. An import revision never implicitly reopens a ticket.
+
+### 2026-11-26 | Engineering choice | JR-157–JR-160 | Expiring exception scoped to a ticket revision
+- Retain a local exception separately from the ticket workflow. A designated same-tenant approver distinct from the assignee can record an exception for the assignee's current ticket revision. A fresh approval is required for a renewed exemption or changed scope. The 90-day cap and expiry boundary use the earlier provisional DEC-07 policy.
+- DEC-03 and DEC-07 remain open for operational grants, policy, privacy, recertification and any metrics impact. Keep the backend service unregistered.
