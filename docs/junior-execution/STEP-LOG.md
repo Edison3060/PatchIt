@@ -1411,3 +1411,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - python3 scripts/check_session15_contracts.py exited 0. Expected and observed zero errors for retest-request-valid.json and exactly expectedRevision and evidenceRef errors for retest-request-invalid.json. The fixtures carry no authentic source or evidence bytes. Reviewer approval, verifier grants and evidence custody remain pending.
 
 - Checkpoint parent `8f35ac4613d06a2e8cad34ccefea8f1e4bfd39f3`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
+
+### 2026-11-26T02:10:35Z · JR-143 · IN REVIEW
+
+- Implemented RetestRequest and the unregistered RetestService, reused ActiveMembership and V12 audit/revision behavior, and added V16 tenant-scoped append-only request storage with distinct submitter and verifier foreign keys. Updated the Flyway version expectation. A server-owned transaction binds request and audit changes to the ticket transition.
+- ECJ 3.42.0 on OpenJDK 21.0.13.1 compiled all locally materialized backend main and test Java using the Maven-resolved project dependency classpath, exit 0, with three inherited warnings. Focused PostgreSQL behavior is covered by JR-144 and JR-145. PostgreSQL v16 locking guidance consulted 2026-11-26, https://www.postgresql.org/docs/16/explicit-locking.html. No public controller was registered because authorization and evidence custody remain under review.
+
+- Checkpoint parent `8e16c1430ab529ce818b9f1f3ac29ae318f2dda2`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.

@@ -1,5 +1,6 @@
 package io.muzoo.ssc.patchit.security;
 
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.Authentication;
@@ -26,6 +27,10 @@ public final class ActiveMembership {
         if (principal == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
+        verifyForUpdate(principal.tenantId(), principal.principalId(), principal.role());
+    }
+
+    public void verifyForUpdate(UUID tenantId, UUID principalId, TenantRole role) {
         var active = jdbc.query("""
                 SELECT m.principal_id FROM patchit.memberships m
                 JOIN patchit.principals p ON p.principal_id = m.principal_id
@@ -33,7 +38,7 @@ public final class ActiveMembership {
                   AND m.active = true AND p.disabled = false
                 FOR SHARE OF m, p
                 """, (rs, index) -> rs.getObject("principal_id"),
-                principal.tenantId(), principal.principalId(), principal.role().name());
+                tenantId, principalId, role.name());
         if (active.size() != 1) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
