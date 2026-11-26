@@ -1,8 +1,8 @@
 # PatchIt Session 16 handoff
 
 - Branch `work/patchit-phase-08`, draft PR #8, stacked on unmerged Phase 07. Controller claim `8dd9ec7e67987b10d49eda5535ec616267a518a8`.
-- Latest JR-157 IN REVIEW. Define a bounded risk exception command and fixtures. See the append-only log for evidence.
-- Continue with JR-158 on this branch.
+- Latest JR-158 IN REVIEW. Implement append-only expiring risk exceptions. See the append-only log for evidence.
+- Continue with JR-159 on this branch.
 - Pending DEC-03/04/07, evidence custody, signed JudgeIt tenant binding, GaugeIt aggregation, applicable CI and independent security review.
 
 <!-- session16-handoff-end -->
