@@ -1468,3 +1468,10 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - The V15-to-V17 upgrade and Flyway validation preserved a legacy Awaiting Retest ticket and source ID without creating retrospective evidence. All 25 frontend tests, build and lint, four Session 15 fixture outcomes and inherited smoke/contract checks passed. Added the branch review, decisions and INT-018. Scope remains an unregistered local prototype.
 
 - Checkpoint parent `6d9ea38699349a7b63a467d279213365a757f168`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
+
+### 2026-11-26T14:08:03.777Z · JR-151 · DONE
+
+- Inventory existing recurrence and source history.
+- Reviewed parent `8914caf781f54224c6c5bb3db5d0c14fe19ebe48`. Paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Read TicketWorkflowService, RetestService, V12/V16/V17, the product and suite specifications and DEC-03/04. The current failed verdict returns the ticket to work. Neither generic workflow nor JudgeIt import reopens resolved tickets. JudgeIt Phase 09 OfflineAppHandoff.java blob 032024d1de3f075f8f26cad67775b084a7ee6094 stages curated offline bytes without a published recurrence schema. Reopen authorization and upstream linkage remain owner decisions. This source inventory has no HTTP surface or runtime assertion.
+- Owner: PatchIt Builder Lead. Rollback: revert the draft checkpoint before any release. For an applied migration, use a separately reviewed forward migration.

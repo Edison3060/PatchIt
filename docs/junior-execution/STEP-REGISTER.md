@@ -154,7 +154,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-148 | Implement Independent validation record owner | 15 | IN REVIEW | [Step log](STEP-LOG.md) | Persist one independent verdict and atomic ticket transition |
 | JR-149 | Test Independent validation record happy case | 15 | IN REVIEW | [Step log](STEP-LOG.md) | Verify that a selected verifier resolves the ticket once |
 | JR-150 | Test Independent validation record failure case | 15 | IN REVIEW | [Step log](STEP-LOG.md) | Verify open failure state and rollback with 43 backend tests passing |
-| JR-151 | Inventory Reopen and recurrence inputs | 16 | NOT STARTED | — | — |
+| JR-151 | Inventory Reopen and recurrence inputs | 16 | DONE | [Step log](STEP-LOG.md) | Inventory existing recurrence and source history |
 | JR-152 | Freeze Reopen and recurrence interface | 16 | NOT STARTED | — | — |
 | JR-153 | Implement Reopen and recurrence owner | 16 | NOT STARTED | — | — |
 | JR-154 | Test Reopen and recurrence happy case | 16 | NOT STARTED | — | — |
