@@ -1,3 +1,11 @@
+# PatchIt Session 15 handoff
+
+- Phase 08 stacks on the unmerged Phase 07 tip `4e6036198793757a34f077fe211203f0e6fd6a5b` (draft PR #7). Controller claim `ce51b06c8712f0937d32f17cb916b2497557af80`.
+- Latest JR-141 DONE. Inventory fix submission and retest request inputs
+- Next: JR-142 on this branch. See register and append-only log for commands and outcomes.
+- Pending Phase 07 acceptance, DEC-03 roles, authentic signed JudgeIt binding, approved evidence custody/retest policy, required CI and independent review.
+
+<!-- session15-handoff-end -->
 # PatchIt Session 12 handoff
 
 - Phase 06 continues from `c7360138942936269ef04447c4467e65c4bbaf73` and stacks on Phase 05 `ca8280baac1b8f609fc16b7b2d96f2dd03c654bf`. Draft PR #6. Controller claim `8549ff6c05e6a467e2a0a4ff3dba45fb699cf677`.

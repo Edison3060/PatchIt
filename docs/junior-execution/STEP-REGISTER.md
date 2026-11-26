@@ -144,7 +144,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-138 | Implement Breach history and reporting owner | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Implemented V15, immutable tenant SLA evidence and a bounded report from the stored timeline. |
 | JR-139 | Test Breach history and reporting happy case | 14 | IN REVIEW | [Step log](STEP-LOG.md) | The persisted timeline and count reconciled at the exact observation cutoff, including active/pause durations and a distinct risk outcome. |
 | JR-140 | Test Breach history and reporting failure case | 14 | IN REVIEW | [Step log](STEP-LOG.md) | Rejected backdated writes, unauthorized exceptions and history edits. All 36 backend and 25 frontend tests passed locally. |
-| JR-141 | Inventory Fix submission and retest request inputs | 15 | NOT STARTED | — | — |
+| JR-141 | Inventory Fix submission and retest request inputs | 15 | DONE | [Step log](STEP-LOG.md) | Inventory fix submission and retest request inputs |
 | JR-142 | Freeze Fix submission and retest request interface | 15 | NOT STARTED | — | — |
 | JR-143 | Implement Fix submission and retest request owner | 15 | NOT STARTED | — | — |
 | JR-144 | Test Fix submission and retest request happy case | 15 | NOT STARTED | — | — |

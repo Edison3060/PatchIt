@@ -1396,3 +1396,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Roll forward only after review if a migration was ever applied to a shared environment. Required CI, phase approvals, provider and owner SLA policies, genuine interoperability and operational clock persistence are still pending.
 
 - Source/checkpoint parent `365f9ee23b387599b086d415c1c5b228c8c7bb5f`. Owner PatchIt Builder Lead. Revert draft changes before application. Applied schema needs a reviewed forward migration.
+
+### 2026-11-26T02:08:18Z · JR-141 · DONE
+
+- Pinned Phase 07 source at 4e603619. GitHub contents returned 404 for RetestService.java and VerificationController.java, as expected. TicketWorkflowService, TicketActivityService, V10–V12 and the provisional SlaVerificationPolicy exist. The workflow can mark Awaiting Retest without a durable fix or selected verifier and cannot resolve a ticket. Activity descriptors are not verification records.
+- Read the PatchIt Product Spec, Build Plan and HANDOFF, the suite handoff and master spec, the DEC-03 role decision and integration ledger. Phase 07 PR #7 is draft and unmerged, with zero combined status contexts, pull-request workflow runs or reviews at the verified head. The latest inspected JudgeIt Phase 08 OfflineAppHandoff accepts caller-curated JSON, and contracts/remediation-tasks.schema.json returned 404 on its main and Phase 08 branches. DEC-03, signed provenance and custody of evidence remain externally owned.
+- Preserve imported IDs and existing API. Prototype an isolated PatchIt workflow, using synthetic permission and evidence identifiers. This is an inventory and scoping checkpoint.
+
+- Checkpoint parent `4e6036198793757a34f077fe211203f0e6fd6a5b`. Owner PatchIt Builder Lead. Unapplied draft changes can be reverted in review. An applied migration needs a reviewed forward migration.
