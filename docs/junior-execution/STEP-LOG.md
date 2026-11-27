@@ -1578,3 +1578,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `7119073c50246ab501de7294b4b10bbd5268bbd3`. Paths: `backend/src/main/java/io/muzoo/ssc/patchit/web/TicketPreviewController.java`, `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/browser/session17.mjs`, `frontend/tests/ticket-board.test.mjs`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - JUnit Console negative selectors passed 2/2 on PostgreSQL 16.16 and Flyway V1–V19 with Chromium. Wrong assignee and foreign tenant returned 404, missing CSRF 403, malformed revision 400 and stale revision 409. Ticket and audit stayed unchanged. The browser reconciled both a real stale response and an aborted POST to TRIAGE. An earlier run revealed exception dispatch masking 404 as 403. A second run exposed shared test rate-limit interference. Scoped status handling and distinct loopback sources fixed both while retaining the live protections. Node board fixtures passed 2/2.
 - Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.
+
+
+### 2026-11-27T02:14:27Z · JR-166 · DONE
+
+- Inventory exact source provenance, activity and independent verification
+- Reviewed parent `6cf27fca09bde4497c4a7a606b92fe684cdf152f`. Paths: `docs/phase-09/DETAIL-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Compared the existing three-field ticket GET with V4, V9, V11–V13, V16–V19, the readonly administrator SLA service and assigned activity feed. Found no existing audit page, attachment download authority or approved broader viewer grant. Mirrored app and suite specs and the Phase 08 acceptance record define the remaining inputs.
+- Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.

@@ -169,7 +169,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-163 | Implement Ticket Kanban board owner| 17 | IN PROGRESS | — | — |
 | JR-164 | Test Ticket Kanban board happy case| 17 | IN PROGRESS | — | — |
 | JR-165 | Test Ticket Kanban board failure case| 17 | IN PROGRESS | — | — |
-| JR-166 | Inventory Ticket detail and audit inputs | 17 | NOT STARTED | — | — |
+| JR-166 | Inventory Ticket detail and audit inputs| 17 | IN PROGRESS | — | — |
 | JR-167 | Freeze Ticket detail and audit interface | 17 | NOT STARTED | — | — |
 | JR-168 | Implement Ticket detail and audit owner | 17 | NOT STARTED | — | — |
 | JR-169 | Test Ticket detail and audit happy case | 17 | NOT STARTED | — | — |

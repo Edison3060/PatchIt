@@ -462,3 +462,8 @@ Verify keyboard start, server readback and single audit receipt. JUnit Console s
 ### 2026-11-27T02:14:23Z · Session 17 JR-165
 
 Verify stale, unauthorized and failed board operations. JUnit Console negative selectors passed 2/2 on PostgreSQL 16.16 and Flyway V1–V19 with Chromium. Wrong assignee and foreign tenant returned 404, missing CSRF 403, malformed revision 400 and stale revision 409. Ticket and audit stayed unchanged. The browser reconciled both a real stale response and an aborted POST to TRIAGE. An earlier run revealed exception dispatch masking 404 as 403. A second run exposed shared test rate-limit interference. Scoped status handling and distinct loopback sources fixed both while retaining the live protections. Node board fixtures passed 2/2. Next checkpoint JR-166.
+
+
+### 2026-11-27T02:14:27Z · Session 17 JR-166
+
+Inventory exact source provenance, activity and independent verification. Compared the existing three-field ticket GET with V4, V9, V11–V13, V16–V19, the readonly administrator SLA service and assigned activity feed. Found no existing audit page, attachment download authority or approved broader viewer grant. Mirrored app and suite specs and the Phase 08 acceptance record define the remaining inputs. Next checkpoint JR-167.
