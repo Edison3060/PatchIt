@@ -1602,3 +1602,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `6c63cfc98f456b042102103ef3f3d063908bc789`. Paths: `backend/src/main/java/io/muzoo/ssc/patchit/repository/TicketPreviewRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/web/TicketPreviewController.java`, `frontend/src/lib/tickets.ts`, `frontend/src/pages/TicketBoard.tsx`, `frontend/src/pages/TicketDetail.tsx`, `frontend/src/components/TicketTimeline.tsx`, `frontend/src/styles.css`, `fixtures/session17/board-valid.json`, `fixtures/session17/board-invalid.json`, `docs/phase-09/BOARD-CONTRACT.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - ECJ compiled all backend sources, exit 0 with three inherited warnings. Vite production build and ESLint passed. Detail uses a read-only repeatable snapshot, verifies membership again at that boundary and joins immutable provenance and audit by tenant and exact identity. No migration. Audit strings render as plain text and attachments are metadata-only.
 - Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.
+
+
+### 2026-11-27T02:18:20Z · JR-169 · IN REVIEW
+
+- Verify exact source, independent audit and read-only browser behavior
+- Reviewed parent `0a4806f653bd01bd26af44bab313ffdc4fff6150`. Paths: `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/browser/session17.mjs`, `frontend/tests/ticket-detail.test.mjs`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- JUnit Console positive detail selectors passed 2/2 on PostgreSQL 16.16 and Flyway V1–V19, including Chromium. Exact source issuer, finding/export IDs, severity and deadline matched the synthetic journal. Five workflow/audit entries included a distinct passing verification, 105 events paged without repeats, and reads left the revision and audit counts unchanged. Node valid detail fixture passed 1/1.
+- Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.

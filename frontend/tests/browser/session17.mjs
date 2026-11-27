@@ -4,7 +4,7 @@ import { createServer } from 'vite';
 
 const [port, account, password, ticketId, scenario = 'board'] = process.argv.slice(2);
 assert.match(port, /^\d{1,5}$/);
-const sourceAddress = scenario === 'board-network' ? '127.0.0.32' : '127.0.0.31';
+const sourceAddress = { board: '127.0.0.31', 'board-network': '127.0.0.32', detail: '127.0.0.33' }[scenario];
 const browserPath = process.env.PATCHIT_TEST_CHROMIUM;
 const { chromium } = await import(pathToFileURL(process.env.PATCHIT_TEST_PLAYWRIGHT).href);
 process.env.VITE_API_BASE_PATH = '/api';
@@ -25,36 +25,51 @@ try {
   await page.locator('input[autocomplete="username"]').fill(account);
   await page.locator('input[autocomplete="current-password"]').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  const triage = page.getByRole('region', { name: 'Triage' });
-  const inProgress = page.getByRole('region', { name: 'In progress' });
-  const start = triage.getByRole('button', { name: `Start work on ticket ${ticketId}` });
-  await start.waitFor();
-  await page.getByRole('button', { name: 'Refresh tickets' }).focus();
-  await page.keyboard.press('Tab');
-  assert.equal(await start.evaluate(button => button === document.activeElement), true);
-  if (scenario === 'board-network') {
-    await page.route('**/api/tickets/*/start', route => {
-      const params = new URLSearchParams(route.request().postData());
-      params.set('expectedRevision', '1');
-      return route.continue({ postData: params.toString() });
-    }, { times: 1 });
+  if (scenario === 'detail') {
+    const detail = page.getByRole('button', { name: `View details for ticket ${ticketId}` });
+    await detail.waitFor();
+    await detail.focus();
     await page.keyboard.press('Enter');
-    await page.getByRole('alert').filter({ hasText: 'The ticket changed.' }).waitFor();
-    await start.focus();
-    await page.route('**/api/tickets/*/start', route => route.abort(), { times: 1 });
-    await page.keyboard.press('Enter');
-    await page.getByRole('alert').filter({ hasText: 'The change could not be confirmed.' }).waitFor();
-    await triage.getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
-    assert.equal(await inProgress.getByText(`Ticket ${ticketId}`, { exact: true }).count(), 0);
-    await page.reload();
-    await start.waitFor();
+    await page.getByRole('heading', { name: 'Ticket details' }).waitFor();
+    await page.getByText('33333333-3333-4333-8333-333333333333', { exact: true }).waitFor();
+    await page.getByText('Work log asset', { exact: false }).waitFor();
+    await page.getByText('2026-12-01T00:00:00.000Z', { exact: true }).waitFor();
+    await page.getByText('Synthetic fix summary', { exact: true }).waitFor();
+    await page.getByText('Retest outcome: passed', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Back to tickets' }).click();
+    await page.getByRole('region', { name: 'Resolved' }).getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
   } else {
-    await page.keyboard.press('Enter');
-    await inProgress.getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
-    await page.getByText('Work started. The board has been refreshed.').waitFor();
-    await page.reload();
-    await inProgress.getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
-    assert.equal(await triage.getByText(`Ticket ${ticketId}`, { exact: true }).count(), 0);
+    const triage = page.getByRole('region', { name: 'Triage' });
+    const inProgress = page.getByRole('region', { name: 'In progress' });
+    const start = triage.getByRole('button', { name: `Start work on ticket ${ticketId}` });
+    await start.waitFor();
+    await page.getByRole('button', { name: 'Refresh tickets' }).focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await start.evaluate(button => button === document.activeElement), true);
+    if (scenario === 'board-network') {
+      await page.route('**/api/tickets/*/start', route => {
+        const params = new URLSearchParams(route.request().postData());
+        params.set('expectedRevision', '1');
+        return route.continue({ postData: params.toString() });
+      }, { times: 1 });
+      await page.keyboard.press('Enter');
+      await page.getByRole('alert').filter({ hasText: 'The ticket changed.' }).waitFor();
+      await start.focus();
+      await page.route('**/api/tickets/*/start', route => route.abort(), { times: 1 });
+      await page.keyboard.press('Enter');
+      await page.getByRole('alert').filter({ hasText: 'The change could not be confirmed.' }).waitFor();
+      await triage.getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
+      assert.equal(await inProgress.getByText(`Ticket ${ticketId}`, { exact: true }).count(), 0);
+      await page.reload();
+      await start.waitFor();
+    } else {
+      await page.keyboard.press('Enter');
+      await inProgress.getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
+      await page.getByText('Work started. The board has been refreshed.').waitFor();
+      await page.reload();
+      await inProgress.getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
+      assert.equal(await triage.getByText(`Ticket ${ticketId}`, { exact: true }).count(), 0);
+    }
   }
   console.log(`Session 17 ${scenario} Chromium browser check passed`);
 } finally {

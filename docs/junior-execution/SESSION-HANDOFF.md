@@ -477,3 +477,8 @@ Define the scoped read-only ticket and audit contract. Valid and invalid synthet
 ### 2026-11-27T02:16:46Z · Session 17 JR-168
 
 Implement scoped provenance and paged ticket audit. ECJ compiled all backend sources, exit 0 with three inherited warnings. Vite production build and ESLint passed. Detail uses a read-only repeatable snapshot, verifies membership again at that boundary and joins immutable provenance and audit by tenant and exact identity. No migration. Audit strings render as plain text and attachments are metadata-only. Next checkpoint JR-169.
+
+
+### 2026-11-27T02:18:20Z · Session 17 JR-169
+
+Verify exact source, independent audit and read-only browser behavior. JUnit Console positive detail selectors passed 2/2 on PostgreSQL 16.16 and Flyway V1–V19, including Chromium. Exact source issuer, finding/export IDs, severity and deadline matched the synthetic journal. Five workflow/audit entries included a distinct passing verification, 105 events paged without repeats, and reads left the revision and audit counts unchanged. Node valid detail fixture passed 1/1. Next checkpoint JR-170.

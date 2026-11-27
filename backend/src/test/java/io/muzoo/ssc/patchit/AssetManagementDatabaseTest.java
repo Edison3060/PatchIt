@@ -13,12 +13,14 @@ import io.muzoo.ssc.patchit.domain.AssetOwnership;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Classification;
 import io.muzoo.ssc.patchit.domain.AssetOwnership.Status;
 import io.muzoo.ssc.patchit.domain.AssetRetirement;
+import io.muzoo.ssc.patchit.domain.RetestRequest;
 import io.muzoo.ssc.patchit.domain.Ticket;
 import io.muzoo.ssc.patchit.domain.Ticket.CreationOutcome;
 import io.muzoo.ssc.patchit.domain.Ticket.State;
 import io.muzoo.ssc.patchit.domain.TicketActivity;
 import io.muzoo.ssc.patchit.domain.TicketActivity.Command;
 import io.muzoo.ssc.patchit.domain.TicketActivity.Kind;
+import io.muzoo.ssc.patchit.domain.Verification;
 import io.muzoo.ssc.patchit.ingest.TaskParser;
 import io.muzoo.ssc.patchit.repository.AuditService;
 import io.muzoo.ssc.patchit.repository.TenantScopedRepository;
@@ -30,6 +32,7 @@ import io.muzoo.ssc.patchit.service.AssetIdentityService;
 import io.muzoo.ssc.patchit.service.AssetLifecycleService;
 import io.muzoo.ssc.patchit.service.AssetService;
 import io.muzoo.ssc.patchit.service.ImportedSlaService;
+import io.muzoo.ssc.patchit.service.RetestService;
 import io.muzoo.ssc.patchit.service.TaskImportService;
 import io.muzoo.ssc.patchit.service.TicketActivityService;
 import io.muzoo.ssc.patchit.service.TicketCreationService;
@@ -47,6 +50,8 @@ import java.nio.file.Path;
 import java.sql.DriverManager;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -67,7 +72,9 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 @EnabledIfEnvironmentVariable(named = "PATCHIT_ASSET_TEST_DATABASE_URL",
@@ -1233,6 +1240,102 @@ class AssetManagementDatabaseTest {
         assertEquals(before, countTicketAudit(owner, work));
     }
 
+    @Test
+    void detailShowsExactFindingAndIndependentTimelineAcrossPagesWithoutWriting() throws Exception {
+        var owner = newAdmin();
+        var work = verifiedDetailTicket(owner);
+        int audit = countTicketAudit(owner, work);
+        try (var client = HttpClient.newBuilder().localAddress(InetAddress.getByName("127.0.0.23")).build()) {
+            String cookie = login(client, owner);
+            assertTrue(boardTicket(client, cookie, work).get("canViewDetails").asBoolean());
+            var detail = detailPage(client, cookie, work, "");
+            var ticket = detail.get("ticket");
+            assertEquals(work.ticketId().toString(), ticket.get("ticketId").asString());
+            assertEquals(work.assetId().toString(), ticket.get("assetId").asString());
+            assertEquals("Work log asset", ticket.get("assetLabel").asString());
+            assertEquals("judgeit.provisional", ticket.get("sourceIssuer").asString());
+            assertEquals(work.sourceFindingId().toString(), ticket.get("sourceFindingId").asString());
+            assertEquals("22222222-2222-4222-8222-222222222222", ticket.get("sourceExportId").asString());
+            assertEquals("CRITICAL", ticket.get("severity").asString());
+            assertEquals("2026-12-01T00:00:00Z", ticket.get("sourceDueAt").asString());
+            assertEquals("RESOLVED", ticket.get("state").asString());
+            assertEquals(3, ticket.get("revision").asLong());
+            var kinds = new ArrayList<String>();
+            for (var event : detail.get("events")) {
+                kinds.add(event.get("kind").asString());
+            }
+            assertEquals(List.of("INDEPENDENT_VERIFICATION", "RETEST_REQUESTED", "PROPOSED_FIX",
+                    "TICKET_STATE_CHANGED", "TICKET_CREATED"), kinds);
+            assertEquals("PASSED", detail.get("events").get(0).get("verificationOutcome").asString());
+            assertTrue(detail.get("nextBefore").isNull());
+            assertFalse(detail.toString().contains("ev_fix_detail"));
+            assertFalse(detail.toString().contains("ev_verify_detail"));
+            assertEquals(audit, countTicketAudit(owner, work));
+
+            jdbc.update("""
+                    INSERT INTO patchit.audit_events
+                        (tenant_id, event_id, actor_principal_id, ticket_id, event_type, occurred_at)
+                    SELECT ?, gen_random_uuid(), ?, ?, 'TICKET_ACTIVITY_ADDED', clock_timestamp()
+                    FROM generate_series(1, 100)
+                    """, owner.tenantId(), owner.principalId(), work.ticketId());
+            var first = detailPage(client, cookie, work, "");
+            assertEquals(100, first.get("events").size());
+            String cursor = first.get("nextBefore").asString();
+            assertEquals(cursor, first.get("events").get(99).get("eventId").asString());
+            var older = detailPage(client, cookie, work, "?before=" + cursor);
+            assertTrue(older.get("nextBefore").isNull());
+            assertEquals(audit, older.get("events").size());
+            var ids = new HashSet<String>();
+            for (var event : first.get("events")) assertTrue(ids.add(event.get("eventId").asString()));
+            for (var event : older.get("events")) assertTrue(ids.add(event.get("eventId").asString()));
+            assertEquals(audit + 100, countTicketAudit(owner, work));
+        }
+        assertEquals(3, ticketRevision(owner, work.ticketId()));
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "PATCHIT_TEST_CHROMIUM", matches = ".+")
+    void browserShowsProvenanceAndIndependentRetestWithoutChangingEvidence() throws Exception {
+        var owner = newAdmin();
+        var work = verifiedDetailTicket(owner);
+        int before = countTicketAudit(owner, work);
+        runTicketBrowser(owner, work, "detail");
+        assertEquals(3, ticketRevision(owner, work.ticketId()));
+        assertEquals(before, countTicketAudit(owner, work));
+    }
+
+    private static Ticket verifiedDetailTicket(SessionPrincipal owner) throws Exception {
+        var work = activityTicket(owner);
+        var verifier = newMember(owner.tenantId(), TenantRole.VERIFIER);
+        context.getBean(TicketWorkflowService.class).transition(owner, work.ticketId(), State.TRIAGE, State.IN_PROGRESS);
+        context.getBean(TicketActivityService.class).append(owner, work.ticketId(),
+                new Command(TicketActivity.VERSION, Kind.PROPOSED_FIX, "Synthetic fix summary", null, null));
+        var retest = new RetestService(jdbc, context.getBean(ActiveMembership.class),
+                context.getBean(TransactionTemplate.class));
+        var request = retest.submit(owner, work.ticketId(), new RetestRequest.Command(RetestRequest.VERSION,
+                UUID.randomUUID(), 1L, verifier.principalId(), "ev_fix_detail")).request();
+        retest.recordVerification(verifier, work.ticketId(), new Verification.Command(Verification.VERSION,
+                UUID.randomUUID(), request.requestId(), request.revision(), Verification.Method.MANUAL_REVIEW,
+                request.submittedAt(), Verification.Outcome.PASSED, "ev_verify_detail", Verification.POLICY_VERSION));
+        return work;
+    }
+
+    private static HttpResponse<String> detailResponse(HttpClient client, String cookie, Ticket ticket, String query)
+            throws Exception {
+        return client.send(ticketRequest("/api/tickets/" + ticket.ticketId() + "/detail" + query)
+                .header("Cookie", cookie).GET().build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private static JsonNode detailPage(HttpClient client, String cookie, Ticket ticket, String query)
+            throws Exception {
+        var response = detailResponse(client, cookie, ticket, query);
+        assertEquals(200, response.statusCode());
+        assertEquals("no-store", response.headers().firstValue("Cache-Control").orElseThrow());
+        var detail = new JsonMapper().readTree(response.body());
+        assertEquals("patchit-ticket-detail/0", detail.get("contractVersion").asString());
+        return detail;
+    }
+
     private static void runTicketBrowser(SessionPrincipal owner, Ticket work, String scenario) throws Exception {
         String password = UUID.randomUUID().toString();
         jdbc.update("UPDATE patchit.principals SET password_hash = ? WHERE principal_id = ?",
@@ -1254,7 +1357,7 @@ class AssetManagementDatabaseTest {
                 Integer.class, actor.tenantId(), ticket.ticketId());
     }
 
-    private static tools.jackson.databind.JsonNode boardTicket(HttpClient client, String cookie, Ticket ticket)
+    private static JsonNode boardTicket(HttpClient client, String cookie, Ticket ticket)
             throws Exception {
         var response = client.send(ticketRequest("/api/tickets/board").header("Cookie", cookie).GET().build(),
                 HttpResponse.BodyHandlers.ofString());
