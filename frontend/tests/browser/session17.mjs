@@ -4,7 +4,7 @@ import { createServer } from 'vite';
 
 const [port, account, password, ticketId, scenario = 'board'] = process.argv.slice(2);
 assert.match(port, /^\d{1,5}$/);
-const sourceAddress = { board: '127.0.0.31', 'board-network': '127.0.0.32', detail: '127.0.0.33' }[scenario];
+const sourceAddress = { board: '127.0.0.31', 'board-network': '127.0.0.32', detail: '127.0.0.33', 'detail-safety': '127.0.0.34' }[scenario];
 const browserPath = process.env.PATCHIT_TEST_CHROMIUM;
 const { chromium } = await import(pathToFileURL(process.env.PATCHIT_TEST_PLAYWRIGHT).href);
 process.env.VITE_API_BASE_PATH = '/api';
@@ -25,7 +25,7 @@ try {
   await page.locator('input[autocomplete="username"]').fill(account);
   await page.locator('input[autocomplete="current-password"]').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (scenario === 'detail') {
+  if (scenario === 'detail' || scenario === 'detail-safety') {
     const detail = page.getByRole('button', { name: `View details for ticket ${ticketId}` });
     await detail.waitFor();
     await detail.focus();
@@ -33,11 +33,18 @@ try {
     await page.getByRole('heading', { name: 'Ticket details' }).waitFor();
     await page.getByText('33333333-3333-4333-8333-333333333333', { exact: true }).waitFor();
     await page.getByText('Work log asset', { exact: false }).waitFor();
-    await page.getByText('2026-12-01T00:00:00.000Z', { exact: true }).waitFor();
-    await page.getByText('Synthetic fix summary', { exact: true }).waitFor();
-    await page.getByText('Retest outcome: passed', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Back to tickets' }).click();
-    await page.getByRole('region', { name: 'Resolved' }).getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
+    if (scenario === 'detail-safety') {
+      const timeline = page.getByRole('region', { name: 'Ticket audit' });
+      await timeline.getByText('**unfinished [report](', { exact: true }).waitFor();
+      await timeline.getByText('missing-report.txt (128 bytes). Download unavailable.', { exact: true }).waitFor();
+      assert.equal(await timeline.getByRole('link').count(), 0);
+    } else {
+      await page.getByText('2026-12-01T00:00:00.000Z', { exact: true }).waitFor();
+      await page.getByText('Synthetic fix summary', { exact: true }).waitFor();
+      await page.getByText('Retest outcome: passed', { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Back to tickets' }).click();
+      await page.getByRole('region', { name: 'Resolved' }).getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
+    }
   } else {
     const triage = page.getByRole('region', { name: 'Triage' });
     const inProgress = page.getByRole('region', { name: 'In progress' });

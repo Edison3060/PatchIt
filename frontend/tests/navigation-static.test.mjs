@@ -6,7 +6,7 @@ async function source(path) {
   return readFile(new URL(path, import.meta.url), 'utf8');
 }
 
-test('read-only board gated by session request, including deep-link recheck', async () => {
+test('board gated by session request, including deep-link recheck', async () => {
   const app = await source('../src/App.tsx');
   assert.match(app, /await requestSession\(base\)/);
   assert.match(app, /routePath\(\) === '\/board'/);

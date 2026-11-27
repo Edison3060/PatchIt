@@ -23,3 +23,13 @@ test('reads exact provenance and verification through an authenticated read requ
   assert.equal(detail.ticket.sourceFindingId, response.ticket.sourceFindingId);
   assert.equal(detail.events[0].verificationOutcome, 'PASSED');
 });
+
+test('rejects malformed evidence, mismatched ticket IDs and invalid cursor before fetch', async () => {
+  const response = await fixture('invalid');
+  assert.throws(() => parseTicketDetail(response, response.ticket.ticketId), /Invalid audit event/);
+  const valid = await fixture('valid');
+  assert.throws(() => parseTicketDetail(valid, response.ticket.sourceFindingId), /Invalid ticket details/);
+  const { signal } = new AbortController();
+  await assert.rejects(loadTicketDetail('/api', response.ticket.ticketId, 'invalid', signal,
+    async () => assert.fail('unexpected request')), /Invalid ticket reference/);
+});

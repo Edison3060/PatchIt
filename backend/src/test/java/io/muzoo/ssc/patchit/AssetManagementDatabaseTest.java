@@ -105,6 +105,7 @@ class AssetManagementDatabaseTest {
                 "--patchit.ticket-workflow.internal-enabled=true", "--patchit.ticket-preview.enabled=true",
                 "--patchit.sla-provenance.internal-enabled=true",
                 "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG",
+                "--logging.level.io.muzoo.ssc.patchit.web.TicketPreviewController=DEBUG",
                 "--logging.level.io.muzoo.ssc.patchit.service.TaskImportService=DEBUG");
         jdbc = context.getBean(JdbcTemplate.class);
         identity = context.getBean(AssetIdentityService.class);
@@ -1304,6 +1305,72 @@ class AssetManagementDatabaseTest {
         assertEquals(before, countTicketAudit(owner, work));
     }
 
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void detailRejectsExpiredMembershipAndForeignTicketOrCursorWithoutLeaking(CapturedOutput output)
+            throws Exception {
+        var owner = newAdmin();
+        var unassigned = newMember(owner.tenantId(), TenantRole.ADMINISTRATOR);
+        var outsider = newAdmin();
+        var work = activityTicket(owner);
+        var foreign = activityTicket(outsider);
+        addRestrictedDetailFixture(owner, work);
+        int audit = countTicketAudit(owner, work);
+        try (var client = HttpClient.newBuilder().localAddress(InetAddress.getByName("127.0.0.24")).build()) {
+            String ownerCookie = login(client, owner);
+            String unassignedCookie = login(client, unassigned);
+            String outsiderCookie = login(client, outsider);
+            assertFalse(boardTicket(client, unassignedCookie, work).get("canViewDetails").asBoolean());
+            var detail = detailPage(client, ownerCookie, work, "");
+            assertEquals("missing-report.txt", detail.get("events").get(0).get("attachmentName").asString());
+            assertEquals(128, detail.get("events").get(0).get("attachmentSizeBytes").asLong());
+            assertEquals("**unfinished [report](", detail.get("events").get(1).get("noteText").asString());
+            assertFalse(detail.toString().contains("evidenceRef"));
+            String foreignCursor = detailPage(client, outsiderCookie, foreign, "")
+                    .get("events").get(0).get("eventId").asString();
+            for (var denied : List.of(detailResponse(client, unassignedCookie, work, ""),
+                    detailResponse(client, outsiderCookie, work, ""),
+                    detailResponse(client, ownerCookie, work, "?before=" + foreignCursor))) {
+                assertEquals(404, denied.statusCode());
+                assertEquals("", denied.body());
+            }
+            assertEquals(400, detailResponse(client, ownerCookie, work, "?before=invalid").statusCode());
+            jdbc.update("UPDATE patchit.memberships SET role = 'TEAM_MEMBER' WHERE tenant_id = ? AND principal_id = ?",
+                    owner.tenantId(), owner.principalId());
+            var expired = detailResponse(client, ownerCookie, work, "");
+            assertEquals(401, expired.statusCode());
+            assertEquals("", expired.body());
+            assertEquals("no-store", expired.headers().firstValue("Cache-Control").orElseThrow());
+        }
+        assertEquals(0, ticketRevision(owner, work.ticketId()));
+        assertEquals(audit, countTicketAudit(owner, work));
+        var denials = output.getAll().lines().filter(line -> line.contains("Ticket detail denied:")).toList();
+        assertTrue(denials.stream().anyMatch(line -> line.endsWith("status 401")));
+        assertTrue(denials.stream().anyMatch(line -> line.endsWith("status 404")));
+        assertTrue(denials.stream().noneMatch(line -> line.contains(work.ticketId().toString())
+                || line.contains(owner.tenantId().toString()) || line.contains("missing-report.txt")));
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "PATCHIT_TEST_CHROMIUM", matches = ".+")
+    void browserShowsMissingAttachmentAndMalformedMarkdownAsInertText() throws Exception {
+        var owner = newAdmin();
+        var work = activityTicket(owner);
+        addRestrictedDetailFixture(owner, work);
+        int before = countTicketAudit(owner, work);
+        runTicketBrowser(owner, work, "detail-safety");
+        assertEquals(0, ticketRevision(owner, work.ticketId()));
+        assertEquals(before, countTicketAudit(owner, work));
+    }
+
+    private static void addRestrictedDetailFixture(SessionPrincipal owner, Ticket work) {
+        var activity = context.getBean(TicketActivityService.class);
+        activity.append(owner, work.ticketId(),
+                new Command(TicketActivity.VERSION, Kind.WORK_NOTE, "**unfinished [report](", null, null));
+        activity.append(owner, work.ticketId(),
+                new Command(TicketActivity.VERSION, Kind.ATTACHMENT_METADATA, null, "missing-report.txt", 128L));
+    }
+
     private static Ticket verifiedDetailTicket(SessionPrincipal owner) throws Exception {
         var work = activityTicket(owner);
         var verifier = newMember(owner.tenantId(), TenantRole.VERIFIER);
@@ -1341,14 +1408,21 @@ class AssetManagementDatabaseTest {
         jdbc.update("UPDATE patchit.principals SET password_hash = ? WHERE principal_id = ?",
                 context.getBean(PasswordEncoder.class).encode(password), owner.principalId());
         int port = ((ServletWebServerApplicationContext) context).getWebServer().getPort();
-        var process = new ProcessBuilder("node", "../frontend/tests/browser/session17.mjs", String.valueOf(port),
-                owner.tenantId() + "/" + owner.principalId(), password, work.ticketId().toString(), scenario)
-                .inheritIO().start();
+        Path browserLog = Files.createTempFile("patchit-session17-browser-", ".log");
         try {
-            assertTrue(process.waitFor(40, TimeUnit.SECONDS), "Browser fixture exceeded 40 seconds");
-            assertEquals(0, process.exitValue());
+            var process = new ProcessBuilder("node", "../frontend/tests/browser/session17.mjs", String.valueOf(port),
+                    owner.tenantId() + "/" + owner.principalId(), password, work.ticketId().toString(), scenario)
+                    .redirectErrorStream(true).redirectOutput(browserLog.toFile()).start();
+            try {
+                assertTrue(process.waitFor(40, TimeUnit.SECONDS), "Browser fixture exceeded 40 seconds");
+                String browserOutput = Files.readString(browserLog);
+                assertEquals(0, process.exitValue(), browserOutput);
+                assertTrue(browserOutput.contains("Chromium browser check passed"), browserOutput);
+            } finally {
+                process.destroyForcibly();
+            }
         } finally {
-            process.destroyForcibly();
+            Files.deleteIfExists(browserLog);
         }
     }
 

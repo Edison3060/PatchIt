@@ -482,3 +482,8 @@ Implement scoped provenance and paged ticket audit. ECJ compiled all backend sou
 ### 2026-11-27T02:18:20Z · Session 17 JR-169
 
 Verify exact source, independent audit and read-only browser behavior. JUnit Console positive detail selectors passed 2/2 on PostgreSQL 16.16 and Flyway V1–V19, including Chromium. Exact source issuer, finding/export IDs, severity and deadline matched the synthetic journal. Five workflow/audit entries included a distinct passing verification, 105 events paged without repeats, and reads left the revision and audit counts unchanged. Node valid detail fixture passed 1/1. Next checkpoint JR-170.
+
+
+### 2026-11-27T02:23:26Z · Session 17 JR-170
+
+Verify denied detail access, inert evidence and the full regression suite. Revoked role returned 401, foreign and unassigned access or a foreign cursor 404, and malformed cursor 400. Denied bodies contained no data and fixed debug lines contained no identifiers. Chromium showed metadata without a download link and unparsed Markdown text. JUnit Console passed 58/58 and Maven 3.9.11 source/target 21 rerun passed 58/58 with no skips on PostgreSQL 16.16 and Flyway V1–V19, including four Chromium checks. Plain Maven first hit a stale local proxy, then the installed runtime lacked release signatures. The first source/target run exposed native stdout interference with Surefire. Temporary subprocess capture fixed it. Node passed 29/29 with build and lint, and five contract plus eleven smoke scripts passed. PR #9 remains draft, stacked on Phase 08. Ready with provisional integration once the controller is updated. Session 17 boundary reached. Verify the live controller before resuming.
