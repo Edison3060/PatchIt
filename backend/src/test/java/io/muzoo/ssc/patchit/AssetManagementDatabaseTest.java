@@ -1566,6 +1566,59 @@ class AssetManagementDatabaseTest {
         }
     }
 
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void ticketSearchRejectsMalformedAndStaleCursorsWithoutReadSideEffects(CapturedOutput output) throws Exception {
+        var owner = newAdmin();
+        var foreign = newAdmin();
+        var ordinary = newMember(owner.tenantId(), TenantRole.TEAM_MEMBER);
+        var collection = inventoryCollection(owner, 27);
+        inventoryCollection(foreign, 27);
+        int before = countTicketAudit(owner, collection.ticket());
+        String path = "/api/tickets/board/search?q=bulk-proxy&state=TRIAGE&order=ASC";
+        try (var client = HttpClient.newBuilder().localAddress(InetAddress.getByName("127.0.0.44")).build()) {
+            String local = login(client, owner);
+            var page = previewJson(client, local, path);
+            String cursor = page.get("nextCursor").asString();
+            var malformed = previewResponse(client, local, path + "&cursor=invalid");
+            assertEquals(400, malformed.statusCode());
+            assertEquals("", malformed.body());
+            var stale = previewResponse(client, local, path.replace("ASC", "DESC") + "&cursor=" + cursor);
+            assertEquals(409, stale.statusCode());
+            assertEquals("", stale.body());
+            assertEquals("no-store", stale.headers().firstValue("Cache-Control").orElseThrow());
+            var foreignResponse = previewResponse(client, login(client, foreign), path + "&cursor=" + cursor);
+            assertEquals(409, foreignResponse.statusCode());
+            assertEquals("", foreignResponse.body());
+            assertEquals(404, previewResponse(client, login(client, ordinary), path).statusCode());
+            assertEquals(28, previewJson(client, local, path).get("total").asLong());
+            String generated = path.replace("bulk-proxy", "10000000-0000-4000-8000-");
+            var generatedPage = previewJson(client, local, generated);
+            assertEquals(27, generatedPage.get("total").asLong());
+            String generatedCursor = generatedPage.get("nextCursor").asString();
+            assertEquals(1, jdbc.update("""
+                    DELETE FROM patchit.tickets WHERE tenant_id = ? AND ticket_id = ? AND binding_asset_ref IS NULL
+                    """, owner.tenantId(), UUID.fromString(generatedCursor.substring(0, 36))));
+            var gone = previewResponse(client, local, generated + "&cursor=" + generatedCursor);
+            assertEquals(409, gone.statusCode());
+            assertEquals("", gone.body());
+            assertEquals(27, previewJson(client, local, path).get("total").asLong());
+        }
+        assertEquals(before, countTicketAudit(owner, collection.ticket()));
+        assertEquals(0, ticketRevision(owner, collection.ticket().ticketId()));
+        assertTrue(output.getOut().contains("Ticket search rejected a stale cursor"));
+        assertFalse(output.getOut().contains(collection.ticket().ticketId().toString()));
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "PATCHIT_TEST_CHROMIUM", matches = ".+")
+    void ticketSearchAnnouncesStalePageAndKeepsKeyboardExit() throws Exception {
+        var owner = newAdmin();
+        var collection = inventoryCollection(owner, 26);
+        runInventoryBrowser(owner, collection, "stale");
+        assertEquals(0, ticketRevision(owner, collection.ticket().ticketId()));
+    }
+
     private static HttpResponse<String> previewResponse(HttpClient client, String cookie, String path) throws Exception {
         return client.send(ticketRequest(path).header("Cookie", cookie).GET().build(), HttpResponse.BodyHandlers.ofString());
     }

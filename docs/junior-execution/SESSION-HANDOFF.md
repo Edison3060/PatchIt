@@ -1,3 +1,13 @@
+# PatchIt Session 18 handoff
+
+- Phase 09 continues on `work/patchit-phase-09` in draft PR #9, stacked on unmerged Phase 08 at `c441d591182be3b2620265f608df90389b41018f`. Read the live controller before beginning work.
+- JR-171 and JR-176 are DONE. JR-172–175 and JR-177–180 are IN REVIEW. Read the register, append-only log and `docs/phase-09/SESSION-18-REVIEW.md` for exact evidence.
+- Local JUnit 64/64 on PostgreSQL 16.13 and Flyway V1–V19, six Chromium scenarios, Node 34/34 with build/lint, five contract and eleven inherited smoke scripts passed.
+- The expanded read-only previews require active tenant administrators and default to disabled. Required CI, independent reviews and the inherited production and integration approvals remain pending.
+- After controller advancement, the next independent assignment is Session 19 JR-181–190. Stack Phase 10 on this unmerged Phase 09 branch. Start with metric population and windows.
+
+---
+
 # PatchIt Session 16 handoff
 
 - Branch `work/patchit-phase-08`, draft PR #8, stacked on unmerged Phase 07. Controller claim `8dd9ec7e67987b10d49eda5535ec616267a518a8`.
@@ -582,3 +592,13 @@ JUnit Console passed separate large-collection and browser selectors, 1/1 each. 
 - Paths: `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/inventory.test.mjs`, `frontend/tests/browser/session18.mjs`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
 - Next: Verify large pages and narrow keyboard operation
+
+
+### 2026-11-27T14:18:54Z · Session 18 JR-180
+
+JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.13 and Flyway V1–V19. Malformed cursor returned 400. Sort mismatch, foreign cursor and removed synthetic anchor returned empty 409. Ordinary role was denied and the managed ticket revision and audit stayed unchanged. Six Chromium scenarios passed, including stale-page alert and retry, forward/backward tabbing, computed text/focus contrast and 280px reflow. Node passed 34/34, build and lint passed, and five contract plus eleven inherited smoke scripts passed. Maven dependency resolution did not reach test execution. Independent review and required CI remain open.
+
+- Status: IN REVIEW. Reviewed parent `12eb7a55b4be00d5049541c9e9a3bdee7e7add40`.
+- Paths: `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/inventory.test.mjs`, `frontend/tests/browser/session18.mjs`, `docs/phase-09/SESSION-18-REVIEW.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
+- Next: Verify stale page recovery and Phase 09 regression

@@ -16,6 +16,7 @@ const server = await createServer({
 });
 
 async function focusAndEnter(page, control) {
+  await control.and(page.locator(':enabled:not([aria-disabled="true"])')).waitFor();
   await control.focus();
   await page.keyboard.press('Enter');
 }
@@ -71,6 +72,57 @@ try {
     await focusAndEnter(page, page.getByRole('button', { name: 'Next tickets' }));
     await page.getByRole('status').getByText('51 matching tickets').waitFor();
     assert.equal(await triage.getByRole('listitem').count(), 25);
+    await noHorizontalOverflow(page);
+  } else if (scenario === 'stale') {
+    await page.setViewportSize({ width: 280, height: 640 });
+    await focusAndEnter(page, page.getByRole('button', { name: 'Ticket filters', exact: true }));
+    await page.getByRole('status').getByText('27 matching tickets').waitFor();
+
+    const search = page.getByRole('searchbox', { name: 'Search tickets' });
+    await search.focus();
+    await page.keyboard.press('Tab');
+    const nextAfterSearch = page.getByRole('textbox', { name: 'Owner team ID' });
+    assert.equal(await nextAfterSearch.evaluate(node => node === document.activeElement), true);
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await search.evaluate(node => node === document.activeElement), true);
+    assert.equal(await search.evaluate(node => getComputedStyle(node).outlineStyle), 'solid');
+    const contrast = await search.evaluate(node => {
+      const luminance = color => color.match(/\d+/g).slice(0, 3).map(Number)
+        .map(channel => channel / 255)
+        .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+        .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+      const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      const style = getComputedStyle(node);
+      const surrounding = luminance(getComputedStyle(node.closest('.status')).backgroundColor);
+      const select = getComputedStyle(node.form.querySelector('select'));
+      return {
+        focus: ratio(luminance(style.outlineColor), surrounding),
+        text: ratio(luminance(select.color), luminance(select.backgroundColor))
+      };
+    });
+    assert.ok(contrast.focus >= 3);
+    assert.ok(contrast.text >= 4.5);
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await page.getByRole('button', { name: 'Close ticket filters' })
+      .evaluate(node => node === document.activeElement), true);
+
+    await page.route('**/api/tickets/board/search?*', route => {
+      const url = new URL(route.request().url());
+      if (url.searchParams.has('cursor')) url.searchParams.set('order', 'DESC');
+      return route.continue({ url: url.toString() });
+    });
+    const failure = page.waitForResponse(response =>
+      response.url().includes('/api/tickets/board/search?') && response.status() === 409);
+    await focusAndEnter(page, page.getByRole('button', { name: 'Next tickets' }));
+    await failure;
+    const alert = page.getByRole('alert').getByText('This ticket page expired. Refresh tickets or apply filters to start over.');
+    await alert.waitFor();
+    assert.equal(await page.getByRole('region', { name: 'Triage' }).count(), 0);
+    await noHorizontalOverflow(page);
+
+    await focusAndEnter(page, page.getByRole('button', { name: 'Refresh tickets' }));
+    await page.getByRole('status').getByText('27 matching tickets').waitFor();
+    assert.equal(await alert.count(), 0);
     await noHorizontalOverflow(page);
   } else {
     assert.fail('Unknown browser scenario');

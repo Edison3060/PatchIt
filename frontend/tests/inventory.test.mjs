@@ -54,3 +54,14 @@ test('validates the ticket search page and preserves server capabilities', async
   assert.throws(() => parseTicketSearch({ ...valid, nextCursor: assetId + '.' + '0'.repeat(64) }),
     /Invalid ticket search cursor/);
 });
+
+test('rejects impossible totals and treats a stale cursor as a recoverable HTTP conflict', async () => {
+  const invalid = await fixture('tickets-invalid');
+  assert.throws(() => parseTicketSearch(invalid), /Invalid ticket search page/);
+  const signal = new AbortController().signal;
+  const cursor = assetId + '.' + 'a'.repeat(64);
+  await assert.rejects(loadTicketSearch('/api', defaultFilters, cursor, signal, async url => {
+    assert.equal(new URL(url, 'https://patchit.test').searchParams.get('cursor'), cursor);
+    return new Response(null, { status: 409 });
+  }), { status: 409 });
+});
