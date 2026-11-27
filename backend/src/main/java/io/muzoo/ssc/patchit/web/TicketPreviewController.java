@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,6 +40,11 @@ public final class TicketPreviewController {
         if (!enabled) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(ResponseStatusException.class)
+    ResponseEntity<Void> requestFailure(ResponseStatusException failure) {
+        return ResponseEntity.status(failure.getStatusCode()).cacheControl(CacheControl.noStore()).build();
+    }
+
     @GetMapping("/board")
     public ResponseEntity<TicketPreviewRepository.BoardSnapshot> board(Authentication authentication) {
         requireEnabled();
@@ -62,7 +68,11 @@ public final class TicketPreviewController {
         } catch (IllegalArgumentException invalid) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
-        workflow.transition(actor, ticketId, command);
+        try {
+            workflow.transition(actor, ticketId, command);
+        } catch (SecurityException unavailable) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
         return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();
     }
 }

@@ -37,6 +37,7 @@ import io.muzoo.ssc.patchit.service.TicketWorkflowService;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService.Transition;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService.TransitionCommand;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService.TransitionReceipt;
+import java.net.InetAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -1154,7 +1155,7 @@ class AssetManagementDatabaseTest {
         var owner = newAdmin();
         var work = activityTicket(owner);
         int originalAudit = countTicketAudit(owner, work);
-        try (var client = HttpClient.newHttpClient()) {
+        try (var client = HttpClient.newBuilder().localAddress(InetAddress.getByName("127.0.0.21")).build()) {
             String cookie = login(client, owner);
             var before = boardTicket(client, cookie, work);
             assertEquals("TRIAGE", before.get("state").asString());
@@ -1187,6 +1188,49 @@ class AssetManagementDatabaseTest {
         runTicketBrowser(owner, work, "board");
         assertEquals(1, ticketRevision(owner, work.ticketId()));
         assertEquals(before + 1, countTicketAudit(owner, work));
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void boardRejectsWrongActorNoCsrfAndStaleRevision(CapturedOutput output) throws Exception {
+        var owner = newAdmin();
+        var operator = newMember(owner.tenantId(), TenantRole.ADMINISTRATOR);
+        var outsider = newAdmin();
+        var work = activityTicket(owner);
+        int audit = countTicketAudit(owner, work);
+        try (var client = HttpClient.newBuilder().localAddress(InetAddress.getByName("127.0.0.22")).build()) {
+            String ownerCookie = login(client, owner);
+            String operatorCookie = login(client, operator);
+            String outsiderCookie = login(client, outsider);
+            assertFalse(boardTicket(client, operatorCookie, work).get("canStart").asBoolean());
+            var outsideBoard = client.send(ticketRequest("/api/tickets/board").header("Cookie", outsiderCookie)
+                    .GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, outsideBoard.statusCode());
+            assertEquals(0, new JsonMapper().readTree(outsideBoard.body()).get("tickets").size());
+
+            assertEquals(404, startWork(client, operatorCookie, work, UUID.randomUUID(), "0", true).statusCode());
+            assertEquals(404, startWork(client, outsiderCookie, work, UUID.randomUUID(), "0", true).statusCode());
+            assertEquals(403, startWork(client, ownerCookie, work, UUID.randomUUID(), "0", false).statusCode());
+            assertEquals(400, startWork(client, ownerCookie, work, UUID.randomUUID(), "1.5", true).statusCode());
+            assertEquals(409, startWork(client, ownerCookie, work, UUID.randomUUID(), "1", true).statusCode());
+            assertEquals("TRIAGE", boardTicket(client, ownerCookie, work).get("state").asString());
+        }
+        assertEquals(0, ticketRevision(owner, work.ticketId()));
+        assertEquals(audit, countTicketAudit(owner, work));
+        var conflicts = output.getAll().lines().filter(line -> line.contains("TRANSITION_CONFLICT")).toList();
+        assertFalse(conflicts.isEmpty());
+        assertTrue(conflicts.stream().noneMatch(line -> line.contains(work.ticketId().toString())));
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "PATCHIT_TEST_CHROMIUM", matches = ".+")
+    void browserRestoresConfirmedColumnWhenStartNetworkFails() throws Exception {
+        var owner = newAdmin();
+        var work = activityTicket(owner);
+        int before = countTicketAudit(owner, work);
+        runTicketBrowser(owner, work, "board-network");
+        assertEquals(0, ticketRevision(owner, work.ticketId()));
+        assertEquals(before, countTicketAudit(owner, work));
     }
 
     private static void runTicketBrowser(SessionPrincipal owner, Ticket work, String scenario) throws Exception {

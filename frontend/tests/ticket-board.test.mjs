@@ -33,3 +33,16 @@ test('start sends the confirmed revision and refresh reads the server column', a
   assert.equal(calls[2][1].credentials, 'same-origin');
   assert.equal((await loadBoard('/api', signal, fetcher)).tickets[0].state, 'IN_PROGRESS');
 });
+
+test('rejects malformed and duplicated board data and unadvertised commands', async () => {
+  assert.throws(() => parseBoard({ contractVersion: 'patchit-ticket-board/0', tickets: null, truncated: false }));
+  const invalid = await fixture('invalid');
+  assert.throws(() => parseBoard(invalid), /Invalid board ticket/);
+  const valid = await fixture('valid');
+  assert.throws(() => parseBoard({ ...valid, tickets: [...valid.tickets, ...valid.tickets] }), /Invalid board ticket/);
+
+  const ticket = { ...valid.tickets[0], canStart: false };
+  const { signal } = new AbortController();
+  await assert.rejects(startTicket('/api', ticket, signal, async () => assert.fail('unexpected request')),
+    /Start work unavailable/);
+});

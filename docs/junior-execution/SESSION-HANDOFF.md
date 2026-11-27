@@ -457,3 +457,8 @@ Implement the opt-in ticket board and scoped start action. ECJ 3.42.0 compiled m
 ### 2026-11-27T02:12:12Z · Session 17 JR-164
 
 Verify keyboard start, server readback and single audit receipt. JUnit Console selectors assignedOperatorStartsWorkAndReadsPersistedBoardAndAudit and keyboardOperatorSeesPersistedColumnAfterBrowserReload passed 2/2 with status 204, one audit, revision 1 and Chromium 158.0.8127.0 verification after reload. Tomcat first needed a workspace java.io.tmpdir. Node positive fixture passed after replacing an unsupported strip-only TypeScript parameter property. Operational grant and phase acceptance remain pending. Next checkpoint JR-165.
+
+
+### 2026-11-27T02:14:23Z · Session 17 JR-165
+
+Verify stale, unauthorized and failed board operations. JUnit Console negative selectors passed 2/2 on PostgreSQL 16.16 and Flyway V1–V19 with Chromium. Wrong assignee and foreign tenant returned 404, missing CSRF 403, malformed revision 400 and stale revision 409. Ticket and audit stayed unchanged. The browser reconciled both a real stale response and an aborted POST to TRIAGE. An earlier run revealed exception dispatch masking 404 as 403. A second run exposed shared test rate-limit interference. Scoped status handling and distinct loopback sources fixed both while retaining the live protections. Node board fixtures passed 2/2. Next checkpoint JR-166.
