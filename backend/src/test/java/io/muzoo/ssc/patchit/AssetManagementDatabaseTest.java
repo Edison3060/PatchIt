@@ -106,6 +106,7 @@ class AssetManagementDatabaseTest {
                 "--patchit.sla-provenance.internal-enabled=true", "--patchit.asset-preview.enabled=true",
                 "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG",
                 "--logging.level.io.muzoo.ssc.patchit.web.TicketPreviewController=DEBUG",
+                "--logging.level.io.muzoo.ssc.patchit.web.AssetPreviewController=DEBUG",
                 "--logging.level.io.muzoo.ssc.patchit.service.TaskImportService=DEBUG");
         jdbc = context.getBean(JdbcTemplate.class);
         identity = context.getBean(AssetIdentityService.class);
@@ -1436,6 +1437,47 @@ class AssetManagementDatabaseTest {
         }
         assertEquals(0, ticketRevision(owner, work.ticketId()));
         assertEquals(before, countTicketAudit(owner, work));
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void inventoryKeepsSharedAliasesLocalAndDeniesForeignOrRevokedReads(CapturedOutput output) throws Exception {
+        var admin = newAdmin();
+        var other = newAdmin();
+        var ordinary = newMember(admin.tenantId(), TenantRole.TEAM_MEMBER);
+        var local = identity.create(admin, "inventory:local", "Local asset", "production");
+        var spare = identity.create(admin, "inventory:spare", "Local spare", "production");
+        var foreign = identity.create(other, "inventory:foreign", "Foreign asset", "production");
+        identity.addAlias(admin, local.assetId(), "shared-edge");
+        identity.addAlias(admin, spare.assetId(), "shared-spare");
+        identity.addAlias(other, foreign.assetId(), "shared-edge");
+        int before = jdbc.queryForObject("SELECT count(*) FROM patchit.asset_identity_events WHERE tenant_id = ?",
+                Integer.class, admin.tenantId());
+        try (var client = HttpClient.newBuilder().localAddress(InetAddress.getByName("127.0.0.42")).build()) {
+            String cookie = login(client, admin);
+            var list = previewJson(client, cookie, "/api/assets/inventory?q=shared");
+            assertEquals(2, list.get("total").asLong());
+            assertTrue(list.toString().contains(local.assetId().toString()));
+            assertTrue(list.toString().contains(spare.assetId().toString()));
+            assertFalse(list.toString().contains(foreign.assetId().toString()));
+            var empty = previewJson(client, cookie, "/api/assets/inventory?q=%25");
+            assertEquals(0, empty.get("total").asLong());
+            assertEquals(0, empty.get("assets").size());
+            for (UUID id : List.of(foreign.assetId(), UUID.randomUUID())) {
+                var denied = previewResponse(client, cookie, "/api/assets/" + id + "/inventory-detail");
+                assertEquals(404, denied.statusCode());
+                assertEquals("", denied.body());
+                assertEquals("no-store", denied.headers().firstValue("Cache-Control").orElseThrow());
+            }
+            assertEquals(404, previewResponse(client, login(client, ordinary), "/api/assets/inventory").statusCode());
+            jdbc.update("UPDATE patchit.memberships SET active = false WHERE tenant_id = ? AND principal_id = ?",
+                    admin.tenantId(), admin.principalId());
+            assertEquals(401, previewResponse(client, cookie, "/api/assets/inventory").statusCode());
+        }
+        assertEquals(before, jdbc.queryForObject("SELECT count(*) FROM patchit.asset_identity_events WHERE tenant_id = ?",
+                Integer.class, admin.tenantId()));
+        assertTrue(output.getOut().contains("Asset preview unavailable: status 404"));
+        assertFalse(output.getOut().contains(foreign.assetId().toString()));
     }
 
     private static HttpResponse<String> previewResponse(HttpClient client, String cookie, String path) throws Exception {

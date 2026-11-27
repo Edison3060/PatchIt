@@ -1663,3 +1663,13 @@ Disposable PostgreSQL 16.13, Flyway V1–V19, Spring Boot 4.1.2 and JUnit Consol
 - Paths: `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/inventory.test.mjs`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
 - Next: Verify positive asset inventory and ownership
+
+
+### 2026-11-27T14:10:08Z · Session 18 JR-175
+
+JUnit Console selector inventoryKeepsSharedAliasesLocalAndDeniesForeignOrRevokedReads passed 1/1 on PostgreSQL 16.13 and Flyway V1–V19. Two local alias matches kept distinct IDs despite a shared foreign alias. Literal percent returned 200 and zero rows. Foreign, unknown and ordinary-role access returned 404, revoked membership 401. Denials had no body or foreign ID, debug output was status-only, and identity-event counts stayed stable. The first selector omitted the CapturedOutput parameter and was corrected.
+
+- Status: IN REVIEW. Reviewed parent `b7868f269d90afa4fe60bf3f994bf9c95d23f430`.
+- Paths: `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/inventory.test.mjs`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
+- Next: Verify ambiguous aliases and tenant denial

@@ -35,3 +35,10 @@ test('asset search sends literal filters and honors the backend count', async ()
   assert.deepEqual(parseInventory({ contractVersion: 'patchit-asset-inventory/0', assets: [], total: 0, nextCursor: null }),
     { assets: [], total: 0, nextCursor: null });
 });
+
+test('asset preview rejects an invalid owner and a mismatched local ID', async () => {
+  const source = await fixture('asset-valid');
+  const invalid = await fixture('asset-invalid');
+  assert.throws(() => parseAssetDetail(invalid, assetId), /Invalid asset/);
+  assert.throws(() => parseAssetDetail(source, '00000000-0000-4000-8000-000000000005'), /Invalid asset details/);
+});
