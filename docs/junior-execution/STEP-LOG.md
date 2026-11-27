@@ -1586,3 +1586,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `6cf27fca09bde4497c4a7a606b92fe684cdf152f`. Paths: `docs/phase-09/DETAIL-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Compared the existing three-field ticket GET with V4, V9, V11–V13, V16–V19, the readonly administrator SLA service and assigned activity feed. Found no existing audit page, attachment download authority or approved broader viewer grant. Mirrored app and suite specs and the Phase 08 acceptance record define the remaining inputs.
 - Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.
+
+
+### 2026-11-27T02:14:31Z · JR-167 · IN REVIEW
+
+- Define the scoped read-only ticket and audit contract
+- Reviewed parent `6607be18d9d63eda63a33407ed184284af9557dc`. Paths: `docs/phase-09/DETAIL-CONTRACT.md`, `fixtures/session17/detail-valid.json`, `fixtures/session17/detail-invalid.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Valid and invalid synthetic JSON fixtures passed syntax checks. The malformed fixture deliberately violates the event timestamp and verification outcome. Detail keeps outer provenance fields, exact local audit associations and nullable source SLA. Reviewer and evidence-custody approval remain pending.
+- Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.

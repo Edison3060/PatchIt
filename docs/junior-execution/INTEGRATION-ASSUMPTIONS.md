@@ -176,3 +176,8 @@ PatchIt-local patchit-retest-request/0 and patchit-independent-verification/0 re
 ### Session 17 · JR-162 · Board projection
 
 The board is a PatchIt-local preview. It reads persisted tenant ticket state and does not add a JudgeIt or GaugeIt flow. Legacy RISK_ACCEPTED state and current expiring risk overlays are distinct. DEC-03 and signed provenance remain open.
+
+
+### Session 17 · JR-167 · Ticket detail provenance
+
+The preview reads the immutable issuer and finding/export UUIDs and only the exact matched source record for severity and SLA. The view and synthetic contracts are PatchIt-local. Signed JudgeIt tenant binding and operational evidence custody remain unresolved. No new file exchange occurs.

@@ -1,0 +1,29 @@
+{
+  "contractVersion": "patchit-ticket-detail/0",
+  "ticket": {
+    "ticketId": "10000000-0000-4000-8000-000000000001",
+    "assetId": "10000000-0000-4000-8000-000000000002",
+    "assetLabel": "Synthetic asset",
+    "state": "RESOLVED",
+    "revision": 3,
+    "sourceIssuer": "judgeit.provisional",
+    "sourceFindingId": "10000000-0000-4000-8000-000000000004",
+    "sourceExportId": "10000000-0000-4000-8000-000000000005",
+    "severity": "HIGH",
+    "sourceDueAt": "2026-12-01T12:00:00Z"
+  },
+  "events": [
+    {
+      "eventId": "10000000-0000-4000-8000-000000000006",
+      "occurredAt": "2026-11-27T02:00:00Z",
+      "kind": "INDEPENDENT_VERIFICATION",
+      "fromState": "AWAITING_RETEST",
+      "toState": "RESOLVED",
+      "noteText": null,
+      "attachmentName": null,
+      "attachmentSizeBytes": null,
+      "verificationOutcome": "PASSED"
+    }
+  ],
+  "nextBefore": null
+}

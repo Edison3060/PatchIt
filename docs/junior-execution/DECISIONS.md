@@ -192,3 +192,8 @@ Keep the new flow unregistered. Bind fix evidence to the current assignee and an
 ### Session 17 · JR-162 · Opt-in board preview
 
 Use a bounded scoped snapshot, a native Start work button and a revisioned command under the existing assignee policy. Keep the preview and workflow default-disabled. Explicitly limit the command to starting work while legacy evidence-free retest and DEC-03 remain pending.
+
+
+### Session 17 · JR-167 · Ticket detail visibility
+
+The opt-in detail viewer requires the active assigned administrator to preserve the overlap between the existing administrator provenance and assigned activity scopes. Use paged audit events and plain-text remediation notes. Keep locator tokens and risk rationale private.

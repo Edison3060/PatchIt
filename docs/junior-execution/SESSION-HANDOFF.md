@@ -467,3 +467,8 @@ Verify stale, unauthorized and failed board operations. JUnit Console negative s
 ### 2026-11-27T02:14:27Z · Session 17 JR-166
 
 Inventory exact source provenance, activity and independent verification. Compared the existing three-field ticket GET with V4, V9, V11–V13, V16–V19, the readonly administrator SLA service and assigned activity feed. Found no existing audit page, attachment download authority or approved broader viewer grant. Mirrored app and suite specs and the Phase 08 acceptance record define the remaining inputs. Next checkpoint JR-167.
+
+
+### 2026-11-27T02:14:31Z · Session 17 JR-167
+
+Define the scoped read-only ticket and audit contract. Valid and invalid synthetic JSON fixtures passed syntax checks. The malformed fixture deliberately violates the event timestamp and verification outcome. Detail keeps outer provenance fields, exact local audit associations and nullable source SLA. Reviewer and evidence-custody approval remain pending. Next checkpoint JR-168.
