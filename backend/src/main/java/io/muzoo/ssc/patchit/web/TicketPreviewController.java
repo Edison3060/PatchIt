@@ -5,6 +5,8 @@ import io.muzoo.ssc.patchit.repository.TicketPreviewRepository;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
@@ -23,6 +25,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/tickets")
 public final class TicketPreviewController {
+    private static final Logger LOG = LoggerFactory.getLogger(TicketPreviewController.class);
     private final TicketPreviewRepository previews;
     private final TicketWorkflowService workflow;
     private final ActiveMembership memberships;
@@ -51,6 +54,21 @@ public final class TicketPreviewController {
         var actor = memberships.current(authentication);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(previews.board(actor, workflow.allowsAssignedWork(actor)));
+    }
+
+    @GetMapping("/{ticketId}/detail")
+    public ResponseEntity<TicketPreviewRepository.DetailSnapshot> detail(@PathVariable UUID ticketId,
+            @RequestParam(required = false) UUID before, Authentication authentication) {
+        requireEnabled();
+        try {
+            var actor = memberships.current(authentication);
+            var detail = previews.detail(actor, ticketId, before)
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+            return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(detail);
+        } catch (ResponseStatusException failure) {
+            LOG.debug("Ticket detail denied: status {}", failure.getStatusCode().value());
+            throw failure;
+        }
     }
 
     @PostMapping(path = "/{ticketId}/start", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)

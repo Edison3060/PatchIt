@@ -1594,3 +1594,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `6607be18d9d63eda63a33407ed184284af9557dc`. Paths: `docs/phase-09/DETAIL-CONTRACT.md`, `fixtures/session17/detail-valid.json`, `fixtures/session17/detail-invalid.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Valid and invalid synthetic JSON fixtures passed syntax checks. The malformed fixture deliberately violates the event timestamp and verification outcome. Detail keeps outer provenance fields, exact local audit associations and nullable source SLA. Reviewer and evidence-custody approval remain pending.
 - Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.
+
+
+### 2026-11-27T02:16:46Z · JR-168 · IN REVIEW
+
+- Implement scoped provenance and paged ticket audit
+- Reviewed parent `6c63cfc98f456b042102103ef3f3d063908bc789`. Paths: `backend/src/main/java/io/muzoo/ssc/patchit/repository/TicketPreviewRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/web/TicketPreviewController.java`, `frontend/src/lib/tickets.ts`, `frontend/src/pages/TicketBoard.tsx`, `frontend/src/pages/TicketDetail.tsx`, `frontend/src/components/TicketTimeline.tsx`, `frontend/src/styles.css`, `fixtures/session17/board-valid.json`, `fixtures/session17/board-invalid.json`, `docs/phase-09/BOARD-CONTRACT.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- ECJ compiled all backend sources, exit 0 with three inherited warnings. Vite production build and ESLint passed. Detail uses a read-only repeatable snapshot, verifies membership again at that boundary and joins immutable provenance and audit by tenant and exact identity. No migration. Audit strings render as plain text and attachments are metadata-only.
+- Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.

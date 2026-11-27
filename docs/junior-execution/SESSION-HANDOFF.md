@@ -472,3 +472,8 @@ Inventory exact source provenance, activity and independent verification. Compar
 ### 2026-11-27T02:14:31Z · Session 17 JR-167
 
 Define the scoped read-only ticket and audit contract. Valid and invalid synthetic JSON fixtures passed syntax checks. The malformed fixture deliberately violates the event timestamp and verification outcome. Detail keeps outer provenance fields, exact local audit associations and nullable source SLA. Reviewer and evidence-custody approval remain pending. Next checkpoint JR-168.
+
+
+### 2026-11-27T02:16:46Z · Session 17 JR-168
+
+Implement scoped provenance and paged ticket audit. ECJ compiled all backend sources, exit 0 with three inherited warnings. Vite production build and ESLint passed. Detail uses a read-only repeatable snapshot, verifies membership again at that boundary and joins immutable provenance and audit by tenant and exact identity. No migration. Audit strings render as plain text and attachments are metadata-only. Next checkpoint JR-169.

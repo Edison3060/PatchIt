@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import TicketDetail from './TicketDetail';
 import { loadBoard, startTicket, TicketRequestError, ticketStates, type BoardSnapshot, type BoardTicket } from '../lib/tickets';
 
 const labels = {
@@ -9,6 +10,7 @@ const labels = {
 type Props = { base: string; onSessionInvalid: () => Promise<void> };
 
 export default function TicketBoard({ base, onSessionInvalid }: Props) {
+  const [selected, setSelected] = useState<string>();
   const [snapshot, setSnapshot] = useState<BoardSnapshot>();
   const [busy, setBusy] = useState(true);
   const [stale, setStale] = useState(false);
@@ -91,6 +93,13 @@ export default function TicketBoard({ base, onSessionInvalid }: Props) {
     heading.current?.focus();
   }
 
+  if (selected) return <TicketDetail key={selected} base={base} ticketId={selected}
+    onSessionInvalid={onSessionInvalid} onBack={() => {
+      setSelected(undefined);
+      requestAnimationFrame(() => heading.current?.focus());
+      void refresh();
+    }} />;
+
   return <section aria-labelledby="tickets-heading">
     <h2 id="tickets-heading" tabIndex={-1} ref={heading}>Tickets</h2>
     <button type="button" onClick={() => { void refresh(); }} disabled={busy}>Refresh tickets</button>
@@ -106,6 +115,9 @@ export default function TicketBoard({ base, onSessionInvalid }: Props) {
             {ticket.canStart && <button type="button" disabled={busy || stale}
               aria-label={`Start work on ticket ${ticket.ticketId}`}
               onClick={() => { void start(ticket); }}>Start work</button>}
+            {ticket.canViewDetails && <button type="button" disabled={busy || stale}
+              aria-label={`View details for ticket ${ticket.ticketId}`}
+              onClick={() => setSelected(ticket.ticketId)}>Details</button>}
           </li>)}
         </ul>
       </section>)}

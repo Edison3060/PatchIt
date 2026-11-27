@@ -23,3 +23,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .ticket-columns ul { padding: 0; margin: 0; list-style: none; }
 .ticket-columns li { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin: 0 0 8px; overflow-wrap: anywhere; }
 .ticket-columns li p { margin: 0 0 8px; font-size: .875rem; }
+.ticket-columns li button { margin-bottom: 6px; }
+.ticket-timeline { padding-left: 1.5rem; }
+.ticket-timeline li { padding-bottom: 14px; overflow-wrap: anywhere; }
+.ticket-note { white-space: pre-wrap; }
