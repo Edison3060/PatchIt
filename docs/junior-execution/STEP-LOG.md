@@ -1643,3 +1643,13 @@ Specified versioned read-only asset inventory/detail, nullable legacy ownership,
 - Paths: `docs/phase-09/ASSET-CONTRACT.md`, `fixtures/session18/asset-valid.json`, `fixtures/session18/asset-invalid.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
 - Next: Define asset inventory contract
+
+
+### 2026-11-27T14:06:34Z · Session 18 JR-173
+
+Added default-disabled administrator asset inventory and detail reads, literal ID/label/key/alias search, exact team/state filtering, stable navigation and read-only history. npm run build and npm run lint both exited 0. Backend runtime checks and approved role grants remain pending. No migration.
+
+- Status: IN REVIEW. Reviewed parent `1365a942174fb221b769eac1f4b9b83f881b7153`.
+- Paths: `backend/src/main/java/io/muzoo/ssc/patchit/repository/InventoryQuery.java`, `backend/src/main/java/io/muzoo/ssc/patchit/repository/AssetPreviewRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/web/AssetPreviewController.java`, `frontend/src/lib/inventory.ts`, `frontend/src/pages/Assets.tsx`, `frontend/src/pages/AssetDetail.tsx`, `frontend/src/pages/Board.tsx`, `frontend/src/styles.css`, `docs/phase-09/ASSET-CONTRACT.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
+- Next: Implement asset inventory preview

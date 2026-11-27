@@ -27,3 +27,5 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .ticket-timeline { padding-left: 1.5rem; }
 .ticket-timeline li { padding-bottom: 14px; overflow-wrap: anywhere; }
 .ticket-note { white-space: pre-wrap; }
+
+.inventory-view { overflow-wrap: anywhere; }
