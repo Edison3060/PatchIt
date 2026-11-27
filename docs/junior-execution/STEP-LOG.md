@@ -1554,3 +1554,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `712b6b079e68710e82b5a85a7ee4273bfa6e6f76`. Paths: `docs/phase-09/BOARD-CONTRACT.md`, `fixtures/session17/board-valid.json`, `fixtures/session17/board-invalid.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Both synthetic fixtures passed JSON syntax validation with python -m json.tool, exit 0. The invalid fixture intentionally violates state, capability and safe integer constraints. Executable parser fixtures follow in JR-164 and JR-165. Spring Security CSRF reference checked 2026-11-27 at https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html. Reviewer and operational grants remain pending.
 - Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.
+
+
+### 2026-11-27T02:09:00Z · JR-163 · IN REVIEW
+
+- Implement the opt-in ticket board and scoped start action
+- Reviewed parent `ef180f6ad2968b62ed8865be31d1035931efee05`. Paths: `backend/src/main/java/io/muzoo/ssc/patchit/repository/TicketPreviewRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/web/TicketPreviewController.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/TicketWorkflowService.java`, `backend/src/main/java/io/muzoo/ssc/patchit/security/SecurityBudget.java`, `frontend/src/App.tsx`, `frontend/src/api/session.ts`, `frontend/src/lib/tickets.ts`, `frontend/src/pages/Board.tsx`, `frontend/src/pages/TicketBoard.tsx`, `frontend/src/styles.css`, `docs/phase-09/BOARD-CONTRACT.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- ECJ 3.42.0 compiled main and test code with exit 0 and three inherited warnings after resolving the real Maven classpath. The initial compile lacked its classpath because Maven required the environment proxy. Vite production build and ESLint passed. Uses only the existing revisioned assignee transaction, with no migration. Runtime evidence follows in JR-164 and JR-165.
+- Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.

@@ -447,3 +447,8 @@ Inventory the current board, tenant reads and transition owners. Inspected the a
 ### 2026-11-27T02:05:44Z · Session 17 JR-162
 
 Define bounded board and versioned start contracts. Both synthetic fixtures passed JSON syntax validation with python -m json.tool, exit 0. The invalid fixture intentionally violates state, capability and safe integer constraints. Executable parser fixtures follow in JR-164 and JR-165. Spring Security CSRF reference checked 2026-11-27 at https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html. Reviewer and operational grants remain pending. Next checkpoint JR-163.
+
+
+### 2026-11-27T02:09:00Z · Session 17 JR-163
+
+Implement the opt-in ticket board and scoped start action. ECJ 3.42.0 compiled main and test code with exit 0 and three inherited warnings after resolving the real Maven classpath. The initial compile lacked its classpath because Maven required the environment proxy. Vite production build and ESLint passed. Uses only the existing revisioned assignee transaction, with no migration. Runtime evidence follows in JR-164 and JR-165. Next checkpoint JR-164.

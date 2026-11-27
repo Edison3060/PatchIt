@@ -103,9 +103,13 @@ public class TicketWorkflowService {
         }
     }
 
+    public boolean allowsAssignedWork(SessionPrincipal actor) {
+        return enabled && actor != null
+                && (actor.role() == TenantRole.ASSET_OWNER || actor.role() == TenantRole.ADMINISTRATOR);
+    }
+
     private TicketVersion lockAssignedTicket(SessionPrincipal actor, UUID ticketId) {
-        if (!enabled || actor == null
-                || (actor.role() != TenantRole.ASSET_OWNER && actor.role() != TenantRole.ADMINISTRATOR)) {
+        if (!allowsAssignedWork(actor)) {
             throw unavailable();
         }
         memberships.verifyForUpdate(actor);

@@ -103,7 +103,7 @@ export default function App() {
         {view === 'missing-config' && <section className="status" role="alert"><h1>Configuration unavailable</h1><p>A same-origin API path is required.</p></section>}
         {view === 'unavailable' && <section className="status" role="alert"><h1>Session unavailable</h1><p>No tenant data has been loaded.</p><button type="button" onClick={() => { void check(); }}>Retry session</button></section>}
         {view === 'guest' && <Login onSignIn={signIn} />}
-        {view === 'authorized' && session && route === '/board' && <Board session={session} onSignOut={signOut} error={error} />}
+        {view === 'authorized' && session && route === '/board' && base !== null && <Board base={base} session={session} onSessionInvalid={check} onSignOut={signOut} error={error} />}
         {view === 'authorized' && session && route === '/login' && <section className="status"><h1>Already signed in</h1><button type="button" onClick={() => navigate('/board')}>Go to board</button></section>}
       </>}
   </main>;

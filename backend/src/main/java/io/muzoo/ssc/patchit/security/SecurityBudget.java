@@ -13,7 +13,7 @@ public final class SecurityBudget {
                 && !method.equals("DELETE")) {
             return 0;
         }
-        long maximum = path.equals("/api/auth/login") || path.matches("/api/tickets/[^/]+/notes")
+        long maximum = path.equals("/api/auth/login") || path.matches("/api/tickets/[^/]+/(notes|start)")
                 ? 4096 : 2097152;
         if (contentLength > maximum) {
             return 413;

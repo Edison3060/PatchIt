@@ -41,9 +41,9 @@ export function parseCsrf(value: unknown): CsrfToken {
   return { headerName: 'X-CSRF-TOKEN', token: data.token };
 }
 
-async function getCsrf(base: string, fetcher: typeof fetch): Promise<CsrfToken> {
+export async function getCsrf(base: string, fetcher: typeof fetch, signal?: AbortSignal): Promise<CsrfToken> {
   const response = await fetcher(`${resolveApiBasePath(base)}/auth/csrf`, {
-    method: 'GET', headers: { Accept: 'application/json' }, credentials: 'same-origin', cache: 'no-store'
+    method: 'GET', headers: { Accept: 'application/json' }, credentials: 'same-origin', cache: 'no-store', signal
   });
   if (!response.ok) throw new Error('Session security unavailable');
   return parseCsrf(await response.json());
