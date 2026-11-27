@@ -1,5 +1,5 @@
 import { resolveApiBasePath } from '../api/health.ts';
-import { TicketRequestError, ticketStates, ticketUuid, type TicketState } from './tickets.ts';
+import { parseBoard, TicketRequestError, ticketStates, ticketUuid, type TicketState } from './tickets.ts';
 
 export type InventoryFilters = { q: string; team: string; state: TicketState | ''; order: 'ASC' | 'DESC' };
 export const defaultFilters: InventoryFilters = { q: '', team: '', state: '', order: 'ASC' };
@@ -108,4 +108,20 @@ export async function loadAssets(base: string, filters: InventoryFilters, cursor
 export async function loadAssetDetail(base: string, id: string, signal: AbortSignal, fetcher: typeof fetch = fetch) {
   if (!ticketUuid(id)) throw new Error('Invalid asset identity');
   return parseAssetDetail(await request(base, `/assets/${id}/inventory-detail`, signal, fetcher), id);
+}
+
+export function parseTicketSearch(value: unknown) {
+  const { contractVersion, tickets, total, nextCursor } = object(value);
+  if (contractVersion !== 'patchit-ticket-search/0' || !Array.isArray(tickets) || tickets.length > 25
+    || typeof total !== 'number' || !Number.isSafeInteger(total) || total < tickets.length
+    || !(nextCursor === null || validCursor(nextCursor))) throw new Error('Invalid ticket search page');
+  const { tickets: rows } = parseBoard({ contractVersion: 'patchit-ticket-board/0', tickets, truncated: false });
+  if (nextCursor !== null && (rows.length !== 25 || total <= rows.length
+    || nextCursor.slice(0, 36) !== rows.at(-1)?.ticketId)) throw new Error('Invalid ticket search cursor');
+  return { tickets: rows, total, nextCursor };
+}
+
+export async function loadTicketSearch(base: string, filters: InventoryFilters, cursor: string | null,
+  signal: AbortSignal, fetcher: typeof fetch = fetch) {
+  return parseTicketSearch(await request(base, `/tickets/board/search?${inventoryParams(filters, cursor)}`, signal, fetcher));
 }

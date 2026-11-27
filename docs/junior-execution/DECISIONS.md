@@ -197,3 +197,9 @@ Use a bounded scoped snapshot, a native Start work button and a revisioned comma
 ### Session 17 · JR-167 · Ticket detail visibility
 
 The opt-in detail viewer requires the active assigned administrator to preserve the overlap between the existing administrator provenance and assigned activity scopes. Use paged audit events and plain-text remediation notes. Keep locator tokens and risk rationale private.
+
+### 2026-11-27 · Session 18 operator previews
+
+Keep expanded asset and filtered ticket data default-disabled. Require current tenant administrator membership for the new read projections. Require both preview switches for ticket search because the filters can disclose asset ownership and aliases. DEC-03 remains pending for broader operators. Preserve existing unfiltered board behavior, workflow capabilities and immutable JudgeIt provenance.
+
+Use literal text matching and bound team/state parameters. Bound every page, sort on immutable UUIDs and revalidate cursor context and membership on the server. Each page and count share a snapshot. Subsequent requests may reflect operator changes to the matching rows.

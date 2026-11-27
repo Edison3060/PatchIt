@@ -181,3 +181,7 @@ The board is a PatchIt-local preview. It reads persisted tenant ticket state and
 ### Session 17 · JR-167 · Ticket detail provenance
 
 The preview reads the immutable issuer and finding/export UUIDs and only the exact matched source record for severity and SLA. The view and synthetic contracts are PatchIt-local. Signed JudgeIt tenant binding and operational evidence custody remain unresolved. No new file exchange occurs.
+
+### 2026-11-27 · Session 18 asset and ticket projections
+
+The new projections display the existing locally recorded external key, aliases, ownership history and original finding IDs. The recurrence indicator requires an existing PatchIt recurrence record. Synthetic tenant fixtures exercise the local projections and leave signed JudgeIt identity binding and authentic handoff validation open under the existing import entries. The offline JSON contracts and GaugeIt methodology receive no change in this session.

@@ -41,5 +41,6 @@ public record InventoryQuery(String search, UUID team, State state, Order order,
     }
 
     public static final class StaleCursor extends RuntimeException {
+        private static final long serialVersionUID = 1L;
     }
 }

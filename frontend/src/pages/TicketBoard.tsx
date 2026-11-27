@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import TicketDetail from './TicketDetail';
+import Filters from '../components/Filters';
+import { defaultFilters, loadTicketSearch, type InventoryFilters } from '../lib/inventory';
 import { loadBoard, startTicket, TicketRequestError, ticketStates, type BoardSnapshot, type BoardTicket } from '../lib/tickets';
 
 const labels = {
@@ -7,11 +9,13 @@ const labels = {
   RESOLVED: 'Resolved', RISK_ACCEPTED: 'Risk accepted'
 };
 
-type Props = { base: string; onSessionInvalid: () => Promise<void> };
+type Props = { base: string; onSessionInvalid: () => Promise<void>; canSearch: boolean };
 
-export default function TicketBoard({ base, onSessionInvalid }: Props) {
+export default function TicketBoard({ base, onSessionInvalid, canSearch }: Props) {
   const [selected, setSelected] = useState<string>();
-  const [snapshot, setSnapshot] = useState<BoardSnapshot>();
+  const [snapshot, setSnapshot] = useState<BoardSnapshot & { total?: number; nextCursor?: string | null }>();
+  const [filtered, setFiltered] = useState(false);
+  const query = useRef<{ filters: InventoryFilters; cursor: string | null } | null>(null);
   const [busy, setBusy] = useState(true);
   const [stale, setStale] = useState(false);
   const [message, setMessage] = useState('');
@@ -21,7 +25,10 @@ export default function TicketBoard({ base, onSessionInvalid }: Props) {
 
   const synchronize = useCallback(async (controller: AbortController) => {
     try {
-      const fresh = await loadBoard(base, controller.signal);
+      const current = query.current;
+      const fresh = current
+        ? { ...await loadTicketSearch(base, current.filters, current.cursor, controller.signal), truncated: false }
+        : await loadBoard(base, controller.signal);
       if (controller.signal.aborted) return false;
       setSnapshot(fresh);
       setStale(false);
@@ -29,6 +36,12 @@ export default function TicketBoard({ base, onSessionInvalid }: Props) {
     } catch (failure) {
       if (controller.signal.aborted) return false;
       setStale(true);
+      if (failure instanceof TicketRequestError && failure.status === 409 && query.current?.cursor) {
+        query.current = { ...query.current, cursor: null };
+        setSnapshot(undefined);
+        setError('This ticket page expired. Refresh tickets or apply filters to start over.');
+        return false;
+      }
       if (failure instanceof TicketRequestError && [401, 403, 404].includes(failure.status)) {
         setSnapshot(undefined);
         if (failure.status === 401 || failure.status === 403) void onSessionInvalid();
@@ -61,6 +74,14 @@ export default function TicketBoard({ base, onSessionInvalid }: Props) {
     void refresh();
     return () => { operation.current?.abort(); operation.current = null; };
   }, [refresh]);
+
+  function search(filters: InventoryFilters | null, cursor: string | null = null) {
+    if (operation.current) return;
+    query.current = filters ? { filters, cursor } : null;
+    setFiltered(filters !== null);
+    setSnapshot(undefined);
+    void refresh();
+  }
 
   async function start(ticket: BoardTicket) {
     if (operation.current || stale) return;
@@ -102,8 +123,11 @@ export default function TicketBoard({ base, onSessionInvalid }: Props) {
 
   return <section aria-labelledby="tickets-heading">
     <h2 id="tickets-heading" tabIndex={-1} ref={heading}>Tickets</h2>
+    {canSearch && <button type="button" aria-expanded={filtered} disabled={busy}
+      onClick={() => search(filtered ? null : defaultFilters)}>{filtered ? 'Close ticket filters' : 'Ticket filters'}</button>}
+    {filtered && <Filters kind="tickets" initial={query.current?.filters ?? defaultFilters} busy={busy} onApply={search} />}
     <button type="button" onClick={() => { void refresh(); }} disabled={busy}>Refresh tickets</button>
-    <p role="status">{busy ? 'Checking ticket status…' : message}</p>
+    <p role="status">{busy ? 'Checking ticket status…' : [message, snapshot?.total === undefined ? '' : `${snapshot.total} matching tickets`].filter(Boolean).join(' ')}</p>
     {error && <p role="alert">{error}</p>}
     {snapshot?.truncated && <p>Showing the first 100 tickets.</p>}
     {snapshot && <div className="ticket-columns">
@@ -122,5 +146,9 @@ export default function TicketBoard({ base, onSessionInvalid }: Props) {
         </ul>
       </section>)}
     </div>}
+    {snapshot?.nextCursor && <button type="button" disabled={busy || stale} onClick={() => {
+      heading.current?.focus();
+      search(query.current?.filters ?? defaultFilters, snapshot.nextCursor);
+    }}>Next tickets</button>}
   </section>;
 }

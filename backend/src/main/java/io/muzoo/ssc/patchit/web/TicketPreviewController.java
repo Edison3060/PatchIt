@@ -1,6 +1,7 @@
 package io.muzoo.ssc.patchit.web;
 
 import io.muzoo.ssc.patchit.domain.Ticket.State;
+import io.muzoo.ssc.patchit.repository.InventoryQuery;
 import io.muzoo.ssc.patchit.repository.TicketPreviewRepository;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.service.TicketWorkflowService;
@@ -32,13 +33,16 @@ public final class TicketPreviewController {
     private final TicketWorkflowService workflow;
     private final ActiveMembership memberships;
     private final boolean enabled;
+    private final boolean assetPreviewEnabled;
 
     public TicketPreviewController(TicketPreviewRepository previews, TicketWorkflowService workflow,
-            ActiveMembership memberships, @Value("${patchit.ticket-preview.enabled:false}") boolean enabled) {
+            ActiveMembership memberships, @Value("${patchit.ticket-preview.enabled:false}") boolean enabled,
+            @Value("${patchit.asset-preview.enabled:false}") boolean assetPreviewEnabled) {
         this.previews = previews;
         this.workflow = workflow;
         this.memberships = memberships;
         this.enabled = enabled;
+        this.assetPreviewEnabled = assetPreviewEnabled;
     }
 
     private void requireEnabled() {
@@ -61,6 +65,28 @@ public final class TicketPreviewController {
         var actor = memberships.current(authentication);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(previews.board(actor, workflow.allowsAssignedWork(actor)));
+    }
+
+    @GetMapping("/board/search")
+    public ResponseEntity<TicketPreviewRepository.SearchPage> search(Authentication authentication,
+            @RequestParam(required = false) String q, @RequestParam(required = false) UUID team,
+            @RequestParam(required = false) State state, @RequestParam(required = false) InventoryQuery.Order order,
+            @RequestParam(required = false) String cursor) {
+        requireEnabled();
+        if (!assetPreviewEnabled) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        var actor = memberships.current(authentication);
+        try {
+            var query = new InventoryQuery(q, team, state, order, cursor);
+            return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                    .body(previews.search(actor, workflow.allowsAssignedWork(actor), query));
+        } catch (InventoryQuery.StaleCursor stale) {
+            LOG.debug("Ticket search rejected a stale cursor");
+            throw new ResponseStatusException(HttpStatus.CONFLICT);
+        } catch (IllegalArgumentException invalid) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        } catch (SecurityException denied) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
     }
 
     @GetMapping("/{ticketId}/detail")

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,11 +20,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class TicketPreviewRepository {
     private static final int BOARD_LIMIT = 100;
     private static final int TIMELINE_LIMIT = 100;
+    private static final int SEARCH_PAGE = 25;
     private final JdbcTemplate jdbc;
+    private final NamedParameterJdbcTemplate named;
     private final ActiveMembership memberships;
 
     public TicketPreviewRepository(JdbcTemplate jdbc, ActiveMembership memberships) {
         this.jdbc = jdbc;
+        this.named = new NamedParameterJdbcTemplate(jdbc);
         this.memberships = memberships;
     }
 
@@ -44,14 +48,55 @@ public class TicketPreviewRepository {
                 LEFT JOIN patchit.asset_retirements d USING (tenant_id, asset_id)
                 WHERE t.tenant_id = ?
                 ORDER BY t.ticket_id LIMIT ?
-                """, (rs, row) -> new BoardTicket(rs.getObject("ticket_id", UUID.class),
-                rs.getObject("asset_id", UUID.class), State.valueOf(rs.getString("state")),
-                rs.getLong("revision"), rs.getBoolean("can_start"), rs.getBoolean("can_view_details")),
+                """, (rs, row) -> boardTicket(rs),
                 allowsAssignedWork, actor.principalId(), actor.role() == TenantRole.ADMINISTRATOR,
                 actor.principalId(), actor.tenantId(), BOARD_LIMIT + 1);
         boolean truncated = tickets.size() > BOARD_LIMIT;
         return new BoardSnapshot("patchit-ticket-board/0",
                 List.copyOf(tickets.subList(0, Math.min(tickets.size(), BOARD_LIMIT))), truncated);
+    }
+
+    public record SearchPage(String contractVersion, List<BoardTicket> tickets, long total, String nextCursor) {
+    }
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public SearchPage search(SessionPrincipal actor, boolean allowsAssignedWork, InventoryQuery query) {
+        memberships.verify(actor);
+        if (actor.role() != TenantRole.ADMINISTRATOR) throw new SecurityException("Ticket search unavailable");
+        UUID tenant = actor.tenantId();
+        UUID after = query.position("tickets", tenant);
+        var params = AssetPreviewRepository.parameters(tenant, query, after)
+                .addValue("limit", SEARCH_PAGE + 1).addValue("canWork", allowsAssignedWork)
+                .addValue("actor", actor.principalId());
+        String matches = """
+                FROM patchit.tickets t
+                JOIN patchit.assets a USING (tenant_id, asset_id)
+                LEFT JOIN patchit.asset_retirements d USING (tenant_id, asset_id)
+                WHERE t.tenant_id = :tenant AND (CAST(:state AS varchar) IS NULL OR t.state = :state)
+                AND (strpos(t.ticket_id::text, :search) > 0 OR
+                """ + AssetPreviewRepository.ASSET_TEXT_MATCH + ") AND " + AssetPreviewRepository.TEAM_MATCH;
+        long total = named.queryForObject("SELECT count(*) " + matches, params, Long.class);
+        if (after != null && !Boolean.TRUE.equals(named.queryForObject(
+                "SELECT EXISTS (SELECT 1 " + matches + " AND t.ticket_id = :after)", params, Boolean.class))) {
+            throw new InventoryQuery.StaleCursor();
+        }
+        String relation = query.order() == InventoryQuery.Order.ASC ? ">" : "<";
+        var tickets = named.query("""
+                SELECT t.ticket_id, t.asset_id, t.state, t.revision,
+                    COALESCE(:canWork AND t.state = 'TRIAGE' AND t.assignee_principal_id = :actor
+                        AND t.revision < 9007199254740991 AND d.asset_id IS NULL, false) AS can_start,
+                    COALESCE(t.assignee_principal_id = :actor, false) AS can_view_details
+                """ + matches + " AND (CAST(:after AS uuid) IS NULL OR t.ticket_id " + relation
+                + " :after) ORDER BY t.ticket_id " + query.order() + " LIMIT :limit", params, (rs, row) -> boardTicket(rs));
+        String next = tickets.size() > SEARCH_PAGE ? query.next("tickets", tenant,
+                tickets.get(SEARCH_PAGE - 1).ticketId()) : null;
+        return new SearchPage("patchit-ticket-search/0", AssetPreviewRepository.page(tickets, SEARCH_PAGE), total, next);
+    }
+
+    private static BoardTicket boardTicket(ResultSet rs) throws SQLException {
+        return new BoardTicket(rs.getObject("ticket_id", UUID.class), rs.getObject("asset_id", UUID.class),
+                State.valueOf(rs.getString("state")), rs.getLong("revision"),
+                rs.getBoolean("can_start"), rs.getBoolean("can_view_details"));
     }
 
     public record TicketDetails(UUID ticketId, UUID assetId, String assetLabel, State state, long revision,

@@ -562,3 +562,13 @@ Specified server-side literal filters, exact team and state, deterministic UUID 
 - Paths: `docs/phase-09/FILTER-CONTRACT.md`, `fixtures/session18/tickets-valid.json`, `fixtures/session18/tickets-invalid.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
 - Next: Define search and pagination contract
+
+
+### 2026-11-27T14:12:58Z · Session 18 JR-178
+
+Implemented shared native filter controls, server-side ticket search with count and cursor, stale-page recovery and an additional asset-preview gate for alias and ownership queries. Existing unfiltered board API and transition grants retain their behavior. Vite build, ESLint and 32 Node tests exited 0. ECJ compiled and JUnit reran positive asset HTTP behavior 1/1 on PostgreSQL 16.13. High-volume ticket tests, browser review and CI are pending.
+
+- Status: IN REVIEW. Reviewed parent `865a44c18de372ce7faf5cad4a4b76a80f177b53`.
+- Paths: `backend/src/main/java/io/muzoo/ssc/patchit/repository/InventoryQuery.java`, `backend/src/main/java/io/muzoo/ssc/patchit/repository/AssetPreviewRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/repository/TicketPreviewRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/web/TicketPreviewController.java`, `frontend/src/lib/inventory.ts`, `frontend/src/components/Filters.tsx`, `frontend/src/pages/Assets.tsx`, `frontend/src/pages/Board.tsx`, `frontend/src/pages/TicketBoard.tsx`, `frontend/src/styles.css`, `docs/phase-09/FILTER-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
+- Next: Implement shared filters and paged ticket search

@@ -23,7 +23,7 @@ export default function Board({ base, session, onSessionInvalid, onSignOut, erro
       onBack={() => { setShowAssets(false); requestAnimationFrame(() => assetsButton.current?.focus()); }} />
       : <>
         {session.role === 'ADMINISTRATOR' && <button ref={assetsButton} type="button" onClick={() => setShowAssets(true)}>Asset inventory</button>}
-        <TicketBoard base={base} onSessionInvalid={onSessionInvalid} />
+        <TicketBoard base={base} onSessionInvalid={onSessionInvalid} canSearch={session.role === 'ADMINISTRATOR'} />
       </>}
     <button type="button" onClick={() => { void onSignOut(); }}>Sign out</button>
   </section>;

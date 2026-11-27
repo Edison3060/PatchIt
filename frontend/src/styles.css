@@ -29,3 +29,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .ticket-note { white-space: pre-wrap; }
 
 .inventory-view { overflow-wrap: anywhere; }
+.inventory-filters { margin: 16px 0; }
+.inventory-filters select { width: 100%; min-height: 44px; padding: 8px; color: #17202c; background: var(--surface); border: 1px solid #5a6a7a; border-radius: 7px; font: inherit; }
+.inventory-filters input, .inventory-filters button { min-height: 44px; }
+.inventory-filters button[aria-disabled="true"] { cursor: wait; }
+.inventory-filters input:focus-visible, .inventory-filters select:focus-visible, .inventory-filters button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

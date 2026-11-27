@@ -20,14 +20,16 @@ import org.springframework.transaction.annotation.Transactional;
 public class AssetPreviewRepository {
     private static final int PAGE = 25;
     private static final int DETAIL_LIMIT = 50;
-    static final String ASSET_MATCH = """
+    static final String ASSET_TEXT_MATCH = """
             (:search = '' OR strpos(lower(a.display_label), :search) > 0
                 OR strpos(a.asset_id::text, :search) > 0
                 OR strpos(lower(a.external_key), :search) > 0
                 OR EXISTS (SELECT 1 FROM patchit.asset_aliases x
                     WHERE x.tenant_id = a.tenant_id AND x.asset_id = a.asset_id
                       AND strpos(x.alias, :search) > 0))
-            AND (CAST(:team AS uuid) IS NULL OR a.owner_team_id = :team)
+            """;
+    static final String TEAM_MATCH = """
+            (CAST(:team AS uuid) IS NULL OR a.owner_team_id = :team)
             """;
     private final JdbcTemplate jdbc;
     private final NamedParameterJdbcTemplate named;
@@ -67,7 +69,7 @@ public class AssetPreviewRepository {
         var params = parameters(actor.tenantId(), query, after).addValue("limit", PAGE + 1);
         String matches = """
                 FROM patchit.assets a WHERE a.tenant_id = :tenant AND
-                """ + ASSET_MATCH + """
+                """ + ASSET_TEXT_MATCH + " AND " + TEAM_MATCH + """
                 AND (CAST(:state AS varchar) IS NULL OR EXISTS (
                     SELECT 1 FROM patchit.tickets t WHERE t.tenant_id = a.tenant_id
                     AND t.asset_id = a.asset_id AND t.state = :state))
@@ -79,7 +81,8 @@ public class AssetPreviewRepository {
         }
         String relation = query.order() == InventoryQuery.Order.ASC ? ">" : "<";
         var rows = named.query("""
-                SELECT a.*, EXISTS (SELECT 1 FROM patchit.asset_retirements r
+                SELECT a.asset_id, a.display_label, a.owner_principal_id, a.owner_team_id, a.asset_status,
+                    EXISTS (SELECT 1 FROM patchit.asset_retirements r
                     WHERE r.tenant_id = a.tenant_id AND r.asset_id = a.asset_id) AS retired
                 """ + matches + " AND (CAST(:after AS uuid) IS NULL OR a.asset_id " + relation
                 + " :after) ORDER BY a.asset_id " + query.order() + " LIMIT :limit", params, (rs, i) -> asset(rs));
@@ -98,7 +101,8 @@ public class AssetPreviewRepository {
         requireAdministrator(actor);
         UUID tenant = actor.tenantId();
         var identity = jdbc.query("""
-                SELECT a.*, (r.asset_id IS NOT NULL) AS retired FROM patchit.assets a
+                SELECT a.asset_id, a.display_label, a.owner_principal_id, a.owner_team_id, a.asset_status,
+                    a.external_key, (r.asset_id IS NOT NULL) AS retired FROM patchit.assets a
                 LEFT JOIN patchit.asset_retirements r USING (tenant_id, asset_id)
                 WHERE a.tenant_id = ? AND a.asset_id = ?
                 """, (rs, i) -> new Identity(asset(rs), rs.getString("external_key")), tenant, assetId)
@@ -113,7 +117,7 @@ public class AssetPreviewRepository {
                         WHERE r.tenant_id = t.tenant_id AND r.ticket_id = t.ticket_id) AS reopened
                 FROM patchit.tickets t
                 WHERE t.tenant_id = ? AND t.asset_id = ?
-                ORDER BY t.ticket_id LIMIT ?
+                ORDER BY (t.state IN ('RESOLVED', 'RISK_ACCEPTED')), t.ticket_id LIMIT ?
                 """, (rs, i) -> new Finding(rs.getObject("ticket_id", UUID.class), rs.getString("source_issuer"),
                 rs.getObject("source_finding_id", UUID.class), rs.getString("state"), rs.getBoolean("reopened")),
                 tenant, assetId, DETAIL_LIMIT + 1);

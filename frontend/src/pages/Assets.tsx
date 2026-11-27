@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { defaultFilters, loadAssets, type InventoryFilters } from '../lib/inventory';
-import { TicketRequestError, ticketStates, ticketUuid } from '../lib/tickets';
+import { TicketRequestError } from '../lib/tickets';
+import Filters from '../components/Filters';
 import AssetDetail from './AssetDetail';
 
 type Props = { base: string; onSessionInvalid: () => Promise<void>; onBack: () => void };
 
 export default function Assets({ base, onSessionInvalid, onBack }: Props) {
-  const [draft, setDraft] = useState(defaultFilters);
   const [applied, setApplied] = useState(defaultFilters);
   const [page, setPage] = useState<Awaited<ReturnType<typeof loadAssets>>>();
   const [selected, setSelected] = useState<string>();
@@ -43,35 +43,16 @@ export default function Assets({ base, onSessionInvalid, onBack }: Props) {
     return () => request.current?.abort();
   }, [load]);
 
-  function apply(event: FormEvent) {
-    event.preventDefault();
-    const filters = { ...draft, team: draft.team.trim().toLowerCase() };
-    if (filters.team && !ticketUuid(filters.team)) {
-      setError('Enter a valid owner team ID.');
-      return;
-    }
-    setApplied(filters);
-    void load(filters, null);
-  }
-
   if (selected) return <AssetDetail base={base} assetId={selected} onSessionInvalid={onSessionInvalid}
     onBack={() => { setSelected(undefined); requestAnimationFrame(() => heading.current?.focus()); }} />;
 
   return <section className="inventory-view" aria-labelledby="inventory-heading">
     <button type="button" onClick={onBack}>Back to tickets</button>
     <h2 id="inventory-heading" tabIndex={-1} ref={heading}>Asset inventory</h2>
-    <form onSubmit={apply}>
-      <label htmlFor="asset-search">Search assets</label>
-      <input id="asset-search" value={draft.q} maxLength={120} onChange={event => setDraft({ ...draft, q: event.target.value })} />
-      <label htmlFor="asset-team">Owner team ID</label>
-      <input id="asset-team" value={draft.team} maxLength={36} onChange={event => setDraft({ ...draft, team: event.target.value })} />
-      <label htmlFor="asset-state">Ticket state</label>
-      <select id="asset-state" value={draft.state} onChange={event => setDraft({ ...draft, state: event.target.value as InventoryFilters['state'] })}>
-        <option value="">Any state</option>
-        {ticketStates.map(state => <option key={state} value={state}>{state.replaceAll('_', ' ')}</option>)}
-      </select>
-      <button type="submit" disabled={busy}>Apply filters</button>
-    </form>
+    <Filters kind="assets" initial={applied} busy={busy} onApply={filters => {
+      setApplied(filters);
+      void load(filters, null);
+    }} />
     <p role="status">{busy ? 'Loading asset inventory…' : page ? `${page.total} matching assets` : ''}</p>
     {error && <p role="alert">{error}</p>}
     {page && <ul>{page.assets.map(asset => <li key={asset.assetId}>
