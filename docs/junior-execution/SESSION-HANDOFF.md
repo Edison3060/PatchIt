@@ -552,3 +552,13 @@ Verified the 100-ticket board ceiling, lack of shared filters or server count, c
 - Paths: `docs/phase-09/FILTER-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
 - Next: Inventory server filtering and accessibility
+
+
+### 2026-11-27T14:10:17Z · Session 18 JR-177
+
+Specified server-side literal filters, exact team and state, deterministic UUID sort, 25-row pages, matched totals, pagination context and stale recovery. python3 -m json.tool parsed both JSON documents with exit 0. Semantic checks and independent review remain pending.
+
+- Status: IN REVIEW. Reviewed parent `d6d164b39d7b45ed82f1900ed530e0fcd15eaf22`.
+- Paths: `docs/phase-09/FILTER-CONTRACT.md`, `fixtures/session18/tickets-valid.json`, `fixtures/session18/tickets-invalid.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
+- Next: Define search and pagination contract
