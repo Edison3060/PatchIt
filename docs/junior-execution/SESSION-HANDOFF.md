@@ -502,3 +502,13 @@ Reviewed the active branch and stacked PR file lists. Confirmed the two asset vi
 - Paths: `docs/phase-09/ASSET-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
 - Next: Inventory asset view inputs
+
+
+### 2026-11-27T14:02:38Z · Session 18 JR-172
+
+Specified versioned read-only asset inventory/detail, nullable legacy ownership, bounded history and explicit tenant denial. Both JSON fixture files parsed with python3 -m json.tool (exit 0). Semantic fixture assertions and reviewer approval remain pending.
+
+- Status: IN REVIEW. Reviewed parent `ea4375cbe7fae76424404582231a457eb509a47e`.
+- Paths: `docs/phase-09/ASSET-CONTRACT.md`, `fixtures/session18/asset-valid.json`, `fixtures/session18/asset-invalid.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
+- Next: Define asset inventory contract

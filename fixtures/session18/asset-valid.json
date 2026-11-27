@@ -1,0 +1,11 @@
+{
+  "contractVersion": "patchit-asset-detail/0",
+  "asset": {"assetId":"00000000-0000-4000-8000-000000000001","displayLabel":"Proxy","ownerPrincipalId":"00000000-0000-4000-8000-000000000002","ownerTeamId":null,"status":null,"retired":false},
+  "externalKey": null,
+  "aliases": [],
+  "findings": [{"ticketId":"00000000-0000-4000-8000-000000000003","sourceIssuer":"judgeit.provisional","sourceFindingId":"00000000-0000-4000-8000-000000000004","state":"IN_PROGRESS","reopened":true}],
+  "history": [],
+  "moreAliases": false,
+  "moreFindings": false,
+  "moreHistory": false
+}
