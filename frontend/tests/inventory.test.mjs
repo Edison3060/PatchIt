@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { defaultFilters, loadAssets, parseAssetDetail, parseInventory } from '../src/lib/inventory.ts';
+import { defaultFilters, loadAssets, loadTicketSearch, parseAssetDetail, parseInventory, parseTicketSearch } from '../src/lib/inventory.ts';
 
 const assetId = '00000000-0000-4000-8000-000000000001';
 
@@ -41,4 +41,16 @@ test('asset preview rejects an invalid owner and a mismatched local ID', async (
   const invalid = await fixture('asset-invalid');
   assert.throws(() => parseAssetDetail(invalid, assetId), /Invalid asset/);
   assert.throws(() => parseAssetDetail(source, '00000000-0000-4000-8000-000000000005'), /Invalid asset details/);
+});
+
+test('validates the ticket search page and preserves server capabilities', async () => {
+  const valid = await fixture('tickets-valid');
+  const filters = { ...defaultFilters, q: 'proxy', state: 'TRIAGE', order: 'DESC' };
+  const response = await loadTicketSearch('/api', filters, null, new AbortController().signal, async url => {
+    assert.equal(url, '/api/tickets/board/search?order=DESC&q=proxy&state=TRIAGE');
+    return Response.json(valid);
+  });
+  assert.deepEqual(response, { tickets: valid.tickets, total: 1, nextCursor: null });
+  assert.throws(() => parseTicketSearch({ ...valid, nextCursor: assetId + '.' + '0'.repeat(64) }),
+    /Invalid ticket search cursor/);
 });

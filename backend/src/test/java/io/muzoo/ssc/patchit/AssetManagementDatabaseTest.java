@@ -1480,6 +1480,92 @@ class AssetManagementDatabaseTest {
         assertFalse(output.getOut().contains(foreign.assetId().toString()));
     }
 
+    @Test
+    void ticketSearchSortsAndCountsAcrossLargeTenantCollection() throws Exception {
+        var owner = newAdmin();
+        var collection = inventoryCollection(owner, 125);
+        var other = newAdmin();
+        inventoryCollection(other, 1);
+        int originalAudit = countTicketAudit(owner, collection.ticket());
+        var seen = new java.util.ArrayList<String>();
+        try (var client = HttpClient.newBuilder().localAddress(InetAddress.getByName("127.0.0.43")).build()) {
+            var cookie = login(client, owner);
+            String path = "/api/tickets/board/search?q=bulk-proxy&state=TRIAGE&team=" + collection.team()
+                    + "&order=DESC";
+            String next = "";
+            for (int page = 0; page < 6; page++) {
+                var result = previewJson(client, cookie, path + next);
+                assertEquals("patchit-ticket-search/0", result.get("contractVersion").asString());
+                assertEquals(126, result.get("total").asLong());
+                assertEquals(page == 5 ? 1 : 25, result.get("tickets").size());
+                result.get("tickets").forEach(card -> {
+                    assertEquals("TRIAGE", card.get("state").asString());
+                    assertEquals(collection.ticket().assetId().toString(), card.get("assetId").asString());
+                    seen.add(card.get("ticketId").asString());
+                });
+                if (page == 5) assertTrue(result.get("nextCursor").isNull());
+                else next = "&cursor=" + result.get("nextCursor").asString();
+            }
+            assertEquals(seen.stream().sorted(java.util.Comparator.reverseOrder()).distinct().toList(), seen);
+            var exact = previewJson(client, cookie, "/api/tickets/board/search?q=" + collection.ticket().ticketId());
+            assertEquals(1, exact.get("total").asLong());
+            assertTrue(exact.get("tickets").get(0).get("canStart").asBoolean());
+        }
+        assertEquals(originalAudit, countTicketAudit(owner, collection.ticket()));
+        assertEquals(0, ticketRevision(owner, collection.ticket().ticketId()));
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "PATCHIT_TEST_CHROMIUM", matches = ".+")
+    void inventoryAndTicketFiltersWorkOnSmallViewportWithKeyboard() throws Exception {
+        var owner = newAdmin();
+        var collection = inventoryCollection(owner, 50);
+        runInventoryBrowser(owner, collection, "filters");
+        assertEquals(0, ticketRevision(owner, collection.ticket().ticketId()));
+    }
+
+    private record InventoryCollection(Ticket ticket, UUID team) {
+    }
+
+    private static InventoryCollection inventoryCollection(SessionPrincipal owner, int additional) throws Exception {
+        var work = activityTicket(owner);
+        var team = newTeam(owner.tenantId());
+        assets.transferOwnership(owner, work.assetId(), team, Classification.INTERNAL, Status.ACTIVE);
+        identity.addAlias(owner, work.assetId(), "bulk-proxy");
+        jdbc.update("""
+                INSERT INTO patchit.tickets
+                    (tenant_id, ticket_id, asset_id, import_batch_id, source_issuer, source_finding_id, state)
+                SELECT ?, ('10000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, ?, ?,
+                    'judgeit.provisional', ('20000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, 'TRIAGE'
+                FROM generate_series(1, ?) n
+                """, owner.tenantId(), work.assetId(), work.importBatchId(), additional);
+        return new InventoryCollection(work, team);
+    }
+
+    private static void runInventoryBrowser(SessionPrincipal owner, InventoryCollection collection, String scenario)
+            throws Exception {
+        String password = UUID.randomUUID().toString();
+        jdbc.update("UPDATE patchit.principals SET password_hash = ? WHERE principal_id = ?",
+                context.getBean(PasswordEncoder.class).encode(password), owner.principalId());
+        int port = ((ServletWebServerApplicationContext) context).getWebServer().getPort();
+        Path log = Files.createTempFile("patchit-session18-browser-", ".log");
+        try {
+            var process = new ProcessBuilder("node", "../frontend/tests/browser/session18.mjs", String.valueOf(port),
+                    owner.tenantId() + "/" + owner.principalId(), password, collection.team().toString(), scenario)
+                    .redirectErrorStream(true).redirectOutput(log.toFile()).start();
+            try {
+                assertTrue(process.waitFor(45, TimeUnit.SECONDS), "Browser fixture exceeded 45 seconds");
+                String output = Files.readString(log);
+                assertEquals(0, process.exitValue(), output);
+                assertTrue(output.contains("Chromium inventory check passed"), output);
+            } finally {
+                process.destroyForcibly();
+            }
+        } finally {
+            Files.deleteIfExists(log);
+        }
+    }
+
     private static HttpResponse<String> previewResponse(HttpClient client, String cookie, String path) throws Exception {
         return client.send(ticketRequest(path).header("Cookie", cookie).GET().build(), HttpResponse.BodyHandlers.ofString());
     }
