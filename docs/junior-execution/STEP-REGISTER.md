@@ -174,7 +174,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-168 | Implement Ticket detail and audit owner | 17 | IN REVIEW | 0a4806f653bd / STEP-LOG | Scoped read-only detail and audit pagination |
 | JR-169 | Test Ticket detail and audit happy case | 17 | IN REVIEW | a3379053b1e2 / STEP-LOG | Exact provenance and independent history verified |
 | JR-170 | Test Ticket detail and audit failure case | 17 | IN REVIEW | bef1b9881994 / STEP-LOG | Denied detail and full browser/database regression |
-| JR-171 | Inventory Asset inventory and ownership view inputs | 18 | NOT STARTED | — | — |
+| JR-171 | Inventory Asset inventory and ownership view inputs | 18 | DONE | Reviewed the active branch and stacked PR file lists. Confirmed the two asset views are absent, and catalogued V1/V5–V9/V18 source, owners, tenant boundaries and open approvals in ASSET-INVENTORY.md. Existing GET serves a single scoped projection. Runtime behavior is covered by JR-174 and JR-175. | Owner: PatchIt Builder Lead. Next: Inventory asset view inputs |
 | JR-172 | Freeze Asset inventory and ownership view interface | 18 | NOT STARTED | — | — |
 | JR-173 | Implement Asset inventory and ownership view owner | 18 | NOT STARTED | — | — |
 | JR-174 | Test Asset inventory and ownership view happy case | 18 | NOT STARTED | — | — |

@@ -492,3 +492,13 @@ Verify denied detail access, inert evidence and the full regression suite. Revok
 ### 2026-11-27T02:24:19Z · Session 17 final reconciliation
 
 The register now matches the ten reviewed checkpoints and their append-only evidence. JR-161 and JR-166 are DONE. The other eight remain IN REVIEW. See docs/phase-09/SESSION-17-REVIEW.md and draft PR #9 for test results and open release gates. The controller will select Session 18 JR-171–JR-180 on the same branch once advancement is verified.
+
+
+### 2026-11-27T14:01:28Z · Session 18 JR-171
+
+Reviewed the active branch and stacked PR file lists. Confirmed the two asset views are absent, and catalogued V1/V5–V9/V18 source, owners, tenant boundaries and open approvals in ASSET-INVENTORY.md. Existing GET serves a single scoped projection. Runtime behavior is covered by JR-174 and JR-175.
+
+- Status: DONE. Reviewed parent `dba46e66541af5414c21f489a5778d83fa2bcb8f`.
+- Paths: `docs/phase-09/ASSET-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
+- Next: Inventory asset view inputs
