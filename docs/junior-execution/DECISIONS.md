@@ -187,3 +187,8 @@ Keep the new flow unregistered. Bind fix evidence to the current assignee and an
 ### 2026-11-26 | Engineering choice | JR-157–JR-160 | Expiring exception scoped to a ticket revision
 - Retain a local exception separately from the ticket workflow. A designated same-tenant approver distinct from the assignee can record an exception for the assignee's current ticket revision. A fresh approval is required for a renewed exemption or changed scope. The 90-day cap and expiry boundary use the earlier provisional DEC-07 policy.
 - DEC-03 and DEC-07 remain open for operational grants, policy, privacy, recertification and any metrics impact. Keep the backend service unregistered.
+
+
+### Session 17 · JR-162 · Opt-in board preview
+
+Use a bounded scoped snapshot, a native Start work button and a revisioned command under the existing assignee policy. Keep the preview and workflow default-disabled. Explicitly limit the command to starting work while legacy evidence-free retest and DEC-03 remain pending.

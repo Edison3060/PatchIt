@@ -171,3 +171,8 @@ PatchIt-local patchit-retest-request/0 and patchit-independent-verification/0 re
 ### INT-SESSION16-B | PROVISIONAL | JR-156–JR-160 | Risk exceptions and future GaugeIt aggregation
 - PatchIt Product Spec and Suite Handoff Contracts describe time-bound exceptions and separate historical posture measures. The local patchit-risk-acceptance/0 contract keeps risk exceptions separate from ticket resolution and SLA. Classification applies to an open ticket's current revision and a trusted time strictly before expiry.
 - Keep reason and actor details inside PatchIt. Reconcile time windows, renewal/expiry and resolution counting with the eventual GaugeIt implementation and DEC-03/07 before any aggregation or real consumer conformance claim. The command schema and fixtures exercise only local behavior.
+
+
+### Session 17 · JR-162 · Board projection
+
+The board is a PatchIt-local preview. It reads persisted tenant ticket state and does not add a JudgeIt or GaugeIt flow. Legacy RISK_ACCEPTED state and current expiring risk overlays are distinct. DEC-03 and signed provenance remain open.

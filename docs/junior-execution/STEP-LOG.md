@@ -1546,3 +1546,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `c441d591182be3b2620265f608df90389b41018f`. Paths: `docs/phase-09/BOARD-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Inspected the authenticated placeholder, tenant ticket and asset reads, revisioned workflow, Phase 08 handoff and repository tree at c441d591. Expected proposed board owners were absent and established workflow ownership was present. The GitHub check-runs read returned zero and PR 8 remained draft. No runtime change was required.
 - Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.
+
+
+### 2026-11-27T02:05:44Z · JR-162 · IN REVIEW
+
+- Define bounded board and versioned start contracts
+- Reviewed parent `712b6b079e68710e82b5a85a7ee4273bfa6e6f76`. Paths: `docs/phase-09/BOARD-CONTRACT.md`, `fixtures/session17/board-valid.json`, `fixtures/session17/board-invalid.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Both synthetic fixtures passed JSON syntax validation with python -m json.tool, exit 0. The invalid fixture intentionally violates state, capability and safe integer constraints. Executable parser fixtures follow in JR-164 and JR-165. Spring Security CSRF reference checked 2026-11-27 at https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html. Reviewer and operational grants remain pending.
+- Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.
