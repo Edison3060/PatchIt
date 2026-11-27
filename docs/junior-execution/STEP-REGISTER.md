@@ -164,16 +164,16 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-158 | Implement Risk exception with expiry owner | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Implement append-only expiring risk exceptions |
 | JR-159 | Test Risk exception with expiry happy case | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Verify risk expiry and explicit recertification |
 | JR-160 | Test Risk exception with expiry failure case | 16 | IN REVIEW | [Step log](STEP-LOG.md) | Verify denial expiry and full Phase 08 regression |
-| JR-161 | Inventory Ticket Kanban board inputs| 17 | IN PROGRESS | — | — |
-| JR-162 | Freeze Ticket Kanban board interface| 17 | IN PROGRESS | — | — |
-| JR-163 | Implement Ticket Kanban board owner| 17 | IN PROGRESS | — | — |
-| JR-164 | Test Ticket Kanban board happy case| 17 | IN PROGRESS | — | — |
-| JR-165 | Test Ticket Kanban board failure case| 17 | IN PROGRESS | — | — |
-| JR-166 | Inventory Ticket detail and audit inputs| 17 | IN PROGRESS | — | — |
-| JR-167 | Freeze Ticket detail and audit interface| 17 | IN PROGRESS | — | — |
-| JR-168 | Implement Ticket detail and audit owner| 17 | IN PROGRESS | — | — |
-| JR-169 | Test Ticket detail and audit happy case| 17 | IN PROGRESS | — | — |
-| JR-170 | Test Ticket detail and audit failure case| 17 | IN PROGRESS | — | — |
+| JR-161 | Inventory Ticket Kanban board inputs | 17 | DONE | 712b6b079e68 / STEP-LOG | Board inputs and ownership verified |
+| JR-162 | Freeze Ticket Kanban board interface | 17 | IN REVIEW | ef180f6ad296 / STEP-LOG | Provisional board contract and fixtures |
+| JR-163 | Implement Ticket Kanban board owner | 17 | IN REVIEW | 16a6b9a7f7d4 / STEP-LOG | Opt-in board and revisioned Start work |
+| JR-164 | Test Ticket Kanban board happy case | 17 | IN REVIEW | 7119073c5024 / STEP-LOG | Keyboard and HTTP persisted readback |
+| JR-165 | Test Ticket Kanban board failure case | 17 | IN REVIEW | 6cf27fca09bd / STEP-LOG | Wrong actor, CSRF, stale revision and network failure |
+| JR-166 | Inventory Ticket detail and audit inputs | 17 | DONE | 6607be18d9d6 / STEP-LOG | Exact source and audit inputs verified |
+| JR-167 | Freeze Ticket detail and audit interface | 17 | IN REVIEW | 6c63cfc98f45 / STEP-LOG | Provisional detail contract and fixtures |
+| JR-168 | Implement Ticket detail and audit owner | 17 | IN REVIEW | 0a4806f653bd / STEP-LOG | Scoped read-only detail and audit pagination |
+| JR-169 | Test Ticket detail and audit happy case | 17 | IN REVIEW | a3379053b1e2 / STEP-LOG | Exact provenance and independent history verified |
+| JR-170 | Test Ticket detail and audit failure case | 17 | IN REVIEW | bef1b9881994 / STEP-LOG | Denied detail and full browser/database regression |
 | JR-171 | Inventory Asset inventory and ownership view inputs | 18 | NOT STARTED | — | — |
 | JR-172 | Freeze Asset inventory and ownership view interface | 18 | NOT STARTED | — | — |
 | JR-173 | Implement Asset inventory and ownership view owner | 18 | NOT STARTED | — | — |

@@ -487,3 +487,8 @@ Verify exact source, independent audit and read-only browser behavior. JUnit Con
 ### 2026-11-27T02:23:26Z · Session 17 JR-170
 
 Verify denied detail access, inert evidence and the full regression suite. Revoked role returned 401, foreign and unassigned access or a foreign cursor 404, and malformed cursor 400. Denied bodies contained no data and fixed debug lines contained no identifiers. Chromium showed metadata without a download link and unparsed Markdown text. JUnit Console passed 58/58 and Maven 3.9.11 source/target 21 rerun passed 58/58 with no skips on PostgreSQL 16.16 and Flyway V1–V19, including four Chromium checks. Plain Maven first hit a stale local proxy, then the installed runtime lacked release signatures. The first source/target run exposed native stdout interference with Surefire. Temporary subprocess capture fixed it. Node passed 29/29 with build and lint, and five contract plus eleven smoke scripts passed. PR #9 remains draft, stacked on Phase 08. Ready with provisional integration once the controller is updated. Session 17 boundary reached. Verify the live controller before resuming.
+
+
+### 2026-11-27T02:24:19Z · Session 17 final reconciliation
+
+The register now matches the ten reviewed checkpoints and their append-only evidence. JR-161 and JR-166 are DONE. The other eight remain IN REVIEW. See docs/phase-09/SESSION-17-REVIEW.md and draft PR #9 for test results and open release gates. The controller will select Session 18 JR-171–JR-180 on the same branch once advancement is verified.
