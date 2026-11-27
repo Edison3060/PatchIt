@@ -1562,3 +1562,11 @@ After **every attempted** JR append a new dated entry. Do not merely summarize t
 - Reviewed parent `ef180f6ad2968b62ed8865be31d1035931efee05`. Paths: `backend/src/main/java/io/muzoo/ssc/patchit/repository/TicketPreviewRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/web/TicketPreviewController.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/TicketWorkflowService.java`, `backend/src/main/java/io/muzoo/ssc/patchit/security/SecurityBudget.java`, `frontend/src/App.tsx`, `frontend/src/api/session.ts`, `frontend/src/lib/tickets.ts`, `frontend/src/pages/Board.tsx`, `frontend/src/pages/TicketBoard.tsx`, `frontend/src/styles.css`, `docs/phase-09/BOARD-CONTRACT.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - ECJ 3.42.0 compiled main and test code with exit 0 and three inherited warnings after resolving the real Maven classpath. The initial compile lacked its classpath because Maven required the environment proxy. Vite production build and ESLint passed. Uses only the existing revisioned assignee transaction, with no migration. Runtime evidence follows in JR-164 and JR-165.
 - Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.
+
+
+### 2026-11-27T02:12:12Z · JR-164 · IN REVIEW
+
+- Verify keyboard start, server readback and single audit receipt
+- Reviewed parent `16a6b9a7f7d4b3d54143738afc009e9ff998f418`. Paths: `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/ticket-board.test.mjs`, `frontend/tests/browser/session17.mjs`, `frontend/src/lib/tickets.ts`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- JUnit Console selectors assignedOperatorStartsWorkAndReadsPersistedBoardAndAudit and keyboardOperatorSeesPersistedColumnAfterBrowserReload passed 2/2 with status 204, one audit, revision 1 and Chromium 158.0.8127.0 verification after reload. Tomcat first needed a workspace java.io.tmpdir. Node positive fixture passed after replacing an unsupported strip-only TypeScript parameter property. Operational grant and phase acceptance remain pending.
+- Owner: PatchIt Builder Lead. Rollback: revert this draft checkpoint.

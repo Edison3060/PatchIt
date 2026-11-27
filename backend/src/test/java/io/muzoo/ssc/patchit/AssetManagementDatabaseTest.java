@@ -94,7 +94,7 @@ class AssetManagementDatabaseTest {
                 "--APP_SESSION_SECRET=" + UUID.randomUUID(), "--APP_CORS_ORIGINS=http://127.0.0.1",
                 "--server.address=127.0.0.1", "--server.port=0",
                 "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
-                "--patchit.ticket-workflow.internal-enabled=true",
+                "--patchit.ticket-workflow.internal-enabled=true", "--patchit.ticket-preview.enabled=true",
                 "--patchit.sla-provenance.internal-enabled=true",
                 "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG",
                 "--logging.level.io.muzoo.ssc.patchit.service.TaskImportService=DEBUG");
@@ -1147,6 +1147,99 @@ class AssetManagementDatabaseTest {
         ready.countDown();
         start.await();
         return workflow.transition(actor, ticketId, command);
+    }
+
+    @Test
+    void assignedOperatorStartsWorkAndReadsPersistedBoardAndAudit() throws Exception {
+        var owner = newAdmin();
+        var work = activityTicket(owner);
+        int originalAudit = countTicketAudit(owner, work);
+        try (var client = HttpClient.newHttpClient()) {
+            String cookie = login(client, owner);
+            var before = boardTicket(client, cookie, work);
+            assertEquals("TRIAGE", before.get("state").asString());
+            assertEquals(0, before.get("revision").asLong());
+            assertTrue(before.get("canStart").asBoolean());
+
+            UUID request = UUID.randomUUID();
+            assertEquals(204, startWork(client, cookie, work, request, "0", true).statusCode());
+            assertEquals(204, startWork(client, cookie, work, request, "0", true).statusCode());
+            var after = boardTicket(client, cookie, work);
+            assertEquals("IN_PROGRESS", after.get("state").asString());
+            assertEquals(1, after.get("revision").asLong());
+            assertFalse(after.get("canStart").asBoolean());
+
+            assertEquals(1, ticketRevision(owner, work.ticketId()));
+            assertEquals(originalAudit + 1, countTicketAudit(owner, work));
+            assertEquals("TRIAGE:IN_PROGRESS:1", jdbc.queryForObject("""
+                    SELECT from_state || ':' || to_state || ':' || revision_after FROM patchit.audit_events
+                    WHERE tenant_id = ? AND ticket_id = ? AND request_id = ?
+                    """, String.class, owner.tenantId(), work.ticketId(), request));
+        }
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "PATCHIT_TEST_CHROMIUM", matches = ".+")
+    void keyboardOperatorSeesPersistedColumnAfterBrowserReload() throws Exception {
+        var owner = newAdmin();
+        var work = activityTicket(owner);
+        int before = countTicketAudit(owner, work);
+        runTicketBrowser(owner, work, "board");
+        assertEquals(1, ticketRevision(owner, work.ticketId()));
+        assertEquals(before + 1, countTicketAudit(owner, work));
+    }
+
+    private static void runTicketBrowser(SessionPrincipal owner, Ticket work, String scenario) throws Exception {
+        String password = UUID.randomUUID().toString();
+        jdbc.update("UPDATE patchit.principals SET password_hash = ? WHERE principal_id = ?",
+                context.getBean(PasswordEncoder.class).encode(password), owner.principalId());
+        int port = ((ServletWebServerApplicationContext) context).getWebServer().getPort();
+        var process = new ProcessBuilder("node", "../frontend/tests/browser/session17.mjs", String.valueOf(port),
+                owner.tenantId() + "/" + owner.principalId(), password, work.ticketId().toString(), scenario)
+                .inheritIO().start();
+        try {
+            assertTrue(process.waitFor(40, TimeUnit.SECONDS), "Browser fixture exceeded 40 seconds");
+            assertEquals(0, process.exitValue());
+        } finally {
+            process.destroyForcibly();
+        }
+    }
+
+    private static int countTicketAudit(SessionPrincipal actor, Ticket ticket) {
+        return jdbc.queryForObject("SELECT count(*) FROM patchit.audit_events WHERE tenant_id = ? AND ticket_id = ?",
+                Integer.class, actor.tenantId(), ticket.ticketId());
+    }
+
+    private static tools.jackson.databind.JsonNode boardTicket(HttpClient client, String cookie, Ticket ticket)
+            throws Exception {
+        var response = client.send(ticketRequest("/api/tickets/board").header("Cookie", cookie).GET().build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertEquals(200, response.statusCode());
+        assertEquals("no-store", response.headers().firstValue("Cache-Control").orElseThrow());
+        var board = new JsonMapper().readTree(response.body());
+        assertEquals("patchit-ticket-board/0", board.get("contractVersion").asString());
+        assertFalse(board.get("truncated").asBoolean());
+        assertEquals(1, board.get("tickets").size());
+        var card = board.get("tickets").get(0);
+        assertEquals(ticket.ticketId().toString(), card.get("ticketId").asString());
+        assertEquals(ticket.assetId().toString(), card.get("assetId").asString());
+        return card;
+    }
+
+    private static HttpResponse<String> startWork(HttpClient client, String cookie, Ticket ticket,
+            UUID requestId, String revision, boolean includeCsrf) throws Exception {
+        var request = ticketRequest("/api/tickets/" + ticket.ticketId() + "/start")
+                .header("Cookie", cookie).header("Content-Type", "application/x-www-form-urlencoded");
+        if (includeCsrf) {
+            var response = client.send(ticketRequest("/api/auth/csrf").header("Cookie", cookie).GET().build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, response.statusCode());
+            var token = new JsonMapper().readTree(response.body());
+            request.header(token.get("headerName").asString(), token.get("token").asString());
+        }
+        return client.send(request.POST(HttpRequest.BodyPublishers.ofString(
+                "contractVersion=patchit-ticket-start%2F0&requestId=" + requestId + "&expectedRevision=" + revision))
+                .build(), HttpResponse.BodyHandlers.ofString());
     }
 
     private static Ticket activityTicket(SessionPrincipal owner) throws Exception {

@@ -452,3 +452,8 @@ Define bounded board and versioned start contracts. Both synthetic fixtures pass
 ### 2026-11-27T02:09:00Z · Session 17 JR-163
 
 Implement the opt-in ticket board and scoped start action. ECJ 3.42.0 compiled main and test code with exit 0 and three inherited warnings after resolving the real Maven classpath. The initial compile lacked its classpath because Maven required the environment proxy. Vite production build and ESLint passed. Uses only the existing revisioned assignee transaction, with no migration. Runtime evidence follows in JR-164 and JR-165. Next checkpoint JR-164.
+
+
+### 2026-11-27T02:12:12Z · Session 17 JR-164
+
+Verify keyboard start, server readback and single audit receipt. JUnit Console selectors assignedOperatorStartsWorkAndReadsPersistedBoardAndAudit and keyboardOperatorSeesPersistedColumnAfterBrowserReload passed 2/2 with status 204, one audit, revision 1 and Chromium 158.0.8127.0 verification after reload. Tomcat first needed a workspace java.io.tmpdir. Node positive fixture passed after replacing an unsupported strip-only TypeScript parameter property. Operational grant and phase acceptance remain pending. Next checkpoint JR-165.

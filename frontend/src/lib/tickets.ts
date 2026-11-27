@@ -15,8 +15,11 @@ export type BoardTicket = {
 export type BoardSnapshot = { tickets: BoardTicket[]; truncated: boolean };
 
 export class TicketRequestError extends Error {
-  constructor(readonly status: number) {
+  readonly status: number;
+
+  constructor(status: number) {
     super('Ticket request unsuccessful');
+    this.status = status;
   }
 }
 
