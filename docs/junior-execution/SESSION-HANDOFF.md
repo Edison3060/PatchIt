@@ -522,3 +522,13 @@ Added default-disabled administrator asset inventory and detail reads, literal I
 - Paths: `backend/src/main/java/io/muzoo/ssc/patchit/repository/InventoryQuery.java`, `backend/src/main/java/io/muzoo/ssc/patchit/repository/AssetPreviewRepository.java`, `backend/src/main/java/io/muzoo/ssc/patchit/web/AssetPreviewController.java`, `frontend/src/lib/inventory.ts`, `frontend/src/pages/Assets.tsx`, `frontend/src/pages/AssetDetail.tsx`, `frontend/src/pages/Board.tsx`, `frontend/src/styles.css`, `docs/phase-09/ASSET-CONTRACT.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
 - Next: Implement asset inventory preview
+
+
+### 2026-11-27T14:09:07Z · Session 18 JR-174
+
+Disposable PostgreSQL 16.13, Flyway V1–V19, Spring Boot 4.1.2 and JUnit Console 6.0.3 passed the inventoryFiltersByAssetTeamAndStateAndShowsPersistedOwnership selector (1/1, exit 0). HTTP returned 200/no-store and exactly one filtered row with expected stable ID, team, alias, immutable finding ID and three history events. Revision and audit counts stayed stable. npm test passed 31/31. Runtime classpath setup initially required Commons Logging, SnakeYAML and JSpecify. Browser and independent review pending.
+
+- Status: IN REVIEW. Reviewed parent `99dacace297d6e3235d12681ca83f5217cfcb29a`.
+- Paths: `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/inventory.test.mjs`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
+- Next: Verify positive asset inventory and ownership

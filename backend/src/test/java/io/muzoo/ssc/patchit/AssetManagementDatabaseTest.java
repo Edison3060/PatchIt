@@ -103,7 +103,7 @@ class AssetManagementDatabaseTest {
                 "--server.address=127.0.0.1", "--server.port=0",
                 "--patchit.asset-management.internal-enabled=true", "--patchit.import.internal-enabled=true",
                 "--patchit.ticket-workflow.internal-enabled=true", "--patchit.ticket-preview.enabled=true",
-                "--patchit.sla-provenance.internal-enabled=true",
+                "--patchit.sla-provenance.internal-enabled=true", "--patchit.asset-preview.enabled=true",
                 "--logging.level.io.muzoo.ssc.patchit.service.TicketWorkflowService=DEBUG",
                 "--logging.level.io.muzoo.ssc.patchit.web.TicketPreviewController=DEBUG",
                 "--logging.level.io.muzoo.ssc.patchit.service.TaskImportService=DEBUG");
@@ -1401,6 +1401,52 @@ class AssetManagementDatabaseTest {
         var detail = new JsonMapper().readTree(response.body());
         assertEquals("patchit-ticket-detail/0", detail.get("contractVersion").asString());
         return detail;
+    }
+
+    @Test
+    void inventoryFiltersByAssetTeamAndStateAndShowsPersistedOwnership() throws Exception {
+        var owner = newAdmin();
+        var work = activityTicket(owner);
+        var team = newTeam(owner.tenantId());
+        var otherTeam = newTeam(owner.tenantId());
+        assets.transferOwnership(owner, work.assetId(), team, Classification.INTERNAL, Status.ACTIVE);
+        identity.addAlias(owner, work.assetId(), "proxy-edge");
+        var other = identity.create(owner, "inventory:other", "Proxy spare", "production");
+        assets.transferOwnership(owner, other.assetId(), otherTeam, Classification.INTERNAL, Status.ACTIVE);
+        int before = countTicketAudit(owner, work);
+        try (var client = HttpClient.newBuilder().localAddress(InetAddress.getByName("127.0.0.41")).build()) {
+            var cookie = login(client, owner);
+            var list = previewJson(client, cookie, "/api/assets/inventory?q=proxy&team=" + team + "&state=TRIAGE");
+            assertEquals("patchit-asset-inventory/0", list.get("contractVersion").asString());
+            assertEquals(1, list.get("total").asLong());
+            assertEquals(1, list.get("assets").size());
+            var row = list.get("assets").get(0);
+            assertEquals(work.assetId().toString(), row.get("assetId").asString());
+            assertEquals(team.toString(), row.get("ownerTeamId").asString());
+            assertEquals("ACTIVE", row.get("status").asString());
+            assertTrue(list.get("nextCursor").isNull());
+            var detail = previewJson(client, cookie, "/api/assets/" + work.assetId() + "/inventory-detail");
+            assertEquals("patchit-asset-detail/0", detail.get("contractVersion").asString());
+            assertEquals("inventory:ticket-worklog", detail.get("externalKey").asString());
+            assertEquals("proxy-edge", detail.get("aliases").get(0).asString());
+            assertEquals(work.sourceFindingId().toString(), detail.get("findings").get(0).get("sourceFindingId").asString());
+            var history = detail.get("history");
+            assertEquals(3, history.size());
+            assertTrue(history.toString().contains("OWNERSHIP_CHANGED"));
+        }
+        assertEquals(0, ticketRevision(owner, work.ticketId()));
+        assertEquals(before, countTicketAudit(owner, work));
+    }
+
+    private static HttpResponse<String> previewResponse(HttpClient client, String cookie, String path) throws Exception {
+        return client.send(ticketRequest(path).header("Cookie", cookie).GET().build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private static JsonNode previewJson(HttpClient client, String cookie, String path) throws Exception {
+        var response = previewResponse(client, cookie, path);
+        assertEquals(200, response.statusCode(), response.body());
+        assertEquals("no-store", response.headers().firstValue("Cache-Control").orElseThrow());
+        return new JsonMapper().readTree(response.body());
     }
 
     private static void runTicketBrowser(SessionPrincipal owner, Ticket work, String scenario) throws Exception {
