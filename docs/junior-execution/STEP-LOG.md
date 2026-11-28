@@ -1758,3 +1758,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `1dc6a22057365ba0ac2345f1dd88e9ee8b643356`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-186 inventory verified closure, recurrence, risk and SLA ledger sources.
+
+### 2026-11-28 | JR-186 | Inventory canonical posture aggregation inputs | DONE
+
+- Evidence and expected/observed: Verified Phase 09 source and migrations, the absence of PostureAggregationService, and the existing synthetic adapter. The live population tests applied and validated V1–V19. Ledger inputs, owners, missing acceptance and provenance are indexed in AGGREGATION-INVENTORY.md.
+- Changed paths: docs/phase-10/AGGREGATION-INVENTORY.md and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `a2bc19f0b7fc136feb60e8707ee0dbf7752fcb9f`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-187 define provisional aggregation measures and examples.

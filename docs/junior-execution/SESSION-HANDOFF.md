@@ -1,9 +1,9 @@
 # PatchIt Session 19 handoff
 
 - Phase 10 stacks on Phase 09 `6c3ba0c782450fd87e3ab28397fa673b2386dd95` in draft PR #9. Controller claim `425a1d3f2d9d61e028e8b0bd063b3fee4d1cde3c`.
-- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW, JR-184 IN REVIEW, JR-185 IN REVIEW.
-- Latest evidence: PostureDatabaseTest passed 3/3 in JUnit Console, exit 0, against PostgreSQL 16.16 and Flyway V1–V19. Empty returned explicit EMPTY_POPULATION, adjacent months were allowed, overlapping, partial, empty-length and future periods failed, and revoked, foreign and ordinary principals returned the same generic denial. Ticket and audit fingerprints matched. The internal service emits status-only debug codes on scope and unfinished-period failures.
-- Next: JR-186 inventory verified closure, recurrence, risk and SLA ledger sources.
+- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW, JR-184 IN REVIEW, JR-185 IN REVIEW, JR-186 DONE.
+- Latest evidence: Verified Phase 09 source and migrations, the absence of PostureAggregationService, and the existing synthetic adapter. The live population tests applied and validated V1–V19. Ledger inputs, owners, missing acceptance and provenance are indexed in AGGREGATION-INVENTORY.md.
+- Next: JR-187 define provisional aggregation measures and examples.
 - Phase 09 acceptance, independent review, required CI, authoritative source and posture methodology, production authorization and authentic cross-app evidence remain pending. See DECISIONS and INTEGRATION-ASSUMPTIONS.
 
 ---
