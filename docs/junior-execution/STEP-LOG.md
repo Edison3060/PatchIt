@@ -1765,3 +1765,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: docs/phase-10/AGGREGATION-INVENTORY.md and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `a2bc19f0b7fc136feb60e8707ee0dbf7752fcb9f`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-187 define provisional aggregation measures and examples.
+
+### 2026-11-28 | JR-187 | Define provisional aggregation measures | IN REVIEW
+
+- Evidence and expected/observed: python scripts/check_session19_contracts.py exited 0: both valid specimens accepted and both invalid specimens rejected. Definitions cover verified close, reopen, wall-clock MTTR, durable SLA observations, revision-bound risk and source severity. This is an internal contract pending owner and independent review.
+- Changed paths: docs/phase-10/AGGREGATION-CONTRACT.md, contracts/posture-aggregation.schema.json, fixtures/session19/aggregation-valid.json, fixtures/session19/aggregation-invalid.json, scripts/check_session19_contracts.py and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `8dc4c22d499f7d8331bd30f6cec09ce41851aaeb`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-188 implement the canonical ledger aggregation.

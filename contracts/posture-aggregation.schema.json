@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://patchit.invalid/contracts/posture-aggregation.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "population",
+    "openTicketsAtCutoff",
+    "verifiedClosedInPeriod",
+    "reopenedInPeriod",
+    "observedSlaBreachesInPeriod",
+    "unknownDueAtCutoff",
+    "riskAcceptedAtCutoff",
+    "exposedAssetsAtCutoff",
+    "unverifiedResolvedAtCutoff",
+    "meanVerifiedRemediationSeconds",
+    "assetExposureRatio",
+    "openBySeverity"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "patchit-posture-aggregation/0"
+    },
+    "population": {
+      "$ref": "https://patchit.invalid/contracts/posture-metrics.schema.json"
+    },
+    "openTicketsAtCutoff": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verifiedClosedInPeriod": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reopenedInPeriod": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observedSlaBreachesInPeriod": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unknownDueAtCutoff": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "riskAcceptedAtCutoff": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exposedAssetsAtCutoff": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unverifiedResolvedAtCutoff": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "meanVerifiedRemediationSeconds": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "assetExposureRatio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "openBySeverity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO"
+      ],
+      "properties": {
+        "CRITICAL": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "HIGH": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "MEDIUM": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "LOW": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "INFO": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verifiedClosedInPeriod": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "meanVerifiedRemediationSeconds": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "meanVerifiedRemediationSeconds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "population": {
+            "properties": {
+              "assetPopulation": {
+                "const": 0
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetExposureRatio": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "assetExposureRatio": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  ]
+}
