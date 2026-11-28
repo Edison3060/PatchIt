@@ -1744,3 +1744,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/main/java/io/muzoo/ssc/patchit/service/PosturePopulation.java, backend/src/main/java/io/muzoo/ssc/patchit/service/PosturePopulationService.java, backend/src/main/resources/posture/population.sql and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `8d8c27fbaf797d6a955b7387f97f7aeee9bf9049`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-184 run the population fixture on the real schema.
+
+### 2026-11-28 | JR-184 | Verify persisted posture population | IN REVIEW
+
+- Evidence and expected/observed: ECJ 3.42.0 compiled the affected service and test on Java 21. JUnit Console 6.0.3 PostureDatabaseTest passed 1/1 (exit 0) on PostgreSQL 16.16 and Flyway 12.4.0 V1–V19. Expected and observed 2 eligible assets, 1 eligible ticket, 1 unenrolled asset, 1 retired asset, 1 unbound ticket and 2 excluded-asset tickets. Month-end boundary and a foreign tenant were excluded as specified; before/after fingerprints matched. Corrected the retirement join to name both tenant keys explicitly. JR-183 compiler correction: javac --release 21 was not available in this environment; java -m jdk.compiler/com.sun.tools.javac.Main -source 21 -target 21 subsequently compiled the record, and ECJ compiled all affected source. Owner methodology remains pending.
+- Changed paths: backend/src/main/resources/posture/population.sql, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `f4ee8a81ef2757c39084392c89ed25feab2ddf2f`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-185 verify zero denominators, overlapping windows and denied scopes.

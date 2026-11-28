@@ -9,7 +9,7 @@ WITH bounds AS (
                 ELSE 'ELIGIBLE' END AS population_kind
     FROM bounds b
     JOIN patchit.assets a ON a.tenant_id = b.tenant_id AND a.created_at < b.end_at
-    LEFT JOIN patchit.asset_retirements d USING (tenant_id, asset_id)
+    LEFT JOIN patchit.asset_retirements d ON d.tenant_id = a.tenant_id AND d.asset_id = a.asset_id
 ), tickets AS (
     SELECT t.tenant_id, t.ticket_id, t.asset_id, t.created_at, t.source_finding_id,
            r.severity, r.due_at,
