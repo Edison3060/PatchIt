@@ -660,3 +660,9 @@ Phase 10 draft PR #10. Checkpoint parent `e1b1e6f2553812705918857883854ef316d4e5
 Python 3 with jsonschema 4.26.0 exercised strict draft shape, tenant binding and canonical checksum on the synthetic control. The schema-valid inconsistent counts fixture was rejected as designed. The single-process in-memory checker accepts only an authorized expected tenant and quarantines overlapping windows. GaugeIt code was read only and its importer changes remain externally owned.
 
 Phase 10 draft PR #10. Checkpoint parent `7faa360db2f5635bcd08805b0888e052016c882c`. Next: Round-trip both the fixed fixture and the actual PostgreSQL producer bytes, and probe the pinned GaugeIt parser.
+
+### Session 20 · JR-199 · IN REVIEW
+
+PATCHIT_TEST_POSTURE_EXPORT_PATH set to the disposable PostgreSQL fixture ran two Python round-trip cases with exit 0. Period and exact cutoff, counts, exclusions, 259200 seconds MTTR and SOURCE_UNVERIFIED survived unchanged under the provisioned synthetic tenant UUID. Compiled and ran the pinned GaugeIt Java parser probe: its own control accepted and native PatchIt bytes returned INVALID_FIELDS. Real signed GaugeIt round-trip remains pending.
+
+Phase 10 draft PR #10. Checkpoint parent `811c61938a11986a28e1a8c2affe28b5cfbc159a`. Next: Verify duplicates, overlaps, foreign tenant, invalid data and the Phase 10 regression before reconciling the controller.

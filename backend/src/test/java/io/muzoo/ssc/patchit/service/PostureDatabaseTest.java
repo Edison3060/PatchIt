@@ -114,7 +114,7 @@ class PostureDatabaseTest {
 
     @Test
     void reconcilesVerifiedClosuresReopeningRiskAndExposureAgainstHandCalculation() throws Exception {
-        var admin = tenant();
+        var admin = tenant(UUID.fromString("10000000-0000-4000-8000-000000000020"));
         var verifier = member(admin.tenantId(), TenantRole.VERIFIER);
         var approver = member(admin.tenantId(), TenantRole.RISK_APPROVER);
         UUID exposed = asset(admin, true, "2025-01-01");
@@ -151,11 +151,11 @@ class PostureDatabaseTest {
                         2, 3, 0, 0, 0, 0), 2, 2, 1, 1, 1, 1, 1, 0, 259200L, report.openBySeverity()));
         assertArrayEquals(bytes, laterObservation);
         var json = JsonMapper.builder().build().readTree(bytes);
-        assertEquals(admin.tenantId().toString(), json.get("tenantId").textValue());
+        assertEquals(admin.tenantId().toString(), json.get("tenantId").asString());
         assertEquals(2L, json.at("/denominator/eligibleAssets").longValue());
         assertEquals(259200L, json.at("/summary/meanVerifiedRemediationSeconds").longValue());
-        assertEquals("SOURCE_UNVERIFIED", json.at("/provenance/freshness").textValue());
-        assertTrue(json.get("snapshotId").textValue().matches("sha256-[a-f0-9]{64}"));
+        assertEquals("SOURCE_UNVERIFIED", json.at("/provenance/freshness").asString());
+        assertTrue(json.get("snapshotId").asString().matches("sha256-[a-f0-9]{64}"));
         if (System.getenv("PATCHIT_TEST_POSTURE_EXPORT_PATH") != null) {
             Files.write(Path.of(System.getenv("PATCHIT_TEST_POSTURE_EXPORT_PATH")), bytes);
         }
@@ -354,7 +354,10 @@ class PostureDatabaseTest {
     }
 
     private static SessionPrincipal tenant() {
-        UUID tenant = UUID.randomUUID();
+        return tenant(UUID.randomUUID());
+    }
+
+    private static SessionPrincipal tenant(UUID tenant) {
         jdbc.update("INSERT INTO patchit.tenants (tenant_id, tenant_key) VALUES (?, ?)", tenant, tenant.toString());
         return member(tenant, TenantRole.ADMINISTRATOR);
     }

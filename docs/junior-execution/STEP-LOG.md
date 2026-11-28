@@ -1849,3 +1849,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: scripts/posture_export_preview.py, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `7faa360db2f5635bcd08805b0888e052016c882c`. Rollback: revert this checkpoint on Phase 10.
 - Next: Round-trip both the fixed fixture and the actual PostgreSQL producer bytes, and probe the pinned GaugeIt parser.
+
+### 2026-11-28 | JR-199 | Verify provisional posture consumer round-trip | IN REVIEW
+
+- Evidence and expected/observed: PATCHIT_TEST_POSTURE_EXPORT_PATH set to the disposable PostgreSQL fixture ran two Python round-trip cases with exit 0. Period and exact cutoff, counts, exclusions, 259200 seconds MTTR and SOURCE_UNVERIFIED survived unchanged under the provisioned synthetic tenant UUID. Compiled and ran the pinned GaugeIt Java parser probe: its own control accepted and native PatchIt bytes returned INVALID_FIELDS. Real signed GaugeIt round-trip remains pending.
+- Changed paths: scripts/check_session20_contracts.py, fixtures/session20/GaugeItParserProbe.java, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureExportValidationTest.java, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `811c61938a11986a28e1a8c2affe28b5cfbc159a`. Rollback: revert this checkpoint on Phase 10.
+- Next: Verify duplicates, overlaps, foreign tenant, invalid data and the Phase 10 regression before reconciling the controller.

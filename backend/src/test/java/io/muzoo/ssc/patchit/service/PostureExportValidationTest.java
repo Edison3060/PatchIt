@@ -83,7 +83,7 @@ class PostureExportValidationTest {
                     result.headers().firstValue("Content-Disposition").orElseThrow());
             assertEquals("no-store", result.headers().firstValue("Cache-Control").orElseThrow());
             var json = JSON.readTree(result.body());
-            assertEquals(local.toString(), json.get("tenantId").textValue());
+            assertEquals(local.toString(), json.get("tenantId").asString());
             assertEquals(0L, json.at("/denominator/eligibleAssets").longValue());
             assertTrue(json.at("/summary/meanVerifiedRemediationSeconds").isNull());
             assertEquals(result.body(), get(client, app, path, cookie).body());
@@ -130,7 +130,7 @@ class PostureExportValidationTest {
         var response = get(client, app, "/api/auth/csrf", null);
         var csrf = JSON.readTree(response.body());
         var authenticated = client.send(request(app, "/api/auth/login").header("Cookie", sessionCookie(response))
-                .header(csrf.get("headerName").textValue(), csrf.get("token").textValue())
+                .header(csrf.get("headerName").asString(), csrf.get("token").asString())
                 .header("Content-Type", "application/x-www-form-urlencoded")
                 .POST(HttpRequest.BodyPublishers.ofString(
                         "username=" + tenant + "%2F" + principal + "&password=" + password))
