@@ -1793,3 +1793,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/main/resources/posture/aggregation.sql, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java, docs/phase-10/AGGREGATION-CONTRACT.md, docs/phase-10/SESSION-19-REVIEW.md, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `9927469fb7da5cf6dfce28fbad782e206f9f3041`. Rollback: revert this checkpoint on Phase 10.
 - Next: Review the pushed checkpoints and Phase 10 draft PR. After controller advancement, Session 20 starts JR-191 on this branch.
+
+### 2026-11-28 | JR-191 | Inventory posture export producer inputs | DONE
+
+- Evidence and expected/observed: Verified Phase 10 Git tree at 2b51ce121224d24c47fcb9541058a6ceda224bea contains live ledger aggregation and two internal schemas. The proposed persisted export producer and controller were absent as expected. The Product Spec and draft sibling PRs leave DEC-08, signed binding, disclosure and GaugeIt ownership open. Phase 09 remains unaccepted.
+- Changed paths: docs/phase-10/EXPORT-INVENTORY.md, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `2b51ce121224d24c47fcb9541058a6ceda224bea`. Rollback: revert this checkpoint on Phase 10.
+- Next: Define the provisional producer schema and validation fixtures under DEC-08.
