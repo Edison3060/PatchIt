@@ -1723,3 +1723,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Paths: `backend/src/test/java/io/muzoo/ssc/patchit/AssetManagementDatabaseTest.java`, `frontend/tests/inventory.test.mjs`, `frontend/tests/browser/session18.mjs`, `docs/phase-09/SESSION-18-REVIEW.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Owner: PatchIt Builder Lead. Rollback: revert this checkpoint on the draft phase branch.
 - Next: Verify stale page recovery and Phase 09 regression
+
+### 2026-11-28 | JR-181 | Inventory posture metric population | DONE
+
+- Evidence and expected/observed: GitHub contents confirmed existing V1–V19 inputs and the Phase 01 adapter. The proposed new schema and service returned 404 as expected. Reviewed JudgeIt draft PR #10, GaugeIt draft PR #8 and PatchIt draft PR #9. Signed methodology and Phase 09 approval remain open.
+- Changed paths: docs/phase-10/METRIC-POPULATION-INVENTORY.md and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `6c3ba0c782450fd87e3ab28397fa673b2386dd95`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-182 define a separate provisional population projection.
