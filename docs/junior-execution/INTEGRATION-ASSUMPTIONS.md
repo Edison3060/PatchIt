@@ -193,3 +193,7 @@ PatchIt owns the internal patchit-posture-population/0 projection. It reads its 
 ### INT-003 | 2026-11-28 | Session 19 local aggregation evidence
 
 The separate patchit-posture-aggregation/0 projection adds internal wall-clock MTTR, observed SLA breaches, revision-scoped risk exceptions, reopen count and severity. Draft 2020-12 and local synthetic PostgreSQL fixtures passed. JUnit covered duplicate source keys, source cutoff, no mutation and verified closures. The existing patchit-posture/0 adapter remains available for its synthetic tests. Reconcile publication identity, stable snapshot provenance, signing and cohort comparability with GaugeIt in Session 20. No authentic cross-app acceptance claim.
+
+### INT-003 | 2026-11-28 | Provisional offline export and GaugeIt reconciliation
+
+PatchIt owns patchit-posture-export/0 under DEC-08. The local compatibility checker anticipates canonical content replay, exact trusted tenant UUID binding and overlapping-period quarantine. GaugeIt draft Phase 10 at 9d59029f1b69e69f8afcb7751e76e3a21a76641e uses a distinct synthetic dialect and raw-byte digest. Align both owners on actual signed files, crosswalk, authority, completeness, privacy, replay persistence and change control before interoperability acceptance. Keep the download default-disabled and the applications independent.

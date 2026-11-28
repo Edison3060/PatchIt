@@ -648,3 +648,9 @@ Phase 10 draft PR #10. Checkpoint parent `00ef43e93fde71d9cd4bf465fb89dd3803ad29
 Read hash-verified GaugeIt Phase 10 parser, import service and period validator at 9d59029f1b69e69f8afcb7751e76e3a21a76641e (draft PR #9). Its actual parser accepted the GaugeIt synthetic control and rejected both PatchIt draft fixture and PostgreSQL-produced bytes with INVALID_FIELDS, exit 0 for the comparison probe. Identified consumer ownership, real signing and persistence acceptance prerequisites.
 
 Phase 10 draft PR #10. Checkpoint parent `a3c83fafdd11c0c31cb7ba9ab398a2104f7693f7`. Next: Document exact provisional read contract and canonical replay semantics, including divergence from the synthetic raw-byte journal.
+
+### Session 20 · JR-197 · IN REVIEW
+
+The valid fixture round-tripped through the provisional consumer draft and a schema-valid inconsistent severity fixture returned INVALID_COUNTS, exit 0. Defined trusted tenant UUID binding, canonical ID replay, half-open overlap, freshness and disclosure requirements. GaugeIt independent review is pending.
+
+Phase 10 draft PR #10. Checkpoint parent `e1b1e6f2553812705918857883854ef316d4e508`. Next: Implement the bounded, local-only compatibility checker on the PatchIt side.

@@ -1835,3 +1835,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: docs/phase-10/GAUGEIT-CONSUMER-INVENTORY.md, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `a3c83fafdd11c0c31cb7ba9ab398a2104f7693f7`. Rollback: revert this checkpoint on Phase 10.
 - Next: Document exact provisional read contract and canonical replay semantics, including divergence from the synthetic raw-byte journal.
+
+### 2026-11-28 | JR-197 | Define provisional GaugeIt replay and tenant contract | IN REVIEW
+
+- Evidence and expected/observed: The valid fixture round-tripped through the provisional consumer draft and a schema-valid inconsistent severity fixture returned INVALID_COUNTS, exit 0. Defined trusted tenant UUID binding, canonical ID replay, half-open overlap, freshness and disclosure requirements. GaugeIt independent review is pending.
+- Changed paths: docs/phase-10/GAUGEIT-COMPATIBILITY-CONTRACT.md, fixtures/session20/posture-export-inconsistent-counts.json, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `e1b1e6f2553812705918857883854ef316d4e508`. Rollback: revert this checkpoint on Phase 10.
+- Next: Implement the bounded, local-only compatibility checker on the PatchIt side.
