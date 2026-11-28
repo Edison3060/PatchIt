@@ -666,3 +666,9 @@ Phase 10 draft PR #10. Checkpoint parent `7faa360db2f5635bcd08805b0888e052016c88
 PATCHIT_TEST_POSTURE_EXPORT_PATH set to the disposable PostgreSQL fixture ran two Python round-trip cases with exit 0. Period and exact cutoff, counts, exclusions, 259200 seconds MTTR and SOURCE_UNVERIFIED survived unchanged under the provisioned synthetic tenant UUID. Compiled and ran the pinned GaugeIt Java parser probe: its own control accepted and native PatchIt bytes returned INVALID_FIELDS. Real signed GaugeIt round-trip remains pending.
 
 Phase 10 draft PR #10. Checkpoint parent `811c61938a11986a28e1a8c2affe28b5cfbc159a`. Next: Verify duplicates, overlaps, foreign tenant, invalid data and the Phase 10 regression before reconciling the controller.
+
+### Session 20 · JR-200 · IN REVIEW
+
+Six Python contract tests with actual PostgreSQL output passed, exit 0. Exact and reformatted replay stayed at one accepted period; changed same-month output was quarantined; adjacent month incremented to two; foreign tenant and eight other invalid cases added no accepted entries. The pinned GaugeIt probe continued to return INVALID_FIELDS for the native preview. JUnit Console 73/73 with six Chromium scenarios, PostgreSQL 16.16 and Flyway V1–V19, Node 34/34 with build/lint, six inherited contracts and eleven offline smoke scripts passed. Maven did not reach tests. Phase 10 remains draft pending Phase 09 acceptance, signed producer/consumer conformance, policy, required CI and independent review.
+
+Phase 10 draft PR #10. Checkpoint parent `0142324b7c082db04bcf7b1f2985082c2fdb73f9`. Next: Verify all pushed checkpoints and the draft PR. After controller advancement, independently initiated Session 21 starts JR-201 on Phase 11 stacked on Phase 10.

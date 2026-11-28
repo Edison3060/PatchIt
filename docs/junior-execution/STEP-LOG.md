@@ -1856,3 +1856,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: scripts/check_session20_contracts.py, fixtures/session20/GaugeItParserProbe.java, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureExportValidationTest.java, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `811c61938a11986a28e1a8c2affe28b5cfbc159a`. Rollback: revert this checkpoint on Phase 10.
 - Next: Verify duplicates, overlaps, foreign tenant, invalid data and the Phase 10 regression before reconciling the controller.
+
+### 2026-11-28 | JR-200 | Verify replay, isolation and Phase 10 regressions | IN REVIEW
+
+- Evidence and expected/observed: Six Python contract tests with actual PostgreSQL output passed, exit 0. Exact and reformatted replay stayed at one accepted period; changed same-month output was quarantined; adjacent month incremented to two; foreign tenant and eight other invalid cases added no accepted entries. The pinned GaugeIt probe continued to return INVALID_FIELDS for the native preview. JUnit Console 73/73 with six Chromium scenarios, PostgreSQL 16.16 and Flyway V1–V19, Node 34/34 with build/lint, six inherited contracts and eleven offline smoke scripts passed. Maven did not reach tests. Phase 10 remains draft pending Phase 09 acceptance, signed producer/consumer conformance, policy, required CI and independent review.
+- Changed paths: scripts/check_session20_contracts.py, docs/phase-10/EXPORT-CONTRACT.md, docs/phase-10/SESSION-20-REVIEW.md, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `0142324b7c082db04bcf7b1f2985082c2fdb73f9`. Rollback: revert this checkpoint on Phase 10.
+- Next: Verify all pushed checkpoints and the draft PR. After controller advancement, independently initiated Session 21 starts JR-201 on Phase 11 stacked on Phase 10.
