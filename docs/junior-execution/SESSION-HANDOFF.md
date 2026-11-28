@@ -654,3 +654,9 @@ Phase 10 draft PR #10. Checkpoint parent `a3c83fafdd11c0c31cb7ba9ab398a2104f7693
 The valid fixture round-tripped through the provisional consumer draft and a schema-valid inconsistent severity fixture returned INVALID_COUNTS, exit 0. Defined trusted tenant UUID binding, canonical ID replay, half-open overlap, freshness and disclosure requirements. GaugeIt independent review is pending.
 
 Phase 10 draft PR #10. Checkpoint parent `e1b1e6f2553812705918857883854ef316d4e508`. Next: Implement the bounded, local-only compatibility checker on the PatchIt side.
+
+### Session 20 · JR-198 · IN REVIEW
+
+Python 3 with jsonschema 4.26.0 exercised strict draft shape, tenant binding and canonical checksum on the synthetic control. The schema-valid inconsistent counts fixture was rejected as designed. The single-process in-memory checker accepts only an authorized expected tenant and quarantines overlapping windows. GaugeIt code was read only and its importer changes remain externally owned.
+
+Phase 10 draft PR #10. Checkpoint parent `7faa360db2f5635bcd08805b0888e052016c882c`. Next: Round-trip both the fixed fixture and the actual PostgreSQL producer bytes, and probe the pinned GaugeIt parser.

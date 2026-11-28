@@ -1842,3 +1842,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: docs/phase-10/GAUGEIT-COMPATIBILITY-CONTRACT.md, fixtures/session20/posture-export-inconsistent-counts.json, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `e1b1e6f2553812705918857883854ef316d4e508`. Rollback: revert this checkpoint on Phase 10.
 - Next: Implement the bounded, local-only compatibility checker on the PatchIt side.
+
+### 2026-11-28 | JR-198 | Implement the PatchIt offline compatibility checker | IN REVIEW
+
+- Evidence and expected/observed: Python 3 with jsonschema 4.26.0 exercised strict draft shape, tenant binding and canonical checksum on the synthetic control. The schema-valid inconsistent counts fixture was rejected as designed. The single-process in-memory checker accepts only an authorized expected tenant and quarantines overlapping windows. GaugeIt code was read only and its importer changes remain externally owned.
+- Changed paths: scripts/posture_export_preview.py, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `7faa360db2f5635bcd08805b0888e052016c882c`. Rollback: revert this checkpoint on Phase 10.
+- Next: Round-trip both the fixed fixture and the actual PostgreSQL producer bytes, and probe the pinned GaugeIt parser.
