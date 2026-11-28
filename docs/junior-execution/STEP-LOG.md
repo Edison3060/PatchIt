@@ -1786,3 +1786,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `276487dfaf3e2ead6e3066619a78bb311410e274`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-190 test replay, pause, repeat closure, expiry, missing evidence and the phase regression.
+
+### 2026-11-28 | JR-190 | Verify posture aggregation negatives and full regression | IN REVIEW
+
+- Evidence and expected/observed: JUnit Console 71/71, exit 0, including seven new real PostgreSQL tests and six Chromium scenarios. PostgreSQL 16.16 / Flyway V1–V19. Node 34/34, Vite build and ESLint passed. Six contract and eleven inherited smoke scripts passed. Repeated close/reopen used one latest MTTR sample; duplicate source records, pause, incorrect source due evidence, stale or expired risk and month boundaries did not inflate counts. The read-only snapshot hid a concurrently committed backdated asset until the next read. Source approval, required CI, independent review and authentic GaugeIt evidence remain open. Earlier dependency, browser-wrapper and log-capture failures are recorded in SESSION-19-REVIEW.md.
+- Changed paths: backend/src/main/resources/posture/aggregation.sql, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java, docs/phase-10/AGGREGATION-CONTRACT.md, docs/phase-10/SESSION-19-REVIEW.md, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `9927469fb7da5cf6dfce28fbad782e206f9f3041`. Rollback: revert this checkpoint on Phase 10.
+- Next: Review the pushed checkpoints and Phase 10 draft PR. After controller advancement, Session 20 starts JR-191 on this branch.

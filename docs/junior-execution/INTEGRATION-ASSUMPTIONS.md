@@ -189,3 +189,7 @@ The new projections display the existing locally recorded external key, aliases,
 ### INT-003 | 2026-11-28 | Provisional persisted posture cohort
 
 PatchIt owns the internal patchit-posture-population/0 projection. It reads its own V1–V19 ledger. JudgeIt Phase 10 PR #10 contains draft judgeit-remediation/1 and a judgeit-remediation/0 compatibility projection. GaugeIt Phase 09 PR #8 reports rejection of unsigned PatchIt drafts. Those sources do not authorize identity, completeness, publication or methodology. Retain separate databases and offline export. Future acceptance requires signed producer evidence and matching GaugeIt ingest tests on the eventual exported bytes.
+
+### INT-003 | 2026-11-28 | Session 19 local aggregation evidence
+
+The separate patchit-posture-aggregation/0 projection adds internal wall-clock MTTR, observed SLA breaches, revision-scoped risk exceptions, reopen count and severity. Draft 2020-12 and local synthetic PostgreSQL fixtures passed. JUnit covered duplicate source keys, source cutoff, no mutation and verified closures. The existing patchit-posture/0 adapter remains available for its synthetic tests. Reconcile publication identity, stable snapshot provenance, signing and cohort comparability with GaugeIt in Session 20. No authentic cross-app acceptance claim.

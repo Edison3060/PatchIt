@@ -8,10 +8,13 @@ import io.muzoo.ssc.patchit.security.TenantRole;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.jdbc.support.JdbcTransactionManager;
@@ -140,22 +143,138 @@ class PostureDatabaseTest {
         assertEquals(before, fingerprint());
     }
 
+    @Test
+    void handlesDuplicateSourcePausedSlaAndReopenedTicketWithoutInflation() {
+        var admin = tenant();
+        var verifier = member(admin.tenantId(), TenantRole.VERIFIER);
+        var approver = member(admin.tenantId(), TenantRole.RISK_APPROVER);
+        UUID asset = asset(admin, true, "2025-01-01");
+        UUID recurring = ticket(admin, asset, true, "2025-02-01", "HIGH");
+        UUID paused = ticket(admin, asset, true, "2025-02-01", "MEDIUM");
+        UUID unverified = ticket(admin, asset, true, "2025-02-01", "INFO");
+        UUID late = ticket(admin, asset, true, "2025-02-01", "LOW");
+        acceptRisk(admin, approver, recurring, 0, "2025-02-01", "2025-03-10");
+        acceptRisk(admin, approver, paused, 0, "2025-02-03", "2025-02-28");
+        UUID firstClosure = close(admin, verifier, recurring, "2025-02-04");
+        reopen(admin, recurring, firstClosure, "2025-02-05");
+        UUID latestClosure = close(admin, verifier, recurring, "2025-02-09");
+        reopen(admin, recurring, latestClosure, "2025-02-10");
+        close(admin, verifier, late, "2025-03-01");
+        transition(admin, unverified, "TRIAGE", "IN_PROGRESS", UUID.randomUUID(), at("2025-02-02"));
+        transition(admin, unverified, "IN_PROGRESS", "AWAITING_RETEST", UUID.randomUUID(), at("2025-02-03"));
+        transition(verifier, unverified, "AWAITING_RETEST", "RESOLVED", UUID.randomUUID(), at("2025-02-04"));
+        pause(admin, paused);
+        breach(admin, unverified, at("2025-02-02"), at("2025-02-03"));
+
+        var beforeReplay = aggregation.measure(admin, FEBRUARY);
+        assertEquals(0, jdbc.update("""
+                INSERT INTO patchit.import_batches (tenant_id, import_batch_id, source_issuer,
+                    source_export_id, source_schema_version)
+                SELECT b.tenant_id, ?, b.source_issuer, b.source_export_id, b.source_schema_version
+                FROM patchit.tickets t JOIN patchit.import_batches b USING (tenant_id, import_batch_id, source_issuer)
+                WHERE t.tenant_id = ? AND t.ticket_id = ?
+                ON CONFLICT (tenant_id, source_issuer, source_export_id) DO NOTHING
+                """, UUID.randomUUID(), admin.tenantId(), recurring));
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+                INSERT INTO patchit.tickets (tenant_id, ticket_id, asset_id, import_batch_id, source_issuer,
+                    source_finding_id, created_at)
+                SELECT tenant_id, ?, asset_id, import_batch_id, source_issuer, source_finding_id, created_at
+                FROM patchit.tickets WHERE tenant_id = ? AND ticket_id = ?
+                """, UUID.randomUUID(), admin.tenantId(), recurring));
+        String before = fingerprint();
+
+        var report = aggregation.measure(admin, FEBRUARY);
+        assertEquals(4, report.population().ticketPopulation());
+        assertEquals(beforeReplay.population().ticketPopulation(), report.population().ticketPopulation());
+        assertEquals(4, report.openTicketsAtCutoff());
+        assertEquals(1, report.verifiedClosedInPeriod());
+        assertEquals(1, report.reopenedInPeriod());
+        assertEquals(0, report.observedSlaBreachesInPeriod());
+        assertEquals(0, report.riskAcceptedAtCutoff());
+        assertEquals(1, report.unverifiedResolvedAtCutoff());
+        assertEquals(691200L, report.meanVerifiedRemediationSeconds());
+        assertEquals(new PostureAggregationService.SeverityCounts(0, 1, 1, 1, 1), report.openBySeverity());
+        assertEquals(before, fingerprint());
+        assertEquals(1, aggregation.measure(admin, window("2025-03-01", "2025-04-01")).verifiedClosedInPeriod());
+    }
+
+    @Test
+    void returnsNullRatesForEmptyCohort() {
+        var admin = tenant();
+        var empty = aggregation.measure(admin, FEBRUARY);
+        assertNull(empty.assetExposureRatio());
+        assertNull(empty.meanVerifiedRemediationSeconds());
+        assertEquals(0, empty.openTicketsAtCutoff());
+        assertThrows(IllegalArgumentException.class, () -> new PostureAggregationService.Metrics(
+                empty.population(), 0, 0, 0, 0, 0, 0, 0, 0, 1L,
+                new PostureAggregationService.SeverityCounts(0, 0, 0, 0, 0)));
+        assertThrows(SecurityException.class, () -> aggregation.measure(null, FEBRUARY));
+    }
+
+    @Test
+    void concurrentBackdatedCommitIsInvisibleUntilNextRead() throws Exception {
+        var admin = tenant();
+        try (var writer = Executors.newSingleThreadExecutor()) {
+            var initial = population.read(admin, FEBRUARY, (parameters, observed) -> {
+                var settings = jdbc.queryForList("""
+                        SELECT current_setting('transaction_isolation') AS isolation,
+                               current_setting('transaction_read_only') AS readonly
+                        """).getFirst();
+                assertEquals("repeatable read", settings.get("isolation"));
+                assertEquals("on", settings.get("readonly"));
+                try {
+                    writer.submit(() -> asset(admin, true, "2025-02-01")).get(5, TimeUnit.SECONDS);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new AssertionError(interrupted);
+                } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException failure) {
+                    throw new AssertionError(failure);
+                }
+                return jdbc.queryForObject("SELECT count(*) FROM patchit.assets WHERE tenant_id = ?",
+                        Long.class, admin.tenantId());
+            });
+            assertEquals(0L, initial);
+        }
+        assertEquals(1, population.measure(admin, FEBRUARY).assetPopulation());
+    }
+
+    private static void pause(SessionPrincipal admin, UUID ticket) {
+        var started = at("2025-02-02");
+        var paused = at("2025-02-03");
+        jdbc.update("""
+                INSERT INTO patchit.sla_history (tenant_id, ticket_id, event_id, actor_id, kind, recorded_at)
+                VALUES (?, ?, ?, ?, 'RUNNING', ?)
+                """, admin.tenantId(), ticket, UUID.randomUUID(), admin.principalId(), started);
+        jdbc.update("""
+                INSERT INTO patchit.sla_history (tenant_id, ticket_id, event_id, actor_id, kind, recorded_at,
+                    interval_kind, interval_start, interval_end) VALUES (?, ?, ?, ?, 'PAUSED', ?, 'ACTIVE', ?, ?)
+                """, admin.tenantId(), ticket, UUID.randomUUID(), admin.principalId(), paused, started, paused);
+    }
+
     private static UUID close(SessionPrincipal admin, SessionPrincipal verifier, UUID ticket, String day) {
         var at = at(day);
-        transition(admin, ticket, "TRIAGE", "IN_PROGRESS", UUID.randomUUID(), at.minusHours(2));
+        String state = jdbc.queryForObject("SELECT state FROM patchit.tickets WHERE tenant_id = ? AND ticket_id = ?",
+                String.class, admin.tenantId(), ticket);
+        if ("TRIAGE".equals(state)) {
+            transition(admin, ticket, "TRIAGE", "IN_PROGRESS", UUID.randomUUID(), at.minusHours(2));
+        }
         UUID request = UUID.randomUUID();
         transition(admin, ticket, "IN_PROGRESS", "AWAITING_RETEST", request, at.minusHours(1));
         jdbc.update("""
                 INSERT INTO patchit.retest_requests (tenant_id, ticket_id, request_id, submitter_id, verifier_id,
-                    evidence_ref, submitted_at, ticket_revision) VALUES (?, ?, ?, ?, ?, 'ev_request', ?, 2)
-                """, admin.tenantId(), ticket, request, admin.principalId(), verifier.principalId(), at.minusHours(1));
+                    evidence_ref, submitted_at, ticket_revision)
+                SELECT tenant_id, ticket_id, ?, ?, ?, 'ev_request', ?, revision FROM patchit.tickets
+                WHERE tenant_id = ? AND ticket_id = ?
+                """, request, admin.principalId(), verifier.principalId(), at.minusHours(1), admin.tenantId(), ticket);
         UUID verification = UUID.randomUUID();
         transition(verifier, ticket, "AWAITING_RETEST", "RESOLVED", verification, at);
         jdbc.update("""
                 INSERT INTO patchit.verifications (tenant_id, ticket_id, request_id, verification_id, verifier_id,
                     method, observed_at, recorded_at, outcome, evidence_ref, policy_version, ticket_revision)
-                VALUES (?, ?, ?, ?, ?, 'MANUAL_REVIEW', ?, ?, 'PASSED', 'ev_pass', 'patchit-retest-policy/0', 3)
-                """, admin.tenantId(), ticket, request, verification, verifier.principalId(), at, at);
+                SELECT tenant_id, ticket_id, ?, ?, ?, 'MANUAL_REVIEW', ?, ?, 'PASSED', 'ev_pass',
+                       'patchit-retest-policy/0', revision FROM patchit.tickets
+                WHERE tenant_id = ? AND ticket_id = ?
+                """, request, verification, verifier.principalId(), at, at, admin.tenantId(), ticket);
         return verification;
     }
 
@@ -180,8 +299,9 @@ class PostureDatabaseTest {
         jdbc.update("""
                 INSERT INTO patchit.ticket_recurrences (tenant_id, ticket_id, occurrence_id, verification_id,
                     actor_principal_id, audit_event_id, evidence_ref, ticket_revision)
-                VALUES (?, ?, ?, ?, ?, ?, 'ev_reopen', 4)
-                """, admin.tenantId(), ticket, occurrence, verification, admin.principalId(), audit);
+                SELECT tenant_id, ticket_id, ?, ?, ?, ?, ?, revision FROM patchit.tickets
+                WHERE tenant_id = ? AND ticket_id = ?
+                """, occurrence, verification, admin.principalId(), audit, "ev_" + occurrence, admin.tenantId(), ticket);
     }
 
     private static void breach(SessionPrincipal admin, UUID ticket, OffsetDateTime due, OffsetDateTime observed) {

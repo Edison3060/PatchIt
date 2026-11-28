@@ -3,21 +3,22 @@
     FROM tickets t
     JOIN bounds b ON b.tenant_id = t.tenant_id
     WHERE t.population_kind = 'ELIGIBLE'
+), latest_transition AS (
+    SELECT DISTINCT ON (t.tenant_id, t.ticket_id)
+           t.tenant_id, t.ticket_id, e.to_state, e.revision_after, e.request_id
+    FROM eligible t
+    JOIN patchit.audit_events e
+      ON e.tenant_id = t.tenant_id AND e.ticket_id = t.ticket_id
+     AND e.event_type = 'TICKET_STATE_CHANGED' AND e.revision_after IS NOT NULL
+     AND e.occurred_at >= t.created_at AND e.occurred_at < t.end_at
+    ORDER BY t.tenant_id, t.ticket_id, e.revision_after DESC, e.occurred_at DESC, e.event_id DESC
 ), states AS (
     SELECT t.*, coalesce(a.to_state, 'TRIAGE') AS state_at_cutoff,
            coalesce(a.revision_after, 0) AS revision_at_cutoff, a.request_id AS state_request
     FROM eligible t
-    LEFT JOIN LATERAL (
-        SELECT e.to_state, e.revision_after, e.request_id
-        FROM patchit.audit_events e
-        WHERE e.tenant_id = t.tenant_id AND e.ticket_id = t.ticket_id
-          AND e.event_type = 'TICKET_STATE_CHANGED' AND e.revision_after IS NOT NULL
-          AND e.occurred_at >= t.created_at AND e.occurred_at < t.end_at
-        ORDER BY e.revision_after DESC, e.occurred_at DESC, e.event_id DESC
-        LIMIT 1
-    ) a ON true
+    LEFT JOIN latest_transition a USING (tenant_id, ticket_id)
 ), verified AS (
-    SELECT t.tenant_id, t.ticket_id, v.verification_id, v.ticket_revision, v.recorded_at
+    SELECT t.tenant_id, t.ticket_id, v.verification_id, v.ticket_revision, v.recorded_at, t.start_at
     FROM eligible t
     JOIN patchit.verifications v
       ON v.tenant_id = t.tenant_id AND v.ticket_id = t.ticket_id
@@ -27,6 +28,11 @@
      AND e.actor_principal_id = v.verifier_id AND e.revision_after = v.ticket_revision
      AND e.event_type = 'TICKET_STATE_CHANGED' AND e.from_state = 'AWAITING_RETEST' AND e.to_state = 'RESOLVED'
      AND e.occurred_at >= t.created_at AND e.occurred_at < t.end_at
+), period_closures AS (
+    SELECT tenant_id, ticket_id, max(recorded_at) AS recorded_at
+    FROM verified
+    WHERE recorded_at >= start_at
+    GROUP BY tenant_id, ticket_id
 ), classified AS (
     SELECT t.*, closure.recorded_at IS NULL AS is_open, activity.recorded_at AS closed_in_period,
            EXISTS (
@@ -41,7 +47,7 @@
            ) AS reopened,
            EXISTS (
                SELECT 1 FROM patchit.sla_history s
-               WHERE s.tenant_id = t.tenant_id AND s.ticket_id = t.ticket_id AND s.kind = 'BREACHED'
+               WHERE s.tenant_id = t.tenant_id AND s.ticket_id = t.ticket_id AND s.kind = 'BREACHED' AND s.due_at = t.due_at
                  AND s.recorded_at >= greatest(t.start_at, t.created_at) AND s.recorded_at < t.end_at
            ) AS observed_breach,
            EXISTS (
@@ -55,11 +61,7 @@
       ON closure.tenant_id = t.tenant_id AND closure.ticket_id = t.ticket_id
      AND closure.ticket_revision = t.revision_at_cutoff AND closure.verification_id = t.state_request
      AND t.state_at_cutoff = 'RESOLVED'
-    LEFT JOIN LATERAL (
-        SELECT max(v.recorded_at) AS recorded_at
-        FROM verified v
-        WHERE v.tenant_id = t.tenant_id AND v.ticket_id = t.ticket_id AND v.recorded_at >= t.start_at
-    ) activity ON true
+    LEFT JOIN period_closures activity ON activity.tenant_id = t.tenant_id AND activity.ticket_id = t.ticket_id
 ), summary AS (
     SELECT count(*) FILTER (WHERE is_open) AS open_tickets,
            count(closed_in_period) AS verified_closed,

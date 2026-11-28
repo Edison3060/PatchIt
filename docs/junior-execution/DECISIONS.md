@@ -207,3 +207,7 @@ Use literal text matching and bound team/state parameters. Bound every page, sor
 ### 2026-11-28 | DEC-08 follow-up | Provisional UTC monthly cohort
 
 Use one complete UTC calendar month and one repeatable-read database snapshot. Expose the cutoff and observation time separately. Exclude unenrolled and retired assets from the denominator and missing exact provenance from the ticket cohort. Publication, coverage/freshness attestation, MTTR, source authority and cross-app compatibility remain pending owner and independent review.
+
+### 2026-11-28 | DEC-08 follow-up | Measured closures and separate outcomes
+
+Choose durable independent passing verifications for closure and one latest in-window sample per ticket for elapsed-wall-clock MTTR. Reopening is separate activity and can return a ticket to open exposure. Match V15 breach observations to the bound source due date. Apply active risk only to the eligible open revision. Product and GaugeIt owners still need to approve the methodology, publication identity, source freshness and privacy rules.
