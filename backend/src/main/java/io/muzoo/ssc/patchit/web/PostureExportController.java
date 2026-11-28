@@ -9,7 +9,7 @@ import java.time.YearMonth;
 import java.time.ZoneOffset;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -24,20 +24,25 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@ConditionalOnProperty(name = "patchit.posture-export.enabled", havingValue = "true")
 public final class PostureExportController {
     private static final Logger LOG = LoggerFactory.getLogger(PostureExportController.class);
     private final ActiveMembership memberships;
     private final PostureExportService exports;
+    private final boolean enabled;
 
-    public PostureExportController(ActiveMembership memberships, PostureExportService exports) {
+    public PostureExportController(ActiveMembership memberships, PostureExportService exports,
+            @Value("${patchit.posture-export.enabled:false}") boolean enabled) {
         this.memberships = memberships;
         this.exports = exports;
+        this.enabled = enabled;
     }
 
     @GetMapping(value = "/api/posture/export", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<byte[]> download(Authentication authentication,
             @RequestParam(name = "month", defaultValue = "") String month) {
+        if (!enabled) {
+            return ResponseEntity.notFound().cacheControl(CacheControl.noStore()).build();
+        }
         var actor = memberships.current(authentication);
         if (actor.role() != TenantRole.ADMINISTRATOR) {
             throw new SecurityException("Resource unavailable");

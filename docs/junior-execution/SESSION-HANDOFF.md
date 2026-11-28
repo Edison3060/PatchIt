@@ -636,3 +636,9 @@ Phase 10 draft PR #10. Checkpoint parent `b3a8d81e76ed4143be2174a06f4a64b0d17eda
 PostureDatabaseTest: 7/7 on PostgreSQL 16.16 and Flyway V1–V19, exit 0. Real aggregate bytes contain two assets, three tickets, two open, two verified closes, one reopen, and 259200 seconds MTTR. Byte-for-byte retry and changed observation instant matched. Draft 2020-12 validation passed. Initial independent SHA-256 comparison found unsorted Jackson tree keys; enabled sorted ObjectNode serialization and reran schema and digest checks successfully. Ledger fingerprint unchanged.
 
 Phase 10 draft PR #10. Checkpoint parent `e7862e5e416e7029b2e72d5f761316668b65c080`. Next: Verify invalid inputs, default-off behavior and scope at the real HTTP entry point.
+
+### Session 20 · JR-195 · IN REVIEW
+
+PostureExportValidationTest: 2/2 on actual Spring Boot 4.1.2 HTTP and PostgreSQL 16.16, exit 0. Rejected empty period and severity totals disagreement. Unknown severity is rejected by the Draft 2020-12 fixture. Disabled, ordinary and revoked sessions returned empty 404 with no-store; anonymous returned 401; invalid and future periods returned empty 400. A foreign tenant query did not alter local scope. The successful empty cohort returned an attachment with null MTTR and stable bytes. Ledger fingerprint unchanged. The first default-off attempt produced 403 via error dispatch; early controller gating fixed this, and the rerun passed.
+
+Phase 10 draft PR #10. Checkpoint parent `00ef43e93fde71d9cd4bf465fb89dd3803ad2936`. Next: Record the pinned GaugeIt consumer and its real compatibility limits.

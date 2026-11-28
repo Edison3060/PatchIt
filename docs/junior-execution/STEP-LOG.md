@@ -1821,3 +1821,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/main/java/io/muzoo/ssc/patchit/service/PostureExportService.java, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `e7862e5e416e7029b2e72d5f761316668b65c080`. Rollback: revert this checkpoint on Phase 10.
 - Next: Verify invalid inputs, default-off behavior and scope at the real HTTP entry point.
+
+### 2026-11-28 | JR-195 | Test and enforce posture export failures | IN REVIEW
+
+- Evidence and expected/observed: PostureExportValidationTest: 2/2 on actual Spring Boot 4.1.2 HTTP and PostgreSQL 16.16, exit 0. Rejected empty period and severity totals disagreement. Unknown severity is rejected by the Draft 2020-12 fixture. Disabled, ordinary and revoked sessions returned empty 404 with no-store; anonymous returned 401; invalid and future periods returned empty 400. A foreign tenant query did not alter local scope. The successful empty cohort returned an attachment with null MTTR and stable bytes. Ledger fingerprint unchanged. The first default-off attempt produced 403 via error dispatch; early controller gating fixed this, and the rerun passed.
+- Changed paths: backend/src/main/java/io/muzoo/ssc/patchit/web/PostureExportController.java, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureExportValidationTest.java, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `00ef43e93fde71d9cd4bf465fb89dd3803ad2936`. Rollback: revert this checkpoint on Phase 10.
+- Next: Record the pinned GaugeIt consumer and its real compatibility limits.
