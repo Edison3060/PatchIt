@@ -642,3 +642,9 @@ Phase 10 draft PR #10. Checkpoint parent `e7862e5e416e7029b2e72d5f761316668b65c0
 PostureExportValidationTest: 2/2 on actual Spring Boot 4.1.2 HTTP and PostgreSQL 16.16, exit 0. Rejected empty period and severity totals disagreement. Unknown severity is rejected by the Draft 2020-12 fixture. Disabled, ordinary and revoked sessions returned empty 404 with no-store; anonymous returned 401; invalid and future periods returned empty 400. A foreign tenant query did not alter local scope. The successful empty cohort returned an attachment with null MTTR and stable bytes. Ledger fingerprint unchanged. The first default-off attempt produced 403 via error dispatch; early controller gating fixed this, and the rerun passed.
 
 Phase 10 draft PR #10. Checkpoint parent `00ef43e93fde71d9cd4bf465fb89dd3803ad2936`. Next: Record the pinned GaugeIt consumer and its real compatibility limits.
+
+### Session 20 · JR-196 · DONE
+
+Read hash-verified GaugeIt Phase 10 parser, import service and period validator at 9d59029f1b69e69f8afcb7751e76e3a21a76641e (draft PR #9). Its actual parser accepted the GaugeIt synthetic control and rejected both PatchIt draft fixture and PostgreSQL-produced bytes with INVALID_FIELDS, exit 0 for the comparison probe. Identified consumer ownership, real signing and persistence acceptance prerequisites.
+
+Phase 10 draft PR #10. Checkpoint parent `a3c83fafdd11c0c31cb7ba9ab398a2104f7693f7`. Next: Document exact provisional read contract and canonical replay semantics, including divergence from the synthetic raw-byte journal.

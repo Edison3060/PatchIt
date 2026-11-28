@@ -1828,3 +1828,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/main/java/io/muzoo/ssc/patchit/web/PostureExportController.java, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureExportValidationTest.java, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `00ef43e93fde71d9cd4bf465fb89dd3803ad2936`. Rollback: revert this checkpoint on Phase 10.
 - Next: Record the pinned GaugeIt consumer and its real compatibility limits.
+
+### 2026-11-28 | JR-196 | Inventory GaugeIt consumer compatibility inputs | DONE
+
+- Evidence and expected/observed: Read hash-verified GaugeIt Phase 10 parser, import service and period validator at 9d59029f1b69e69f8afcb7751e76e3a21a76641e (draft PR #9). Its actual parser accepted the GaugeIt synthetic control and rejected both PatchIt draft fixture and PostgreSQL-produced bytes with INVALID_FIELDS, exit 0 for the comparison probe. Identified consumer ownership, real signing and persistence acceptance prerequisites.
+- Changed paths: docs/phase-10/GAUGEIT-CONSUMER-INVENTORY.md, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `a3c83fafdd11c0c31cb7ba9ab398a2104f7693f7`. Rollback: revert this checkpoint on Phase 10.
+- Next: Document exact provisional read contract and canonical replay semantics, including divergence from the synthetic raw-byte journal.
