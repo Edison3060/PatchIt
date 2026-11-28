@@ -1772,3 +1772,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: docs/phase-10/AGGREGATION-CONTRACT.md, contracts/posture-aggregation.schema.json, fixtures/session19/aggregation-valid.json, fixtures/session19/aggregation-invalid.json, scripts/check_session19_contracts.py and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `8dc4c22d499f7d8331bd30f6cec09ce41851aaeb`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-188 implement the canonical ledger aggregation.
+
+### 2026-11-28 | JR-188 | Implement tenant-scoped posture aggregation | IN REVIEW
+
+- Evidence and expected/observed: ECJ 3.42.0 compiled both services and their targeted test against actual Spring Framework 7.0.10 and JDBC libraries on Java 21. Existing PostgreSQL population tests passed 3/3, exit 0. Aggregation uses the same snapshot and emits typed counts with nullable MTTR and exposure. The summary query itself awaits JR-189 execution. No schema migration, network route or exporter.
+- Changed paths: backend/src/main/resources/posture/aggregation.sql, backend/src/main/java/io/muzoo/ssc/patchit/service/PostureAggregationService.java and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `90e0b41d285c7ef77720d8d94e42e19b692166b9`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-189 execute independently calculated ledger fixtures.

@@ -1,9 +1,9 @@
 # PatchIt Session 19 handoff
 
 - Phase 10 stacks on Phase 09 `6c3ba0c782450fd87e3ab28397fa673b2386dd95` in draft PR #9. Controller claim `425a1d3f2d9d61e028e8b0bd063b3fee4d1cde3c`.
-- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW, JR-184 IN REVIEW, JR-185 IN REVIEW, JR-186 DONE, JR-187 IN REVIEW.
-- Latest evidence: python scripts/check_session19_contracts.py exited 0: both valid specimens accepted and both invalid specimens rejected. Definitions cover verified close, reopen, wall-clock MTTR, durable SLA observations, revision-bound risk and source severity. This is an internal contract pending owner and independent review.
-- Next: JR-188 implement the canonical ledger aggregation.
+- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW, JR-184 IN REVIEW, JR-185 IN REVIEW, JR-186 DONE, JR-187 IN REVIEW, JR-188 IN REVIEW.
+- Latest evidence: ECJ 3.42.0 compiled both services and their targeted test against actual Spring Framework 7.0.10 and JDBC libraries on Java 21. Existing PostgreSQL population tests passed 3/3, exit 0. Aggregation uses the same snapshot and emits typed counts with nullable MTTR and exposure. The summary query itself awaits JR-189 execution. No schema migration, network route or exporter.
+- Next: JR-189 execute independently calculated ledger fixtures.
 - Phase 09 acceptance, independent review, required CI, authoritative source and posture methodology, production authorization and authentic cross-app evidence remain pending. See DECISIONS and INTEGRATION-ASSUMPTIONS.
 
 ---
