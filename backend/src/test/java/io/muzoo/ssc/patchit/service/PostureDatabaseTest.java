@@ -6,6 +6,8 @@ import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import java.util.concurrent.Executors;
@@ -18,6 +20,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.jdbc.support.JdbcTransactionManager;
+import tools.jackson.databind.json.JsonMapper;
 
 @EnabledIfEnvironmentVariable(named = "PATCHIT_TEST_POSTURE_URL",
         matches = "jdbc:postgresql://127\\.0\\.0\\.1:[0-9]+/patchit_test_session19_[a-z0-9]+")
@@ -110,7 +113,7 @@ class PostureDatabaseTest {
     }
 
     @Test
-    void reconcilesVerifiedClosuresReopeningRiskAndExposureAgainstHandCalculation() {
+    void reconcilesVerifiedClosuresReopeningRiskAndExposureAgainstHandCalculation() throws Exception {
         var admin = tenant();
         var verifier = member(admin.tenantId(), TenantRole.VERIFIER);
         var approver = member(admin.tenantId(), TenantRole.RISK_APPROVER);
@@ -140,6 +143,22 @@ class PostureDatabaseTest {
         assertEquals(259200L, report.meanVerifiedRemediationSeconds());
         assertEquals(new BigDecimal("0.500000"), report.assetExposureRatio());
         assertEquals(new PostureAggregationService.SeverityCounts(1, 0, 0, 1, 0), report.openBySeverity());
+        var exports = new PostureExportService(aggregation);
+        byte[] bytes = exports.export(admin, FEBRUARY);
+        assertArrayEquals(bytes, exports.export(admin, FEBRUARY));
+        byte[] laterObservation = PostureExportService.encode(new PostureAggregationService.Metrics(
+                new PosturePopulation(admin.tenantId(), FEBRUARY, report.population().observedAt().plusSeconds(1),
+                        2, 3, 0, 0, 0, 0), 2, 2, 1, 1, 1, 1, 1, 0, 259200L, report.openBySeverity()));
+        assertArrayEquals(bytes, laterObservation);
+        var json = JsonMapper.builder().build().readTree(bytes);
+        assertEquals(admin.tenantId().toString(), json.get("tenantId").textValue());
+        assertEquals(2L, json.at("/denominator/eligibleAssets").longValue());
+        assertEquals(259200L, json.at("/summary/meanVerifiedRemediationSeconds").longValue());
+        assertEquals("SOURCE_UNVERIFIED", json.at("/provenance/freshness").textValue());
+        assertTrue(json.get("snapshotId").textValue().matches("sha256-[a-f0-9]{64}"));
+        if (System.getenv("PATCHIT_TEST_POSTURE_EXPORT_PATH") != null) {
+            Files.write(Path.of(System.getenv("PATCHIT_TEST_POSTURE_EXPORT_PATH")), bytes);
+        }
         assertEquals(before, fingerprint());
     }
 

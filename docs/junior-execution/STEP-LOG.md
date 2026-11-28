@@ -1814,3 +1814,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/main/java/io/muzoo/ssc/patchit/service/PostureExportService.java, backend/src/main/java/io/muzoo/ssc/patchit/web/PostureExportController.java, backend/src/main/java/io/muzoo/ssc/patchit/FoundationSecurity.java, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `b3a8d81e76ed4143be2174a06f4a64b0d17eda88`. Rollback: revert this checkpoint on Phase 10.
 - Next: Validate exact JSON from the PostgreSQL-backed producer and verify retry stability.
+
+### 2026-11-28 | JR-194 | Verify persisted export output and repeatability | IN REVIEW
+
+- Evidence and expected/observed: PostureDatabaseTest: 7/7 on PostgreSQL 16.16 and Flyway V1–V19, exit 0. Real aggregate bytes contain two assets, three tickets, two open, two verified closes, one reopen, and 259200 seconds MTTR. Byte-for-byte retry and changed observation instant matched. Draft 2020-12 validation passed. Initial independent SHA-256 comparison found unsorted Jackson tree keys; enabled sorted ObjectNode serialization and reran schema and digest checks successfully. Ledger fingerprint unchanged.
+- Changed paths: backend/src/main/java/io/muzoo/ssc/patchit/service/PostureExportService.java, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `e7862e5e416e7029b2e72d5f761316668b65c080`. Rollback: revert this checkpoint on Phase 10.
+- Next: Verify invalid inputs, default-off behavior and scope at the real HTTP entry point.

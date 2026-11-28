@@ -630,3 +630,9 @@ Phase 10 draft PR #10. Checkpoint parent `91b9bc793f966f365352e5b87d4513a99aa1e2
 ECJ 3.42.0 compiled the full Java 21 main tree against Spring Boot 4.1.2, Jackson 3.1.7 and Spring Framework 7.0.10, exit 0 with three inherited warnings. Added default-disabled GET /api/posture/export, authenticated and authorized by live administrator membership within the existing read-only tenant snapshot. No migration or cross-app calls. Runtime and negative checks follow.
 
 Phase 10 draft PR #10. Checkpoint parent `b3a8d81e76ed4143be2174a06f4a64b0d17eda88`. Next: Validate exact JSON from the PostgreSQL-backed producer and verify retry stability.
+
+### Session 20 · JR-194 · IN REVIEW
+
+PostureDatabaseTest: 7/7 on PostgreSQL 16.16 and Flyway V1–V19, exit 0. Real aggregate bytes contain two assets, three tickets, two open, two verified closes, one reopen, and 259200 seconds MTTR. Byte-for-byte retry and changed observation instant matched. Draft 2020-12 validation passed. Initial independent SHA-256 comparison found unsorted Jackson tree keys; enabled sorted ObjectNode serialization and reran schema and digest checks successfully. Ledger fingerprint unchanged.
+
+Phase 10 draft PR #10. Checkpoint parent `e7862e5e416e7029b2e72d5f761316668b65c080`. Next: Verify invalid inputs, default-off behavior and scope at the real HTTP entry point.

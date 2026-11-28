@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.stream.LongStream;
 import org.springframework.stereotype.Service;
-import tools.jackson.databind.MapperFeature;
+import tools.jackson.databind.cfg.JsonNodeFeature;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -15,7 +15,7 @@ public final class PostureExportService {
     private static final String VERSION = "patchit-posture-export/0";
     private static final long MAX_COUNT = 9_007_199_254_740_991L;
     private static final JsonMapper JSON = JsonMapper.builder()
-            .enable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY).build();
+            .enable(JsonNodeFeature.WRITE_PROPERTIES_SORTED).build();
 
     private final PostureAggregationService aggregation;
 
