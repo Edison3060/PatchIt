@@ -1,9 +1,9 @@
 # PatchIt Session 19 handoff
 
 - Phase 10 stacks on Phase 09 `6c3ba0c782450fd87e3ab28397fa673b2386dd95` in draft PR #9. Controller claim `425a1d3f2d9d61e028e8b0bd063b3fee4d1cde3c`.
-- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW, JR-184 IN REVIEW, JR-185 IN REVIEW, JR-186 DONE, JR-187 IN REVIEW, JR-188 IN REVIEW.
-- Latest evidence: ECJ 3.42.0 compiled both services and their targeted test against actual Spring Framework 7.0.10 and JDBC libraries on Java 21. Existing PostgreSQL population tests passed 3/3, exit 0. Aggregation uses the same snapshot and emits typed counts with nullable MTTR and exposure. The summary query itself awaits JR-189 execution. No schema migration, network route or exporter.
-- Next: JR-189 execute independently calculated ledger fixtures.
+- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW, JR-184 IN REVIEW, JR-185 IN REVIEW, JR-186 DONE, JR-187 IN REVIEW, JR-188 IN REVIEW, JR-189 IN REVIEW.
+- Latest evidence: JUnit Console PostureDatabaseTest passed 4/4 (exit 0), PostgreSQL 16.16 and Flyway V1–V19. Expected and observed two assets, three eligible tickets, two open, two verified closes, one reopened, one observed SLA breach, one unknown due, one risk exception, one exposed asset and 0.500000 exposure. The mean of 4 and 2 days was 259200 seconds. Critical and low each contributed one open record. Before/after ticket and audit fingerprints matched. Signed owner and real GaugeIt evidence remain pending.
+- Next: JR-190 test replay, pause, repeat closure, expiry, missing evidence and the phase regression.
 - Phase 09 acceptance, independent review, required CI, authoritative source and posture methodology, production authorization and authentic cross-app evidence remain pending. See DECISIONS and INTEGRATION-ASSUMPTIONS.
 
 ---

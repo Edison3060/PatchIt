@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.flywaydb.core.Flyway;
@@ -21,6 +22,7 @@ class PostureDatabaseTest {
     private static final PosturePopulation.Window FEBRUARY = window("2025-02-01", "2025-03-01");
     private static JdbcTemplate jdbc;
     private static PosturePopulationService population;
+    private static PostureAggregationService aggregation;
 
     @BeforeAll
     static void migrateFreshDatabase() {
@@ -33,6 +35,7 @@ class PostureDatabaseTest {
         flyway.validate();
         population = new PosturePopulationService(jdbc, new ActiveMembership(jdbc),
                 new JdbcTransactionManager(dataSource));
+        aggregation = new PostureAggregationService(population, jdbc);
     }
 
     @Test
@@ -103,6 +106,106 @@ class PostureDatabaseTest {
         assertEquals(before, fingerprint());
     }
 
+    @Test
+    void reconcilesVerifiedClosuresReopeningRiskAndExposureAgainstHandCalculation() {
+        var admin = tenant();
+        var verifier = member(admin.tenantId(), TenantRole.VERIFIER);
+        var approver = member(admin.tenantId(), TenantRole.RISK_APPROVER);
+        UUID exposed = asset(admin, true, "2025-01-01");
+        UUID recovered = asset(admin, true, "2025-01-01");
+        UUID critical = ticket(admin, exposed, true, "2025-02-01", "CRITICAL");
+        UUID high = ticket(admin, recovered, true, "2025-02-01", "HIGH");
+        UUID low = ticket(admin, exposed, true, "2025-02-01", "LOW", null);
+        breach(admin, critical, at("2025-02-04"), at("2025-02-04").plusHours(12));
+        UUID firstClosure = close(admin, verifier, critical, "2025-02-05");
+        reopen(admin, critical, firstClosure, "2025-02-06");
+        close(admin, verifier, high, "2025-02-03");
+        acceptRisk(admin, approver, low, 0, "2025-02-08", "2025-03-01");
+
+        String before = fingerprint();
+        var report = aggregation.measure(admin, FEBRUARY);
+        assertEquals(2, report.population().assetPopulation());
+        assertEquals(3, report.population().ticketPopulation());
+        assertEquals(2, report.openTicketsAtCutoff());
+        assertEquals(2, report.verifiedClosedInPeriod());
+        assertEquals(1, report.reopenedInPeriod());
+        assertEquals(1, report.observedSlaBreachesInPeriod());
+        assertEquals(1, report.unknownDueAtCutoff());
+        assertEquals(1, report.riskAcceptedAtCutoff());
+        assertEquals(1, report.exposedAssetsAtCutoff());
+        assertEquals(0, report.unverifiedResolvedAtCutoff());
+        assertEquals(259200L, report.meanVerifiedRemediationSeconds());
+        assertEquals(new BigDecimal("0.500000"), report.assetExposureRatio());
+        assertEquals(new PostureAggregationService.SeverityCounts(1, 0, 0, 1, 0), report.openBySeverity());
+        assertEquals(before, fingerprint());
+    }
+
+    private static UUID close(SessionPrincipal admin, SessionPrincipal verifier, UUID ticket, String day) {
+        var at = at(day);
+        transition(admin, ticket, "TRIAGE", "IN_PROGRESS", UUID.randomUUID(), at.minusHours(2));
+        UUID request = UUID.randomUUID();
+        transition(admin, ticket, "IN_PROGRESS", "AWAITING_RETEST", request, at.minusHours(1));
+        jdbc.update("""
+                INSERT INTO patchit.retest_requests (tenant_id, ticket_id, request_id, submitter_id, verifier_id,
+                    evidence_ref, submitted_at, ticket_revision) VALUES (?, ?, ?, ?, ?, 'ev_request', ?, 2)
+                """, admin.tenantId(), ticket, request, admin.principalId(), verifier.principalId(), at.minusHours(1));
+        UUID verification = UUID.randomUUID();
+        transition(verifier, ticket, "AWAITING_RETEST", "RESOLVED", verification, at);
+        jdbc.update("""
+                INSERT INTO patchit.verifications (tenant_id, ticket_id, request_id, verification_id, verifier_id,
+                    method, observed_at, recorded_at, outcome, evidence_ref, policy_version, ticket_revision)
+                VALUES (?, ?, ?, ?, ?, 'MANUAL_REVIEW', ?, ?, 'PASSED', 'ev_pass', 'patchit-retest-policy/0', 3)
+                """, admin.tenantId(), ticket, request, verification, verifier.principalId(), at, at);
+        return verification;
+    }
+
+    private static UUID transition(SessionPrincipal actor, UUID ticket, String from, String to, UUID request,
+            OffsetDateTime occurredAt) {
+        UUID event = UUID.randomUUID();
+        Long revision = jdbc.queryForObject("""
+                UPDATE patchit.tickets SET state = ? WHERE tenant_id = ? AND ticket_id = ? AND state = ?
+                RETURNING revision
+                """, Long.class, to, actor.tenantId(), ticket, from);
+        jdbc.update("""
+                INSERT INTO patchit.audit_events (tenant_id, event_id, actor_principal_id, ticket_id, event_type,
+                    from_state, to_state, request_id, revision_after, occurred_at)
+                VALUES (?, ?, ?, ?, 'TICKET_STATE_CHANGED', ?, ?, ?, ?, ?)
+                """, actor.tenantId(), event, actor.principalId(), ticket, from, to, request, revision, occurredAt);
+        return event;
+    }
+
+    private static void reopen(SessionPrincipal admin, UUID ticket, UUID verification, String day) {
+        UUID occurrence = UUID.randomUUID();
+        UUID audit = transition(admin, ticket, "RESOLVED", "IN_PROGRESS", occurrence, at(day));
+        jdbc.update("""
+                INSERT INTO patchit.ticket_recurrences (tenant_id, ticket_id, occurrence_id, verification_id,
+                    actor_principal_id, audit_event_id, evidence_ref, ticket_revision)
+                VALUES (?, ?, ?, ?, ?, ?, 'ev_reopen', 4)
+                """, admin.tenantId(), ticket, occurrence, verification, admin.principalId(), audit);
+    }
+
+    private static void breach(SessionPrincipal admin, UUID ticket, OffsetDateTime due, OffsetDateTime observed) {
+        jdbc.update("""
+                INSERT INTO patchit.sla_history (tenant_id, ticket_id, event_id, actor_id, kind,
+                    recorded_at, due_at, breach_at) VALUES (?, ?, ?, ?, 'BREACHED', ?, ?, ?)
+                """, admin.tenantId(), ticket, UUID.randomUUID(), admin.principalId(), observed, due, due);
+    }
+
+    private static void acceptRisk(SessionPrincipal owner, SessionPrincipal approver, UUID ticket,
+            long revision, String start, String expiry) {
+        UUID audit = UUID.randomUUID();
+        jdbc.update("""
+                INSERT INTO patchit.audit_events (tenant_id, event_id, actor_principal_id, ticket_id, event_type,
+                    occurred_at) VALUES (?, ?, ?, ?, 'RISK_EXCEPTION_RECORDED', ?)
+                """, owner.tenantId(), audit, approver.principalId(), ticket, at(start));
+        jdbc.update("""
+                INSERT INTO patchit.risk_acceptances (tenant_id, ticket_id, acceptance_id, ticket_revision,
+                    approver_id, owner_id, audit_event_id, reason, approved_at, expires_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, 'synthetic approved exception', ?, ?)
+                """, owner.tenantId(), ticket, UUID.randomUUID(), revision, approver.principalId(),
+                owner.principalId(), audit, at(start), at(expiry));
+    }
+
     private static PosturePopulation.Window window(String start, String end) {
         return new PosturePopulation.Window(at(start).toInstant(), at(end).toInstant());
     }
@@ -147,6 +250,11 @@ class PostureDatabaseTest {
     }
 
     private static UUID ticket(SessionPrincipal admin, UUID asset, boolean bound, String day, String severity) {
+        return ticket(admin, asset, bound, day, severity, at(day).plusDays(3));
+    }
+
+    private static UUID ticket(SessionPrincipal admin, UUID asset, boolean bound, String day, String severity,
+            OffsetDateTime due) {
         UUID batch = UUID.randomUUID();
         UUID finding = UUID.randomUUID();
         UUID export = UUID.randomUUID();
@@ -168,7 +276,7 @@ class PostureDatabaseTest {
                         source_finding_id, asset_ref, source_log_ids, record_sha256, cvss_vector, cvss_score, severity,
                         due_at, received_at)
                     VALUES (?, ?, 'judgeit.test', ?, 'asset', '[]', repeat('b',64), 'synthetic', 5, ?, ?, ?)
-                    """, tenant, batch, finding, severity, at(day).plusDays(3), at(day));
+                    """, tenant, batch, finding, severity, due, at(day));
             jdbc.update("""
                     INSERT INTO patchit.asset_finding_links (tenant_id, asset_id, import_batch_id, source_finding_id,
                         asset_ref, reviewed_by, reviewed_at) VALUES (?, ?, ?, ?, 'asset', ?, ?)

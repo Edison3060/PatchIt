@@ -1779,3 +1779,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/main/resources/posture/aggregation.sql, backend/src/main/java/io/muzoo/ssc/patchit/service/PostureAggregationService.java and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `90e0b41d285c7ef77720d8d94e42e19b692166b9`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-189 execute independently calculated ledger fixtures.
+
+### 2026-11-28 | JR-189 | Verify aggregate counts and MTTR by hand | IN REVIEW
+
+- Evidence and expected/observed: JUnit Console PostureDatabaseTest passed 4/4 (exit 0), PostgreSQL 16.16 and Flyway V1–V19. Expected and observed two assets, three eligible tickets, two open, two verified closes, one reopened, one observed SLA breach, one unknown due, one risk exception, one exposed asset and 0.500000 exposure. The mean of 4 and 2 days was 259200 seconds. Critical and low each contributed one open record. Before/after ticket and audit fingerprints matched. Signed owner and real GaugeIt evidence remain pending.
+- Changed paths: backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `276487dfaf3e2ead6e3066619a78bb311410e274`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-190 test replay, pause, repeat closure, expiry, missing evidence and the phase regression.
