@@ -1,9 +1,9 @@
 # PatchIt Session 19 handoff
 
 - Phase 10 stacks on Phase 09 `6c3ba0c782450fd87e3ab28397fa673b2386dd95` in draft PR #9. Controller claim `425a1d3f2d9d61e028e8b0bd063b3fee4d1cde3c`.
-- Session 19 checkpoints: JR-181 DONE.
-- Latest evidence: GitHub contents confirmed existing V1–V19 inputs and the Phase 01 adapter. The proposed new schema and service returned 404 as expected. Reviewed JudgeIt draft PR #10, GaugeIt draft PR #8 and PatchIt draft PR #9. Signed methodology and Phase 09 approval remain open.
-- Next: JR-182 define a separate provisional population projection.
+- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW.
+- Latest evidence: Python jsonschema 4.26.0 Draft2020-12 accepted population-valid.json and rejected population-invalid.json with a zero denominator and nonempty tickets, exit 0. UTC calendar month, ledger cutoff, observation time, exclusions and unresolved freshness documented. Independent approval pending.
+- Next: JR-183 implement local tenant-scoped population.
 - Phase 09 acceptance, independent review, required CI, authoritative source and posture methodology, production authorization and authentic cross-app evidence remain pending. See DECISIONS and INTEGRATION-ASSUMPTIONS.
 
 ---

@@ -185,3 +185,7 @@ The preview reads the immutable issuer and finding/export UUIDs and only the exa
 ### 2026-11-27 · Session 18 asset and ticket projections
 
 The new projections display the existing locally recorded external key, aliases, ownership history and original finding IDs. The recurrence indicator requires an existing PatchIt recurrence record. Synthetic tenant fixtures exercise the local projections and leave signed JudgeIt identity binding and authentic handoff validation open under the existing import entries. The offline JSON contracts and GaugeIt methodology receive no change in this session.
+
+### INT-003 | 2026-11-28 | Provisional persisted posture cohort
+
+PatchIt owns the internal patchit-posture-population/0 projection. It reads its own V1–V19 ledger. JudgeIt Phase 10 PR #10 contains draft judgeit-remediation/1 and a judgeit-remediation/0 compatibility projection. GaugeIt Phase 09 PR #8 reports rejection of unsigned PatchIt drafts. Those sources do not authorize identity, completeness, publication or methodology. Retain separate databases and offline export. Future acceptance requires signed producer evidence and matching GaugeIt ingest tests on the eventual exported bytes.

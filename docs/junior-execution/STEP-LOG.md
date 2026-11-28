@@ -1730,3 +1730,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: docs/phase-10/METRIC-POPULATION-INVENTORY.md and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `6c3ba0c782450fd87e3ab28397fa673b2386dd95`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-182 define a separate provisional population projection.
+
+### 2026-11-28 | JR-182 | Define provisional posture population contract | IN REVIEW
+
+- Evidence and expected/observed: Python jsonschema 4.26.0 Draft2020-12 accepted population-valid.json and rejected population-invalid.json with a zero denominator and nonempty tickets, exit 0. UTC calendar month, ledger cutoff, observation time, exclusions and unresolved freshness documented. Independent approval pending.
+- Changed paths: docs/phase-10/METRIC-POPULATION-CONTRACT.md, contracts/posture-metrics.schema.json, fixtures/session19/population-valid.json, fixtures/session19/population-invalid.json, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `9cf1559191f1e3f73ba3af80c6cd3bba53fa44a8`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-183 implement local tenant-scoped population.

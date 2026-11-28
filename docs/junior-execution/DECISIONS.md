@@ -203,3 +203,7 @@ The opt-in detail viewer requires the active assigned administrator to preserve 
 Keep expanded asset and filtered ticket data default-disabled. Require current tenant administrator membership for the new read projections. Require both preview switches for ticket search because the filters can disclose asset ownership and aliases. DEC-03 remains pending for broader operators. Preserve existing unfiltered board behavior, workflow capabilities and immutable JudgeIt provenance.
 
 Use literal text matching and bound team/state parameters. Bound every page, sort on immutable UUIDs and revalidate cursor context and membership on the server. Each page and count share a snapshot. Subsequent requests may reflect operator changes to the matching rows.
+
+### 2026-11-28 | DEC-08 follow-up | Provisional UTC monthly cohort
+
+Use one complete UTC calendar month and one repeatable-read database snapshot. Expose the cutoff and observation time separately. Exclude unenrolled and retired assets from the denominator and missing exact provenance from the ticket cohort. Publication, coverage/freshness attestation, MTTR, source authority and cross-app compatibility remain pending owner and independent review.

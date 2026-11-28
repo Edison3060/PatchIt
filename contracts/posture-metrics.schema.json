@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PatchIt internal population projection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "tenantId",
+    "windowStart",
+    "windowEnd",
+    "sourceDataCutoff",
+    "observedAt",
+    "freshness",
+    "populationStatus",
+    "assetPopulation",
+    "ticketPopulation",
+    "excludedUnenrolledAssets",
+    "excludedRetiredAssets",
+    "excludedUnboundTickets",
+    "excludedAssetTickets"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "patchit-posture-population/0"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "windowStart": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "windowEnd": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "sourceDataCutoff": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "freshness": {
+      "const": "SOURCE_UNVERIFIED"
+    },
+    "populationStatus": {
+      "enum": [
+        "EMPTY_POPULATION",
+        "POPULATED"
+      ]
+    },
+    "assetPopulation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ticketPopulation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "excludedUnenrolledAssets": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "excludedRetiredAssets": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "excludedUnboundTickets": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "excludedAssetTickets": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "if": {
+    "properties": {
+      "assetPopulation": {
+        "const": 0
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "populationStatus": {
+        "const": "EMPTY_POPULATION"
+      },
+      "ticketPopulation": {
+        "const": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "populationStatus": {
+        "const": "POPULATED"
+      }
+    }
+  }
+}
