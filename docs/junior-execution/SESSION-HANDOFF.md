@@ -1,9 +1,9 @@
 # PatchIt Session 19 handoff
 
 - Phase 10 stacks on Phase 09 `6c3ba0c782450fd87e3ab28397fa673b2386dd95` in draft PR #9. Controller claim `425a1d3f2d9d61e028e8b0bd063b3fee4d1cde3c`.
-- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW.
-- Latest evidence: Python jsonschema 4.26.0 Draft2020-12 accepted population-valid.json and rejected population-invalid.json with a zero denominator and nonempty tickets, exit 0. UTC calendar month, ledger cutoff, observation time, exclusions and unresolved freshness documented. Independent approval pending.
-- Next: JR-183 implement local tenant-scoped population.
+- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW.
+- Latest evidence: OpenJDK 21 compiled the population record with javac --release 21, exit 0. Implemented parameterized V1–V19 selection, active administrator verification and a new read-only repeatable-read transaction. PostgreSQL 16.16 started on the disposable loopback instance. Maven direct resolution failed DNS before compile and was retried through a local mirror. PostgreSQL 16 documentation for repeatable read and transaction time consulted 2026-11-28: https://www.postgresql.org/docs/16/sql-set-transaction.html and https://www.postgresql.org/docs/16/functions-datetime.html. No migration or public route.
+- Next: JR-184 run the population fixture on the real schema.
 - Phase 09 acceptance, independent review, required CI, authoritative source and posture methodology, production authorization and authentic cross-app evidence remain pending. See DECISIONS and INTEGRATION-ASSUMPTIONS.
 
 ---

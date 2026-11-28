@@ -1737,3 +1737,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: docs/phase-10/METRIC-POPULATION-CONTRACT.md, contracts/posture-metrics.schema.json, fixtures/session19/population-valid.json, fixtures/session19/population-invalid.json, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `9cf1559191f1e3f73ba3af80c6cd3bba53fa44a8`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-183 implement local tenant-scoped population.
+
+### 2026-11-28 | JR-183 | Implement tenant-scoped posture population | IN REVIEW
+
+- Evidence and expected/observed: OpenJDK 21 compiled the population record with javac --release 21, exit 0. Implemented parameterized V1–V19 selection, active administrator verification and a new read-only repeatable-read transaction. PostgreSQL 16.16 started on the disposable loopback instance. Maven direct resolution failed DNS before compile and was retried through a local mirror. PostgreSQL 16 documentation for repeatable read and transaction time consulted 2026-11-28: https://www.postgresql.org/docs/16/sql-set-transaction.html and https://www.postgresql.org/docs/16/functions-datetime.html. No migration or public route.
+- Changed paths: backend/src/main/java/io/muzoo/ssc/patchit/service/PosturePopulation.java, backend/src/main/java/io/muzoo/ssc/patchit/service/PosturePopulationService.java, backend/src/main/resources/posture/population.sql and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `8d8c27fbaf797d6a955b7387f97f7aeee9bf9049`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-184 run the population fixture on the real schema.
