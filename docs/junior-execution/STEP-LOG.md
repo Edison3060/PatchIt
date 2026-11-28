@@ -1800,3 +1800,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: docs/phase-10/EXPORT-INVENTORY.md, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `2b51ce121224d24c47fcb9541058a6ceda224bea`. Rollback: revert this checkpoint on Phase 10.
 - Next: Define the provisional producer schema and validation fixtures under DEC-08.
+
+### 2026-11-28 | JR-192 | Define provisional posture export contract | IN REVIEW
+
+- Evidence and expected/observed: Draft202012Validator.check_schema succeeded and FormatChecker accepted posture-export-valid.json and rejected posture-export-invalid.json for unknown severity, exit 0. Defined typed counts, closed UTC month, canonical content ID, one-tenant denominator and unsigned freshness. Independent contract approval remains pending.
+- Changed paths: contracts/posture-export.schema.json, fixtures/session20/posture-export-valid.json, fixtures/session20/posture-export-invalid.json, docs/phase-10/EXPORT-CONTRACT.md, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `91b9bc793f966f365352e5b87d4513a99aa1e207`. Rollback: revert this checkpoint on Phase 10.
+- Next: Implement the scoped, default-disabled producer over the existing ledger.

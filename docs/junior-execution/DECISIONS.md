@@ -211,3 +211,7 @@ Use one complete UTC calendar month and one repeatable-read database snapshot. E
 ### 2026-11-28 | DEC-08 follow-up | Measured closures and separate outcomes
 
 Choose durable independent passing verifications for closure and one latest in-window sample per ticket for elapsed-wall-clock MTTR. Reopening is separate activity and can return a ticket to open exposure. Match V15 breach observations to the bound source due date. Apply active risk only to the eligible open revision. Product and GaugeIt owners still need to approve the methodology, publication identity, source freshness and privacy rules.
+
+### 2026-11-28 · DEC-08 · Draft posture publication identity
+
+Use a content-derived ID and stable JSON for an unchanged projection. A changed projection in the same month needs explicit reconciliation. Keep source freshness unverified and availability default-disabled pending disclosure and publication approval.

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "patchit-posture-export/0",
+  "tenantId": "10000000-0000-4000-8000-000000000020",
+  "period": {
+    "startUtc": "2025-02-01T00:00:00Z",
+    "endExclusiveUtc": "2025-03-01T00:00:00Z"
+  },
+  "sourceCutoffUtc": "2025-03-01T00:00:00Z",
+  "denominator": {
+    "eligibleAssets": 2,
+    "eligibleTickets": 3
+  },
+  "methodology": "patchit-posture-aggregation/0",
+  "exclusions": {
+    "unenrolledAssets": 1,
+    "retiredAssets": 0,
+    "unboundTickets": 1,
+    "outOfCohortTickets": 0
+  },
+  "summary": {
+    "openTicketsAtCutoff": 2,
+    "verifiedClosedInPeriod": 2,
+    "reopenedInPeriod": 1,
+    "observedSlaBreachesInPeriod": 1,
+    "unknownDueAtCutoff": 1,
+    "riskAcceptedAtCutoff": 1,
+    "exposedAssetsAtCutoff": 1,
+    "unverifiedResolvedAtCutoff": 0,
+    "meanVerifiedRemediationSeconds": 259200,
+    "openBySeverity": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "info": 0
+    }
+  },
+  "provenance": {
+    "sourceApp": "PatchIt",
+    "assurance": "UNSIGNED_PREVIEW",
+    "freshness": "SOURCE_UNVERIFIED"
+  },
+  "snapshotId": "sha256-4a197cf3bdee2a91d5f46c9dce20a63676ff30e3adc45c1b70e09957047c7dc5"
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PatchIt offline posture export preview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "snapshotId",
+    "tenantId",
+    "period",
+    "sourceCutoffUtc",
+    "denominator",
+    "methodology",
+    "exclusions",
+    "summary",
+    "provenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "patchit-posture-export/0"
+    },
+    "snapshotId": {
+      "type": "string",
+      "pattern": "^sha256-[a-f0-9]{64}$"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startUtc",
+        "endExclusiveUtc"
+      ],
+      "properties": {
+        "startUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00:00Z$"
+        },
+        "endExclusiveUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00:00Z$"
+        }
+      }
+    },
+    "sourceCutoffUtc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00:00Z$"
+    },
+    "denominator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eligibleAssets",
+        "eligibleTickets"
+      ],
+      "properties": {
+        "eligibleAssets": {
+          "$ref": "#/$defs/count"
+        },
+        "eligibleTickets": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "methodology": {
+      "const": "patchit-posture-aggregation/0"
+    },
+    "exclusions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unenrolledAssets",
+        "retiredAssets",
+        "unboundTickets",
+        "outOfCohortTickets"
+      ],
+      "properties": {
+        "unenrolledAssets": {
+          "$ref": "#/$defs/count"
+        },
+        "retiredAssets": {
+          "$ref": "#/$defs/count"
+        },
+        "unboundTickets": {
+          "$ref": "#/$defs/count"
+        },
+        "outOfCohortTickets": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "openTicketsAtCutoff",
+        "verifiedClosedInPeriod",
+        "reopenedInPeriod",
+        "observedSlaBreachesInPeriod",
+        "unknownDueAtCutoff",
+        "riskAcceptedAtCutoff",
+        "exposedAssetsAtCutoff",
+        "unverifiedResolvedAtCutoff",
+        "meanVerifiedRemediationSeconds",
+        "openBySeverity"
+      ],
+      "properties": {
+        "openTicketsAtCutoff": {
+          "$ref": "#/$defs/count"
+        },
+        "verifiedClosedInPeriod": {
+          "$ref": "#/$defs/count"
+        },
+        "reopenedInPeriod": {
+          "$ref": "#/$defs/count"
+        },
+        "observedSlaBreachesInPeriod": {
+          "$ref": "#/$defs/count"
+        },
+        "unknownDueAtCutoff": {
+          "$ref": "#/$defs/count"
+        },
+        "riskAcceptedAtCutoff": {
+          "$ref": "#/$defs/count"
+        },
+        "exposedAssetsAtCutoff": {
+          "$ref": "#/$defs/count"
+        },
+        "unverifiedResolvedAtCutoff": {
+          "$ref": "#/$defs/count"
+        },
+        "meanVerifiedRemediationSeconds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "openBySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "info"
+          ],
+          "properties": {
+            "critical": {
+              "$ref": "#/$defs/count"
+            },
+            "high": {
+              "$ref": "#/$defs/count"
+            },
+            "medium": {
+              "$ref": "#/$defs/count"
+            },
+            "low": {
+              "$ref": "#/$defs/count"
+            },
+            "info": {
+              "$ref": "#/$defs/count"
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceApp",
+        "assurance",
+        "freshness"
+      ],
+      "properties": {
+        "sourceApp": {
+          "const": "PatchIt"
+        },
+        "assurance": {
+          "const": "UNSIGNED_PREVIEW"
+        },
+        "freshness": {
+          "const": "SOURCE_UNVERIFIED"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

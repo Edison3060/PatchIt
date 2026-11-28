@@ -618,3 +618,9 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 Verified Phase 10 Git tree at 2b51ce121224d24c47fcb9541058a6ceda224bea contains live ledger aggregation and two internal schemas. The proposed persisted export producer and controller were absent as expected. The Product Spec and draft sibling PRs leave DEC-08, signed binding, disclosure and GaugeIt ownership open. Phase 09 remains unaccepted.
 
 Phase 10 draft PR #10. Checkpoint parent `2b51ce121224d24c47fcb9541058a6ceda224bea`. Next: Define the provisional producer schema and validation fixtures under DEC-08.
+
+### Session 20 · JR-192 · IN REVIEW
+
+Draft202012Validator.check_schema succeeded and FormatChecker accepted posture-export-valid.json and rejected posture-export-invalid.json for unknown severity, exit 0. Defined typed counts, closed UTC month, canonical content ID, one-tenant denominator and unsigned freshness. Independent contract approval remains pending.
+
+Phase 10 draft PR #10. Checkpoint parent `91b9bc793f966f365352e5b87d4513a99aa1e207`. Next: Implement the scoped, default-disabled producer over the existing ledger.
