@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import io.muzoo.ssc.patchit.security.ActiveMembership;
 import io.muzoo.ssc.patchit.security.SessionPrincipal;
 import io.muzoo.ssc.patchit.security.TenantRole;
-import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.flywaydb.core.Flyway;
@@ -66,6 +65,41 @@ class PostureDatabaseTest {
         assertEquals(1, result.excludedRetiredAssets());
         assertEquals(1, result.excludedUnboundTickets());
         assertEquals(2, result.excludedAssetTickets());
+        assertEquals(before, fingerprint());
+    }
+
+    @Test
+    void distinguishesEmptyPopulationAndRejectsOverlappingOrUnfinishedWindows() {
+        var empty = tenant();
+        String before = fingerprint();
+        var result = population.measure(empty, FEBRUARY);
+        assertEquals(PosturePopulation.Status.EMPTY_POPULATION, result.populationStatus());
+        assertEquals(0, result.assetPopulation());
+        assertEquals(0, result.ticketPopulation());
+        assertEquals("Expected one complete UTC calendar month",
+                assertThrows(IllegalArgumentException.class, () -> window("2025-02-01", "2025-04-01")).getMessage());
+        assertThrows(IllegalArgumentException.class, () -> window("2025-02-15", "2025-03-15"));
+        assertThrows(IllegalArgumentException.class, () -> window("2025-02-01", "2025-02-01"));
+        assertEquals("Posture period has not ended", assertThrows(IllegalArgumentException.class,
+                () -> population.measure(empty, window("9998-01-01", "9998-02-01"))).getMessage());
+        assertEquals(0, population.measure(empty, window("2025-03-01", "2025-04-01")).assetPopulation());
+        assertEquals(before, fingerprint());
+    }
+
+    @Test
+    void deniesRevokedForeignAndOrdinaryPrincipalsWithSameFailure() {
+        var admin = tenant();
+        var other = tenant();
+        var member = member(admin.tenantId(), TenantRole.TEAM_MEMBER);
+        var forged = new SessionPrincipal(admin.principalId(), other.tenantId(), admin.loginId(),
+                admin.passwordHash(), TenantRole.ADMINISTRATOR);
+        jdbc.update("UPDATE patchit.memberships SET active = false WHERE tenant_id = ? AND principal_id = ?",
+                admin.tenantId(), admin.principalId());
+        String before = fingerprint();
+        for (var actor : java.util.List.of(admin, forged, member)) {
+            assertEquals("Resource unavailable",
+                    assertThrows(SecurityException.class, () -> population.measure(actor, FEBRUARY)).getMessage());
+        }
         assertEquals(before, fingerprint());
     }
 

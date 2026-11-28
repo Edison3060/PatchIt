@@ -1751,3 +1751,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: backend/src/main/resources/posture/population.sql, backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java and the step register, log and session handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `f4ee8a81ef2757c39084392c89ed25feab2ddf2f`. Rollback: revert this checkpoint on Phase 10.
 - Next: JR-185 verify zero denominators, overlapping windows and denied scopes.
+
+### 2026-11-28 | JR-185 | Verify empty and denied posture population reads | IN REVIEW
+
+- Evidence and expected/observed: PostureDatabaseTest passed 3/3 in JUnit Console, exit 0, against PostgreSQL 16.16 and Flyway V1–V19. Empty returned explicit EMPTY_POPULATION, adjacent months were allowed, overlapping, partial, empty-length and future periods failed, and revoked, foreign and ordinary principals returned the same generic denial. Ticket and audit fingerprints matched. The internal service emits status-only debug codes on scope and unfinished-period failures.
+- Changed paths: backend/src/test/java/io/muzoo/ssc/patchit/service/PostureDatabaseTest.java and the step register, log and session handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `1dc6a22057365ba0ac2345f1dd88e9ee8b643356`. Rollback: revert this checkpoint on Phase 10.
+- Next: JR-186 inventory verified closure, recurrence, risk and SLA ledger sources.

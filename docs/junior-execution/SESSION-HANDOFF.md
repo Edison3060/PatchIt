@@ -1,9 +1,9 @@
 # PatchIt Session 19 handoff
 
 - Phase 10 stacks on Phase 09 `6c3ba0c782450fd87e3ab28397fa673b2386dd95` in draft PR #9. Controller claim `425a1d3f2d9d61e028e8b0bd063b3fee4d1cde3c`.
-- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW, JR-184 IN REVIEW.
-- Latest evidence: ECJ 3.42.0 compiled the affected service and test on Java 21. JUnit Console 6.0.3 PostureDatabaseTest passed 1/1 (exit 0) on PostgreSQL 16.16 and Flyway 12.4.0 V1–V19. Expected and observed 2 eligible assets, 1 eligible ticket, 1 unenrolled asset, 1 retired asset, 1 unbound ticket and 2 excluded-asset tickets. Month-end boundary and a foreign tenant were excluded as specified; before/after fingerprints matched. Corrected the retirement join to name both tenant keys explicitly. JR-183 compiler correction: javac --release 21 was not available in this environment; java -m jdk.compiler/com.sun.tools.javac.Main -source 21 -target 21 subsequently compiled the record, and ECJ compiled all affected source. Owner methodology remains pending.
-- Next: JR-185 verify zero denominators, overlapping windows and denied scopes.
+- Session 19 checkpoints: JR-181 DONE, JR-182 IN REVIEW, JR-183 IN REVIEW, JR-184 IN REVIEW, JR-185 IN REVIEW.
+- Latest evidence: PostureDatabaseTest passed 3/3 in JUnit Console, exit 0, against PostgreSQL 16.16 and Flyway V1–V19. Empty returned explicit EMPTY_POPULATION, adjacent months were allowed, overlapping, partial, empty-length and future periods failed, and revoked, foreign and ordinary principals returned the same generic denial. Ticket and audit fingerprints matched. The internal service emits status-only debug codes on scope and unfinished-period failures.
+- Next: JR-186 inventory verified closure, recurrence, risk and SLA ledger sources.
 - Phase 09 acceptance, independent review, required CI, authoritative source and posture methodology, production authorization and authentic cross-app evidence remain pending. See DECISIONS and INTEGRATION-ASSUMPTIONS.
 
 ---
