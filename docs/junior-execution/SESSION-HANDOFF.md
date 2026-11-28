@@ -624,3 +624,9 @@ Phase 10 draft PR #10. Checkpoint parent `2b51ce121224d24c47fcb9541058a6ceda224b
 Draft202012Validator.check_schema succeeded and FormatChecker accepted posture-export-valid.json and rejected posture-export-invalid.json for unknown severity, exit 0. Defined typed counts, closed UTC month, canonical content ID, one-tenant denominator and unsigned freshness. Independent contract approval remains pending.
 
 Phase 10 draft PR #10. Checkpoint parent `91b9bc793f966f365352e5b87d4513a99aa1e207`. Next: Implement the scoped, default-disabled producer over the existing ledger.
+
+### Session 20 · JR-193 · IN REVIEW
+
+ECJ 3.42.0 compiled the full Java 21 main tree against Spring Boot 4.1.2, Jackson 3.1.7 and Spring Framework 7.0.10, exit 0 with three inherited warnings. Added default-disabled GET /api/posture/export, authenticated and authorized by live administrator membership within the existing read-only tenant snapshot. No migration or cross-app calls. Runtime and negative checks follow.
+
+Phase 10 draft PR #10. Checkpoint parent `b3a8d81e76ed4143be2174a06f4a64b0d17eda88`. Next: Validate exact JSON from the PostgreSQL-backed producer and verify retry stability.

@@ -3,6 +3,7 @@ package io.muzoo.ssc.patchit;
 import io.muzoo.ssc.patchit.security.AccountDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,6 +23,7 @@ public class FoundationSecurity {
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/actuator/health", "/api/auth/csrf", "/api/auth/login").permitAll()
                         .requestMatchers("/api/auth/me", "/api/assets/**", "/api/tickets/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/posture/export").authenticated()
                         .anyRequest().denyAll())
                 .csrf(csrf -> csrf.csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
                 .formLogin(form -> form

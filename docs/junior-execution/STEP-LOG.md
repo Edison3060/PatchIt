@@ -1807,3 +1807,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: contracts/posture-export.schema.json, fixtures/session20/posture-export-valid.json, fixtures/session20/posture-export-invalid.json, docs/phase-10/EXPORT-CONTRACT.md, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `91b9bc793f966f365352e5b87d4513a99aa1e207`. Rollback: revert this checkpoint on Phase 10.
 - Next: Implement the scoped, default-disabled producer over the existing ledger.
+
+### 2026-11-28 | JR-193 | Implement tenant-scoped offline export producer | IN REVIEW
+
+- Evidence and expected/observed: ECJ 3.42.0 compiled the full Java 21 main tree against Spring Boot 4.1.2, Jackson 3.1.7 and Spring Framework 7.0.10, exit 0 with three inherited warnings. Added default-disabled GET /api/posture/export, authenticated and authorized by live administrator membership within the existing read-only tenant snapshot. No migration or cross-app calls. Runtime and negative checks follow.
+- Changed paths: backend/src/main/java/io/muzoo/ssc/patchit/service/PostureExportService.java, backend/src/main/java/io/muzoo/ssc/patchit/web/PostureExportController.java, backend/src/main/java/io/muzoo/ssc/patchit/FoundationSecurity.java, step register, step log and handoff.
+- Owner: PatchIt Builder Lead. Parent revision: `b3a8d81e76ed4143be2174a06f4a64b0d17eda88`. Rollback: revert this checkpoint on Phase 10.
+- Next: Validate exact JSON from the PostgreSQL-backed producer and verify retry stability.
