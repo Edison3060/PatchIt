@@ -214,7 +214,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-208 | Implement Persistence and backup recovery owner | 21 | IN REVIEW | Implement guarded paired backup and restore See dated checkpoint evidence. | PatchIt Builder Lead |
 | JR-209 | Test Persistence and backup recovery happy case | 21 | IN REVIEW | Restore a verified remediation fixture after source loss See dated checkpoint evidence. | PatchIt Builder Lead |
 | JR-210 | Test Persistence and backup recovery failure case | 21 | IN REVIEW | Verify recovery failures leave the target empty See dated checkpoint evidence. | PatchIt Builder Lead |
-| JR-211 | Inventory CI and dependency supply chain inputs | 22 | NOT STARTED | — | — |
+| JR-211 | Inventory CI and dependency supply chain inputs | 22 | DONE | Inventory CI and dependency supply chain | 2026-11-29 |
 | JR-212 | Freeze CI and dependency supply chain interface | 22 | NOT STARTED | — | — |
 | JR-213 | Implement CI and dependency supply chain owner | 22 | NOT STARTED | — | — |
 | JR-214 | Test CI and dependency supply chain happy case | 22 | NOT STARTED | — | — |

@@ -1943,3 +1943,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Expected and observed** — Python 3.12 recovery rejection runner observed exit 2 for missing media, migration ledger mismatch, stale capture and corrupt archive, with an empty target after each. The valid bundle then restored successfully. JUnit Console 75/75 including six Chromium cases plus post-restore 1/1, Node 34/34 with build and lint, Python compatibility 6/6 with database-produced bytes, six inherited contracts and eleven offline smoke scripts passed. Maven test-compile passed. Surefire dependencies prevented Maven test execution. The guarded separate HTTPS shell check requires its local fixture. Required CI, independent review, PostgreSQL 16 deployment recovery and authentic cross-app acceptance remain pending.
 - **Revision and rollback** — Parent [470e178e3541](https://github.com/Edison3060/PatchIt/commit/470e178e3541933e1848142536cf52b51be3267c). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
 - **Next** — Reconcile pushed Phase 11 and controller state. After controller advancement, separately authorized Session 22 starts at JR-211 for CI and dependency supply chain inventory.
+
+### 2026-11-29T14:05:43Z | Session 22 | JR-211 | DONE
+- **Scope** — Inventory CI and dependency supply chain
+- **Paths** — `docs/phase-11/CI-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — Verified 470 baseline blobs locally against GitHub, no workflow or lockfile, mutable base images, and zero checks or reviews at the draft head. Actual scan, hosted Actions, branch rules and independent review remain outstanding. See CI-INVENTORY.md for ownership and baseline.
+- **Revision and rollback** — Parent [cb38b859c868](https://github.com/Edison3060/PatchIt/commit/cb38b859c868c33cc3d3680e45acac42237ce244). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Define the candidate CI and evidence contract in JR-212.

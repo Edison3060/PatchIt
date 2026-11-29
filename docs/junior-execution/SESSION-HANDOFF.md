@@ -742,3 +742,9 @@ Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `2f6c4182bb7e
 Verify recovery failures leave the target empty Python 3.12 recovery rejection runner observed exit 2 for missing media, migration ledger mismatch, stale capture and corrupt archive, with an empty target after each. The valid bundle then restored successfully. JUnit Console 75/75 including six Chromium cases plus post-restore 1/1, Node 34/34 with build and lint, Python compatibility 6/6 with database-produced bytes, six inherited contracts and eleven offline smoke scripts passed. Maven test-compile passed. Surefire dependencies prevented Maven test execution. The guarded separate HTTPS shell check requires its local fixture. Required CI, independent review, PostgreSQL 16 deployment recovery and authentic cross-app acceptance remain pending.
 
 Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `470e178e3541933e1848142536cf52b51be3267c`. Reconcile pushed Phase 11 and controller state. After controller advancement, separately authorized Session 22 starts at JR-211 for CI and dependency supply chain inventory.
+
+### 2026-11-29T14:05:43Z · Session 22 · JR-211 (DONE)
+
+Inventory CI and dependency supply chain. Verified 470 baseline blobs locally against GitHub, no workflow or lockfile, mutable base images, and zero checks or reviews at the draft head. Actual scan, hosted Actions, branch rules and independent review remain outstanding. See CI-INVENTORY.md for ownership and baseline.
+
+Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmerged Phase 10. Parent `cb38b859c868c33cc3d3680e45acac42237ce244`. Define the candidate CI and evidence contract in JR-212.
