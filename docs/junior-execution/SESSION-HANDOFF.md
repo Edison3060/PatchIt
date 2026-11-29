@@ -735,3 +735,10 @@ Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `dbb07c6bbe35
 Restore a verified remediation fixture after source loss The paired Python capture and restore returned CAPTURE_VERIFIED and RESTORE_VERIFIED, exit 0, on two disposable PostgreSQL 17.12 instances. The source port went unavailable after immediate shutdown. The target matched the ledger, scoped row digest and both media files byte for byte. Session21RestoreDatabaseTest passed 1/1 with 19 versioned migrations, the preserved JudgeIt finding and an HTTP 200 health status UP after correcting an overly strict initial body assertion.
 
 Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `2f6c4182bb7ee1a50c2b1568252c3c655e9bff63`. Persist refusal cases and final regression results.
+
+
+### 2026-11-29T02:20:33Z · Session 21 · JR-210 · IN REVIEW
+
+Verify recovery failures leave the target empty Python 3.12 recovery rejection runner observed exit 2 for missing media, migration ledger mismatch, stale capture and corrupt archive, with an empty target after each. The valid bundle then restored successfully. JUnit Console 75/75 including six Chromium cases plus post-restore 1/1, Node 34/34 with build and lint, Python compatibility 6/6 with database-produced bytes, six inherited contracts and eleven offline smoke scripts passed. Maven test-compile passed. Surefire dependencies prevented Maven test execution. The guarded separate HTTPS shell check requires its local fixture. Required CI, independent review, PostgreSQL 16 deployment recovery and authentic cross-app acceptance remain pending.
+
+Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `470e178e3541933e1848142536cf52b51be3267c`. Reconcile pushed Phase 11 and controller state. After controller advancement, separately authorized Session 22 starts at JR-211 for CI and dependency supply chain inventory.

@@ -6,7 +6,7 @@ The test uses the existing patchit-judgeit/1 synthetic fixture and a second synt
 |---|---|---|
 | Internal import | Valid local fixture journals one finding and replays the same receipt | Mismatched tenant or malformed JSON leaves batches, payloads and records unchanged |
 | Local HTTP | Authenticated asset/ticket reads and authorized ticket start | Another tenant's IDs behave like absent IDs, and missing CSRF leaves ticket and audit unchanged |
-| Public evidence | Existing ticket/asset reads expose only their documented fields | Import, evidence download and verification endpoints are unavailable; the server does not receive or resolve an evidence filename through an application route |
+| Public evidence | Existing ticket/asset reads expose only their documented fields | Import, evidence download and verification endpoints are unavailable. Public filename handling remains pending |
 | Independent retest | The selected active verifier records a decision | A different verifier cannot record it and leaves verification, ticket and audit state unchanged |
 | Request budget | The configured window allows 30 local API requests | Surplus requests return 429 with Retry-After. Oversize bodies return 413. The internal parser separately caps its UTF-8 payload at 1,000,000 bytes |
 | Live grants | Administrator can download a closed month | Downgraded session and ordinary users receive the same denial for the scoped download |
