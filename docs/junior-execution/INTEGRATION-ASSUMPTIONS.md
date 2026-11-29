@@ -197,3 +197,8 @@ The separate patchit-posture-aggregation/0 projection adds internal wall-clock M
 ### INT-003 | 2026-11-28 | Provisional offline export and GaugeIt reconciliation
 
 PatchIt owns patchit-posture-export/0 under DEC-08. The local compatibility checker anticipates canonical content replay, exact trusted tenant UUID binding and overlapping-period quarantine. GaugeIt draft Phase 10 at 9d59029f1b69e69f8afcb7751e76e3a21a76641e uses a distinct synthetic dialect and raw-byte digest. Align both owners on actual signed files, crosswalk, authority, completeness, privacy, replay persistence and change control before interoperability acceptance. Keep the download default-disabled and the applications independent.
+
+
+### 2026-11-29T02:09:01Z · JR-202
+
+JudgeIt Phase 11 commit 04fc2f9509fc25591daebe900e8afc89021a4e46 provides a provisional judgeit-remediation/1 shape with CVSS 4.0 and finalized metadata. This checkpoint uses PatchIt's local patchit-judgeit/1 fixture. JudgeIt and PatchIt owners still need to reconcile the published version, signed recipient binding and semantic fields. A fixture check does not count as producer interoperability.

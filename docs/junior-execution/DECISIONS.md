@@ -215,3 +215,8 @@ Choose durable independent passing verifications for closure and one latest in-w
 ### 2026-11-28 · DEC-08 · Draft posture publication identity
 
 Use a content-derived ID and stable JSON for an unchanged projection. A changed projection in the same month needs explicit reconciliation. Keep source freshness unverified and availability default-disabled pending disclosure and publication approval.
+
+
+### 2026-11-29T02:09:01Z · JR-202
+
+Exercise authenticated loopback HTTP and actual internal import/retest services with synthetic data. Preserve the default-off seams and existing route ownership. Revisit filename intake and evidence custody after DEC-03 approval.
