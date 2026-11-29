@@ -34,3 +34,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .inventory-filters input, .inventory-filters button { min-height: 44px; }
 .inventory-filters button[aria-disabled="true"] { cursor: wait; }
 .inventory-filters input:focus-visible, .inventory-filters select:focus-visible, .inventory-filters button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.risk-disclosure summary { color: var(--accent); cursor: pointer; min-height: 44px; padding-block: 10px; width: fit-content; }
+.risk-disclosure summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

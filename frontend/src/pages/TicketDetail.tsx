@@ -65,6 +65,10 @@ export default function TicketDetail({ base, ticketId, onBack, onSessionInvalid 
         <dt>Source finding</dt><dd>{detail.ticket.sourceFindingId}</dd>
         <dt>Source export</dt><dd>{detail.ticket.sourceExportId}</dd>
       </dl>
+      <details className="risk-disclosure">
+        <summary>Risk acceptance</summary>
+        <p>Risk acceptance requires an authorized review. Recorded decisions appear in the ticket audit.</p>
+      </details>
       <TicketTimeline events={detail.events} />
       {detail.nextBefore && <button type="button" disabled={busy}
         onClick={() => { void load(detail.nextBefore); }}>Load older audit events</button>}

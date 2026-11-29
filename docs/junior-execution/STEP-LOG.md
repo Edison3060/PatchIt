@@ -1992,3 +1992,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Evidence and remaining gates** — Verified synthetic positive and rejection probe data with Python json and fixed operation/result expectations. Selected only fixed counters and monotonic sampling; no customer evidence access or broader endpoint exposure. Consulted W3C WCAG 2.2 focus, keyboard and status requirements on 2026-11-29 (https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/). Independent review and operational policy remain pending.
 - **Revision and rollback** — Parent [57f74bed2e36](https://github.com/Edison3060/PatchIt/commit/57f74bed2e36809ebdc12570a4e8bddac2cc986a). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
 - **Next** — Implement the bounded filter instrumentation and native risk disclosure.
+
+### 2026-11-29T14:15:07Z | Session 22 | JR-218 | IN REVIEW
+- **Scope** — Implement bounded ticket telemetry and risk disclosure
+- **Paths** — `backend/src/main/java/io/muzoo/ssc/patchit/security/ApiSafetyFilter.java`, `backend/src/main/java/io/muzoo/ssc/patchit/service/TelemetryService.java`, `frontend/src/pages/TicketDetail.tsx`, `frontend/src/styles.css`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — Maven 3.9.14 test-compile on OpenJDK 21.0.13.1 passed for 67 production and 20 test sources. Existing safety filter records only fixed labels after the request decision, with no new actuator exposure, grants, migration or writes. Native summary uses a visible focus outline and no state-changing action. HTTP, browser and privacy validation follow.
+- **Revision and rollback** — Parent [55b8e1b3f92e](https://github.com/Edison3060/PatchIt/commit/55b8e1b3f92e37663e94897d91463b2e64d7eccf). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Verify a real ticket read, mobile keyboard flow and unchanged ticket/audit.
