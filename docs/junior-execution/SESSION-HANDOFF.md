@@ -754,3 +754,9 @@ Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmer
 Propose CI gate and scanner fixture contract. Defined both mandatory inputs to phase-gate, fixed revision and build manifest, immutable pinning, isolated PostgreSQL, positive and negative synthetic Java fixtures. Reviewed GitHub Secure use reference on 2026-11-29 (https://docs.github.com/en/actions/reference/security/secure-use). Reviewer approval and hosted execution pending.
 
 Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmerged Phase 10. Parent `d35337c8394939d454b342bbe8ef6b5dfcc4c5d4`. Implement the candidate workflow, lockfile and scanner rule in JR-213.
+
+### 2026-11-29T14:08:59Z · Session 22 · JR-213 (IN REVIEW)
+
+Implement pinned CI workflow and dependency inputs. PyYAML 6.0.3 validated events, read-only scope, required jobs, loopback service and exact action refs; shell syntax and npm v3 lock checks passed. Action refs resolved from official tag objects and six Docker bases plus two scanners from Docker Registry manifests. Registry and Actions metadata checked 2026-11-29. No migration. Hosted runs, branch gate configuration and scanner acceptance are pending.
+
+Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmerged Phase 10. Parent `38f52b47a778de677b55cfc817d7a5e46446d066`. Run frontend, Maven and scanner checks and inspect hosted status.

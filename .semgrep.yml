@@ -1,0 +1,17 @@
+rules:
+  - id: patchit-no-request-values-in-logs
+    languages: [java]
+    message: Log an allowlisted event code rather than raw HTTP input.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: System.out.println(..., $REQ.$READ(...), ...)
+          - pattern: System.err.println(..., $REQ.$READ(...), ...)
+          - patterns:
+              - pattern: $LOG.$LEVEL(..., $REQ.$READ(...), ...)
+              - metavariable-regex:
+                  metavariable: $LEVEL
+                  regex: '^(trace|debug|info|warn|error|log)$'
+      - metavariable-regex:
+          metavariable: $READ
+          regex: '^(getHeader|getParameter|getQueryString|getRequestURI|getInputStream|getReader|getCookies)$'

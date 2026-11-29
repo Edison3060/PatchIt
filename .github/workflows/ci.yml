@@ -1,0 +1,110 @@
+name: PatchIt CI
+
+on:
+  pull_request:
+  push:
+    branches: ['work/patchit-phase-*']
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        env:
+          POSTGRES_USER: patchit_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5432:5432']
+        options: --health-cmd "pg_isready -U patchit_test" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PATCHIT_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session08_ci
+      PATCHIT_ASSET_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session09_ci
+      PATCHIT_SLA_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session14_ci
+      PATCHIT_RETEST_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session15_ci
+      PATCHIT_TEST_POSTURE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session19_ci
+      PATCHIT_TEST_DOWNLOAD_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session20_ci
+      PATCHIT_TEST_SESSION21_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session21_ci
+      PATCHIT_TEST_POSTURE_PASSWORD: patchit_test
+      PATCHIT_TEST_SESSION21_PASSWORD: patchit_test
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '24.22.3'
+      - name: Create disposable databases
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          for session in 08 09 14 15 19 20 21; do
+            docker exec "$POSTGRES_CONTAINER" createdb -U patchit_test "patchit_test_session${session}_ci"
+          done
+      - name: Test and build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run test
+          VITE_API_BASE_PATH=/api npm run build
+      - name: Test and package backend
+        run: mvn --batch-mode --no-transfer-progress -f backend/pom.xml verify
+      - name: Write build evidence
+        run: |
+          mkdir -p ci-evidence
+          git rev-parse HEAD > ci-evidence/revision.txt
+          sha256sum backend/target/patchit-backend-*-SNAPSHOT.jar frontend/dist/index.html > ci-evidence/sha256.txt
+          { java -version; mvn -v; node -v; npm -v; } > ci-evidence/versions.txt 2>&1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: patchit-build-evidence
+          path: ci-evidence/
+          if-no-files-found: error
+          retention-days: 7
+
+  security-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SEMGREP_IMAGE: returntocorp/semgrep:1.187.0@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
+      TRIVY_IMAGE: aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Semgrep
+        run: |
+          docker run --rm "$SEMGREP_IMAGE" semgrep --version
+          docker run --rm --network none -v "$PWD:/src:ro" -w /src "$SEMGREP_IMAGE"             semgrep scan --strict --error --metrics off --disable-nosem --config .semgrep.yml backend/src/main frontend/src
+      - name: Trivy CLI
+        run: |
+          docker run --rm "$TRIVY_IMAGE" --version
+          docker run --rm -v "$PWD:/src:ro" -w /tmp "$TRIVY_IMAGE" fs             --exit-code 1 --severity HIGH,CRITICAL --scanners vuln,misconfig /src
+          report=$(mktemp)
+          trap 'rm -f "$report"' EXIT
+          if ! docker run --rm -v "$PWD:/src:ro" -w /tmp "$TRIVY_IMAGE" fs             --exit-code 1 --scanners secret /src > "$report" 2>&1; then
+            echo 'Trivy secret scan failed. Inspect the suspected change in a restricted environment.'
+            exit 1
+          fi
+
+  phase-gate:
+    runs-on: ubuntu-24.04
+    needs: [build-and-test, security-scan]
+    if: ${{ always() }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Require both checks
+        env:
+          BUILD_RESULT: ${{ needs.build-and-test.result }}
+          SCAN_RESULT: ${{ needs.security-scan.result }}
+        run: sh scripts/require_ci_results.sh "$BUILD_RESULT" "$SCAN_RESULT"

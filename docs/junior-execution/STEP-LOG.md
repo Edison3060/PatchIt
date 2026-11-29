@@ -1957,3 +1957,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Evidence and remaining gates** — Defined both mandatory inputs to phase-gate, fixed revision and build manifest, immutable pinning, isolated PostgreSQL, positive and negative synthetic Java fixtures. Reviewed GitHub Secure use reference on 2026-11-29 (https://docs.github.com/en/actions/reference/security/secure-use). Reviewer approval and hosted execution pending.
 - **Revision and rollback** — Parent [d35337c83949](https://github.com/Edison3060/PatchIt/commit/d35337c8394939d454b342bbe8ef6b5dfcc4c5d4). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
 - **Next** — Implement the candidate workflow, lockfile and scanner rule in JR-213.
+
+### 2026-11-29T14:08:59Z | Session 22 | JR-213 | IN REVIEW
+- **Scope** — Implement pinned CI workflow and dependency inputs
+- **Paths** — `.github/workflows/ci.yml`, `.semgrep.yml`, `scripts/require_ci_results.sh`, `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/.dockerignore`, `frontend/package-lock.json`, `docker-compose.yml`, `docker-compose.prod.yml`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — PyYAML 6.0.3 validated events, read-only scope, required jobs, loopback service and exact action refs; shell syntax and npm v3 lock checks passed. Action refs resolved from official tag objects and six Docker bases plus two scanners from Docker Registry manifests. Registry and Actions metadata checked 2026-11-29. No migration. Hosted runs, branch gate configuration and scanner acceptance are pending.
+- **Revision and rollback** — Parent [38f52b47a778](https://github.com/Edison3060/PatchIt/commit/38f52b47a778de677b55cfc817d7a5e46446d066). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Run frontend, Maven and scanner checks and inspect hosted status.
