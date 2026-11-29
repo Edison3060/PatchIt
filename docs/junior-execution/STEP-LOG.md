@@ -1971,3 +1971,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Evidence and remaining gates** — Node 24.22.3 npm ci exit 0, ESLint exit 0, Node 34/34 and Vite build exit 0. Maven 3.9.14 reached test compilation and the first JDBC run failed with an unavailable fixture. Hosted Actions runs 46271252025 and 46271252186 failed with empty job steps; the latter has zero artifacts. Trivy 0.76.2 database unpack failed locally. Positive hosted gate remains unverified.
 - **Revision and rollback** — Parent [8a0ad5aa2384](https://github.com/Edison3060/PatchIt/commit/8a0ad5aa2384c9b14551771b52ec3bdeb90e08dc). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
 - **Next** — Prove fail-closed behavior, address verified dependency advisories and retain the hosted gate as pending.
+
+### 2026-11-29T14:12:58Z | Session 22 | JR-215 | IN REVIEW
+- **Scope** — Verify fail-closed gate and update affected npm packages
+- **Paths** — `scripts/test_ci_gate.sh`, `docs/phase-11/CI-EVIDENCE.md`, `frontend/package.json`, `frontend/package-lock.json`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — Seven invalid aggregate inputs exited 1. Real Semgrep 1.187.0 accepted the safe fixture and rejected the unsafe log fixture; no suppressions. npm audit changed from one high and six moderate package entries to zero after same-major pins and exact lock regeneration. Trivy analysis hit Maven Central 429. Repository-required checks and live merge refusal remain unverified.
+- **Revision and rollback** — Parent [f0a547cfb24e](https://github.com/Edison3060/PatchIt/commit/f0a547cfb24e15703b01400e0c9fc1a40adccaf5). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Inventory existing telemetry and accessibility in JR-216.
