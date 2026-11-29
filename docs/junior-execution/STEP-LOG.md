@@ -1919,3 +1919,11 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Expected and observed** — Defined a custom PostgreSQL archive with UTC capture time, exact successful Flyway ledger, ordered row digest and per-reference SHA-256. Normal paired fixture and missing-media, schema mismatch and stale manifest outcomes are defined. Consulted PostgreSQL 17 pg_dump and pg_restore documentation on 2026-11-29. Independent policy and contract review are pending.
 - **Revision and rollback** — Parent [74a937c2dbfd](https://github.com/Edison3060/PatchIt/commit/74a937c2dbfd6d8f8327d798b339e8770a021e9c). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
 - **Next** — Implement guarded capture and restore with no cutover operation.
+
+
+### 2026-11-29T02:16:29Z | Session 21 | JR-208 | IN REVIEW
+- **Work and scope** — Implement guarded paired backup and restore
+- **Paths** — `scripts/rehearse_recovery.py`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Expected and observed** — Python 3.12 py_compile passed for the paired archive helper. Capture records UTC time, migration ledger, scoped row digest and paired evidence checksums in a private bundle. Restore preflights target, media, ledger and freshness and uses one PostgreSQL restore transaction. No application schema or runtime route changed. Full capture and replay follow.
+- **Revision and rollback** — Parent [dbb07c6bbe35](https://github.com/Edison3060/PatchIt/commit/dbb07c6bbe35e2a467b17a19d2de0352702996b1). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
+- **Next** — Verify recovery to a separate PostgreSQL instance after stopping the source.
