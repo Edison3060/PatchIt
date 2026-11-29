@@ -772,3 +772,9 @@ Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmer
 Verify fail-closed gate and update affected npm packages. Seven invalid aggregate inputs exited 1. Real Semgrep 1.187.0 accepted the safe fixture and rejected the unsafe log fixture; no suppressions. npm audit changed from one high and six moderate package entries to zero after same-major pins and exact lock regeneration. Trivy analysis hit Maven Central 429. Repository-required checks and live merge refusal remain unverified.
 
 Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmerged Phase 10. Parent `f0a547cfb24e15703b01400e0c9fc1a40adccaf5`. Inventory existing telemetry and accessibility in JR-216.
+
+### 2026-11-29T14:13:27Z · Session 22 · JR-216 (DONE)
+
+Inventory application telemetry and accessibility. Read the actual filter, health exposure, ticket routes and browser regressions from the verified tree. Found no dedicated bounded events or thresholds. Read JudgeIt provisional schema at 04fc2f95 and kept sensitive finding fields out of operational events. Real producer approval and manual accessibility review remain open.
+
+Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmerged Phase 10. Parent `493cb2dab95025b71946f8ca2e6fc3d1c4b3d286`. Define enumerated operational signals and read-only risk accessibility in JR-217.

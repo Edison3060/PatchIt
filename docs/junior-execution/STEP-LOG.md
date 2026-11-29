@@ -1978,3 +1978,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Evidence and remaining gates** — Seven invalid aggregate inputs exited 1. Real Semgrep 1.187.0 accepted the safe fixture and rejected the unsafe log fixture; no suppressions. npm audit changed from one high and six moderate package entries to zero after same-major pins and exact lock regeneration. Trivy analysis hit Maven Central 429. Repository-required checks and live merge refusal remain unverified.
 - **Revision and rollback** — Parent [f0a547cfb24e](https://github.com/Edison3060/PatchIt/commit/f0a547cfb24e15703b01400e0c9fc1a40adccaf5). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
 - **Next** — Inventory existing telemetry and accessibility in JR-216.
+
+### 2026-11-29T14:13:27Z | Session 22 | JR-216 | DONE
+- **Scope** — Inventory application telemetry and accessibility
+- **Paths** — `docs/phase-11/OBSERVABILITY-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — Read the actual filter, health exposure, ticket routes and browser regressions from the verified tree. Found no dedicated bounded events or thresholds. Read JudgeIt provisional schema at 04fc2f95 and kept sensitive finding fields out of operational events. Real producer approval and manual accessibility review remain open.
+- **Revision and rollback** — Parent [493cb2dab950](https://github.com/Edison3060/PatchIt/commit/493cb2dab95025b71946f8ca2e6fc3d1c4b3d286). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Define enumerated operational signals and read-only risk accessibility in JR-217.

@@ -219,7 +219,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-213 | Implement CI and dependency supply chain owner | 22 | IN REVIEW | Implement pinned CI workflow and dependency inputs | 2026-11-29 |
 | JR-214 | Test CI and dependency supply chain happy case | 22 | IN REVIEW | Record local build and hosted CI outcomes | 2026-11-29 |
 | JR-215 | Test CI and dependency supply chain failure case | 22 | IN REVIEW | Verify fail-closed gate and update affected npm packages | 2026-11-29 |
-| JR-216 | Inventory Observability and accessibility inputs | 22 | NOT STARTED | — | — |
+| JR-216 | Inventory Observability and accessibility inputs | 22 | DONE | Inventory application telemetry and accessibility | 2026-11-29 |
 | JR-217 | Freeze Observability and accessibility interface | 22 | NOT STARTED | — | — |
 | JR-218 | Implement Observability and accessibility owner | 22 | NOT STARTED | — | — |
 | JR-219 | Test Observability and accessibility happy case | 22 | NOT STARTED | — | — |
