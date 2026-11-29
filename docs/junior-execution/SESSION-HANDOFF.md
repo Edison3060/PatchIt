@@ -693,3 +693,10 @@ Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `9eb735085071
 Implement the loopback authorization regression Maven 3.9.14 compiled 66 main and 19 test Java sources with javac 21.0.13.1 after correcting one Long fixture argument. The Maven test goal then failed resolving inherited Surefire 3.5.6 dependencies. A separate JUnit Console run will verify the compiled test against native PostgreSQL and Spring HTTP.
 
 Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `d2034d7a5c07a3c1e3acc7357aa85e90a6ef5a6f`. Execute the positive authorization and provenance matrix on the migrated database.
+
+
+### 2026-11-29T02:14:37Z · Session 21 · JR-204 · IN REVIEW
+
+Verify scoped HTTP reads and ticket workflow Maven test-compile exited 0. JUnit Console 6.0.3, Spring Boot 4.1.2, PostgreSQL 17.12, Flyway V1–V19 passed Session21AuthorizationTest 2/2. Asset, ticket and posture reads returned HTTP 200 with local identifiers. Ticket start returned 204, wrote one audit row and preserved the foreign state. Import replay returned the same journal ID, exact payload and immutable finding ID. Initial order-dependent run failed 1/2 and the test now checks the fresh migration before the rate-only scenario.
+
+Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `2c67934503b47399b21655fa628116864e74a066`. Record the denied-request and no-mutation assertions.

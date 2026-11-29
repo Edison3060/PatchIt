@@ -20,7 +20,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.UUID;
+import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.SpringApplication;
@@ -37,6 +40,7 @@ import tools.jackson.databind.json.JsonMapper;
 @EnabledIfEnvironmentVariable(named = "PATCHIT_TEST_SESSION21_URL",
         matches = "jdbc:postgresql://127[.]0[.]0[.]1:[0-9]+/patchit_test_session21_[a-z0-9]+")
 @ExtendWith(OutputCaptureExtension.class)
+@TestMethodOrder(OrderAnnotation.class)
 class Session21AuthorizationTest {
     private static final JsonMapper JSON = JsonMapper.builder().build();
     private static final UUID FINDING = UUID.fromString("33333333-3333-4333-8333-333333333333");
@@ -45,6 +49,7 @@ class Session21AuthorizationTest {
     private static final String DB_USER = "patchit_test";
 
     @Test
+    @Order(1)
     void localHttpControlsAndInternalEvidenceUseTheSameTenantBoundary(CapturedOutput log) throws Exception {
         var fresh = new JdbcTemplate(new DriverManagerDataSource(url(), DB_USER, password()));
         assertEquals(Boolean.TRUE, fresh.queryForObject(
@@ -137,6 +142,7 @@ class Session21AuthorizationTest {
     }
 
     @Test
+    @Order(2)
     void loopbackRequestBudgetHasAnObservableBoundary() throws Exception {
         try (var app = start(); var client = HttpClient.newHttpClient()) {
             for (int request = 0; request < 30; request++) {

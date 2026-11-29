@@ -1887,3 +1887,11 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Expected and observed** — Maven 3.9.14 compiled 66 main and 19 test Java sources with javac 21.0.13.1 after correcting one Long fixture argument. The Maven test goal then failed resolving inherited Surefire 3.5.6 dependencies. A separate JUnit Console run will verify the compiled test against native PostgreSQL and Spring HTTP.
 - **Revision and rollback** — Parent [d2034d7a5c07](https://github.com/Edison3060/PatchIt/commit/d2034d7a5c07a3c1e3acc7357aa85e90a6ef5a6f). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
 - **Next** — Execute the positive authorization and provenance matrix on the migrated database.
+
+
+### 2026-11-29T02:14:37Z | Session 21 | JR-204 | IN REVIEW
+- **Work and scope** — Verify scoped HTTP reads and ticket workflow
+- **Paths** — `backend/src/test/java/io/muzoo/ssc/patchit/service/Session21AuthorizationTest.java`, `docs/phase-11/AUTHORIZATION-EVIDENCE.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Expected and observed** — Maven test-compile exited 0. JUnit Console 6.0.3, Spring Boot 4.1.2, PostgreSQL 17.12, Flyway V1–V19 passed Session21AuthorizationTest 2/2. Asset, ticket and posture reads returned HTTP 200 with local identifiers. Ticket start returned 204, wrote one audit row and preserved the foreign state. Import replay returned the same journal ID, exact payload and immutable finding ID. Initial order-dependent run failed 1/2 and the test now checks the fresh migration before the rate-only scenario.
+- **Revision and rollback** — Parent [2c67934503b4](https://github.com/Edison3060/PatchIt/commit/2c67934503b47399b21655fa628116864e74a066). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
+- **Next** — Record the denied-request and no-mutation assertions.
