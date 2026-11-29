@@ -1985,3 +1985,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Evidence and remaining gates** — Read the actual filter, health exposure, ticket routes and browser regressions from the verified tree. Found no dedicated bounded events or thresholds. Read JudgeIt provisional schema at 04fc2f95 and kept sensitive finding fields out of operational events. Real producer approval and manual accessibility review remain open.
 - **Revision and rollback** — Parent [493cb2dab950](https://github.com/Edison3060/PatchIt/commit/493cb2dab95025b71946f8ca2e6fc3d1c4b3d286). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
 - **Next** — Define enumerated operational signals and read-only risk accessibility in JR-217.
+
+### 2026-11-29T14:13:55Z | Session 22 | JR-217 | IN REVIEW
+- **Scope** — Define bounded telemetry and accessible risk disclosure
+- **Paths** — `docs/phase-11/TELEMETRY-CONTRACT.md`, `fixtures/session22/telemetry-probes.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — Verified synthetic positive and rejection probe data with Python json and fixed operation/result expectations. Selected only fixed counters and monotonic sampling; no customer evidence access or broader endpoint exposure. Consulted W3C WCAG 2.2 focus, keyboard and status requirements on 2026-11-29 (https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/). Independent review and operational policy remain pending.
+- **Revision and rollback** — Parent [57f74bed2e36](https://github.com/Edison3060/PatchIt/commit/57f74bed2e36809ebdc12570a4e8bddac2cc986a). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Implement the bounded filter instrumentation and native risk disclosure.

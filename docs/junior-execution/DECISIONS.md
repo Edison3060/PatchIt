@@ -225,3 +225,7 @@ Exercise authenticated loopback HTTP and actual internal import/retest services 
 ### 2026-11-29T02:15:20Z · JR-207
 
 Use a fresh loopback-only target and a private synthetic bundle. Compare actual migration history and content after restore, with a separate trusted ledger and freshness threshold supplied by the caller. Evidence files are an isolated fixture for opaque references pending approval of live custody, retention and recovery thresholds.
+
+### Session 22 (2026-11-29) | Operational signals and CI gate candidate
+
+Adopt a candidate source-only CI gate with full action SHA pins, immutable image digests and disposable fixtures. Require the aggregate job after hosted verification and repository approval. Keep scanner or setup errors visible and avoid suppressions. Keep source and tenant evidence out of operational telemetry using enumerated labels, server trace IDs and bounded per-process samples. A risk policy disclosure is read-only under the existing role, evidence and policy decisions. Review alert routing, retention, security and screen reader behavior before release.

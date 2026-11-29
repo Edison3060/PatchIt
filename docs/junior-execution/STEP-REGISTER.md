@@ -220,7 +220,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-214 | Test CI and dependency supply chain happy case | 22 | IN REVIEW | Record local build and hosted CI outcomes | 2026-11-29 |
 | JR-215 | Test CI and dependency supply chain failure case | 22 | IN REVIEW | Verify fail-closed gate and update affected npm packages | 2026-11-29 |
 | JR-216 | Inventory Observability and accessibility inputs | 22 | DONE | Inventory application telemetry and accessibility | 2026-11-29 |
-| JR-217 | Freeze Observability and accessibility interface | 22 | NOT STARTED | — | — |
+| JR-217 | Freeze Observability and accessibility interface | 22 | IN REVIEW | Define bounded telemetry and accessible risk disclosure | 2026-11-29 |
 | JR-218 | Implement Observability and accessibility owner | 22 | NOT STARTED | — | — |
 | JR-219 | Test Observability and accessibility happy case | 22 | NOT STARTED | — | — |
 | JR-220 | Test Observability and accessibility failure case | 22 | NOT STARTED | — | — |

@@ -1,0 +1,9 @@
+# Ticket operation telemetry and accessibility (candidate)
+
+PatchIt measures the existing board, board search, ticket detail and start operations. The internal Micrometer counter is `patchit.ticket.http.requests`. Tags are the enumerated operation (`board`, `search`, `detail`, `start`) and result (`complete`, `rejected`, `throttled`, `error`). The filter only reads the HTTP method, classifies the path, and maps the downstream status. Logs contain those fixed enums and a freshly generated UUID. The response supplies the UUID in X-PatchIt-Trace. A UUID is searchable when their outcome is sampled. It has no authentication or authorization effect.
+
+Log the first result per operation/outcome per monotonic minute. Emit one additional threshold warning at five server errors, or twenty rejected or throttled requests in an operation/outcome for that minute. Count all observed responses. Never log query strings, raw paths, headers, payloads, tenant IDs, principals, client addresses, raw errors, finding records or evidence through this component. Health remains the exposed actuator endpoint. Retention, access control for log sinks and actual alert routing require operator approval.
+
+A native disclosure labeled Risk acceptance explains the independent review requirement in ticket detail. It allows a keyboard user to discover the policy context and returns focus normally. Existing state mutations still require server-side policy and tenant checks. The roadmap's public risk acceptance submission is outside the approved route set. Test mobile reflow, a meaningful native control name, focus, status and denial, while checking that reads leave audit and ticket revision unchanged. Manual assistive technology verification remains required.
+
+Synthetic probes use an allowlisted outcome with a server-generated identifier. The rejection probe supplies a synthetic request header, query value, ticket UUID and cookie and expects their absence from telemetry.
