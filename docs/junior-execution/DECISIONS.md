@@ -220,3 +220,8 @@ Use a content-derived ID and stable JSON for an unchanged projection. A changed 
 ### 2026-11-29T02:09:01Z · JR-202
 
 Exercise authenticated loopback HTTP and actual internal import/retest services with synthetic data. Preserve the default-off seams and existing route ownership. Revisit filename intake and evidence custody after DEC-03 approval.
+
+
+### 2026-11-29T02:15:20Z · JR-207
+
+Use a fresh loopback-only target and a private synthetic bundle. Compare actual migration history and content after restore, with a separate trusted ledger and freshness threshold supplied by the caller. Evidence files are an isolated fixture for opaque references pending approval of live custody, retention and recovery thresholds.

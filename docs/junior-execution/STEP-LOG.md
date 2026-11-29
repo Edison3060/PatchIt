@@ -1911,3 +1911,11 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Expected and observed** — Inspected database volumes in both Compose files, Flyway safety options and V1–V19, V4 raw import bytes, V16/V17 opaque evidence references and the baseline tree. Verified that the baseline has no paired DB/media rehearsal or managed byte store. Impacted owners and evidence custody, retention, historical V2 checksums and recovery thresholds are recorded.
 - **Revision and rollback** — Parent [2f23c83571c2](https://github.com/Edison3060/PatchIt/commit/2f23c83571c2c4afa1b28dd0c5becb417fa5db14). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
 - **Next** — Define the narrow synthetic archive and restore contract.
+
+
+### 2026-11-29T02:15:20Z | Session 21 | JR-207 | IN REVIEW
+- **Work and scope** — Define the disposable recovery bundle contract
+- **Paths** — `docs/operations/RECOVERY-CONTRACT.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/DECISIONS.md`.
+- **Expected and observed** — Defined a custom PostgreSQL archive with UTC capture time, exact successful Flyway ledger, ordered row digest and per-reference SHA-256. Normal paired fixture and missing-media, schema mismatch and stale manifest outcomes are defined. Consulted PostgreSQL 17 pg_dump and pg_restore documentation on 2026-11-29. Independent policy and contract review are pending.
+- **Revision and rollback** — Parent [74a937c2dbfd](https://github.com/Edison3060/PatchIt/commit/74a937c2dbfd6d8f8327d798b339e8770a021e9c). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
+- **Next** — Implement guarded capture and restore with no cutover operation.

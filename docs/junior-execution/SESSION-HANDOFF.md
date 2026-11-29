@@ -714,3 +714,10 @@ Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `0d2a91107da6
 Inventory PostgreSQL and evidence recovery inputs Inspected database volumes in both Compose files, Flyway safety options and V1–V19, V4 raw import bytes, V16/V17 opaque evidence references and the baseline tree. Verified that the baseline has no paired DB/media rehearsal or managed byte store. Impacted owners and evidence custody, retention, historical V2 checksums and recovery thresholds are recorded.
 
 Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `2f23c83571c2c4afa1b28dd0c5becb417fa5db14`. Define the narrow synthetic archive and restore contract.
+
+
+### 2026-11-29T02:15:20Z · Session 21 · JR-207 · IN REVIEW
+
+Define the disposable recovery bundle contract Defined a custom PostgreSQL archive with UTC capture time, exact successful Flyway ledger, ordered row digest and per-reference SHA-256. Normal paired fixture and missing-media, schema mismatch and stale manifest outcomes are defined. Consulted PostgreSQL 17 pg_dump and pg_restore documentation on 2026-11-29. Independent policy and contract review are pending.
+
+Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `74a937c2dbfd6d8f8327d798b339e8770a021e9c`. Implement guarded capture and restore with no cutover operation.
