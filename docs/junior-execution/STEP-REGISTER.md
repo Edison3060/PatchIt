@@ -217,7 +217,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-211 | Inventory CI and dependency supply chain inputs | 22 | DONE | Inventory CI and dependency supply chain | 2026-11-29 |
 | JR-212 | Freeze CI and dependency supply chain interface | 22 | IN REVIEW | Propose CI gate and scanner fixture contract | 2026-11-29 |
 | JR-213 | Implement CI and dependency supply chain owner | 22 | IN REVIEW | Implement pinned CI workflow and dependency inputs | 2026-11-29 |
-| JR-214 | Test CI and dependency supply chain happy case | 22 | NOT STARTED | — | — |
+| JR-214 | Test CI and dependency supply chain happy case | 22 | IN REVIEW | Record local build and hosted CI outcomes | 2026-11-29 |
 | JR-215 | Test CI and dependency supply chain failure case | 22 | NOT STARTED | — | — |
 | JR-216 | Inventory Observability and accessibility inputs | 22 | NOT STARTED | — | — |
 | JR-217 | Freeze Observability and accessibility interface | 22 | NOT STARTED | — | — |

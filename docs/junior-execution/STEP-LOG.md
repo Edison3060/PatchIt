@@ -1964,3 +1964,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Evidence and remaining gates** — PyYAML 6.0.3 validated events, read-only scope, required jobs, loopback service and exact action refs; shell syntax and npm v3 lock checks passed. Action refs resolved from official tag objects and six Docker bases plus two scanners from Docker Registry manifests. Registry and Actions metadata checked 2026-11-29. No migration. Hosted runs, branch gate configuration and scanner acceptance are pending.
 - **Revision and rollback** — Parent [38f52b47a778](https://github.com/Edison3060/PatchIt/commit/38f52b47a778de677b55cfc817d7a5e46446d066). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
 - **Next** — Run frontend, Maven and scanner checks and inspect hosted status.
+
+### 2026-11-29T14:12:09Z | Session 22 | JR-214 | IN REVIEW
+- **Scope** — Record local build and hosted CI outcomes
+- **Paths** — `docs/phase-11/CI-EVIDENCE.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — Node 24.22.3 npm ci exit 0, ESLint exit 0, Node 34/34 and Vite build exit 0. Maven 3.9.14 reached test compilation and the first JDBC run failed with an unavailable fixture. Hosted Actions runs 46271252025 and 46271252186 failed with empty job steps; the latter has zero artifacts. Trivy 0.76.2 database unpack failed locally. Positive hosted gate remains unverified.
+- **Revision and rollback** — Parent [8a0ad5aa2384](https://github.com/Edison3060/PatchIt/commit/8a0ad5aa2384c9b14551771b52ec3bdeb90e08dc). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Prove fail-closed behavior, address verified dependency advisories and retain the hosted gate as pending.
