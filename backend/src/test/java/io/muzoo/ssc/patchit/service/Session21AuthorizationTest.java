@@ -1,10 +1,12 @@
 package io.muzoo.ssc.patchit.service;
 
+import static org.awaitility.Awaitility.await;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.micrometer.core.instrument.MeterRegistry;
 import io.muzoo.ssc.patchit.PatchItApplication;
 import io.muzoo.ssc.patchit.domain.AssetFindingLink.SourceRevision;
 import io.muzoo.ssc.patchit.domain.RetestRequest;
@@ -73,6 +75,20 @@ class Session21AuthorizationTest {
             var detail = get(client, app, ticket, readerCookie);
             assertEquals(200, detail.statusCode());
             assertEquals(local.assetId().toString(), JSON.readTree(detail.body()).get("assetId").asString());
+
+            String beforeTicketRead = fingerprint(jdbc);
+            var scoped = get(client, app, ticket + "/detail", adminCookie);
+            assertEquals(200, scoped.statusCode());
+            assertEquals(FINDING.toString(), JSON.readTree(scoped.body()).get("ticket").get("sourceFindingId").asString());
+            assertEquals(beforeTicketRead, fingerprint(jdbc));
+            var complete = app.getBean(MeterRegistry.class).get(TelemetryService.METRIC)
+                    .tags("operation", "detail", "result", "complete").counter();
+            String trace = scoped.headers().firstValue(TelemetryService.TRACE_HEADER).orElseThrow();
+            assertEquals(trace, UUID.fromString(trace).toString());
+            await().atMost(Duration.ofSeconds(3)).untilAsserted(() -> {
+                assertEquals(1.0, complete.count());
+                assertTrue(log.getOut().contains("ticket_http operation=detail result=complete trace=" + trace));
+            });
 
             var report = get(client, app, EXPORT, adminCookie);
             assertEquals(200, report.statusCode());

@@ -1999,3 +1999,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Evidence and remaining gates** — Maven 3.9.14 test-compile on OpenJDK 21.0.13.1 passed for 67 production and 20 test sources. Existing safety filter records only fixed labels after the request decision, with no new actuator exposure, grants, migration or writes. Native summary uses a visible focus outline and no state-changing action. HTTP, browser and privacy validation follow.
 - **Revision and rollback** — Parent [55b8e1b3f92e](https://github.com/Edison3060/PatchIt/commit/55b8e1b3f92e37663e94897d91463b2e64d7eccf). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
 - **Next** — Verify a real ticket read, mobile keyboard flow and unchanged ticket/audit.
+
+### 2026-11-29T14:18:18Z | Session 22 | JR-219 | IN REVIEW
+- **Scope** — Verify scoped ticket trace and mobile keyboard disclosure
+- **Paths** — `backend/src/test/java/io/muzoo/ssc/patchit/service/Session21AuthorizationTest.java`, `frontend/tests/browser/session17.mjs`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — Maven targeted tests passed 3/3 on PostgreSQL 17.12/Flyway V1–V19 and Chromium Headless Shell 156.0.8078.79. Authenticated detail returned 200, preserved source finding ID, left database fingerprint unchanged and incremented the fixed counter with a matching generated trace. Browser opened and closed the named disclosure with keyboard, checked focus/reflow and preserved audit and revision. Standard Chromium failed at singleton socket; Headless Shell resolved it. Manual screen reader and operator alert review remain pending.
+- **Revision and rollback** — Parent [37a794cb8cfa](https://github.com/Edison3060/PatchIt/commit/37a794cb8cfa92da5756f1c5aac8217cd31d50bf). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Verify denial redaction, bounded repeated logs, browser denial and Phase 11 gates.

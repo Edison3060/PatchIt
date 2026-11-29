@@ -222,7 +222,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-216 | Inventory Observability and accessibility inputs | 22 | DONE | Inventory application telemetry and accessibility | 2026-11-29 |
 | JR-217 | Freeze Observability and accessibility interface | 22 | IN REVIEW | Define bounded telemetry and accessible risk disclosure | 2026-11-29 |
 | JR-218 | Implement Observability and accessibility owner | 22 | IN REVIEW | Implement bounded ticket telemetry and risk disclosure | 2026-11-29 |
-| JR-219 | Test Observability and accessibility happy case | 22 | NOT STARTED | — | — |
+| JR-219 | Test Observability and accessibility happy case | 22 | IN REVIEW | Verify scoped ticket trace and mobile keyboard disclosure | 2026-11-29 |
 | JR-220 | Test Observability and accessibility failure case | 22 | NOT STARTED | — | — |
 | JR-221 | Inventory JudgeIt → PatchIt actual sample inputs | 23 | NOT STARTED | — | — |
 | JR-222 | Freeze JudgeIt → PatchIt actual sample interface | 23 | NOT STARTED | — | — |

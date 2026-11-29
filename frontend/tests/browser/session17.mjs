@@ -19,13 +19,14 @@ try {
   await server.listen();
   const address = server.httpServer.address();
   browser = await chromium.launch({ executablePath: browserPath, args: ['--no-zygote', '--single-process'] });
-  const page = await browser.newPage();
+  const detailScenario = scenario === 'detail' || scenario === 'detail-safety';
+  const page = await browser.newPage(detailScenario ? { viewport: { width: 320, height: 720 } } : {});
   page.setDefaultTimeout(8000);
   await page.goto(`http://127.0.0.1:${address.port}/login`);
   await page.locator('input[autocomplete="username"]').fill(account);
   await page.locator('input[autocomplete="current-password"]').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (scenario === 'detail' || scenario === 'detail-safety') {
+  if (detailScenario) {
     const detail = page.getByRole('button', { name: `View details for ticket ${ticketId}` });
     await detail.waitFor();
     await detail.focus();
@@ -42,6 +43,22 @@ try {
       await page.getByText('2026-12-01T00:00:00.000Z', { exact: true }).waitFor();
       await page.getByText('Synthetic fix summary', { exact: true }).waitFor();
       await page.getByText('Retest outcome: passed', { exact: true }).waitFor();
+      const heading = page.getByRole('heading', { name: 'Ticket details' });
+      assert.equal(await heading.evaluate(node => node === document.activeElement), true);
+      await page.keyboard.press('Tab');
+      const back = page.getByRole('button', { name: 'Back to tickets' });
+      assert.equal(await back.evaluate(node => node === document.activeElement), true);
+      await page.keyboard.press('Tab');
+      const risk = page.locator('summary').filter({ hasText: /^Risk acceptance$/ });
+      assert.equal(await risk.evaluate(node => node === document.activeElement), true);
+      assert.equal(await risk.evaluate(node => getComputedStyle(node).outlineStyle), 'solid');
+      await page.keyboard.press('Enter');
+      await page.getByText('Risk acceptance requires an authorized review.', { exact: false }).waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.keyboard.press('Space');
+      await page.getByText('Risk acceptance requires an authorized review.', { exact: false }).waitFor({ state: 'hidden' });
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(await back.evaluate(node => node === document.activeElement), true);
       await page.getByRole('button', { name: 'Back to tickets' }).click();
       await page.getByRole('region', { name: 'Resolved' }).getByText(`Ticket ${ticketId}`, { exact: true }).waitFor();
     }
