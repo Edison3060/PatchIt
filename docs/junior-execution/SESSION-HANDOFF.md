@@ -748,3 +748,9 @@ Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `470e178e3541
 Inventory CI and dependency supply chain. Verified 470 baseline blobs locally against GitHub, no workflow or lockfile, mutable base images, and zero checks or reviews at the draft head. Actual scan, hosted Actions, branch rules and independent review remain outstanding. See CI-INVENTORY.md for ownership and baseline.
 
 Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmerged Phase 10. Parent `cb38b859c868c33cc3d3680e45acac42237ce244`. Define the candidate CI and evidence contract in JR-212.
+
+### 2026-11-29T14:06:27Z · Session 22 · JR-212 (IN REVIEW)
+
+Propose CI gate and scanner fixture contract. Defined both mandatory inputs to phase-gate, fixed revision and build manifest, immutable pinning, isolated PostgreSQL, positive and negative synthetic Java fixtures. Reviewed GitHub Secure use reference on 2026-11-29 (https://docs.github.com/en/actions/reference/security/secure-use). Reviewer approval and hosted execution pending.
+
+Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmerged Phase 10. Parent `d35337c8394939d454b342bbe8ef6b5dfcc4c5d4`. Implement the candidate workflow, lockfile and scanner rule in JR-213.

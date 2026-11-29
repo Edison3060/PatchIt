@@ -1950,3 +1950,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Evidence and remaining gates** — Verified 470 baseline blobs locally against GitHub, no workflow or lockfile, mutable base images, and zero checks or reviews at the draft head. Actual scan, hosted Actions, branch rules and independent review remain outstanding. See CI-INVENTORY.md for ownership and baseline.
 - **Revision and rollback** — Parent [cb38b859c868](https://github.com/Edison3060/PatchIt/commit/cb38b859c868c33cc3d3680e45acac42237ce244). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
 - **Next** — Define the candidate CI and evidence contract in JR-212.
+
+### 2026-11-29T14:06:27Z | Session 22 | JR-212 | IN REVIEW
+- **Scope** — Propose CI gate and scanner fixture contract
+- **Paths** — `docs/phase-11/CI-CONTRACT.md`, `fixtures/session22/semgrep/Safe.java`, `fixtures/session22/semgrep/Unsafe.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Evidence and remaining gates** — Defined both mandatory inputs to phase-gate, fixed revision and build manifest, immutable pinning, isolated PostgreSQL, positive and negative synthetic Java fixtures. Reviewed GitHub Secure use reference on 2026-11-29 (https://docs.github.com/en/actions/reference/security/secure-use). Reviewer approval and hosted execution pending.
+- **Revision and rollback** — Parent [d35337c83949](https://github.com/Edison3060/PatchIt/commit/d35337c8394939d454b342bbe8ef6b5dfcc4c5d4). Owner PatchIt Builder Lead. Revert the reviewed checkpoint on the draft Phase 11 branch to roll back.
+- **Next** — Implement the candidate workflow, lockfile and scanner rule in JR-213.
