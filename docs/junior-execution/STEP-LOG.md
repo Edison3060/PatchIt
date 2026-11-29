@@ -1927,3 +1927,11 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Expected and observed** — Python 3.12 py_compile passed for the paired archive helper. Capture records UTC time, migration ledger, scoped row digest and paired evidence checksums in a private bundle. Restore preflights target, media, ledger and freshness and uses one PostgreSQL restore transaction. No application schema or runtime route changed. Full capture and replay follow.
 - **Revision and rollback** — Parent [dbb07c6bbe35](https://github.com/Edison3060/PatchIt/commit/dbb07c6bbe35e2a467b17a19d2de0352702996b1). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
 - **Next** — Verify recovery to a separate PostgreSQL instance after stopping the source.
+
+
+### 2026-11-29T02:18:31Z | Session 21 | JR-209 | IN REVIEW
+- **Work and scope** — Restore a verified remediation fixture after source loss
+- **Paths** — `docs/operations/RECOVERY-REHEARSAL.md`, `backend/src/test/java/io/muzoo/ssc/patchit/service/Session21RestoreDatabaseTest.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Expected and observed** — The paired Python capture and restore returned CAPTURE_VERIFIED and RESTORE_VERIFIED, exit 0, on two disposable PostgreSQL 17.12 instances. The source port went unavailable after immediate shutdown. The target matched the ledger, scoped row digest and both media files byte for byte. Session21RestoreDatabaseTest passed 1/1 with 19 versioned migrations, the preserved JudgeIt finding and an HTTP 200 health status UP after correcting an overly strict initial body assertion.
+- **Revision and rollback** — Parent [2f6c4182bb7e](https://github.com/Edison3060/PatchIt/commit/2f6c4182bb7ee1a50c2b1568252c3c655e9bff63). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
+- **Next** — Persist refusal cases and final regression results.

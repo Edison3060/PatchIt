@@ -728,3 +728,10 @@ Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `74a937c2dbfd
 Implement guarded paired backup and restore Python 3.12 py_compile passed for the paired archive helper. Capture records UTC time, migration ledger, scoped row digest and paired evidence checksums in a private bundle. Restore preflights target, media, ledger and freshness and uses one PostgreSQL restore transaction. No application schema or runtime route changed. Full capture and replay follow.
 
 Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `dbb07c6bbe35e2a467b17a19d2de0352702996b1`. Verify recovery to a separate PostgreSQL instance after stopping the source.
+
+
+### 2026-11-29T02:18:31Z · Session 21 · JR-209 · IN REVIEW
+
+Restore a verified remediation fixture after source loss The paired Python capture and restore returned CAPTURE_VERIFIED and RESTORE_VERIFIED, exit 0, on two disposable PostgreSQL 17.12 instances. The source port went unavailable after immediate shutdown. The target matched the ledger, scoped row digest and both media files byte for byte. Session21RestoreDatabaseTest passed 1/1 with 19 versioned migrations, the preserved JudgeIt finding and an HTTP 200 health status UP after correcting an overly strict initial body assertion.
+
+Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `2f6c4182bb7ee1a50c2b1568252c3c655e9bff63`. Persist refusal cases and final regression results.
