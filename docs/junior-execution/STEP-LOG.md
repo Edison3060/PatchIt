@@ -1895,3 +1895,11 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Expected and observed** — Maven test-compile exited 0. JUnit Console 6.0.3, Spring Boot 4.1.2, PostgreSQL 17.12, Flyway V1–V19 passed Session21AuthorizationTest 2/2. Asset, ticket and posture reads returned HTTP 200 with local identifiers. Ticket start returned 204, wrote one audit row and preserved the foreign state. Import replay returned the same journal ID, exact payload and immutable finding ID. Initial order-dependent run failed 1/2 and the test now checks the fresh migration before the rate-only scenario.
 - **Revision and rollback** — Parent [2c67934503b4](https://github.com/Edison3060/PatchIt/commit/2c67934503b47399b21655fa628116864e74a066). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
 - **Next** — Record the denied-request and no-mutation assertions.
+
+
+### 2026-11-29T02:14:41Z | Session 21 | JR-205 | IN REVIEW
+- **Work and scope** — Verify authorization denials preserve database state
+- **Paths** — `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Expected and observed** — The same JUnit run observed empty 404 for foreign and absent ticket detail and ordinary or downgraded posture sessions, matching absent/foreign asset denials, 403 for missing CSRF and unavailable upload/evidence routes, empty 413 for a 4097-byte form and empty 429 with Retry-After 60 on request 31. Foreign/malformed internal import and an unselected verifier left the fingerprint unchanged. Redacted debug markers were present. Public filename handling awaits a registered route, signed producer input and independent review.
+- **Revision and rollback** — Parent [0d2a91107da6](https://github.com/Edison3060/PatchIt/commit/0d2a91107da690908aec3d039ee7ad9fe7a352bd). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
+- **Next** — Inventory database archives, Flyway and evidence custody.

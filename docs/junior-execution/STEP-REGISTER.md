@@ -208,7 +208,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-202 | Freeze Import and authorization threat tests interface | 21 | IN REVIEW | Define the defensive authorization matrix See dated checkpoint evidence. | PatchIt Builder Lead |
 | JR-203 | Implement Import and authorization threat tests owner | 21 | IN REVIEW | Implement the loopback authorization regression See dated checkpoint evidence. | PatchIt Builder Lead |
 | JR-204 | Test Import and authorization threat tests happy case | 21 | IN REVIEW | Verify scoped HTTP reads and ticket workflow See dated checkpoint evidence. | PatchIt Builder Lead |
-| JR-205 | Test Import and authorization threat tests failure case | 21 | NOT STARTED | — | — |
+| JR-205 | Test Import and authorization threat tests failure case | 21 | IN REVIEW | Verify authorization denials preserve database state See dated checkpoint evidence. | PatchIt Builder Lead |
 | JR-206 | Inventory Persistence and backup recovery inputs | 21 | NOT STARTED | — | — |
 | JR-207 | Freeze Persistence and backup recovery interface | 21 | NOT STARTED | — | — |
 | JR-208 | Implement Persistence and backup recovery owner | 21 | NOT STARTED | — | — |
