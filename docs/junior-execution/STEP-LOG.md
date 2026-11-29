@@ -1863,3 +1863,11 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Changed paths: scripts/check_session20_contracts.py, docs/phase-10/EXPORT-CONTRACT.md, docs/phase-10/SESSION-20-REVIEW.md, step register, step log and handoff.
 - Owner: PatchIt Builder Lead. Parent revision: `0142324b7c082db04bcf7b1f2985082c2fdb73f9`. Rollback: revert this checkpoint on Phase 10.
 - Next: Verify all pushed checkpoints and the draft PR. After controller advancement, independently initiated Session 21 starts JR-201 on Phase 11 stacked on Phase 10.
+
+
+### 2026-11-29T02:08:33Z | Session 21 | JR-201 | DONE
+- **Work and scope** — Inventory import and authorization controls
+- **Paths** — `docs/phase-11/AUTHORIZATION-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Expected and observed** — Compared the 586-entry Phase 10 tree with 330 hash-verified local blobs, the Product Spec and Suite contracts. Inspected actual security/controller/service sources and the JudgeIt Phase 11 provisional schema and exporter. GitHub showed Phase 10 draft with zero observed reviews, workflows, checks and status contexts. Signed JudgeIt binding and public evidence routes remain unresolved.
+- **Revision and rollback** — Parent [0544daf14851](https://github.com/Edison3060/PatchIt/commit/0544daf148519ae68bed24e9303012af80ae2990). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
+- **Next** — Specify expected HTTP and internal boundary outcomes.
