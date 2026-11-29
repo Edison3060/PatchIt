@@ -1879,3 +1879,11 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Expected and observed** — Draft 2020-12 accepted the local synthetic SLA import fixture and rejected a null finding identifier, exit 0. Independent contract approval remains pending. Unregistered public evidence and verifier routes leave filename validation and online verification outside the confirmed boundary.
 - **Revision and rollback** — Parent [9eb735085071](https://github.com/Edison3060/PatchIt/commit/9eb73508507127deccd516d7f5ed038337bacf71). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
 - **Next** — Implement the suite using existing controllers and internal service seams.
+
+
+### 2026-11-29T02:12:00Z | Session 21 | JR-203 | IN REVIEW
+- **Work and scope** — Implement the loopback authorization regression
+- **Paths** — `backend/src/test/java/io/muzoo/ssc/patchit/service/Session21AuthorizationTest.java`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Expected and observed** — Maven 3.9.14 compiled 66 main and 19 test Java sources with javac 21.0.13.1 after correcting one Long fixture argument. The Maven test goal then failed resolving inherited Surefire 3.5.6 dependencies. A separate JUnit Console run will verify the compiled test against native PostgreSQL and Spring HTTP.
+- **Revision and rollback** — Parent [d2034d7a5c07](https://github.com/Edison3060/PatchIt/commit/d2034d7a5c07a3c1e3acc7357aa85e90a6ef5a6f). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
+- **Next** — Execute the positive authorization and provenance matrix on the migrated database.

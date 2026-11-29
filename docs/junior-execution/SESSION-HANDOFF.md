@@ -686,3 +686,10 @@ Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `0544daf14851
 Define the defensive authorization matrix Draft 2020-12 accepted the local synthetic SLA import fixture and rejected a null finding identifier, exit 0. Independent contract approval remains pending. Unregistered public evidence and verifier routes leave filename validation and online verification outside the confirmed boundary.
 
 Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `9eb73508507127deccd516d7f5ed038337bacf71`. Implement the suite using existing controllers and internal service seams.
+
+
+### 2026-11-29T02:12:00Z · Session 21 · JR-203 · IN REVIEW
+
+Implement the loopback authorization regression Maven 3.9.14 compiled 66 main and 19 test Java sources with javac 21.0.13.1 after correcting one Long fixture argument. The Maven test goal then failed resolving inherited Surefire 3.5.6 dependencies. A separate JUnit Console run will verify the compiled test against native PostgreSQL and Spring HTTP.
+
+Phase 11 stacks on the unmerged Phase 10 PR #10, parent checkpoint `d2034d7a5c07a3c1e3acc7357aa85e90a6ef5a6f`. Execute the positive authorization and provenance matrix on the migrated database.
