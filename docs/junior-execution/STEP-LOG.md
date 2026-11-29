@@ -1903,3 +1903,11 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Expected and observed** — The same JUnit run observed empty 404 for foreign and absent ticket detail and ordinary or downgraded posture sessions, matching absent/foreign asset denials, 403 for missing CSRF and unavailable upload/evidence routes, empty 413 for a 4097-byte form and empty 429 with Retry-After 60 on request 31. Foreign/malformed internal import and an unselected verifier left the fingerprint unchanged. Redacted debug markers were present. Public filename handling awaits a registered route, signed producer input and independent review.
 - **Revision and rollback** — Parent [0d2a91107da6](https://github.com/Edison3060/PatchIt/commit/0d2a91107da690908aec3d039ee7ad9fe7a352bd). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
 - **Next** — Inventory database archives, Flyway and evidence custody.
+
+
+### 2026-11-29T02:15:17Z | Session 21 | JR-206 | DONE
+- **Work and scope** — Inventory PostgreSQL and evidence recovery inputs
+- **Paths** — `docs/operations/RECOVERY-INVENTORY.md`, `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- **Expected and observed** — Inspected database volumes in both Compose files, Flyway safety options and V1–V19, V4 raw import bytes, V16/V17 opaque evidence references and the baseline tree. Verified that the baseline has no paired DB/media rehearsal or managed byte store. Impacted owners and evidence custody, retention, historical V2 checksums and recovery thresholds are recorded.
+- **Revision and rollback** — Parent [2f23c83571c2](https://github.com/Edison3060/PatchIt/commit/2f23c83571c2c4afa1b28dd0c5becb417fa5db14). PatchIt Builder Lead. Revert the JR checkpoint on the draft phase branch. Recovery tests use disposable resources only.
+- **Next** — Define the narrow synthetic archive and restore contract.
