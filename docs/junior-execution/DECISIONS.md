@@ -229,3 +229,7 @@ Use a fresh loopback-only target and a private synthetic bundle. Compare actual 
 ### Session 22 (2026-11-29) | Operational signals and CI gate candidate
 
 Adopt a candidate source-only CI gate with full action SHA pins, immutable image digests and disposable fixtures. Require the aggregate job after hosted verification and repository approval. Keep scanner or setup errors visible and avoid suppressions. Keep source and tenant evidence out of operational telemetry using enumerated labels, server trace IDs and bounded per-process samples. A risk policy disclosure is read-only under the existing role, evidence and policy decisions. Review alert routing, retention, security and screen reader behavior before release.
+
+### Session 23 · DEC-04/08 · Preserve provenance at the offline boundaries
+
+Use the existing producer-owned legacy projection for synthetic receiver verification and the existing internal services for ticket creation. Keep the native JudgeIt format outside the receiver until policy and compatibility are approved. Probe GaugeIt with the exact original bytes, preserving the unsigned assurance and source cutoff. Translating to GaugeIt's synthetic namespace would conceal the measured mismatch. Keep release gates in force.

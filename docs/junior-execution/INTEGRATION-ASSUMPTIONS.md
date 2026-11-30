@@ -202,3 +202,9 @@ PatchIt owns patchit-posture-export/0 under DEC-08. The local compatibility chec
 ### 2026-11-29T02:09:01Z · JR-202
 
 JudgeIt Phase 11 commit 04fc2f9509fc25591daebe900e8afc89021a4e46 provides a provisional judgeit-remediation/1 shape with CVSS 4.0 and finalized metadata. This checkpoint uses PatchIt's local patchit-judgeit/1 fixture. JudgeIt and PatchIt owners still need to reconcile the published version, signed recipient binding and semantic fields. A fixture check does not count as producer interoperability.
+
+### Session 23 · INT-001/003 · Provisional source probes
+
+JR-221–225 used JudgeIt's synthetic compatibility projection at `527ab4f839cda2a376d10d0777f7b6d9acb1fee2` for `patchit-judgeit/0`. PostgreSQL preserved source IDs and the second-precision deadline through explicit asset binding and durable ticket replay. Native `judgeit-remediation/1` was refused. Authentic signed JSON, version and SLA precision agreement, issuer and tenant binding, and fixture privacy remain open.
+
+JR-226–230 used the generated monthly preview bytes and the GaugeIt parser at `2c46ab5cf37c485ede8c34b1bc814f1658fbab3e`. Its own synthetic control passed. The unsigned PatchIt preview returned `INVALID_FIELDS`. The local preview tested scope, counts, replay, overlap and incomplete cutoff. Signed export, method and freshness approval, tenant mapping and durable ingest remain open. See [Session 23 review](../phase-12/SESSION-23-REVIEW.md).
