@@ -822,3 +822,9 @@ Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e758
 Added a guarded loopback Spring and PostgreSQL harness for the legacy projection, internal import, asset enrollment, explicit association and ticket creation. Target 21 test compilation and the isolated positive case passed on PostgreSQL 17.12 and Flyway V1–V19. The committed harness also contains the verified negative branches. No migration, dependency or runtime route was needed.
 
 Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `59cf80c59588309ed3e7202647e0e8e9913216f2`. JR-224 logs the durable positive results.
+
+### 2026-11-30T18:19:07.445Z · Session 23 · JR-224 · IN REVIEW
+
+Staged two candidates and created two distinct tickets for one finding across two reviewed assets. Exact import replay reused the batch and ticket replay added no rows or audit events. The targeted Maven test passed 1/1. JDBC observed one batch, one raw payload, two candidates, two links, two tickets and two creation audit events. The original finding and log UUIDs and UTC deadline were preserved.
+
+Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `521326b8f3091dbb727b13bc677322774b9b8fec`. JR-225 records receiver refusals and database state.

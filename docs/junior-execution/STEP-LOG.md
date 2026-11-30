@@ -2035,3 +2035,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Verification — Target 21 test compilation and the isolated positive case passed on PostgreSQL 17.12 and Flyway V1–V19. The committed harness also contains the verified negative branches. No migration, dependency or runtime route was needed.
 - Owner and rollback — PatchIt Builder Lead. Parent `59cf80c59588309ed3e7202647e0e8e9913216f2`. Revert the JR checkpoint on the draft branch if required.
 - Next — JR-224 logs the durable positive results.
+
+### 2026-11-30T18:19:07.445Z | Session 23 | JR-224 | IN REVIEW
+
+- Scope and observed result — Staged two candidates and created two distinct tickets for one finding across two reviewed assets. Exact import replay reused the batch and ticket replay added no rows or audit events.
+- Verification — The targeted Maven test passed 1/1. JDBC observed one batch, one raw payload, two candidates, two links, two tickets and two creation audit events. The original finding and log UUIDs and UTC deadline were preserved.
+- Owner and rollback — PatchIt Builder Lead. Parent `521326b8f3091dbb727b13bc677322774b9b8fec`. Revert the JR checkpoint on the draft branch if required.
+- Next — JR-225 records receiver refusals and database state.
