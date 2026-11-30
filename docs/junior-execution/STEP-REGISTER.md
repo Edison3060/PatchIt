@@ -231,7 +231,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-225 | Test JudgeIt → PatchIt actual sample failure case | 23 | IN REVIEW | Verified rejection of unsupported version, wrong source, native format, incomplete JSON, unbound issuer, foreign tenant and changed deadline under an existing export ID. All six persisted projections matched their earlier fingerprint. | 2026-11-30 |
 | JR-226 | Inventory PatchIt → GaugeIt actual sample inputs | 23 | DONE | Pinned GaugeIt at 2c46ab5cf37c and read the actual metric parser, persistence entry point and synthetic fixture. Read the PatchIt aggregation and export owners. | 2026-11-30 |
 | JR-227 | Freeze PatchIt → GaugeIt actual sample interface | 23 | IN REVIEW | Documented the producer-owned monthly aggregate, content-derived ID, tenant scope and unverified freshness. The existing strict contract keeps the source and assurance visible. | 2026-11-30 |
-| JR-228 | Implement PatchIt → GaugeIt actual sample owner | 23 | NOT STARTED | — | — |
+| JR-228 | Implement PatchIt → GaugeIt actual sample owner | 23 | IN REVIEW | Extended the offline contract check to assert the exact month, eligible assets and tickets, open tickets, exposures, content ID, assurance and freshness. Added the generated-byte replay and incomplete-cutoff case. | 2026-11-30 |
 | JR-229 | Test PatchIt → GaugeIt actual sample happy case | 23 | NOT STARTED | — | — |
 | JR-230 | Test PatchIt → GaugeIt actual sample failure case | 23 | NOT STARTED | — | — |
 | JR-231 | Inventory Performance, security and release CI inputs | 24 | NOT STARTED | — | — |

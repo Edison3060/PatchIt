@@ -100,10 +100,38 @@ class PostureContractTest(unittest.TestCase):
         self.assertEqual(snapshot["denominator"], {"eligibleAssets": 2, "eligibleTickets": 3})
         self.assertEqual(snapshot["exclusions"], dict.fromkeys(
             ("unenrolledAssets", "retiredAssets", "unboundTickets", "outOfCohortTickets"), 0))
+        self.assertEqual(snapshot["period"], {
+            "startUtc": "2025-02-01T00:00:00Z", "endExclusiveUtc": "2025-03-01T00:00:00Z"})
         self.assertEqual(snapshot["period"]["endExclusiveUtc"], snapshot["sourceCutoffUtc"])
+        self.assertEqual(snapshot["summary"]["exposedAssetsAtCutoff"], 1)
+        self.assertEqual(snapshot["summary"]["openTicketsAtCutoff"], 2)
         self.assertEqual(snapshot["summary"]["verifiedClosedInPeriod"], 2)
         self.assertEqual(snapshot["summary"]["meanVerifiedRemediationSeconds"], 259200)
-        self.assertEqual(snapshot["provenance"]["freshness"], "SOURCE_UNVERIFIED")
+        self.assertEqual(snapshot["snapshotId"], content_id(snapshot))
+        self.assertEqual(snapshot["provenance"], {
+            "sourceApp": "PatchIt", "assurance": "UNSIGNED_PREVIEW", "freshness": "SOURCE_UNVERIFIED"})
+
+
+    @unittest.skipUnless(os.getenv("PATCHIT_TEST_POSTURE_EXPORT_PATH"),
+                         "Give PATCHIT_TEST_POSTURE_EXPORT_PATH for the PostgreSQL fixture output")
+    def test_application_bytes_replay_and_period_refusals(self):
+        raw = Path(os.environ["PATCHIT_TEST_POSTURE_EXPORT_PATH"]).read_bytes()
+        ledger = PreviewLedger(TENANT)
+        self.assertEqual(ledger.accept(raw), "IMPORTED")
+        self.assertEqual(ledger.accept(raw), "DUPLICATE")
+
+        changed = json.loads(raw)
+        changed["exclusions"]["unboundTickets"] += 1
+        with self.assertRaisesRegex(ValueError, "^OVERLAPPING_WINDOW$"):
+            ledger.accept(self.with_content_id(changed))
+
+        stale = json.loads(raw)
+        stale["sourceCutoffUtc"] = stale["period"]["startUtc"]
+        with self.assertRaisesRegex(ValueError, "^INVALID_CUTOFF$"):
+            ledger.accept(self.with_content_id(stale))
+
+        self.assertEqual(ledger.snapshot_count, 1)
+        self.assertEqual(ledger.accept(raw), "DUPLICATE")
 
 
 if __name__ == "__main__":
