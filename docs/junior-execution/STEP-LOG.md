@@ -2070,3 +2070,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Verification — The generated-byte Python suite passed 7/7 tests. PostgreSQL posture tests passed 7/7 and guarded download validation passed 2/2. The application schema and download route retain their existing behavior.
 - Owner and rollback — PatchIt Builder Lead. Parent `4f438386b27e50a0f621dbad8920707e6ce0a868`. Revert the JR checkpoint on the draft branch if required.
 - Next — JR-229 records the probe against the real GaugeIt parser.
+
+### 2026-11-30T18:19:31.081Z | Session 23 | JR-229 | IN REVIEW
+
+- Scope and observed result — Reconciled February 2025 output against two eligible assets, three tickets, one exposed asset, two open tickets, two verified closures and MTTR of 259200 seconds. The cutoff was March 1 UTC and the ID was stable.
+- Verification — Java 21 ran the actual GaugeIt Phase 12 parser with its synthetic control and the PatchIt output. The control passed. PatchIt bytes returned INVALID_FIELDS. The newer GaugeIt head retained the same reader sources.
+- Owner and rollback — PatchIt Builder Lead. Parent `9341473d5ad2ee0a9b5c98387caa3cc0dcf3f1ba`. Revert the JR checkpoint on the draft branch if required.
+- Next — JR-230 records duplicate, overlap and cutoff behavior and the handoff.

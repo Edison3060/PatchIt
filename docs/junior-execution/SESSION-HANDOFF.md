@@ -852,3 +852,9 @@ Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e758
 Extended the offline contract check to assert the exact month, eligible assets and tickets, open tickets, exposures, content ID, assurance and freshness. Added the generated-byte replay and incomplete-cutoff case. The generated-byte Python suite passed 7/7 tests. PostgreSQL posture tests passed 7/7 and guarded download validation passed 2/2. The application schema and download route retain their existing behavior.
 
 Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `4f438386b27e50a0f621dbad8920707e6ce0a868`. JR-229 records the probe against the real GaugeIt parser.
+
+### 2026-11-30T18:19:31.081Z · Session 23 · JR-229 · IN REVIEW
+
+Reconciled February 2025 output against two eligible assets, three tickets, one exposed asset, two open tickets, two verified closures and MTTR of 259200 seconds. The cutoff was March 1 UTC and the ID was stable. Java 21 ran the actual GaugeIt Phase 12 parser with its synthetic control and the PatchIt output. The control passed. PatchIt bytes returned INVALID_FIELDS. The newer GaugeIt head retained the same reader sources.
+
+Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `9341473d5ad2ee0a9b5c98387caa3cc0dcf3f1ba`. JR-230 records duplicate, overlap and cutoff behavior and the handoff.
