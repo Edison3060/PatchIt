@@ -810,3 +810,9 @@ Phase 11 acceptance still requires hosted CI and scan artifacts, enforced requir
 Pinned JudgeIt Phase 12 at 527ab4f839cd and PatchIt Phase 11 at 5d59428e633f. Located the producer legacy projection, native finalized schema, internal import journal and reviewed asset and ticket services. Read pinned source trees and JudgeIt evidence. The native CVSS 4.0 and exact SLA fields differ from the receiver contract. The legacy projection carries one finding and log, two asset references and UTC dueAt. Signed binding and privacy remain open. A branch audit found that the first checkpoint writer misrouted evidence to numeric paths. Restored the clean Phase 11 tree as the basis of this fast-forward corrective checkpoint.
 
 Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `f7126ea76c1c1d47e213277d309610f30f6fe457`. JR-222 records the existing provisional receiver boundary.
+
+### 2026-11-30T18:18:58.460Z · Session 23 · JR-222 · IN REVIEW
+
+Pinned the JudgeIt legacy synthetic projection and native rejection control. The receiver accepted the exact finding, log, tenant, issuer and deadline fields in the projection. Python Draft 2020-12 with FormatChecker accepted the projected fixture and rejected the native fixture. The native SLA precision and CVSS 4.0 remain outside the local contract. Signed cross-app approval is pending.
+
+Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `2bb549d48c160655ff1a2488f52a62e1a86cbca4`. JR-223 adds a PostgreSQL harness through the existing owners.

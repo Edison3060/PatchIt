@@ -2021,3 +2021,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Verification — Read pinned source trees and JudgeIt evidence. The native CVSS 4.0 and exact SLA fields differ from the receiver contract. The legacy projection carries one finding and log, two asset references and UTC dueAt. Signed binding and privacy remain open. A branch audit found that the first checkpoint writer misrouted evidence to numeric paths. Restored the clean Phase 11 tree as the basis of this fast-forward corrective checkpoint.
 - Owner and rollback — PatchIt Builder Lead. Parent `f7126ea76c1c1d47e213277d309610f30f6fe457`. Revert the JR checkpoint on the draft branch if required.
 - Next — JR-222 records the existing provisional receiver boundary.
+
+### 2026-11-30T18:18:58.460Z | Session 23 | JR-222 | IN REVIEW
+
+- Scope and observed result — Pinned the JudgeIt legacy synthetic projection and native rejection control. The receiver accepted the exact finding, log, tenant, issuer and deadline fields in the projection.
+- Verification — Python Draft 2020-12 with FormatChecker accepted the projected fixture and rejected the native fixture. The native SLA precision and CVSS 4.0 remain outside the local contract. Signed cross-app approval is pending.
+- Owner and rollback — PatchIt Builder Lead. Parent `2bb549d48c160655ff1a2488f52a62e1a86cbca4`. Revert the JR checkpoint on the draft branch if required.
+- Next — JR-223 adds a PostgreSQL harness through the existing owners.
