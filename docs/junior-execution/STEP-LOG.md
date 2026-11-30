@@ -2042,3 +2042,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Verification — The targeted Maven test passed 1/1. JDBC observed one batch, one raw payload, two candidates, two links, two tickets and two creation audit events. The original finding and log UUIDs and UTC deadline were preserved.
 - Owner and rollback — PatchIt Builder Lead. Parent `521326b8f3091dbb727b13bc677322774b9b8fec`. Revert the JR checkpoint on the draft branch if required.
 - Next — JR-225 records receiver refusals and database state.
+
+### 2026-11-30T18:19:11.707Z | Session 23 | JR-225 | IN REVIEW
+
+- Scope and observed result — Verified rejection of unsupported version, wrong source, native format, incomplete JSON, unbound issuer, foreign tenant and changed deadline under an existing export ID. All six persisted projections matched their earlier fingerprint.
+- Verification — Maven passed 39 cases with one separate recovery skip. The fixed debug marker appeared and the finding UUID and unbound issuer were absent from captured output. Corrected the malformed JSON diagnostic assertion after two initial failures.
+- Owner and rollback — PatchIt Builder Lead. Parent `bc5f3eba8027a71678134b9d1b8c66beee03840f`. Revert the JR checkpoint on the draft branch if required.
+- Next — JR-226 inventories the posture exporter and GaugeIt parser.

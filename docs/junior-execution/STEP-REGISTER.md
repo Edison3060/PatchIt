@@ -228,7 +228,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-222 | Freeze JudgeIt → PatchIt actual sample interface | 23 | IN REVIEW | Pinned the JudgeIt legacy synthetic projection and native rejection control. The receiver accepted the exact finding, log, tenant, issuer and deadline fields in the projection. | 2026-11-30 |
 | JR-223 | Implement JudgeIt → PatchIt actual sample owner | 23 | IN REVIEW | Added a guarded loopback Spring and PostgreSQL harness for the legacy projection, internal import, asset enrollment, explicit association and ticket creation. | 2026-11-30 |
 | JR-224 | Test JudgeIt → PatchIt actual sample happy case | 23 | IN REVIEW | Staged two candidates and created two distinct tickets for one finding across two reviewed assets. Exact import replay reused the batch and ticket replay added no rows or audit events. | 2026-11-30 |
-| JR-225 | Test JudgeIt → PatchIt actual sample failure case | 23 | NOT STARTED | — | — |
+| JR-225 | Test JudgeIt → PatchIt actual sample failure case | 23 | IN REVIEW | Verified rejection of unsupported version, wrong source, native format, incomplete JSON, unbound issuer, foreign tenant and changed deadline under an existing export ID. All six persisted projections matched their earlier fingerprint. | 2026-11-30 |
 | JR-226 | Inventory PatchIt → GaugeIt actual sample inputs | 23 | NOT STARTED | — | — |
 | JR-227 | Freeze PatchIt → GaugeIt actual sample interface | 23 | NOT STARTED | — | — |
 | JR-228 | Implement PatchIt → GaugeIt actual sample owner | 23 | NOT STARTED | — | — |

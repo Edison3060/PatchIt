@@ -828,3 +828,9 @@ Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e758
 Staged two candidates and created two distinct tickets for one finding across two reviewed assets. Exact import replay reused the batch and ticket replay added no rows or audit events. The targeted Maven test passed 1/1. JDBC observed one batch, one raw payload, two candidates, two links, two tickets and two creation audit events. The original finding and log UUIDs and UTC deadline were preserved.
 
 Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `521326b8f3091dbb727b13bc677322774b9b8fec`. JR-225 records receiver refusals and database state.
+
+### 2026-11-30T18:19:11.707Z · Session 23 · JR-225 · IN REVIEW
+
+Verified rejection of unsupported version, wrong source, native format, incomplete JSON, unbound issuer, foreign tenant and changed deadline under an existing export ID. All six persisted projections matched their earlier fingerprint. Maven passed 39 cases with one separate recovery skip. The fixed debug marker appeared and the finding UUID and unbound issuer were absent from captured output. Corrected the malformed JSON diagnostic assertion after two initial failures.
+
+Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `bc5f3eba8027a71678134b9d1b8c66beee03840f`. JR-226 inventories the posture exporter and GaugeIt parser.
