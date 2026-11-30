@@ -2015,72 +2015,9 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - **Revision and rollback** — Parent [0eadde420a5d](https://github.com/Edison3060/PatchIt/commit/0eadde420a5da323b5ceb68aa1007139406141be). Owner PatchIt Builder Lead. Revert the JR checkpoint on the draft branch to roll back the locale fallback and test changes.
 - **Next** — Verify all ten pushed JR checkpoints and Phase 11 gates. After the controller advances, separately authorized Session 23 starts JR-221 on Phase 12 stacked on unmerged Phase 11.
 
-### 2026-11-30T18:09:28.526Z | Session 23 | JR-221 | DONE
+### 2026-11-30T18:18:54.111Z | Session 23 | JR-221 | DONE
 
-- Scope and observed result — P
-- Verification — i
-- Owner and rollback — PatchIt Builder Lead. Parent `5d59428e633f25f176236962cdd96a5c040e7584`. Revert the JR checkpoint on the draft branch if required.
-- Next — n
-
-### 2026-11-30T18:10:39.274Z | Session 23 | JR-222 | IN REVIEW
-
-- Scope and observed result — P
-- Verification — i
-- Owner and rollback — PatchIt Builder Lead. Parent `2de762fab6bbdc3bcd7908a055d989a22ba28e70`. Revert the JR checkpoint on the draft branch if required.
-- Next — n
-
-### 2026-11-30T18:13:55.441Z | Session 23 | JR-223 | IN REVIEW
-
-- Scope and observed result — A
-- Verification — d
-- Owner and rollback — PatchIt Builder Lead. Parent `2451007eb2d87e4c836d42007865ca9d136cf7e5`. Revert the JR checkpoint on the draft branch if required.
-- Next — d
-
-### 2026-11-30T18:14:00.693Z | Session 23 | JR-224 | IN REVIEW
-
-- Scope and observed result — P
-- Verification — r
-- Owner and rollback — PatchIt Builder Lead. Parent `7d6abb7c03e01624f7b382eb85bb6a51ea0fad09`. Revert the JR checkpoint on the draft branch if required.
-- Next — o
-
-### 2026-11-30T18:15:01.693Z | Session 23 | JR-225 | IN REVIEW
-
-- Scope and observed result — V
-- Verification — e
-- Owner and rollback — PatchIt Builder Lead. Parent `af85fd4db2608e83faec65f354a32285d8e9bca9`. Revert the JR checkpoint on the draft branch if required.
-- Next — r
-
-### 2026-11-30T18:15:06.571Z | Session 23 | JR-226 | DONE
-
-- Scope and observed result — P
-- Verification — i
-- Owner and rollback — PatchIt Builder Lead. Parent `32353947c34c89065d69d7a88e2eeb95ec63082e`. Revert the JR checkpoint on the draft branch if required.
-- Next — n
-
-### 2026-11-30T18:15:53.528Z | Session 23 | JR-227 | IN REVIEW
-
-- Scope and observed result — D
-- Verification — o
-- Owner and rollback — PatchIt Builder Lead. Parent `e67f7e01bf45c236ddf3db295e79568079d349be`. Revert the JR checkpoint on the draft branch if required.
-- Next — c
-
-### 2026-11-30T18:15:58.065Z | Session 23 | JR-228 | IN REVIEW
-
-- Scope and observed result — E
-- Verification — x
-- Owner and rollback — PatchIt Builder Lead. Parent `070b9d88131b1a7aafd6681afef21f9b827d321b`. Revert the JR checkpoint on the draft branch if required.
-- Next — t
-
-### 2026-11-30T18:16:03.706Z | Session 23 | JR-229 | IN REVIEW
-
-- Scope and observed result — R
-- Verification — e
-- Owner and rollback — PatchIt Builder Lead. Parent `f07654e2663d412b9b3dbd126337d380866b724c`. Revert the JR checkpoint on the draft branch if required.
-- Next — c
-
-### 2026-11-30T18:17:34.226Z | Session 23 | JR-230 | IN REVIEW
-
-- Scope and observed result — T
-- Verification — h
-- Owner and rollback — PatchIt Builder Lead. Parent `ad63e951d3d8eec189658cab83972f98a24ab22f`. Revert the JR checkpoint on the draft branch if required.
-- Next — e
+- Scope and observed result — Pinned JudgeIt Phase 12 at 527ab4f839cd and PatchIt Phase 11 at 5d59428e633f. Located the producer legacy projection, native finalized schema, internal import journal and reviewed asset and ticket services.
+- Verification — Read pinned source trees and JudgeIt evidence. The native CVSS 4.0 and exact SLA fields differ from the receiver contract. The legacy projection carries one finding and log, two asset references and UTC dueAt. Signed binding and privacy remain open. A branch audit found that the first checkpoint writer misrouted evidence to numeric paths. Restored the clean Phase 11 tree as the basis of this fast-forward corrective checkpoint.
+- Owner and rollback — PatchIt Builder Lead. Parent `f7126ea76c1c1d47e213277d309610f30f6fe457`. Revert the JR checkpoint on the draft branch if required.
+- Next — JR-222 records the existing provisional receiver boundary.

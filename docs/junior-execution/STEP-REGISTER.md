@@ -224,16 +224,16 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-218 | Implement Observability and accessibility owner | 22 | IN REVIEW | Implement bounded ticket telemetry and risk disclosure | 2026-11-29 |
 | JR-219 | Test Observability and accessibility happy case | 22 | IN REVIEW | Verify scoped ticket trace and mobile keyboard disclosure | 2026-11-29 |
 | JR-220 | Test Observability and accessibility failure case | 22 | IN REVIEW | Verified ticket denial redaction, bounded logs and mobile keyboard recovery. Fixed invalid-locale rendering. Hosted CI and independent review pending. | 2026-11-30 |
-| JR-221 | Inventory JudgeIt → PatchIt actual sample inputs | 23 | DONE | P | 2026-11-30 |
-| JR-222 | Freeze JudgeIt → PatchIt actual sample interface | 23 | IN REVIEW | P | 2026-11-30 |
-| JR-223 | Implement JudgeIt → PatchIt actual sample owner | 23 | IN REVIEW | A | 2026-11-30 |
-| JR-224 | Test JudgeIt → PatchIt actual sample happy case | 23 | IN REVIEW | P | 2026-11-30 |
-| JR-225 | Test JudgeIt → PatchIt actual sample failure case | 23 | IN REVIEW | V | 2026-11-30 |
-| JR-226 | Inventory PatchIt → GaugeIt actual sample inputs | 23 | DONE | P | 2026-11-30 |
-| JR-227 | Freeze PatchIt → GaugeIt actual sample interface | 23 | IN REVIEW | D | 2026-11-30 |
-| JR-228 | Implement PatchIt → GaugeIt actual sample owner | 23 | IN REVIEW | E | 2026-11-30 |
-| JR-229 | Test PatchIt → GaugeIt actual sample happy case | 23 | IN REVIEW | R | 2026-11-30 |
-| JR-230 | Test PatchIt → GaugeIt actual sample failure case | 23 | IN REVIEW | T | 2026-11-30 |
+| JR-221 | Inventory JudgeIt → PatchIt actual sample inputs | 23 | DONE | Pinned JudgeIt Phase 12 at 527ab4f839cd and PatchIt Phase 11 at 5d59428e633f. Located the producer legacy projection, native finalized schema, internal import journal and reviewed asset and ticket services. | 2026-11-30 |
+| JR-222 | Freeze JudgeIt → PatchIt actual sample interface | 23 | NOT STARTED | — | — |
+| JR-223 | Implement JudgeIt → PatchIt actual sample owner | 23 | NOT STARTED | — | — |
+| JR-224 | Test JudgeIt → PatchIt actual sample happy case | 23 | NOT STARTED | — | — |
+| JR-225 | Test JudgeIt → PatchIt actual sample failure case | 23 | NOT STARTED | — | — |
+| JR-226 | Inventory PatchIt → GaugeIt actual sample inputs | 23 | NOT STARTED | — | — |
+| JR-227 | Freeze PatchIt → GaugeIt actual sample interface | 23 | NOT STARTED | — | — |
+| JR-228 | Implement PatchIt → GaugeIt actual sample owner | 23 | NOT STARTED | — | — |
+| JR-229 | Test PatchIt → GaugeIt actual sample happy case | 23 | NOT STARTED | — | — |
+| JR-230 | Test PatchIt → GaugeIt actual sample failure case | 23 | NOT STARTED | — | — |
 | JR-231 | Inventory Performance, security and release CI inputs | 24 | NOT STARTED | — | — |
 | JR-232 | Freeze Performance, security and release CI interface | 24 | NOT STARTED | — | — |
 | JR-233 | Implement Performance, security and release CI owner | 24 | NOT STARTED | — | — |
