@@ -834,3 +834,9 @@ Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e758
 Verified rejection of unsupported version, wrong source, native format, incomplete JSON, unbound issuer, foreign tenant and changed deadline under an existing export ID. All six persisted projections matched their earlier fingerprint. Maven passed 39 cases with one separate recovery skip. The fixed debug marker appeared and the finding UUID and unbound issuer were absent from captured output. Corrected the malformed JSON diagnostic assertion after two initial failures.
 
 Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `bc5f3eba8027a71678134b9d1b8c66beee03840f`. JR-226 inventories the posture exporter and GaugeIt parser.
+
+### 2026-11-30T18:19:17.005Z · Session 23 · JR-226 · DONE
+
+Pinned GaugeIt at 2c46ab5cf37c and read the actual metric parser, persistence entry point and synthetic fixture. Read the PatchIt aggregation and export owners. GaugeIt uses its synthetic namespace and strict envelope, and journals raw-byte replay. PatchIt uses a canonical content ID and explicit unverified freshness. DEC-08 and INT-003 remain open for signed publication, method, tenant crosswalk and durable deduplication.
+
+Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `040da263574678a4957e5124db0dffef41257b24`. JR-227 records the producer contract and consumer acceptance boundary.
