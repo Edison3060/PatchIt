@@ -229,7 +229,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-223 | Implement JudgeIt → PatchIt actual sample owner | 23 | IN REVIEW | A | 2026-11-30 |
 | JR-224 | Test JudgeIt → PatchIt actual sample happy case | 23 | IN REVIEW | P | 2026-11-30 |
 | JR-225 | Test JudgeIt → PatchIt actual sample failure case | 23 | IN REVIEW | V | 2026-11-30 |
-| JR-226 | Inventory PatchIt → GaugeIt actual sample inputs | 23 | NOT STARTED | — | — |
+| JR-226 | Inventory PatchIt → GaugeIt actual sample inputs | 23 | DONE | P | 2026-11-30 |
 | JR-227 | Freeze PatchIt → GaugeIt actual sample interface | 23 | NOT STARTED | — | — |
 | JR-228 | Implement PatchIt → GaugeIt actual sample owner | 23 | NOT STARTED | — | — |
 | JR-229 | Test PatchIt → GaugeIt actual sample happy case | 23 | NOT STARTED | — | — |
