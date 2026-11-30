@@ -226,7 +226,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-220 | Test Observability and accessibility failure case | 22 | IN REVIEW | Verified ticket denial redaction, bounded logs and mobile keyboard recovery. Fixed invalid-locale rendering. Hosted CI and independent review pending. | 2026-11-30 |
 | JR-221 | Inventory JudgeIt → PatchIt actual sample inputs | 23 | DONE | Pinned JudgeIt Phase 12 at 527ab4f839cd and PatchIt Phase 11 at 5d59428e633f. Located the producer legacy projection, native finalized schema, internal import journal and reviewed asset and ticket services. | 2026-11-30 |
 | JR-222 | Freeze JudgeIt → PatchIt actual sample interface | 23 | IN REVIEW | Pinned the JudgeIt legacy synthetic projection and native rejection control. The receiver accepted the exact finding, log, tenant, issuer and deadline fields in the projection. | 2026-11-30 |
-| JR-223 | Implement JudgeIt → PatchIt actual sample owner | 23 | NOT STARTED | — | — |
+| JR-223 | Implement JudgeIt → PatchIt actual sample owner | 23 | IN REVIEW | Added a guarded loopback Spring and PostgreSQL harness for the legacy projection, internal import, asset enrollment, explicit association and ticket creation. | 2026-11-30 |
 | JR-224 | Test JudgeIt → PatchIt actual sample happy case | 23 | NOT STARTED | — | — |
 | JR-225 | Test JudgeIt → PatchIt actual sample failure case | 23 | NOT STARTED | — | — |
 | JR-226 | Inventory PatchIt → GaugeIt actual sample inputs | 23 | NOT STARTED | — | — |

@@ -2028,3 +2028,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 - Verification — Python Draft 2020-12 with FormatChecker accepted the projected fixture and rejected the native fixture. The native SLA precision and CVSS 4.0 remain outside the local contract. Signed cross-app approval is pending.
 - Owner and rollback — PatchIt Builder Lead. Parent `2bb549d48c160655ff1a2488f52a62e1a86cbca4`. Revert the JR checkpoint on the draft branch if required.
 - Next — JR-223 adds a PostgreSQL harness through the existing owners.
+
+### 2026-11-30T18:19:02.830Z | Session 23 | JR-223 | IN REVIEW
+
+- Scope and observed result — Added a guarded loopback Spring and PostgreSQL harness for the legacy projection, internal import, asset enrollment, explicit association and ticket creation.
+- Verification — Target 21 test compilation and the isolated positive case passed on PostgreSQL 17.12 and Flyway V1–V19. The committed harness also contains the verified negative branches. No migration, dependency or runtime route was needed.
+- Owner and rollback — PatchIt Builder Lead. Parent `59cf80c59588309ed3e7202647e0e8e9913216f2`. Revert the JR checkpoint on the draft branch if required.
+- Next — JR-224 logs the durable positive results.

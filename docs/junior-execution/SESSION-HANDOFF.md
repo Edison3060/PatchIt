@@ -816,3 +816,9 @@ Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e758
 Pinned the JudgeIt legacy synthetic projection and native rejection control. The receiver accepted the exact finding, log, tenant, issuer and deadline fields in the projection. Python Draft 2020-12 with FormatChecker accepted the projected fixture and rejected the native fixture. The native SLA precision and CVSS 4.0 remain outside the local contract. Signed cross-app approval is pending.
 
 Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `2bb549d48c160655ff1a2488f52a62e1a86cbca4`. JR-223 adds a PostgreSQL harness through the existing owners.
+
+### 2026-11-30T18:19:02.830Z · Session 23 · JR-223 · IN REVIEW
+
+Added a guarded loopback Spring and PostgreSQL harness for the legacy projection, internal import, asset enrollment, explicit association and ticket creation. Target 21 test compilation and the isolated positive case passed on PostgreSQL 17.12 and Flyway V1–V19. The committed harness also contains the verified negative branches. No migration, dependency or runtime route was needed.
+
+Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Current checkpoint parent `59cf80c59588309ed3e7202647e0e8e9913216f2`. JR-224 logs the durable positive results.
