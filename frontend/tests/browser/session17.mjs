@@ -8,11 +8,20 @@ const sourceAddress = { board: '127.0.0.31', 'board-network': '127.0.0.32', deta
 const browserPath = process.env.PATCHIT_TEST_CHROMIUM;
 const { chromium } = await import(pathToFileURL(process.env.PATCHIT_TEST_PLAYWRIGHT).href);
 process.env.VITE_API_BASE_PATH = '/api';
+const detailPath = `/api/tickets/${ticketId}/detail`;
+let denyDetail = false;
 
 const server = await createServer({
   configFile: false,
   root: fileURLToPath(new URL('../../', import.meta.url)),
-  server: { host: '127.0.0.1', port: 0, proxy: { '/api': { target: `http://127.0.0.1:${port}`, localAddress: sourceAddress } } }
+  server: { host: '127.0.0.1', port: 0, proxy: {
+    '/api': {
+      target: `http://127.0.0.1:${port}`,
+      localAddress: sourceAddress,
+      rewrite: path => denyDetail && path === detailPath
+        ? '/api/tickets/00000000-0000-4000-8000-000000000022/detail' : path
+    }
+  } }
 });
 let browser;
 try {
@@ -27,8 +36,28 @@ try {
   await page.locator('input[autocomplete="current-password"]').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   if (detailScenario) {
-    const detail = page.getByRole('button', { name: `View details for ticket ${ticketId}` });
+    const detail = page.getByRole('button', { name: `View details for ticket ${ticketId}` })
+      .and(page.locator('button:enabled'));
     await detail.waitFor();
+    if (scenario === 'detail-safety') {
+      denyDetail = true;
+      await detail.focus();
+      const [denied] = await Promise.all([
+        page.waitForResponse(response => new URL(response.url()).pathname === detailPath),
+        page.keyboard.press('Enter')
+      ]);
+      assert.equal(denied.status(), 404);
+      await page.getByRole('alert').filter({ hasText: 'Ticket details are unavailable.' }).waitFor();
+      assert.equal(denied.headers()['cache-control'], 'no-store');
+      assert.equal(await page.locator('summary').filter({ hasText: /^Risk acceptance$/ }).count(), 0);
+      assert.equal(await page.getByRole('region', { name: 'Ticket audit' }).count(), 0);
+      await page.keyboard.press('Tab');
+      const back = page.getByRole('button', { name: 'Back to tickets' });
+      assert.equal(await back.evaluate(node => node === document.activeElement), true);
+      denyDetail = false;
+      await page.keyboard.press('Enter');
+      await detail.waitFor();
+    }
     await detail.focus();
     await page.keyboard.press('Enter');
     await page.getByRole('heading', { name: 'Ticket details' }).waitFor();

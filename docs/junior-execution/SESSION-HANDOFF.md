@@ -796,3 +796,11 @@ Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmer
 Verify scoped ticket trace and mobile keyboard disclosure. Maven targeted tests passed 3/3 on PostgreSQL 17.12/Flyway V1–V19 and Chromium Headless Shell 156.0.8078.79. Authenticated detail returned 200, preserved source finding ID, left database fingerprint unchanged and incremented the fixed counter with a matching generated trace. Browser opened and closed the named disclosure with keyboard, checked focus/reflow and preserved audit and revision. Standard Chromium failed at singleton socket; Headless Shell resolved it. Manual screen reader and operator alert review remain pending.
 
 Phase 11 continues on `work/patchit-phase-11` with draft PR #11 stacked on unmerged Phase 10. Parent `37a794cb8cfa92da5756f1c5aac8217cd31d50bf`. Verify denial redaction, bounded repeated logs, browser denial and Phase 11 gates.
+
+### 2026-11-30T02:11:27Z · Session 22 · JR-220 · IN REVIEW
+
+Phase 11 continues on `work/patchit-phase-11` in draft PR #11, stacked on unmerged Phase 10. Session 22 resumed at parent `0eadde420a5da323b5ceb68aa1007139406141be` under control checkpoint `2adc19407970478a5a66d114008411c4a9388386`. JR-211 and JR-216 are DONE. JR-212–215 and JR-217–220 are IN REVIEW. Read the [Session 22 review](../phase-11/SESSION-22-REVIEW.md) for exact tests and remaining decisions.
+
+Maven test passed 76 cases with one recovery check skipped, including six real Chromium scenarios. Node 34/34, lint, build and npm audit passed. Synthetic foreign ticket denial returned empty 404, logged only a generated trace with fixed labels, preserved the database fingerprint and kept risk and audit content unavailable while the keyboard Back action recovered. A formatter fallback addressed a real Chromium locale error without changing stored SLA provenance.
+
+Phase 11 acceptance still requires hosted CI and scan artifacts, enforced required checks, independent review, manual accessibility and approved operator alerts and retention. Carry prior Phase 10 acceptance, signed offline JudgeIt and GaugeIt contracts, evidence custody and owner security policy forward. The next independent assignment can start after controller persistence. Session 23 starts JR-221 on Phase 12 stacked on this unmerged Phase 11 branch.

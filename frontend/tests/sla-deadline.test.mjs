@@ -15,12 +15,15 @@ test('the SLA presentation renders the immutable UTC instant and an explicit use
   });
   try {
     const { default: SlaDeadline } = await vite.ssrLoadModule('/src/pages/SlaDeadline.tsx');
-    const render = dueAt => renderToStaticMarkup(createElement(SlaDeadline, {
-      dueAt, locale: 'en-GB', timeZone: 'Asia/Bangkok'
+    const render = (dueAt, locale = 'en-GB') => renderToStaticMarkup(createElement(SlaDeadline, {
+      dueAt, locale, timeZone: 'Asia/Bangkok'
     }));
     assert.match(render(fixture.tasks[0].dueAt),
       /UTC <time dateTime="2026-12-01T00:00:00Z">2026-12-01T00:00:00.000Z<\/time> · Local <time dateTime="2026-12-01T00:00:00Z">1 Dec 2026, 07:00:00 GMT\+7<\/time>/);
     assert.equal(render(fixture.tasks[1].dueAt), '<span>Deadline unknown</span>');
+    const fallback = render(fixture.tasks[0].dueAt, 'en-US@posix');
+    assert.match(fallback, /UTC <time[^>]*>2026-12-01T00:00:00\.000Z<\/time>/);
+    assert.match(fallback, /Local <time[^>]*>[^<]+<\/time>/);
   } finally {
     await vite.close();
   }

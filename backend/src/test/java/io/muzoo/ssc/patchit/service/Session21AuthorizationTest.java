@@ -98,7 +98,27 @@ class Session21AuthorizationTest {
             emptyResponse(404, get(client, app, EXPORT, readerCookie));
             String before = fingerprint(jdbc);
 
-            emptyResponse(404, get(client, app, "/api/tickets/" + other.ticketId() + "/detail", adminCookie));
+            String callerTrace = "synthetic-caller-trace-22";
+            String evidenceMarker = "synthetic-evidence-marker-22";
+            var denial = client.send(request(app,
+                    "/api/tickets/" + other.ticketId() + "/detail?probe=" + evidenceMarker, adminCookie)
+                    .header(TelemetryService.TRACE_HEADER, callerTrace).GET().build(),
+                    HttpResponse.BodyHandlers.ofString());
+            emptyResponse(404, denial);
+            String denialTrace = denial.headers().firstValue(TelemetryService.TRACE_HEADER).orElseThrow();
+            assertEquals(denialTrace, UUID.fromString(denialTrace).toString());
+            var rejected = app.getBean(MeterRegistry.class).get(TelemetryService.METRIC)
+                    .tags("operation", "detail", "result", "rejected").counter();
+            await().atMost(Duration.ofSeconds(3)).untilAsserted(() -> {
+                assertEquals(1.0, rejected.count());
+                assertTrue(log.getAll().contains("ticket_http operation=detail result=rejected trace=" + denialTrace));
+            });
+            String telemetryLog = String.join("\n", log.getAll().lines()
+                    .filter(line -> line.contains("ticket_http")).toList());
+            for (String sensitive : new String[]{callerTrace, evidenceMarker, adminCookie, secret,
+                    other.ticketId().toString(), local.admin().tenantId().toString(), FINDING.toString()}) {
+                assertFalse(telemetryLog.contains(sensitive));
+            }
             emptyResponse(404, get(client, app, "/api/tickets/" + UUID.randomUUID() + "/detail", adminCookie));
             var hiddenAsset = get(client, app, "/api/assets/" + other.assetId(), adminCookie);
             assertEquals(get(client, app, "/api/assets/" + UUID.randomUUID(), adminCookie).statusCode(),
