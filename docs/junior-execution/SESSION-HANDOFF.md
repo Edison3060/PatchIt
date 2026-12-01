@@ -904,3 +904,8 @@ Defined the private release and rollback evidence contract. JR-238 implements th
 ### 2026-12-01T06:13:07.442Z · Session 24 · JR-238 · IN REVIEW
 
 Implemented the offline private release evidence check. JR-239 verifies clean-checkout handoff and the positive record control. [Step log](STEP-LOG.md). Checkpoint parent `5c4b781bea652faa7e79a331da00f32a05c6fb62`.
+
+
+### 2026-12-01T06:14:21.256Z · Session 24 · JR-239 · IN REVIEW
+
+Verified the handoff reports the next unresolved release step. JR-240 confirms missing confirmation, producer proof and signed policy block release. [Step log](STEP-LOG.md). Checkpoint parent `fcef9f5315b8499c846e3a4bd1a56a4366e4a713`.

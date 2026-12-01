@@ -1,0 +1,7 @@
+# Phase 12 release handoff
+
+PatchIt Phase 12 is tracked in draft [PR #12](https://github.com/Edison3060/PatchIt/pull/12), stacked on draft PR #11. Phase 12 has inventory checkpoints and provisional implementation. Release acceptance is open. The first unresolved Phase 12 step is JR-222, pending a signed JudgeIt receiver contract and verified tenant binding. The prior Phase 11 acceptance gate is also open.
+
+From an authenticated clone, fetch the Phase 12 branch and check out the exact candidate in a clean worktree. Run `git status --porcelain` and record `git rev-parse HEAD` before rebuilding. Run `npm ci`, `npm run lint`, `npm test`, and `npm run build` in `frontend`. Provision fresh loopback databases as listed in the [workflow](../../.github/workflows/ci.yml) before executing `mvn -B -ntp -f backend/pom.xml verify`. Follow the workflow browser setup and recovery steps on an isolated runner. Preserve the exact revision, tool versions, required cases and build digests.
+
+Run `python3 scripts/check_private_release.py docs/phase-12/PRIVATE-RELEASE-EVIDENCE.json` with Python and jsonschema installed to see the current release record. Exit 2 means the release remains blocked. For rollback, submit a reviewed source revert on the draft branch and keep the previous artifacts. Follow the [disposable recovery procedure](../operations/RECOVERY-REHEARSAL.md) for PostgreSQL and paired synthetic media. A protected production rollback and release plan requires independent approval.
