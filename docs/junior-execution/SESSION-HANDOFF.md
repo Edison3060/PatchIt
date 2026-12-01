@@ -879,3 +879,8 @@ Defined the same-revision release CI contract. JR-233 wires the release evidence
 ### 2026-12-01T06:09:33.544Z · Session 24 · JR-233 · IN REVIEW
 
 Wired guarded browser, recovery and evidence checks into CI. JR-234 checks the passing evidence path and workload prerequisites. [Step log](STEP-LOG.md). Checkpoint parent `4f2d883f0be341988cafd8a5656d0ec048c58ed3`.
+
+
+### 2026-12-01T06:10:52.476Z · Session 24 · JR-234 · IN REVIEW
+
+Verified complete same-revision CI evidence locally. JR-235 exercises withheld and invalid evidence. [Step log](STEP-LOG.md). Checkpoint parent `38abfb8016c0c1f53fbe30ebf7d1055375e228d1`.

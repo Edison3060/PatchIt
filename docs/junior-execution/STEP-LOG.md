@@ -2105,3 +2105,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 Added the existing Session 23 synthetic handoff and six Chromium scenarios to the build job. Configured PostgreSQL 16 capture, negative restore controls, restore and application readback against a second disposable database. The evidence checker rejects hidden skips and mismatched Git revisions. Shell syntax, Python compile and YAML parse exited 0. Maven, browser, recovery and scanner behavior require an assigned runner. Rollback by reverting this source checkpoint.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `4f2d883f0be341988cafd8a5656d0ec048c58ed3`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). JR-234 checks the passing evidence path and workload prerequisites.
+
+
+### 2026-12-01T06:10:52.476Z · Session 24 · JR-234 · IN REVIEW
+
+Ran python3 scripts/test_ci_evidence.py CiEvidenceTest.test_complete_same_revision -v, exit 0. The checker returned all 15 required case identifiers from synthetic passing XML on an isolated Git commit and printed no private report contents. This verifies the evidence interface. The large import and retest workload and hosted memory budget remain unverified.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `38abfb8016c0c1f53fbe30ebf7d1055375e228d1`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). JR-235 exercises withheld and invalid evidence.
