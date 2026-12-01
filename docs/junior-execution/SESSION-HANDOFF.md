@@ -909,3 +909,8 @@ Implemented the offline private release evidence check. JR-239 verifies clean-ch
 ### 2026-12-01T06:14:21.256Z · Session 24 · JR-239 · IN REVIEW
 
 Verified the handoff reports the next unresolved release step. JR-240 confirms missing confirmation, producer proof and signed policy block release. [Step log](STEP-LOG.md). Checkpoint parent `fcef9f5315b8499c846e3a4bd1a56a4366e4a713`.
+
+
+### 2026-12-01T06:16:08.608Z · Session 24 · JR-234 · IN REVIEW
+
+Added a 250-task import budget and replay check. Resume the final JR-240 gate after current CI results. [Step log](STEP-LOG.md). Checkpoint parent `11616c35b99eef735eabbb85c7ab2ea18922ff70`.

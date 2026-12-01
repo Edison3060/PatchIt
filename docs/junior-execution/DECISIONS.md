@@ -243,3 +243,8 @@ Use the existing workflow and test owners. A Maven exit code can be green with g
 ### 2026-12-01T06:12:33.282Z · JR-237
 
 Keep release evidence separate from deployment. Report checked structure and evidence references while requiring independent attestation and preserving all unresolved suite decisions.
+
+
+### 2026-12-01T06:16:08.608Z · JR-234
+
+The 250-task and 30-second limits exercise a repeatable workload. The actual release workload, performance and memory criteria remain subject to owner acceptance.

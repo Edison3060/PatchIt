@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeout;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.muzoo.ssc.patchit.PatchItApplication;
@@ -14,7 +15,9 @@ import io.muzoo.ssc.patchit.security.TenantRole;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.DriverManager;
+import java.time.Duration;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -111,7 +114,41 @@ class Session23JudgeItHandoffTest {
                     ORDER BY asset_ref
                     """, String.class, TENANT, FINDING, OffsetDateTime.parse("2026-12-01T12:00:00Z")));
             verifyRejectedInputs(jdbc, importer, raw, log);
+            verifyBoundedImport(jdbc, importer);
         }
+    }
+
+    private static void verifyBoundedImport(JdbcTemplate jdbc, TaskImportService importer) {
+        int taskCount = 250;
+        UUID tenant = UUID.randomUUID();
+        UUID export = UUID.randomUUID();
+        administrator(jdbc, tenant);
+        var tasks = new ArrayList<String>(taskCount);
+        for (int index = 0; index < taskCount; index++) {
+            UUID finding = new UUID(0x4000L, Long.MIN_VALUE + index);
+            tasks.add("""
+                    {"sourceFindingId":"%s","sourceLogIds":["%s"],"assetRef":"synthetic:bulk-%d",
+                     "cvssVector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","cvssScore":9.8,
+                     "severity":"CRITICAL","dueAt":"2026-12-01T12:00:00Z"}
+                    """.formatted(finding, LOG, index));
+        }
+        String inventory = """
+                {"schemaVersion":"patchit-judgeit/0","sourceApp":"JudgeIt","producerNamespace":"%s",
+                 "tenantId":"%s","exportId":"%s","tasks":[%s]}
+                """.formatted(ISSUER, tenant, export, String.join(",", tasks));
+        var imported = assertTimeout(Duration.ofSeconds(30),
+                () -> importer.importValidatedInternal(tenant, ISSUER, inventory));
+        assertEquals(taskCount, imported.stagedRecordCount());
+        assertFalse(imported.replayed());
+        var replay = importer.importValidatedInternal(tenant, ISSUER, inventory);
+        assertTrue(replay.replayed());
+        assertEquals(imported.importBatchId(), replay.importBatchId());
+        assertEquals(taskCount, jdbc.queryForObject("""
+                SELECT count(*) FROM patchit.source_import_records
+                WHERE tenant_id = ? AND import_batch_id = ?
+                """, Integer.class, tenant, imported.importBatchId()));
+        assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM patchit.tickets WHERE tenant_id = ?",
+                Integer.class, tenant));
     }
 
     private static void verifyRejectedInputs(JdbcTemplate jdbc, TaskImportService importer, String raw,
