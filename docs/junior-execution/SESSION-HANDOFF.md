@@ -934,3 +934,8 @@ Pre-resolved Maven metadata for the Trivy scan. Recheck the hosted scanner and a
 ### Session 24 release boundary
 
 Read the [Session 24 review](../phase-12/SESSION-24-REVIEW.md) and [release handoff](../phase-12/RELEASE-HANDOFF.md). All ten final steps have been assessed on the stacked draft branch. The first unresolved Phase 12 acceptance step is JR-222. Prior Phase 11 acceptance is open. JR-240 stays BLOCKED pending authentic round-trip and recoverable approved private release. See the current [draft PR #12](https://github.com/Edison3060/PatchIt/pull/12) for exact revision and hosted results.
+
+
+### 2026-12-01T06:22:51.022Z · Session 24 · JR-235 · IN REVIEW
+
+Ran the frontend image as an unprivileged user. Verify Docker startup and both required checks on the corrected branch. [Step log](STEP-LOG.md). Checkpoint parent `e52c82166f07178d674b73782dcf634e24317acd`.

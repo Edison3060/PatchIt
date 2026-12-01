@@ -248,3 +248,8 @@ Keep release evidence separate from deployment. Report checked structure and evi
 ### 2026-12-01T06:16:08.608Z · JR-234
 
 The 250-task and 30-second limits exercise a repeatable workload. The actual release workload, performance and memory criteria remain subject to owner acceptance.
+
+
+### 2026-12-01T06:22:51.022Z · JR-235
+
+Keep the existing pinned nginx base and set an explicit unprivileged user. Align the container-only port and writable runtime paths with the official NGINX unprivileged guidance. Preserve scanner scopes and the public route layout.

@@ -69,6 +69,16 @@ jobs:
           npm run lint
           npm run test
           VITE_API_BASE_PATH=/api npm run build
+      - name: Smoke-test the frontend container as non-root
+        run: |
+          docker build -t patchit-ci-frontend frontend
+          container=$(docker run -d --add-host backend:127.0.0.1 -p 127.0.0.1::8080 patchit-ci-frontend)
+          trap 'docker rm -f "$container" >/dev/null' EXIT
+          test "$(docker inspect --format '{{.Config.User}}' "$container")" = nginx
+          test "$(docker exec "$container" id -u)" -ne 0
+          address=$(docker port "$container" 8080/tcp)
+          curl --fail --silent --show-error --retry 8 --retry-connrefused "http://$address/tickets" > "$RUNNER_TEMP/patchit-frontend.html"
+          grep -Fq 'id="root"' "$RUNNER_TEMP/patchit-frontend.html"
       - name: Test and package backend
         run: mvn --batch-mode --no-transfer-progress -DargLine=-Xmx512m -f backend/pom.xml verify
       - name: Rehearse PostgreSQL 16 recovery

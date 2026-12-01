@@ -2175,3 +2175,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 On hosted PR run 46588906060, Semgrep scanned 67 targets with zero findings. Trivy fetched its database and failed while fetching a Maven BOM with HTTP 429. Pre-resolve the same checkout's Maven dependencies into a job-local repository and mount it read-only for Trivy dependency analysis. Source, vulnerability, misconfiguration and secret checks retain their existing scopes and exit rules. The official Trivy Java guide was reviewed on 2026-12-01. YAML parsed locally.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `a9a9fae5c95dcc36bd697978a5395692b4089772`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Recheck the hosted scanner and aggregate gate.
+
+
+### 2026-12-01T06:22:51.022Z · Session 24 · JR-235 · IN REVIEW
+
+The hosted Maven metadata step passed and Trivy reached the actual scan. It reported zero high or critical dependencies and a high-severity frontend Dockerfile DS-0002 root-user misconfiguration. The pinned nginx image now runs as nginx on internal port 8080 with writable PID and temporary paths. Local/production host ports and HTTP proxy routes are preserved. Added a loopback Docker runtime smoke check for the UID and SPA fallback. YAML parsed and frontend navigation tests passed locally. The hosted container test and rescans are pending.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `e52c82166f07178d674b73782dcf634e24317acd`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Verify Docker startup and both required checks on the corrected branch.
