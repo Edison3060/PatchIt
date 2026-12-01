@@ -64,6 +64,24 @@ class CiEvidenceTest(unittest.TestCase):
                 self.assert_refused(result, "REQUIRED_CASE_NOT_PASSED")
                 self.assertNotIn("synthetic private detail", result.stderr)
 
+    def test_surefire_records_injected_parameters_in_test_name(self):
+        names = (
+            ("Session21AuthorizationTest", "localHttpControlsAndInternalEvidenceUseTheSameTenantBoundary",
+             "(CapturedOutput)"),
+            ("Session23JudgeItHandoffTest", "journalsProjectedBytesAndCreatesOneTicketPerReviewedAsset",
+             "(org.springframework.boot.test.system.CapturedOutput)"),
+        )
+        for suite_name, method, signature in names:
+            path = self.directory / f"TEST-{PACKAGE}service.{suite_name}.xml"
+            suite = ET.parse(path)
+            case = next(case for case in suite.findall("testcase") if case.get("name") == method)
+            case.set("name", method + signature)
+            suite.write(path)
+        result = self.check_gate()
+        self.assertEqual(0, result.returncode, result.stderr)
+        for suite_name, method, _ in names:
+            self.assertIn(f"{PACKAGE}service.{suite_name}.{method}", result.stdout.splitlines())
+
     def test_wrong_revision(self):
         self.assert_refused(self.check_gate("0" * 40), "EVENT_REVISION_MISMATCH")
 

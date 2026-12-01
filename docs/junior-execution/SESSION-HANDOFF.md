@@ -919,3 +919,8 @@ Added a 250-task import budget and replay check. Resume the final JR-240 gate af
 ### 2026-12-01T06:16:54.787Z · Session 24 · JR-240 · BLOCKED
 
 Verified missing signed evidence and authorization block release. Reconcile current hosted results, the exact branch revision and the final controller fields. [Step log](STEP-LOG.md). Checkpoint parent `925b892203a90dbbc755031d881663ceb41add91`.
+
+
+### 2026-12-01T06:17:39.574Z · Session 24 · JR-233 · IN REVIEW
+
+Corrected Surefire matching for injected test arguments. Verify the corrected hosted evidence gate and scanner results at the pushed revision. [Step log](STEP-LOG.md). Checkpoint parent `cd94b7d50dab0c5098c6ba5beb0339949a5ba6d0`.

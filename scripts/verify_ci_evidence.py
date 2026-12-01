@@ -37,8 +37,13 @@ def verified_cases(directory):
         if suite.tag != "testsuite" or suite.get("name") != class_name:
             raise ValueError(f"INVALID_SUITE {class_name}")
         for case_name in required:
+            names = {case_name}
+            if case_name in {"localHttpControlsAndInternalEvidenceUseTheSameTenantBoundary",
+                             "journalsProjectedBytesAndCreatesOneTicketPerReviewedAsset"}:
+                names.update({case_name + "(CapturedOutput)",
+                              case_name + "(org.springframework.boot.test.system.CapturedOutput)"})
             cases = [case for case in suite.findall("testcase")
-                     if case.get("name") == case_name and case.get("classname") == class_name]
+                     if case.get("name") in names and case.get("classname") == class_name]
             if len(cases) != 1 or any(child.tag not in {"system-out", "system-err"} for child in cases[0]):
                 raise ValueError(f"REQUIRED_CASE_NOT_PASSED {class_name}.{case_name}")
             yield f"{class_name}.{case_name}"

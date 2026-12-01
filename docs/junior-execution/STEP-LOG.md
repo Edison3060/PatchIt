@@ -2161,3 +2161,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 Ran python3 scripts/test_private_release.py -v, exit 0 for five tests with separate production authorization, signed JudgeIt and signed risk policy subtests returning exit 2. Missing gates, digest and duplicate properties returned exit 1 without leaking input. The blocker record remained byte-identical after inspection. Actual GaugeIt acceptance and authorized recoverable private release remain prerequisites to closing JR-240. All assigned steps have a checkpoint.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `925b892203a90dbbc755031d881663ceb41add91`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Reconcile current hosted results, the exact branch revision and the final controller fields.
+
+
+### 2026-12-01T06:17:39.574Z · Session 24 · JR-233 · IN REVIEW
+
+Hosted PR run 46588906060 passed 77 of 78 cases, including six Chromium scenarios, followed by the isolated restore case that passed 1/1. PostgreSQL 16 capture, four refused bundles that left the target empty and restore all passed. The evidence parser refused the Session21 authorization case even though Maven recorded it as passed. Allow the two specific injected CapturedOutput signatures while retaining exact class and duplicate checks. The revised local fixture suite passed 5/5.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `cd94b7d50dab0c5098c6ba5beb0339949a5ba6d0`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Verify the corrected hosted evidence gate and scanner results at the pushed revision.
