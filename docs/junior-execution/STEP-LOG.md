@@ -2189,3 +2189,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 Hosted frontend container checks passed for both push and PR runs. Semgrep passed, and Trivy reported zero high or critical vulnerability and misconfiguration findings. The following secret scan still failed. The workflow now captures JSON and private stderr separately and prints only the rule ID, safe tracked path and line number. It retains failure on any nonzero exit, keeps raw output ephemeral and exposes no match text. Python compilation and YAML parsing passed.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `c49787d510d6e93c8663b58c9a60ef403f5b1e4a`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Inspect sanitized hosted findings and fix any authorized in-scope fixture or configuration issue.
+
+
+### 2026-12-01T06:27:42.275Z · Session 24 · JR-235 · IN REVIEW
+
+Reproduced the unclassified secret failure with the checksum-verified Trivy 0.76.2 CLI. Even with only the secret scanner selected, its POM analyzer attempted to download the Spring Data BOM and received Maven Central HTTP 429 before producing JSON. Mount the already resolved Maven repository read-only for both Trivy commands. The scan keeps remote access and the original failure threshold. YAML parsed locally.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `f2e3241e33b1c2498160cea93b013e063f239a89`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Wait for both hosted scans and the aggregate gate.

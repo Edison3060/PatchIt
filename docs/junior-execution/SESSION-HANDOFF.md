@@ -944,3 +944,8 @@ Ran the frontend image as an unprivileged user. Verify Docker startup and both r
 ### 2026-12-01T06:26:39.103Z · Session 24 · JR-235 · IN REVIEW
 
 Preserved the secret gate and added redacted diagnostics. Inspect sanitized hosted findings and fix any authorized in-scope fixture or configuration issue. [Step log](STEP-LOG.md). Checkpoint parent `c49787d510d6e93c8663b58c9a60ef403f5b1e4a`.
+
+
+### 2026-12-01T06:27:42.275Z · Session 24 · JR-235 · IN REVIEW
+
+Supplied the resolved Maven cache to the secret scan. Wait for both hosted scans and the aggregate gate. [Step log](STEP-LOG.md). Checkpoint parent `f2e3241e33b1c2498160cea93b013e063f239a89`.

@@ -136,7 +136,9 @@ jobs:
           report=$(mktemp)
           diagnostics=$(mktemp)
           trap 'rm -f "$report" "$diagnostics"' EXIT
-          if docker run --rm -v "$PWD:/src:ro" -w /tmp "$TRIVY_IMAGE" fs \
+          if docker run --rm -v "$PWD:/src:ro" \
+              -v "$RUNNER_TEMP/patchit-scan-maven:/root/.m2/repository:ro" \
+              -w /tmp "$TRIVY_IMAGE" fs \
               --exit-code 1 --scanners secret --format json /src > "$report" 2> "$diagnostics"; then
             printf '%s\n' 'Trivy secret scan passed.'
           else
