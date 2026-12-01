@@ -28,6 +28,7 @@ jobs:
       PATCHIT_TEST_POSTURE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session19_ci
       PATCHIT_TEST_DOWNLOAD_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session20_ci
       PATCHIT_TEST_SESSION21_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session21_ci
+      PATCHIT_TEST_SESSION23_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session23_ci
       PATCHIT_TEST_POSTURE_PASSWORD: patchit_test
       PATCHIT_TEST_SESSION21_PASSWORD: patchit_test
     steps:
@@ -45,9 +46,22 @@ jobs:
         env:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
-          for session in 08 09 14 15 19 20 21; do
+          for session in 08 09 14 15 19 20 21 23; do
             docker exec "$POSTGRES_CONTAINER" createdb -U patchit_test "patchit_test_session${session}_ci"
           done
+          docker exec "$POSTGRES_CONTAINER" createdb -U patchit_test patchit_test_session21_restoredci
+      - name: Prepare browser checks
+        run: |
+          browser_tools="$RUNNER_TEMP/patchit-browser"
+          npm install --prefix "$browser_tools" --no-save --ignore-scripts playwright@1.65.1
+          "$browser_tools/node_modules/.bin/playwright" install --with-deps chromium
+          browser_module="$browser_tools/node_modules/playwright/index.mjs"
+          browser_exe=$(node --input-type=module -e 'const { chromium } = await import(process.argv[1]); console.log(chromium.executablePath());' "$browser_module")
+          test -x "$browser_exe"
+          {
+            printf 'PATCHIT_TEST_PLAYWRIGHT=%s\n' "$browser_module"
+            printf 'PATCHIT_TEST_CHROMIUM=%s\n' "$browser_exe"
+          } >> "$GITHUB_ENV"
       - name: Test and build frontend
         working-directory: frontend
         run: |
@@ -57,9 +71,16 @@ jobs:
           VITE_API_BASE_PATH=/api npm run build
       - name: Test and package backend
         run: mvn --batch-mode --no-transfer-progress -f backend/pom.xml verify
+      - name: Rehearse PostgreSQL 16 recovery
+        env:
+          PATCHIT_TEST_SESSION21_RESTORED_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session21_restoredci
+        run: |
+          sh scripts/rehearse_ci_recovery.sh
+          mvn --batch-mode --no-transfer-progress -f backend/pom.xml -Dtest=Session21RestoreDatabaseTest test
       - name: Write build evidence
         run: |
           mkdir -p ci-evidence
+          python3 scripts/verify_ci_evidence.py > ci-evidence/verified-cases.txt
           git rev-parse HEAD > ci-evidence/revision.txt
           sha256sum backend/target/patchit-backend-*-SNAPSHOT.jar frontend/dist/index.html > ci-evidence/sha256.txt
           { java -version; mvn -v; node -v; npm -v; } > ci-evidence/versions.txt 2>&1
@@ -80,6 +101,8 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+      - name: Verify scan revision
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Semgrep
         run: |
           docker run --rm "$SEMGREP_IMAGE" semgrep --version

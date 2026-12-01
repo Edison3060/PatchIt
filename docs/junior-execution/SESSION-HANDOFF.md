@@ -874,3 +874,8 @@ Inventoried release CI inputs and hosted failures. JR-232 specifies the candidat
 ### 2026-12-01T06:08:31.281Z · Session 24 · JR-232 · IN REVIEW
 
 Defined the same-revision release CI contract. JR-233 wires the release evidence checks. [Step log](STEP-LOG.md). Checkpoint parent `01e4752e36eddda1ab63402833e65723af581933`.
+
+
+### 2026-12-01T06:09:33.544Z · Session 24 · JR-233 · IN REVIEW
+
+Wired guarded browser, recovery and evidence checks into CI. JR-234 checks the passing evidence path and workload prerequisites. [Step log](STEP-LOG.md). Checkpoint parent `4f2d883f0be341988cafd8a5656d0ec048c58ed3`.

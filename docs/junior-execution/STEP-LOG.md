@@ -2098,3 +2098,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 Specified exact Actions event revision, required named outcomes and fail-closed XML handling. GitHub's official pull_request event documentation was checked on 2026-12-01. Valid and invalid controls are required before hosted acceptance. Keep scanner rules unchanged and keep fixture data outside published artifacts.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `01e4752e36eddda1ab63402833e65723af581933`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). JR-233 wires the release evidence checks.
+
+
+### 2026-12-01T06:09:33.544Z · Session 24 · JR-233 · IN REVIEW
+
+Added the existing Session 23 synthetic handoff and six Chromium scenarios to the build job. Configured PostgreSQL 16 capture, negative restore controls, restore and application readback against a second disposable database. The evidence checker rejects hidden skips and mismatched Git revisions. Shell syntax, Python compile and YAML parse exited 0. Maven, browser, recovery and scanner behavior require an assigned runner. Rollback by reverting this source checkpoint.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `4f2d883f0be341988cafd8a5656d0ec048c58ed3`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). JR-234 checks the passing evidence path and workload prerequisites.
