@@ -889,3 +889,8 @@ Verified complete same-revision CI evidence locally. JR-235 exercises withheld a
 ### 2026-12-01T06:11:34.109Z · Session 24 · JR-235 · IN REVIEW
 
 Verified missing and failed CI evidence blocks the gate. JR-236 inventories the release handoff and rollback records. [Step log](STEP-LOG.md). Checkpoint parent `55a1b234c73de0ac0d5c2ef1c0a501e3b8408867`.
+
+
+### 2026-12-01T06:11:50.671Z · Session 24 · JR-236 · DONE
+
+Inventoried handoff, recovery and rollback evidence. JR-237 defines the release handoff record. [Step log](STEP-LOG.md). Checkpoint parent `e804889c17785a33e3b8028cea9c4854253f1480`.
