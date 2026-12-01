@@ -1,0 +1,7 @@
+# Phase 12 CI evidence contract
+
+Run the source, database, browser and scanner checks against the same Actions event revision. The pull request revision is GitHub's synthetic merge commit. The phase-branch push revision is the branch head. GitHub documents the event revision and default checkout behavior in its [workflow event reference](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request). Reviewed 2026-12-01.
+
+The build job must verify its checkout against the event revision and inspect Maven Surefire XML for named JDBC, import, authorization, retest, concurrency, recovery and browser cases. Each required case must appear once and pass. Missing, skipped, duplicated, failed or malformed evidence blocks the build. The scanner job checks the same revision and keeps the Phase 11 security rules and pinned image digests. The aggregate gate continues to require both jobs. Use the push run to identify evidence for an exact branch head and use the pull request run to verify the selected merge revision.
+
+Publish the existing build digests, event revision, tool versions and an allowlisted list of verified case names. Reports, SQL data, application output, raw evidence and tenant identifiers stay on the disposable runner. Recovery uses a fresh synthetic database and a separately captured migration ledger. Hosted runner execution, scanner findings, workload budget and independent review remain separate acceptance gates.

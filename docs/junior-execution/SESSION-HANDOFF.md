@@ -869,3 +869,8 @@ Phase 12 stacks on unmerged Phase 11 at `5d59428e633f25f176236962cdd96a5c040e758
 ### 2026-12-01T06:07:31.545Z · Session 24 · JR-231 · DONE
 
 Inventoried release CI inputs and hosted failures. JR-232 specifies the candidate same-revision evidence boundary. [Step log](STEP-LOG.md). Checkpoint parent `326dd2a14aa3ecdb3075d7635e1985fff5a4e19e`.
+
+
+### 2026-12-01T06:08:31.281Z · Session 24 · JR-232 · IN REVIEW
+
+Defined the same-revision release CI contract. JR-233 wires the release evidence checks. [Step log](STEP-LOG.md). Checkpoint parent `01e4752e36eddda1ab63402833e65723af581933`.

@@ -2091,3 +2091,10 @@ JUnit Console passed 64/64 with zero skips on Spring Boot 4.1.2, PostgreSQL 16.1
 Read the actual CI workflow, gate scripts, Maven and npm manifests, guarded backend suite and browser sources at the Phase 12 starting revision. GitHub Actions API for run 46483168539 returned three failed jobs with runner_id 0 and no steps, and the artifacts API returned zero artifacts. Expected three successful jobs and a build artifact. The root cause remains unknown. Missing CI inputs include the Session 23 database, Chromium, recovery coverage and load evidence. CI ownership is PatchIt maintainers; changes roll back by a reviewed source revert.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `326dd2a14aa3ecdb3075d7635e1985fff5a4e19e`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). JR-232 specifies the candidate same-revision evidence boundary.
+
+
+### 2026-12-01T06:08:31.281Z · Session 24 · JR-232 · IN REVIEW
+
+Specified exact Actions event revision, required named outcomes and fail-closed XML handling. GitHub's official pull_request event documentation was checked on 2026-12-01. Valid and invalid controls are required before hosted acceptance. Keep scanner rules unchanged and keep fixture data outside published artifacts.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `01e4752e36eddda1ab63402833e65723af581933`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). JR-233 wires the release evidence checks.

@@ -233,3 +233,8 @@ Adopt a candidate source-only CI gate with full action SHA pins, immutable image
 ### Session 23 · DEC-04/08 · Preserve provenance at the offline boundaries
 
 Use the existing producer-owned legacy projection for synthetic receiver verification and the existing internal services for ticket creation. Keep the native JudgeIt format outside the receiver until policy and compatibility are approved. Probe GaugeIt with the exact original bytes, preserving the unsigned assurance and source cutoff. Translating to GaugeIt's synthetic namespace would conceal the measured mismatch. Keep release gates in force.
+
+
+### 2026-12-01T06:08:31.281Z · JR-232
+
+Use the existing workflow and test owners. A Maven exit code can be green with guarded scenarios skipped, so CI must assert those named cases instead of treating successful compilation as coverage.
