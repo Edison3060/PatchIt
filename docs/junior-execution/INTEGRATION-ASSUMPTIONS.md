@@ -208,3 +208,8 @@ JudgeIt Phase 11 commit 04fc2f9509fc25591daebe900e8afc89021a4e46 provides a prov
 JR-221–225 used JudgeIt's synthetic compatibility projection at `527ab4f839cda2a376d10d0777f7b6d9acb1fee2` for `patchit-judgeit/0`. PostgreSQL preserved source IDs and the second-precision deadline through explicit asset binding and durable ticket replay. Native `judgeit-remediation/1` was refused. Authentic signed JSON, version and SLA precision agreement, issuer and tenant binding, and fixture privacy remain open.
 
 JR-226–230 used the generated monthly preview bytes and the GaugeIt parser at `2c46ab5cf37c485ede8c34b1bc814f1658fbab3e`. Its own synthetic control passed. The unsigned PatchIt preview returned `INVALID_FIELDS`. The local preview tested scope, counts, replay, overlap and incomplete cutoff. Signed export, method and freshness approval, tenant mapping and durable ingest remain open. See [Session 23 review](../phase-12/SESSION-23-REVIEW.md).
+
+
+### 2026-12-01T06:12:33.282Z · JR-237
+
+The handoff pins patchit-judgeit/0 and patchit-posture-export/0 as provisional interfaces. Signed issuer and recipient binding, freshness and GaugeIt acceptance remain open under INT-001 and INT-003.

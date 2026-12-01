@@ -240,7 +240,7 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-234 | Test Performance, security and release CI happy case | 24 | IN REVIEW | Verified complete same-revision CI evidence locally. | [Session 24 log](STEP-LOG.md) · [PR #12](https://github.com/Edison3060/PatchIt/pull/12) |
 | JR-235 | Test Performance, security and release CI failure case | 24 | IN REVIEW | Verified missing and failed CI evidence blocks the gate. | [Session 24 log](STEP-LOG.md) · [PR #12](https://github.com/Edison3060/PatchIt/pull/12) |
 | JR-236 | Inventory Evidence handoff and rollback inputs | 24 | DONE | Inventoried handoff, recovery and rollback evidence. | [Session 24 log](STEP-LOG.md) · [PR #12](https://github.com/Edison3060/PatchIt/pull/12) |
-| JR-237 | Freeze Evidence handoff and rollback interface | 24 | NOT STARTED | — | — |
+| JR-237 | Freeze Evidence handoff and rollback interface | 24 | IN REVIEW | Defined the private release and rollback evidence contract. | [Session 24 log](STEP-LOG.md) · [PR #12](https://github.com/Edison3060/PatchIt/pull/12) |
 | JR-238 | Implement Evidence handoff and rollback owner | 24 | NOT STARTED | — | — |
 | JR-239 | Test Evidence handoff and rollback happy case | 24 | NOT STARTED | — | — |
 | JR-240 | Test Evidence handoff and rollback failure case | 24 | NOT STARTED | — | — |

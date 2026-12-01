@@ -238,3 +238,8 @@ Use the existing producer-owned legacy projection for synthetic receiver verific
 ### 2026-12-01T06:08:31.281Z · JR-232
 
 Use the existing workflow and test owners. A Maven exit code can be green with guarded scenarios skipped, so CI must assert those named cases instead of treating successful compilation as coverage.
+
+
+### 2026-12-01T06:12:33.282Z · JR-237
+
+Keep release evidence separate from deployment. Report checked structure and evidence references while requiring independent attestation and preserving all unresolved suite decisions.
