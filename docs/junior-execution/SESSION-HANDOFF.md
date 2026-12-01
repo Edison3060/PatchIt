@@ -899,3 +899,8 @@ Inventoried handoff, recovery and rollback evidence. JR-237 defines the release 
 ### 2026-12-01T06:12:33.282Z · Session 24 · JR-237 · IN REVIEW
 
 Defined the private release and rollback evidence contract. JR-238 implements the offline record validator. [Step log](STEP-LOG.md). Checkpoint parent `cb60435c22473099ab35bfc50a10bc5279805d63`.
+
+
+### 2026-12-01T06:13:07.442Z · Session 24 · JR-238 · IN REVIEW
+
+Implemented the offline private release evidence check. JR-239 verifies clean-checkout handoff and the positive record control. [Step log](STEP-LOG.md). Checkpoint parent `5c4b781bea652faa7e79a331da00f32a05c6fb62`.
