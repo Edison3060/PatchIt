@@ -80,6 +80,8 @@ jobs:
       - name: Write build evidence
         run: |
           mkdir -p ci-evidence
+          sh scripts/test_ci_gate.sh
+          python3 scripts/test_ci_evidence.py
           python3 scripts/verify_ci_evidence.py > ci-evidence/verified-cases.txt
           git rev-parse HEAD > ci-evidence/revision.txt
           sha256sum backend/target/patchit-backend-*-SNAPSHOT.jar frontend/dist/index.html > ci-evidence/sha256.txt

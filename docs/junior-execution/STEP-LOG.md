@@ -2112,3 +2112,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 Ran python3 scripts/test_ci_evidence.py CiEvidenceTest.test_complete_same_revision -v, exit 0. The checker returned all 15 required case identifiers from synthetic passing XML on an isolated Git commit and printed no private report contents. This verifies the evidence interface. The large import and retest workload and hosted memory budget remain unverified.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `38abfb8016c0c1f53fbe30ebf7d1055375e228d1`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). JR-235 exercises withheld and invalid evidence.
+
+
+### 2026-12-01T06:11:34.109Z · Session 24 · JR-235 · IN REVIEW
+
+Ran python3 scripts/test_ci_evidence.py -v (4/4) and sh scripts/test_ci_gate.sh (one pass and seven expected refusals), exit 0. Missing, malformed, skipped, failed, duplicate and wrong-revision evidence caused an explicit failure with no private details in output. Added these regression checks to the build job. The live concurrent transition and request-budget cases remain subject to the PostgreSQL run. The workflow has no deployment job and uses no production credentials.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `55a1b234c73de0ac0d5c2ef1c0a501e3b8408867`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). JR-236 inventories the release handoff and rollback records.

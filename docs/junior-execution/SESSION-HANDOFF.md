@@ -884,3 +884,8 @@ Wired guarded browser, recovery and evidence checks into CI. JR-234 checks the p
 ### 2026-12-01T06:10:52.476Z · Session 24 · JR-234 · IN REVIEW
 
 Verified complete same-revision CI evidence locally. JR-235 exercises withheld and invalid evidence. [Step log](STEP-LOG.md). Checkpoint parent `38abfb8016c0c1f53fbe30ebf7d1055375e228d1`.
+
+
+### 2026-12-01T06:11:34.109Z · Session 24 · JR-235 · IN REVIEW
+
+Verified missing and failed CI evidence blocks the gate. JR-236 inventories the release handoff and rollback records. [Step log](STEP-LOG.md). Checkpoint parent `55a1b234c73de0ac0d5c2ef1c0a501e3b8408867`.
