@@ -243,4 +243,4 @@ All source tasks begin NOT STARTED, including any existing scaffolding. Update e
 | JR-237 | Freeze Evidence handoff and rollback interface | 24 | IN REVIEW | Defined the private release and rollback evidence contract. | [Session 24 log](STEP-LOG.md) · [PR #12](https://github.com/Edison3060/PatchIt/pull/12) |
 | JR-238 | Implement Evidence handoff and rollback owner | 24 | IN REVIEW | Implemented the offline private release evidence check. | [Session 24 log](STEP-LOG.md) · [PR #12](https://github.com/Edison3060/PatchIt/pull/12) |
 | JR-239 | Test Evidence handoff and rollback happy case | 24 | IN REVIEW | Verified the handoff reports the next unresolved release step. | [Session 24 log](STEP-LOG.md) · [PR #12](https://github.com/Edison3060/PatchIt/pull/12) |
-| JR-240 | Test Evidence handoff and rollback failure case | 24 | NOT STARTED | — | — |
+| JR-240 | Test Evidence handoff and rollback failure case | 24 | BLOCKED | Verified missing signed evidence and authorization block release. | [Session 24 log](STEP-LOG.md) · [PR #12](https://github.com/Edison3060/PatchIt/pull/12) |

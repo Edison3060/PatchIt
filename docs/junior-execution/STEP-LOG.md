@@ -2154,3 +2154,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 Extended the actual PostgreSQL handoff harness with a separate synthetic tenant and 250 unique canonical findings. It asserts the 30-second fixture budget, durable staged count, exact replay and zero ticket side effects. CI bounds the Surefire JVM heap to 512 MiB and requires the guarded import result along with existing board and independent retest evidence. This fixture budget is an engineering test threshold, not an approved operational SLA. YAML parsed locally. Hosted execution is pending.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `11616c35b99eef735eabbb85c7ab2ea18922ff70`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Resume the final JR-240 gate after current CI results.
+
+
+### 2026-12-01T06:16:54.787Z · Session 24 · JR-240 · BLOCKED
+
+Ran python3 scripts/test_private_release.py -v, exit 0 for five tests with separate production authorization, signed JudgeIt and signed risk policy subtests returning exit 2. Missing gates, digest and duplicate properties returned exit 1 without leaking input. The blocker record remained byte-identical after inspection. Actual GaugeIt acceptance and authorized recoverable private release remain prerequisites to closing JR-240. All assigned steps have a checkpoint.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `925b892203a90dbbc755031d881663ceb41add91`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Reconcile current hosted results, the exact branch revision and the final controller fields.

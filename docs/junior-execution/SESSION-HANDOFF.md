@@ -914,3 +914,8 @@ Verified the handoff reports the next unresolved release step. JR-240 confirms m
 ### 2026-12-01T06:16:08.608Z · Session 24 · JR-234 · IN REVIEW
 
 Added a 250-task import budget and replay check. Resume the final JR-240 gate after current CI results. [Step log](STEP-LOG.md). Checkpoint parent `11616c35b99eef735eabbb85c7ab2ea18922ff70`.
+
+
+### 2026-12-01T06:16:54.787Z · Session 24 · JR-240 · BLOCKED
+
+Verified missing signed evidence and authorization block release. Reconcile current hosted results, the exact branch revision and the final controller fields. [Step log](STEP-LOG.md). Checkpoint parent `925b892203a90dbbc755031d881663ceb41add91`.

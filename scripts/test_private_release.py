@@ -50,6 +50,38 @@ class ReleaseRecordTest(unittest.TestCase):
                           "lastAccepted": "JR-240", "nextUnresolved": None, "blockers": []},
                          json.loads(result.stdout))
 
+    def test_missing_production_confirmation_import_and_policy_are_blocked(self):
+        for gate in ("productionAuthorization", "signedJudgeItImport", "signedRiskPolicy"):
+            with self.subTest(gate=gate):
+                self.ready_control()
+                self.record["gates"][gate] = {"status": "pending", "evidenceSha256": None}
+                result = self.check_fixture()
+                self.assertEqual(2, result.returncode)
+                self.assertEqual([gate], json.loads(result.stdout)["blockers"])
+                self.assertEqual("", result.stderr)
+
+    def test_missing_gate_and_missing_pass_digest_are_invalid(self):
+        for defect in ("missing gate", "missing digest"):
+            with self.subTest(defect=defect):
+                self.ready_control()
+                if defect == "missing gate":
+                    del self.record["gates"]["productionAuthorization"]
+                else:
+                    self.record["gates"]["signedRiskPolicy"]["evidenceSha256"] = None
+                result = self.check_fixture()
+                self.assertEqual(1, result.returncode)
+                self.assertEqual("", result.stdout)
+                self.assertEqual("RELEASE_RECORD_INVALID INPUT_OR_SCHEMA\n", result.stderr)
+
+    def test_rejects_duplicate_properties_without_echoing_input(self):
+        payload = b'{"version":"private-fixture-value","version":"second-value"}'
+        self.path.write_bytes(payload)
+        result = self.run_record(self.path)
+        self.assertEqual(1, result.returncode)
+        self.assertEqual("", result.stdout)
+        self.assertEqual("RELEASE_RECORD_INVALID INPUT_OR_SCHEMA\n", result.stderr)
+        self.assertEqual(payload, self.path.read_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()
