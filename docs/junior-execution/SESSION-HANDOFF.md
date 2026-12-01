@@ -929,3 +929,8 @@ Corrected Surefire matching for injected test arguments. Verify the corrected ho
 ### 2026-12-01T06:18:18.086Z · Session 24 · JR-235 · IN REVIEW
 
 Pre-resolved Maven metadata for the Trivy scan. Recheck the hosted scanner and aggregate gate. [Step log](STEP-LOG.md). Checkpoint parent `a9a9fae5c95dcc36bd697978a5395692b4089772`.
+
+
+### Session 24 release boundary
+
+Read the [Session 24 review](../phase-12/SESSION-24-REVIEW.md) and [release handoff](../phase-12/RELEASE-HANDOFF.md). All ten final steps have been assessed on the stacked draft branch. The first unresolved Phase 12 acceptance step is JR-222. Prior Phase 11 acceptance is open. JR-240 stays BLOCKED pending authentic round-trip and recoverable approved private release. See the current [draft PR #12](https://github.com/Edison3060/PatchIt/pull/12) for exact revision and hosted results.
