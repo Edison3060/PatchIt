@@ -924,3 +924,8 @@ Verified missing signed evidence and authorization block release. Reconcile curr
 ### 2026-12-01T06:17:39.574Z · Session 24 · JR-233 · IN REVIEW
 
 Corrected Surefire matching for injected test arguments. Verify the corrected hosted evidence gate and scanner results at the pushed revision. [Step log](STEP-LOG.md). Checkpoint parent `cd94b7d50dab0c5098c6ba5beb0339949a5ba6d0`.
+
+
+### 2026-12-01T06:18:18.086Z · Session 24 · JR-235 · IN REVIEW
+
+Pre-resolved Maven metadata for the Trivy scan. Recheck the hosted scanner and aggregate gate. [Step log](STEP-LOG.md). Checkpoint parent `a9a9fae5c95dcc36bd697978a5395692b4089772`.

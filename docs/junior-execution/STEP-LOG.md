@@ -2168,3 +2168,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 Hosted PR run 46588906060 passed 77 of 78 cases, including six Chromium scenarios, followed by the isolated restore case that passed 1/1. PostgreSQL 16 capture, four refused bundles that left the target empty and restore all passed. The evidence parser refused the Session21 authorization case even though Maven recorded it as passed. Allow the two specific injected CapturedOutput signatures while retaining exact class and duplicate checks. The revised local fixture suite passed 5/5.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `cd94b7d50dab0c5098c6ba5beb0339949a5ba6d0`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Verify the corrected hosted evidence gate and scanner results at the pushed revision.
+
+
+### 2026-12-01T06:18:18.086Z · Session 24 · JR-235 · IN REVIEW
+
+On hosted PR run 46588906060, Semgrep scanned 67 targets with zero findings. Trivy fetched its database and failed while fetching a Maven BOM with HTTP 429. Pre-resolve the same checkout's Maven dependencies into a job-local repository and mount it read-only for Trivy dependency analysis. Source, vulnerability, misconfiguration and secret checks retain their existing scopes and exit rules. The official Trivy Java guide was reviewed on 2026-12-01. YAML parsed locally.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `a9a9fae5c95dcc36bd697978a5395692b4089772`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Recheck the hosted scanner and aggregate gate.

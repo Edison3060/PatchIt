@@ -109,10 +109,20 @@ jobs:
         run: |
           docker run --rm "$SEMGREP_IMAGE" semgrep --version
           docker run --rm --network none -v "$PWD:/src:ro" -w /src "$SEMGREP_IMAGE"             semgrep scan --strict --error --metrics off --disable-nosem --config .semgrep.yml backend/src/main frontend/src
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Resolve Maven metadata for Trivy
+        run: |
+          mvn --batch-mode --no-transfer-progress -f backend/pom.xml \
+            -Dmaven.repo.local="$RUNNER_TEMP/patchit-scan-maven" dependency:resolve
       - name: Trivy CLI
         run: |
           docker run --rm "$TRIVY_IMAGE" --version
-          docker run --rm -v "$PWD:/src:ro" -w /tmp "$TRIVY_IMAGE" fs             --exit-code 1 --severity HIGH,CRITICAL --scanners vuln,misconfig /src
+          docker run --rm -v "$PWD:/src:ro" \
+            -v "$RUNNER_TEMP/patchit-scan-maven:/root/.m2/repository:ro" \
+            -w /tmp "$TRIVY_IMAGE" fs             --exit-code 1 --severity HIGH,CRITICAL --scanners vuln,misconfig /src
           report=$(mktemp)
           trap 'rm -f "$report"' EXIT
           if ! docker run --rm -v "$PWD:/src:ro" -w /tmp "$TRIVY_IMAGE" fs             --exit-code 1 --scanners secret /src > "$report" 2>&1; then
