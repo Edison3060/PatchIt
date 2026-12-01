@@ -2182,3 +2182,10 @@ Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. C
 The hosted Maven metadata step passed and Trivy reached the actual scan. It reported zero high or critical dependencies and a high-severity frontend Dockerfile DS-0002 root-user misconfiguration. The pinned nginx image now runs as nginx on internal port 8080 with writable PID and temporary paths. Local/production host ports and HTTP proxy routes are preserved. Added a loopback Docker runtime smoke check for the UID and SPA fallback. YAML parsed and frontend navigation tests passed locally. The hosted container test and rescans are pending.
 
 Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `e52c82166f07178d674b73782dcf634e24317acd`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Verify Docker startup and both required checks on the corrected branch.
+
+
+### 2026-12-01T06:26:39.103Z · Session 24 · JR-235 · IN REVIEW
+
+Hosted frontend container checks passed for both push and PR runs. Semgrep passed, and Trivy reported zero high or critical vulnerability and misconfiguration findings. The following secret scan still failed. The workflow now captures JSON and private stderr separately and prints only the rule ID, safe tracked path and line number. It retains failure on any nonzero exit, keeps raw output ephemeral and exposes no match text. Python compilation and YAML parsing passed.
+
+Phase 12 is stacked on Phase 11 at `5d59428e633f25f176236962cdd96a5c040e7584`. Checkpoint parent `c49787d510d6e93c8663b58c9a60ef403f5b1e4a`. [Draft PR #12](https://github.com/Edison3060/PatchIt/pull/12). Inspect sanitized hosted findings and fix any authorized in-scope fixture or configuration issue.

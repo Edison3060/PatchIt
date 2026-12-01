@@ -134,9 +134,13 @@ jobs:
             -v "$RUNNER_TEMP/patchit-scan-maven:/root/.m2/repository:ro" \
             -w /tmp "$TRIVY_IMAGE" fs             --exit-code 1 --severity HIGH,CRITICAL --scanners vuln,misconfig /src
           report=$(mktemp)
-          trap 'rm -f "$report"' EXIT
-          if ! docker run --rm -v "$PWD:/src:ro" -w /tmp "$TRIVY_IMAGE" fs             --exit-code 1 --scanners secret /src > "$report" 2>&1; then
-            echo 'Trivy secret scan failed. Inspect the suspected change in a restricted environment.'
+          diagnostics=$(mktemp)
+          trap 'rm -f "$report" "$diagnostics"' EXIT
+          if docker run --rm -v "$PWD:/src:ro" -w /tmp "$TRIVY_IMAGE" fs \
+              --exit-code 1 --scanners secret --format json /src > "$report" 2> "$diagnostics"; then
+            printf '%s\n' 'Trivy secret scan passed.'
+          else
+            python3 scripts/summarize_secret_scan.py "$report"
             exit 1
           fi
 

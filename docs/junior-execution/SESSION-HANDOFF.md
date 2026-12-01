@@ -939,3 +939,8 @@ Read the [Session 24 review](../phase-12/SESSION-24-REVIEW.md) and [release hand
 ### 2026-12-01T06:22:51.022Z · Session 24 · JR-235 · IN REVIEW
 
 Ran the frontend image as an unprivileged user. Verify Docker startup and both required checks on the corrected branch. [Step log](STEP-LOG.md). Checkpoint parent `e52c82166f07178d674b73782dcf634e24317acd`.
+
+
+### 2026-12-01T06:26:39.103Z · Session 24 · JR-235 · IN REVIEW
+
+Preserved the secret gate and added redacted diagnostics. Inspect sanitized hosted findings and fix any authorized in-scope fixture or configuration issue. [Step log](STEP-LOG.md). Checkpoint parent `c49787d510d6e93c8663b58c9a60ef403f5b1e4a`.
