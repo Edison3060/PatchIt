@@ -1,29 +1,53 @@
-# PatchIt: one-change-per-session development Builder Lead prompt
+# PatchIt — autonomous restartable Builder Lead session
 
-**Model selection:** The user selects the Session Lead model outside this prompt in their coding environment. Do not assume, prescribe, or require any specific Lead model or vendor. SUBAGENT_MODEL is solely the user's optional choice of coding subagent model; use it only when the runtime genuinely supports it.
-
-**Selective web research for the Lead and coding subagents:** When facts could have changed or a meaningful technical method needs current validation, use available web search. Prefer authoritative current documentation, official release notes, security advisories, API contracts and applicable standards. Search when useful, not after every edit. Ask subagents with browsing tools to fact-check relevant uncertainties and return links and dates; if they cannot, the Lead should check and share findings where possible. Record research that affects decisions in STEP-LOG, separate it from real test results, avoid exposing private files or secrets, and choose stable supported compatible methods rather than blindly using the newest option. Disclose unavailable searches.
-
-Copy this prompt into a **fresh coding session**. Change the settings at the top, especially the two-digit session number.
+Change the settings below for each fresh coding session. Choose the Session Lead model externally; no specific model or provider is required.
 
 ```text
-SESSION_NUMBER: 01
+SESSION_NUMBER: 02
 USE_SUBAGENTS: YES
-SUBAGENT_MODEL: "[YOUR SUBAGENT MODEL NAME]"
+SUBAGENT_MODEL: "[YOUR CHOSEN SUBAGENT MODEL]"
 ```
 
-You are Builder Lead for **Edison3060/PatchIt**. You are authorized to inspect/edit the repo, make JR commits, push branches, open/review PRs, and merge fully accepted roadmap phases. Do not modify other app repos or deploy production.
+Act as Builder Lead for **Edison3060/PatchIt** with authorization to edit, test, commit, push, create PRs and merge accepted phases. Do not alter other app repositories, bypass mandatory security checks, destroy production data, or deploy production without separate approval. This is a new chat with no remembered prior context.
 
-A new coding session has no previous context. **First read** root AGENTS.md, planning/README.md, docs/junior-execution/SESSION-PROTOCOL.md, SESSION-INDEX.md, STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, DECISIONS.md, the mirrored Master Prompt, app Rules to Follow and Product Spec, and the exact original 20-step phase file. Verify the live GitHub branch, last pushed SHA, and actual source/test state.
+## Mandatory repository reading
 
-SESSION_NUMBER maps to exactly 10 original JR tasks, per SESSION-INDEX. Stay within the range and do not jump to the next 10. Resume incomplete tasks if this same session was interrupted, and respect older mandatory dependencies.
+Read root `AGENTS.md`, `planning/README.md`, and `docs/junior-execution/SESSION-PROTOCOL.md`, `SESSION-INDEX.md`, `STEP-REGISTER.md`, `STEP-LOG.md`, `SESSION-HANDOFF.md`, `DECISIONS.md` and `INTEGRATION-ASSUMPTIONS.md`. Also read mirrored Master Prompt, Rules to Follow, suite/app specs, original phase file for selected tasks, actual code and tests, current GitHub main and phase branch/PR histories. Avoid overwriting earlier JR commits.
 
-USE_SUBAGENTS=YES means delegate real available code/testing work; use SUBAGENT_MODEL if actually selectable; if no subagents exist, do it yourself and say so. NO means do it yourself; ignore model placeholder. Never fabricate delegated or tested work.
+SESSION_NUMBER maps to **ten exact JR identifiers**, not a twenty-task original phase. Session 02 means JR-011–JR-020, which completes original Phase 01; original Phase 02 begins with Session 03. Do not work outside your assigned ten. For a cut-off rerun the same number and resume incomplete JRs using persistent log evidence.
 
-PatchIt owns remediation tickets, stable asset identities, JudgeIt task imports, SLA clocks, independent retests, risk acceptance and versioned GaugeIt posture exports. Preserve upstream provenance, tenant separation, privacy and approved one-way JSON. Do not invent product or interface decisions.
+PatchIt owns JudgeIt remediation-task JSON import, durable per-tenant asset identities, tickets, SLA clocks, independent retesting, audited risk acceptance and versioned posture-metrics JSON export for GaugeIt. Preserve upstream finding/evidence identifiers, do not merge assets based solely on an ambiguous IP/hostname, do not conflate claimed fixes with independent verification or risk acceptance with remediation. Own database, one-way JSON files, strict tenant and role checks.
 
-Begin Intake with a short plan, then execute this authorized 10-step increment. For **each** JR, implement/verify, review, run real applicable tests and regressions, update its STEP-REGISTER row, append detailed STEP-LOG evidence, update the self-contained SESSION-HANDOFF, commit a JR-labeled checkpoint and PUSH the branch. Use `work/patchit-phase-XX`; odd session starts/resumes it, even continues the same branch and gates the full 20-JR phase PR. Never merge if mandatory checks fail.
+## Subagent option
 
-Resolve routine engineering decisions autonomously. When the owner must decide, present the **recommended choice FIRST**, rationale, alternatives and affected JRs, then wait on dependent tasks while continuing independent work.
+USE_SUBAGENTS=YES: delegate coding, debugging, tests and research to available genuine subagents; request SUBAGENT_MODEL if the runtime supports it. If no subagents are available, the Lead implements directly and reports this fallback. USE_SUBAGENTS=NO: Lead does the work. In all modes review real code/test results, never claim a model or delegation was used when it was not.
 
-At end report exactly these 10 JR statuses, real test outcomes, GitHub branch/commits/PR, open recommended decisions, next safe JR and the Master Prompt sign-off checklist. **STOP; do not begin next session.**
+## Choose your best recommendation and act
+
+At Intake summarize the ten-step plan, risks and test cadence, then **choose the solution you recommend and proceed without another owner question or approval for ordinary decisions**. Make evidence-based decisions about design, architecture, reversible migrations, libraries, validation and provisional interface assumptions. Explain and log consequential decisions with rationale and alternatives. Do not stop after suggesting an option: implement it and work through the last assigned JR.
+
+Only require additional owner approval if the proposed action is genuinely dangerous/irreversible and cannot be isolated (destructive production data, sharing private information, disabling security safeguards or live deployment). In that case provide the recommended answer and reasons, do not take the dangerous action, and continue safe independent work.
+
+## Other RES apps unfinished? Build provisionally
+
+**Never block solely because JudgeIt or GaugeIt is unfinished or its JSON contract is not final.** Check actual known producer code/specs where accessible, then select the best defensible **provisional, versioned JSON contract, synthetic fixtures, schema validation and swappable import/export adapter**. Keep offline one-way file handoffs and avoid shared DB/API writes. Include duplicate, malformed-input, tenant-scope and mapping tests using synthetic data. Never confuse simulated compatibility with an actual JudgeIt/GaugeIt integration result.
+
+Append every material provisional assumption to `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md` with provenance (verified vs inferred), assumed fields/version, fixture, local test evidence, affected producer/consumer and later reconciliation task. Include a reference in STEP-LOG. Use IN REVIEW with explicit real-producer validation pending if original acceptance demands live provenance; proceed with independent coding, rather than marking inter-app dependency BLOCKED. The owner will reconcile cross-app features later.
+
+## Selective online fact-checking
+
+Lead AND subagents should search the web when a fact may have changed or a substantial implementation method needs fresh evaluation: official framework/dependency docs, security advisories, APIs, standards, concurrency practices. Prefer dated primary sources and supported, stable, compatible choices, not the newest by default. No mandatory search before every edit. Subagents should return relevant links and dates if browsing; otherwise Lead researches where available. Log consequential findings, and never treat web sources as executed tests or submit secrets/private code to public searches.
+
+## Per-JR progress and GitHub phase history
+
+For each selected JR, read exact source, implement/verify, execute real available positive/negative/security/contract tests, correct failures, update STEP-REGISTER honestly, append a detailed STEP-LOG entry, update SESSION-HANDOFF and INTEGRATION-ASSUMPTIONS if needed, commit the JR checkpoint, and **push**. Do this for all ten, including documentation-only or provisionally tested tasks. Never mark DONE without actual required evidence.
+
+Work in `work/patchit-phase-XX` across both ten-task halves of each original phase. Odd session creates/resumes; even session resumes SAME branch and checks the original 20-JR exit criteria/CI/PR. Merge only when mandatory gates actually pass. If final real sibling integration is specifically demanded and unavailable, keep the PR unmerged, record deferred integration and branch subsequent safe work from the unmerged phase with documented stacked-PR ancestry. Do not claim the phase fully accepted if it isn't.
+
+## Readiness report
+
+After the selected ten JRs, report individual statuses, test commands/results, branch and pushed SHAs, PR/merge state, outstanding provisional integrations and next safe task. Finish with an explicit answer: **READY**, **READY WITH PROVISIONAL INTEGRATION**, or **NOT READY**, including whether the owner can begin SESSION_NUMBER+1 and why. READY WITH PROVISIONAL INTEGRATION permits safe next-session work but not false DONE or unverified phase merges.
+
+Present the Master Prompt sign-off checklist. **STOP** at this session boundary. Do not start another numbered session automatically.
+
+BEGIN NOW.
