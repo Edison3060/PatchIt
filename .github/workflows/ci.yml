@@ -2,8 +2,12 @@ name: PatchIt CI
 
 on:
   pull_request:
+    branches: [main]
+    paths-ignore: ['docs/**', 'planning/**', '**/*.md']
   push:
-    branches: ['main', 'work/patchit-phase-*']
+    branches: [main]
+    paths-ignore: ['docs/**', 'planning/**', '**/*.md']
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -13,9 +17,11 @@ permissions:
   contents: read
 
 jobs:
-  build-and-test:
+  ci:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
+    outputs:
+      deploy_needed: ${{ steps.deploy_check.outputs.needed }}
     services:
       postgres:
         image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
@@ -35,17 +41,29 @@ jobs:
       PATCHIT_TEST_SESSION23_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session23_ci
       PATCHIT_TEST_POSTURE_PASSWORD: patchit_test
       PATCHIT_TEST_SESSION21_PASSWORD: patchit_test
+      SEMGREP_SEND_METRICS: "off"
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
         with:
           node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Semgrep SAST
+        run: |
+          python3 -m venv "$RUNNER_TEMP/semgrep"
+          "$RUNNER_TEMP/semgrep/bin/python" -m pip install --disable-pip-version-check 'semgrep==1.187.0'
+          "$RUNNER_TEMP/semgrep/bin/semgrep" scan --strict --error --metrics off --disable-nosem \
+            --config .semgrep.yml backend/src/main frontend/src
       - name: Create disposable databases
         env:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
@@ -54,7 +72,15 @@ jobs:
             docker exec "$POSTGRES_CONTAINER" createdb -U patchit_test "patchit_test_session${session}_ci"
           done
           docker exec "$POSTGRES_CONTAINER" createdb -U patchit_test patchit_test_session21_restoredci
-      - name: Prepare browser checks
+      - name: Test and build frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm run test
+          VITE_API_BASE_PATH=/api npm run build
+      - name: Browser & frontend container checks (main only)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         run: |
           browser_tools="$RUNNER_TEMP/patchit-browser"
           npm install --prefix "$browser_tools" --no-save --ignore-scripts playwright@1.65.1
@@ -66,15 +92,7 @@ jobs:
             printf 'PATCHIT_TEST_PLAYWRIGHT=%s\n' "$browser_module"
             printf 'PATCHIT_TEST_CHROMIUM=%s\n' "$browser_exe"
           } >> "$GITHUB_ENV"
-      - name: Test and build frontend
-        working-directory: frontend
-        run: |
-          npm ci
-          npm run lint
-          npm run test
-          VITE_API_BASE_PATH=/api npm run build
-      - name: Smoke-test the frontend container as non-root
-        run: |
+
           docker build -t patchit-ci-frontend frontend
           container=$(docker run -d --add-host backend:127.0.0.1 -p 127.0.0.1::8080 patchit-ci-frontend)
           trap 'docker rm -f "$container" >/dev/null' EXIT
@@ -85,90 +103,58 @@ jobs:
           grep -Fq 'id="root"' "$RUNNER_TEMP/patchit-frontend.html"
       - name: Test and package backend
         run: mvn --batch-mode --no-transfer-progress -DargLine=-Xmx512m -f backend/pom.xml verify
-      - name: Rehearse PostgreSQL 16 recovery
+      - name: Recovery drill and build evidence (main only)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         env:
           PATCHIT_TEST_SESSION21_RESTORED_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session21_restoredci
         run: |
           sh scripts/rehearse_ci_recovery.sh
           mvn --batch-mode --no-transfer-progress -f backend/pom.xml -Dtest=Session21RestoreDatabaseTest test
-      - name: Write build evidence
-        run: |
           mkdir -p ci-evidence
           sh scripts/test_ci_gate.sh
           python3 scripts/test_ci_evidence.py
           python3 scripts/verify_ci_evidence.py > ci-evidence/verified-cases.txt
-          git rev-parse HEAD > ci-evidence/revision.txt
-          sha256sum backend/target/patchit-backend-*-SNAPSHOT.jar frontend/dist/index.html > ci-evidence/sha256.txt
-          { java -version; mvn -v; node -v; npm -v; } > ci-evidence/versions.txt 2>&1
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: patchit-build-evidence
-          path: ci-evidence/
-          if-no-files-found: error
-          retention-days: 7
-
-  security-scan:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      SEMGREP_IMAGE: returntocorp/semgrep:1.187.0@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
-      TRIVY_IMAGE: aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          persist-credentials: false
-      - name: Verify scan revision
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Semgrep
+          rm -rf ci-evidence
+      - name: Trivy vulnerability, misconfig, and secret scan
         run: |
-          docker run --rm "$SEMGREP_IMAGE" semgrep --version
-          docker run --rm --network none -v "$PWD:/src:ro" -w /src "$SEMGREP_IMAGE"             semgrep scan --strict --error --metrics off --disable-nosem --config .semgrep.yml backend/src/main frontend/src
-      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Resolve Maven metadata for Trivy
-        run: |
-          mvn --batch-mode --no-transfer-progress -f backend/pom.xml \
-            -Dmaven.repo.local="$RUNNER_TEMP/patchit-scan-maven" dependency:resolve
-      - name: Trivy CLI
-        run: |
-          docker run --rm "$TRIVY_IMAGE" --version
-          docker run --rm -v "$PWD:/src:ro" \
-            -v "$RUNNER_TEMP/patchit-scan-maven:/root/.m2/repository:ro" \
-            -w /tmp "$TRIVY_IMAGE" fs             --exit-code 1 --severity HIGH,CRITICAL --scanners vuln,misconfig /src
+          archive="$RUNNER_TEMP/trivy.tar.gz"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz -o "$archive"
+          printf '%s  %s\n' bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" trivy
+          "$RUNNER_TEMP/trivy" --version
+          "$RUNNER_TEMP/trivy" fs --exit-code 1 --severity HIGH,CRITICAL --scanners vuln,misconfig \
+            --skip-dirs frontend/node_modules --skip-dirs frontend/dist --skip-dirs backend/target .
           report=$(mktemp)
           diagnostics=$(mktemp)
           trap 'rm -f "$report" "$diagnostics"' EXIT
-          if docker run --rm -v "$PWD:/src:ro" \
-              -v "$RUNNER_TEMP/patchit-scan-maven:/root/.m2/repository:ro" \
-              -w /tmp "$TRIVY_IMAGE" fs \
-              --exit-code 1 --scanners secret --format json /src > "$report" 2> "$diagnostics"; then
+          if "$RUNNER_TEMP/trivy" fs --exit-code 1 --scanners secret \
+              --skip-dirs frontend/node_modules --skip-dirs frontend/dist --skip-dirs backend/target \
+              --format json . > "$report" 2> "$diagnostics"; then
             printf '%s\n' 'Trivy secret scan passed.'
           else
             python3 scripts/summarize_secret_scan.py "$report"
             exit 1
           fi
-
-  phase-gate:
-    runs-on: ubuntu-24.04
-    needs: [build-and-test, security-scan]
-    if: ${{ always() }}
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          persist-credentials: false
-      - name: Require both checks
-        env:
-          BUILD_RESULT: ${{ needs.build-and-test.result }}
-          SCAN_RESULT: ${{ needs.security-scan.result }}
-        run: sh scripts/require_ci_results.sh "$BUILD_RESULT" "$SCAN_RESULT"
+      - name: Check whether production deploy is needed
+        id: deploy_check
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          elif ! git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only HEAD^1 HEAD | grep -vqE '^(\.github/|docs/|planning/|[^/]+\.md$)'; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
 
   deploy:
     name: CD - Deploy to Production
-    needs: [build-and-test, security-scan, phase-gate]
+    needs: [ci]
     runs-on: ubuntu-24.04
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.ci.outputs.deploy_needed == 'true'
     steps:
       - name: Require trusted SSH host fingerprint
         env:
