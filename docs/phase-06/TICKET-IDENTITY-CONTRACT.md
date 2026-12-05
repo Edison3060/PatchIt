@@ -1,0 +1,7 @@
+# Internal ticket creation contract
+
+The internal service takes a verified session principal, a local asset UUID and an exact reviewed source revision (batch UUID, finding UUID and opaque asset reference). The server derives the issuer from the bound journal row. It also derives the tenant from the active membership and the initial assignee from the enrolled asset's owner. A new ticket starts in TRIAGE. A fresh UUID identifies the local ticket. The stable key is tenant, asset, source issuer and source finding UUID.
+
+`patchit-ticket-creation/0` describes the internal success receipt. The receipt contains a local ticket UUID, tenant UUID, asset UUID, batch UUID, issuer, source finding UUID, asset reference, initial assignee UUID, current state and an outcome of CREATED or REPLAYED. All fields are required. The first successful write records one creation event. An exact repeat returns the existing ticket and current state. A different revision for that key, including a row with unverified legacy binding, returns SOURCE_REVISION_CONFLICT and requires review. The winning binding and assignee are preserved.
+
+The mutation service is internal and defaults to disabled. A provisional administrator permission covers creation within the actor's active tenant. The existing ticket GET projection retains its fields. Ticket assignment authority, real JudgeIt signing and revision acceptance require DEC-03 and DEC-04 review. The synthetic receipts define a local contract only.

@@ -13,20 +13,26 @@
 
 services:
   db:
-    ports: []                        # do not expose Postgres on the public host
+    ports: !override []              # do not expose Postgres on the public host
+    mem_limit: 192m
 
   backend:
     environment:
       SPRING_PROFILES_ACTIVE: prod
-    ports:
-      - "127.0.0.1:8090:8080"        # only reachable via loopback
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65.0 -Xms64m -Xmx384m"
+    ports: !override
+      - "127.0.0.1:8092:8080"        # only reachable via loopback
+    mem_limit: 512m
 
   frontend:
-    ports:
-      - "127.0.0.1:8081:80"          # only reachable via loopback
+    ports: !override
+      - "127.0.0.1:8083:8080"        # only reachable via loopback
+    mem_limit: 64m
 
   caddy:
-    image: caddy:2-alpine
+    profiles: ["tls"]
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     container_name: patchit-caddy
     restart: unless-stopped
     depends_on:

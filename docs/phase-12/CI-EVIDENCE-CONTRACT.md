@@ -1,0 +1,11 @@
+# Phase 12 CI evidence contract
+
+Run the source, database, browser and scanner checks against the same Actions event revision. The pull request revision is GitHub's synthetic merge commit. The phase-branch push revision is the branch head. GitHub documents the event revision and default checkout behavior in its [workflow event reference](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request). Reviewed 2026-12-01.
+
+The build job must verify its checkout against the event revision and inspect Maven Surefire XML for named JDBC, import, authorization, retest, concurrency, recovery and browser cases. Each required case must appear once and pass. Missing, skipped, duplicated, failed or malformed evidence blocks the build. The scanner job checks the same revision and keeps the Phase 11 security rules and pinned image digests. The aggregate gate continues to require both jobs. Use the push run to identify evidence for an exact branch head and use the pull request run to verify the selected merge revision.
+
+Publish the existing build digests, event revision, tool versions and an allowlisted list of verified case names. Reports, SQL data, application output, raw evidence and tenant identifiers stay on the disposable runner. Recovery uses a fresh synthetic database and a separately captured migration ledger. Hosted runner execution, scanner findings, workload budget and independent review remain separate acceptance gates.
+
+Trivy reads Maven metadata from a job-local repository populated by Maven and mounted read-only. The vulnerability database, misconfiguration checks and secret scan retain their normal update and failure behavior. This follows the [Trivy Java dependency resolution guide](https://trivy.dev/docs/latest/coverage/language/java/), reviewed 2026-12-01. A dependency resolver or scanner error leaves the gate red.
+
+Trivy reported DS-0002 for the frontend container. The image runs as the existing nginx user with writable PID and temporary paths, listens on internal port 8080, and preserves the documented host port mappings and HTTP proxy paths. CI builds the pinned image and checks the container UID and an SPA fallback response. See the [NGINX unprivileged runtime notes](https://github.com/nginx/docker-nginx-unprivileged/blob/main/README.md), reviewed 2026-12-01.

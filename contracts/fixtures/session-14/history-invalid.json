@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "patchit-sla-history/0",
+  "ticketId": "10000000-0000-4000-8000-000000000002",
+  "asOf": "2026-12-01T00:00:50",
+  "breachCount": 2,
+  "events": [
+    {"eventId": "10000000-0000-4000-8000-000000000003", "kind": "BREACHED", "recordedAt": "2026-12-01T00:00:01Z", "dueAt": null, "breachAt": null, "interval": null}
+  ]
+}

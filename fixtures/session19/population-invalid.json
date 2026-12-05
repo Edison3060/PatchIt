@@ -1,0 +1,16 @@
+{
+  "contractVersion": "patchit-posture-population/0",
+  "tenantId": "10000000-0000-0000-0000-000000000001",
+  "windowStart": "2025-02-01T00:00:00Z",
+  "windowEnd": "2025-03-01T00:00:00Z",
+  "sourceDataCutoff": "2025-03-01T00:00:00Z",
+  "observedAt": "2025-03-02T00:00:00Z",
+  "freshness": "SOURCE_UNVERIFIED",
+  "populationStatus": "POPULATED",
+  "assetPopulation": 0,
+  "ticketPopulation": 3,
+  "excludedUnenrolledAssets": 1,
+  "excludedRetiredAssets": 1,
+  "excludedUnboundTickets": 1,
+  "excludedAssetTickets": 1
+}

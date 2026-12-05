@@ -1,0 +1,10 @@
+{
+  "success": {"operation": "detail", "result": "complete", "status": 200},
+  "denial": {
+    "operation": "detail",
+    "result": "rejected",
+    "status": 404,
+    "callerTrace": "synthetic-caller-trace-22",
+    "queryValue": "synthetic-evidence-marker-22"
+  }
+}

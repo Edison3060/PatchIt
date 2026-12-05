@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://patchit.invalid/contracts/patchit-health-v0.schema.json",
+  "title": "PatchIt foundation health (local review draft)",
+  "type": "object",
+  "properties": {"status": {"type": "string", "enum": ["UP", "DOWN", "OUT_OF_SERVICE", "UNKNOWN"]}},
+  "required": ["status"],
+  "additionalProperties": false
+}

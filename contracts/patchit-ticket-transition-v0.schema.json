@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "ticketId",
+    "fromState",
+    "toState"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "patchit-ticket-transition/0"
+    },
+    "ticketId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "fromState": {
+      "enum": [
+        "TRIAGE",
+        "IN_PROGRESS",
+        "AWAITING_RETEST",
+        "RESOLVED",
+        "RISK_ACCEPTED"
+      ]
+    },
+    "toState": {
+      "enum": [
+        "TRIAGE",
+        "IN_PROGRESS",
+        "AWAITING_RETEST",
+        "RESOLVED",
+        "RISK_ACCEPTED"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "fromState": {
+          "const": "TRIAGE"
+        },
+        "toState": {
+          "const": "IN_PROGRESS"
+        }
+      }
+    },
+    {
+      "properties": {
+        "fromState": {
+          "const": "IN_PROGRESS"
+        },
+        "toState": {
+          "const": "AWAITING_RETEST"
+        }
+      }
+    }
+  ]
+}

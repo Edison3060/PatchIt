@@ -1,0 +1,13 @@
+{
+  "tenantId": "10000000-0000-4000-8000-000000000001",
+  "ticketId": "10000000-0000-4000-8000-000000000002",
+  "assetId": "10000000-0000-4000-8000-000000000003",
+  "importBatchId": "10000000-0000-4000-8000-000000000004",
+  "sourceFindingId": "10000000-0000-4000-8000-000000000005",
+  "assigneePrincipalId": null,
+  "contractVersion": "patchit-ticket-creation/0",
+  "sourceIssuer": "judgeit.local",
+  "assetRef": "source:billing",
+  "state": "TRIAGE",
+  "outcome": "CREATED"
+}

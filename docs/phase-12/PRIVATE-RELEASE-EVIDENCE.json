@@ -1,0 +1,69 @@
+{
+  "version": "patchit-private-release-evidence/0",
+  "scope": "phase-12-private-release",
+  "baselineRevision": "326dd2a14aa3ecdb3075d7635e1985fff5a4e19e",
+  "candidateRevision": null,
+  "lastAssessed": "JR-240",
+  "lastAccepted": null,
+  "nextUnresolved": "JR-222",
+  "interfaces": {
+    "judgeItReceiver": "patchit-judgeit/0",
+    "gaugeItPreview": "patchit-posture-export/0",
+    "recoveryBundle": "patchit-recovery-rehearsal/1"
+  },
+  "recovery": {
+    "requiredPostgresMajor": 16,
+    "procedure": "docs/operations/RECOVERY-REHEARSAL.md",
+    "sourceRollback": "reviewed-draft-branch-revert"
+  },
+  "gates": {
+    "priorPhaseAcceptance": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "hostedCiAndScans": {
+      "status": "failed",
+      "evidenceSha256": null
+    },
+    "workloadBudget": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "signedJudgeItImport": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "signedGaugeItRoundTrip": {
+      "status": "failed",
+      "evidenceSha256": null
+    },
+    "tenantBindingAndPrivacy": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "signedRiskPolicy": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "independentReview": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "postgresql16Recovery": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "evidenceCustodyAndRetention": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "tlsAndPrivateRelease": {
+      "status": "pending",
+      "evidenceSha256": null
+    },
+    "productionAuthorization": {
+      "status": "pending",
+      "evidenceSha256": null
+    }
+  }
+}

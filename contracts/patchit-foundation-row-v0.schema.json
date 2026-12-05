@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://patchit.invalid/contracts/patchit-foundation-row-v0.schema.json",
+  "title": "PatchIt provisional foundation seed record (not JudgeIt producer format)",
+  "type": "object",
+  "required": ["contractVersion", "tenantId", "assetId", "ownerPrincipalId", "importBatchId", "sourceIssuer", "sourceExportId", "ticketId", "sourceFindingId"],
+  "properties": {
+    "contractVersion": {"const": "patchit-foundation/0"},
+    "tenantId": {"type": "string", "format": "uuid"},
+    "assetId": {"type": "string", "format": "uuid"},
+    "ownerPrincipalId": {"type": "string", "format": "uuid"},
+    "importBatchId": {"type": "string", "format": "uuid"},
+    "sourceIssuer": {"type": "string", "minLength": 1, "maxLength": 120},
+    "sourceExportId": {"type": "string", "format": "uuid"},
+    "ticketId": {"type": "string", "format": "uuid"},
+    "sourceFindingId": {"type": "string", "format": "uuid"}
+  },
+  "additionalProperties": false
+}

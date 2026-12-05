@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PatchIt private release evidence record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "scope",
+    "baselineRevision",
+    "candidateRevision",
+    "lastAssessed",
+    "lastAccepted",
+    "nextUnresolved",
+    "interfaces",
+    "recovery",
+    "gates"
+  ],
+  "properties": {
+    "version": {
+      "const": "patchit-private-release-evidence/0"
+    },
+    "scope": {
+      "const": "phase-12-private-release"
+    },
+    "baselineRevision": {
+      "$ref": "#/$defs/revision"
+    },
+    "candidateRevision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/revision"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lastAssessed": {
+      "const": "JR-240"
+    },
+    "lastAccepted": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/juniorStep"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nextUnresolved": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/juniorStep"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "interfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "judgeItReceiver",
+        "gaugeItPreview",
+        "recoveryBundle"
+      ],
+      "properties": {
+        "judgeItReceiver": {
+          "const": "patchit-judgeit/0"
+        },
+        "gaugeItPreview": {
+          "const": "patchit-posture-export/0"
+        },
+        "recoveryBundle": {
+          "const": "patchit-recovery-rehearsal/1"
+        }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requiredPostgresMajor",
+        "procedure",
+        "sourceRollback"
+      ],
+      "properties": {
+        "requiredPostgresMajor": {
+          "const": 16
+        },
+        "procedure": {
+          "const": "docs/operations/RECOVERY-REHEARSAL.md"
+        },
+        "sourceRollback": {
+          "const": "reviewed-draft-branch-revert"
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "priorPhaseAcceptance",
+        "hostedCiAndScans",
+        "workloadBudget",
+        "signedJudgeItImport",
+        "signedGaugeItRoundTrip",
+        "tenantBindingAndPrivacy",
+        "signedRiskPolicy",
+        "independentReview",
+        "postgresql16Recovery",
+        "evidenceCustodyAndRetention",
+        "tlsAndPrivateRelease",
+        "productionAuthorization"
+      ],
+      "properties": {
+        "priorPhaseAcceptance": {
+          "$ref": "#/$defs/gate"
+        },
+        "hostedCiAndScans": {
+          "$ref": "#/$defs/gate"
+        },
+        "workloadBudget": {
+          "$ref": "#/$defs/gate"
+        },
+        "signedJudgeItImport": {
+          "$ref": "#/$defs/gate"
+        },
+        "signedGaugeItRoundTrip": {
+          "$ref": "#/$defs/gate"
+        },
+        "tenantBindingAndPrivacy": {
+          "$ref": "#/$defs/gate"
+        },
+        "signedRiskPolicy": {
+          "$ref": "#/$defs/gate"
+        },
+        "independentReview": {
+          "$ref": "#/$defs/gate"
+        },
+        "postgresql16Recovery": {
+          "$ref": "#/$defs/gate"
+        },
+        "evidenceCustodyAndRetention": {
+          "$ref": "#/$defs/gate"
+        },
+        "tlsAndPrivateRelease": {
+          "$ref": "#/$defs/gate"
+        },
+        "productionAuthorization": {
+          "$ref": "#/$defs/gate"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "minLength": 40,
+      "maxLength": 40
+    },
+    "juniorStep": {
+      "type": "string",
+      "pattern": "^JR-(22[1-9]|23[0-9]|240)$",
+      "minLength": 6,
+      "maxLength": 6
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidenceSha256"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "failed",
+            "passed"
+          ]
+        },
+        "evidenceSha256": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidenceSha256": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Durable asset identity inventory
+
+Verified baseline `d5fa3d83e98cf6ebbd70c5dd79063432621fa665`. `V1__foundation.sql` defines a tenant-scoped asset UUID, principal owner, display label and creation time. It has no immutable external key, aliases or environment. V2 has tenant memberships, V3 audits ticket-state operations, and V4 stores the source to review. `TenantScopedRepository` scopes asset reads and internal label updates; `AssetMatchService` only compares explicit tenant/issuer bindings. `domain/Asset.java` returned GitHub contents HTTP 404. The expected JudgeIt producer schema path returned HTTP 404 on its default and Phase 04 branches. The local synthetic envelope remains the available input, and carries opaque references rather than asset authority.
+
+DEC-2026-11-06-02 approves opaque tenant-scoped identity, explicit ambiguity review, and one ticket per approved asset and namespaced finding. External-key authority, schema review, and role approval are pending. PatchIt owns assets and durable keys. JudgeIt owns source IDs and its eventual export. Rollback for this inventory is a docs revert. Phase 04 remains a draft prerequisite.

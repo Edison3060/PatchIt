@@ -1,0 +1,11 @@
+{
+  "contractVersion": "patchit-sla/0",
+  "sourceApp": "JudgeIt",
+  "tenantId": "11111111-1111-4111-8111-111111111111",
+  "ticketId": "99999999-9999-4999-8999-999999999999",
+  "sourceFindingId": "33333333-3333-4333-8333-333333333333",
+  "sourceLogIds": ["44444444-4444-4444-8444-444444444444"],
+  "sourcePolicyVersion": "judgeit-provisional/0",
+  "importedAt": "2026-11-01T00:00:00Z",
+  "sourceDueAt": "2026-11-03T00:00:00Z"
+}

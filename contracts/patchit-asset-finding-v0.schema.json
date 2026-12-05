@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "tenantId", "assetId", "importBatchId", "sourceIssuer", "exportId", "sourceFindingId", "assetRef", "sourceLogIds", "recordSha256", "reviewedBy", "reviewedAt"],
+  "properties": {
+    "contractVersion": {"const": "patchit-asset-finding/0"},
+    "tenantId": {"$ref": "#/$defs/id"},
+    "assetId": {"$ref": "#/$defs/id"},
+    "importBatchId": {"$ref": "#/$defs/id"},
+    "sourceIssuer": {"type": "string", "minLength": 1, "maxLength": 120},
+    "exportId": {"$ref": "#/$defs/id"},
+    "sourceFindingId": {"$ref": "#/$defs/id"},
+    "assetRef": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,120}$"},
+    "sourceLogIds": {"type": "array", "maxItems": 100, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "recordSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reviewedBy": {"$ref": "#/$defs/id"},
+    "reviewedAt": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {"id": {"type": "string", "format": "uuid"}}
+}

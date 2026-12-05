@@ -15,3 +15,5 @@ coverage/
 *.local
 .local-backups/
 *.bundle
+.build/
+__pycache__/

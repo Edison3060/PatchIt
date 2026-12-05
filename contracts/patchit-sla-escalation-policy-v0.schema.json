@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "tenantId", "policyVersion", "routeKey", "delaySeconds", "retrySeconds", "maxAttempts"],
+  "properties": {
+    "schemaVersion": {"const": "patchit-sla-escalation-policy/0"},
+    "tenantId": {"type": "string", "format": "uuid"},
+    "policyVersion": {"type": "string", "pattern": "^[A-Za-z0-9._/-]{1,80}$"},
+    "routeKey": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$"},
+    "delaySeconds": {"type": "integer", "minimum": 0, "maximum": 2592000},
+    "retrySeconds": {"type": "integer", "minimum": 1, "maximum": 86400},
+    "maxAttempts": {"type": "integer", "minimum": 1, "maximum": 5}
+  }
+}
