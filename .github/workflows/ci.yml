@@ -3,7 +3,11 @@ name: PatchIt CI
 on:
   pull_request:
   push:
-    branches: ['work/patchit-phase-*']
+    branches: ['main', 'work/patchit-phase-*']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -159,3 +163,35 @@ jobs:
           BUILD_RESULT: ${{ needs.build-and-test.result }}
           SCAN_RESULT: ${{ needs.security-scan.result }}
         run: sh scripts/require_ci_results.sh "$BUILD_RESULT" "$SCAN_RESULT"
+
+  deploy:
+    name: CD - Deploy to Production
+    needs: [build-and-test, security-scan, phase-gate]
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Require trusted SSH host fingerprint
+        env:
+          PROD_SSH_HOST_FINGERPRINT: ${{ secrets.PROD_SSH_HOST_FINGERPRINT }}
+        run: |
+          if [[ ! "$PROD_SSH_HOST_FINGERPRINT" =~ ^SHA256:[A-Za-z0-9+/]{43}$ ]]; then
+            echo "::error::Configure PROD_SSH_HOST_FINGERPRINT with your verified server SSH host-key SHA256 fingerprint before deployment."
+            exit 1
+          fi
+      - name: SSH and Deploy
+        uses: appleboy/ssh-action@068c0c7a4e59a5ae12fb7cb454b05735d830c82b
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.PROD_HOST }}
+          username: ${{ secrets.PROD_USERNAME }}
+          key: ${{ secrets.PROD_SSH_KEY }}
+          fingerprint: ${{ secrets.PROD_SSH_HOST_FINGERPRINT }}
+          command_timeout: 20m
+          envs: DEPLOY_SHA
+          script: |
+            set -eu
+            cd ~/patchit/Repo
+            git fetch --no-tags origin main
+            git checkout --detach "$DEPLOY_SHA"
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app up -d --build
