@@ -37,7 +37,7 @@ class PostureDatabaseTest {
         jdbc = new JdbcTemplate(dataSource);
         assertEquals(Boolean.TRUE, jdbc.queryForObject("SELECT to_regnamespace('patchit') IS NULL", Boolean.class));
         var flyway = Flyway.configure().dataSource(dataSource).schemas("patchit").load();
-        assertEquals(19, flyway.migrate().migrationsExecuted);
+        assertEquals(21, flyway.migrate().migrationsExecuted);
         flyway.validate();
         population = new PosturePopulationService(jdbc, new ActiveMembership(jdbc),
                 new JdbcTransactionManager(dataSource));
