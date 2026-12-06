@@ -164,7 +164,8 @@ class Session23JudgeItHandoffTest {
                 () -> importer.importValidatedInternal(TENANT, ISSUER,
                         raw.replace("\"sourceApp\":\"JudgeIt\"", "\"sourceApp\":\"Unknown\""))).getMessage());
         assertEquals("Unexpected JSON object shape", assertThrows(IllegalArgumentException.class,
-                () -> importer.importValidatedInternal(TENANT, ISSUER, nativeFixture)).getMessage());
+                () -> importer.importValidatedInternal(TENANT, ISSUER,
+                        raw.replace("\"tasks\":", "\"unexpectedField\":"))).getMessage());
         assertEquals("Unexpected end of JSON", assertThrows(IllegalArgumentException.class,
                 () -> importer.importValidatedInternal(TENANT, ISSUER, "[")).getMessage());
         assertEquals("Untrusted import issuer", assertThrows(SecurityException.class,
