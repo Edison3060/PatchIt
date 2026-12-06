@@ -177,6 +177,30 @@ jobs:
           envs: DEPLOY_SHA
           script: |
             set -eu
+            if [ ! -d ~/resolve/Repo ] && [ -d ~/patchit/Repo ]; then
+              mkdir -p ~/backups
+              (
+                cd ~/patchit/Repo
+                set -a
+                [ -f .env ] && . ./.env
+                set +a
+                docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T db \
+                  pg_dump -U "${POSTGRES_USER:-patchit}" "${POSTGRES_DB:-patchit}" \
+                  > ~/backups/patchit-pre-cutover.sql 2>/dev/null || true
+                docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app down -v || true
+              )
+              mv ~/patchit ~/resolve
+              git -C ~/resolve/Repo remote set-url origin https://github.com/Edison3060/RES-Resolve.git
+              if [ -f ~/resolve/Repo/.env ]; then
+                sed -i -E \
+                  -e 's/^POSTGRES_DB=.*/POSTGRES_DB=resolve/' \
+                  -e 's/^POSTGRES_USER=.*/POSTGRES_USER=resolve/' \
+                  -e 's|patchit\.weilong\.dev|resolve.weilong.dev|g' \
+                  -e 's|@patchit\.local|@resolve.local|g' \
+                  -e 's/^PATCHIT_/RESOLVE_/' \
+                  ~/resolve/Repo/.env
+              fi
+            fi
             cd ~/resolve/Repo
             git fetch --no-tags origin main
             git checkout --detach "$DEPLOY_SHA"
