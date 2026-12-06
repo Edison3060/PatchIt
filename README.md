@@ -2,7 +2,7 @@
 
 A vulnerability remediation and asset-tracking web application for security operations and engineering teams. It ingests finalized findings from **JudgeIt**, links them to enrolled production assets and owner teams, tracks remediation tickets through SLA-bound workflows and independent retest verification, and exports closed-period monthly posture snapshots downstream.
 
-PatchIt is Stage 3 of a four-application security operations suite:
+PatchIt is stage 3 of a four-application security operations suite:
 
 ```mermaid
 flowchart LR
@@ -11,7 +11,7 @@ flowchart LR
     C -->|"patchit-posture-export/0"| D["4. GaugeIt (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
 ```
 
-- **Live Suite**: [PLogIt](https://plogit.weilong.dev) · [JudgeIt](https://judgeit.weilong.dev) · [PatchIt](https://patchit.weilong.dev) · [GaugeIt](https://gaugeit.weilong.dev)
+- **Live suite**: [PLogIt](https://plogit.weilong.dev) | [JudgeIt](https://judgeit.weilong.dev) | [PatchIt](https://patchit.weilong.dev) | [GaugeIt](https://gaugeit.weilong.dev)
 
 <p align="center">
   <img src=".github/assets/login.png" width="900" alt="PatchIt sign-in page with email authentication and light/dark theme toggle" />
@@ -29,23 +29,23 @@ Administrators upload `judgeit-remediation/1` JSON bundles exported from **Judge
   <img src=".github/assets/imports.png" width="900" alt="PatchIt Imports workspace showing JudgeIt remediation bundle ingestion, staged findings, and asset linking" />
 </p>
 
-### 2. Asset inventory & team ownership
+### 2. Asset inventory and team ownership
 
-Teams enroll assets with a canonical `externalKey`, display label, environment (`prod`, `staging`, `dev`), aliases, and owning team. Assets can be retired cleanly with a recorded reason while preserving historical ticket lineage.
+Teams enroll assets with a canonical `externalKey`, display label, lowercase environment (`prod`, `staging`, `dev`), aliases, and owning team. Assets can be retired with a recorded reason while keeping historical ticket lineage intact.
 
 <p align="center">
   <img src=".github/assets/assets.png" width="900" alt="PatchIt Asset Inventory showing enrolled production and staging assets with environment badges and ownership" />
 </p>
 
-### 3. Remediation board, SLAs & independent verification
+### 3. Remediation board, SLAs, and independent verification
 
-Linked findings become remediation tickets tracked across five columns (`Triage`, `In Progress`, `Awaiting Retest`, `Resolved`, `Risk Accepted`). Every state transition uses optimistic locking (`expectedRevision`) to prevent race conditions, records work notes or proposed fixes, tracks SLA deadlines and escalations, and requires explicit verification (`PASSED` / `FAILED`) or time-bounded risk acceptance with a written rationale.
+Linked findings become remediation tickets tracked across five columns (`Triage`, `In Progress`, `Awaiting Retest`, `Resolved`, `Risk Accepted`). Every state transition uses optimistic locking (`expectedRevision`) to prevent race conditions, records work notes or proposed fixes, tracks SLA deadlines and escalations, and requires explicit verification (`PASSED` or `FAILED`) or time-bounded risk acceptance with a written rationale.
 
 <p align="center">
   <img src=".github/assets/board.png" width="900" alt="PatchIt Remediation Board showing ticket columns across Triage, In Progress, Awaiting Retest, Resolved, and Risk Accepted" />
 </p>
 
-| State | Allowed Next States | Notes |
+| State | Allowed next states | Notes |
 |---|---|---|
 | `TRIAGE` | `IN_PROGRESS`, `RISK_ACCEPTED` | Created from a verified asset-linked finding |
 | `IN_PROGRESS` | `AWAITING_RETEST`, `RISK_ACCEPTED` | Engineering records work notes and proposed fix |
@@ -55,7 +55,7 @@ Linked findings become remediation tickets tracked across five columns (`Triage`
 
 ### 4. Monthly posture export to GaugeIt
 
-For any completed UTC calendar month, PatchIt computes an auditable point-in-time posture snapshot — eligible asset/ticket denominators, explicit exclusions (unenrolled/retired assets), open tickets by severity, verified closures, SLA breaches, and mean verified remediation time — and exports it as a SHA-256-identified **`patchit-posture-export/0` JSON** file for **[GaugeIt](https://gaugeit.weilong.dev)**.
+For any completed UTC calendar month, PatchIt computes a point-in-time posture snapshot: eligible asset and ticket denominators, explicit exclusions (unenrolled and retired assets), open tickets by severity, verified closures, SLA breaches, and mean verified remediation time. It exports the result as a SHA-256-identified **`patchit-posture-export/0` JSON** file for [GaugeIt](https://gaugeit.weilong.dev).
 
 <p align="center">
   <img src=".github/assets/posture-export.png" width="900" alt="PatchIt Posture Export view for downloading monthly patchit-posture-export/0 JSON snapshots for GaugeIt" />
@@ -63,13 +63,13 @@ For any completed UTC calendar month, PatchIt computes an auditable point-in-tim
 
 ## Architecture
 
-PatchIt consists of a React + Vite SPA (`frontend/`) and a Spring Boot REST API (`backend/`) backed by PostgreSQL 16 with Flyway migrations, served under a single origin.
+PatchIt consists of a React and Vite SPA (`frontend/`) and a Spring Boot REST API (`backend/`) backed by PostgreSQL 16 with Flyway migrations, served under a single origin.
 
 ```mermaid
 flowchart TD
     Browser["Browser\nReact SPA (Vite + Tailwind)"] -->|"same-origin HTTPS"| Proxy
-    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS · SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
-    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nApiSafetyFilter · JDBC · Flyway"]
+    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS, SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
+    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nApiSafetyFilter, JDBC, Flyway"]
     Backend --> DB[("PostgreSQL 16")]
 ```
 
@@ -77,20 +77,20 @@ flowchart TD
 
 | Area | Technology |
 |---|---|
-| Backend | Spring Boot 4 / Java 21, Maven, Spring JDBC |
+| Backend | Spring Boot 4.1.2, Java 21, Maven, Spring JDBC |
 | Persistence | PostgreSQL 16, Flyway migrations |
-| Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, `ApiSafetyFilter` rate limiting & payload caps |
-| Contracts | Native `judgeit-remediation/1` importer (CVSS 3.1 & 4.0) and `patchit-posture-export/0` exporter |
-| Frontend | React 18, Vite 6, TypeScript, Tailwind CSS 3.4 |
-| Containers & TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
+| Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, `ApiSafetyFilter` rate limiting and payload caps |
+| Contracts | Native `judgeit-remediation/1` importer (CVSS 3.1 and 4.0) and `patchit-posture-export/0` exporter |
+| Frontend | React 19.2, Vite 7.3, TypeScript 5.9, Tailwind CSS 3.4 |
+| Containers and TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
 | CI/CD | GitHub Actions with PostgreSQL tests, Playwright browser checks, recovery drill, Semgrep SAST, Trivy scans, SSH CD |
 
 ## Security
 
 - **Strict tenant isolation**: Every import batch, asset, team, ticket, activity note, and posture aggregation query is tenant-scoped on the server (`ActiveMembership`).
-- **Rate limiting & request safety**: `ApiSafetyFilter` runs after `ForwardedHeaderFilter` (honoring trusted proxy headers) and enforces per-IP rate limits (`429 Too Many Requests`), JSON payload size caps, and safe error responses.
-- **CSRF & browser defenses**: Synchronizer CSRF tokens (`X-CSRF-TOKEN`) enforced on all mutating endpoints; nginx serves strict CSP, `X-Frame-Options: DENY`, and `server_tokens off`.
-- **Optimistic concurrency & auditability**: Ticket transitions require `expectedRevision`, preventing lost updates; all imports and posture snapshots carry SHA-256 content digests.
+- **Rate limiting and request safety**: `ApiSafetyFilter` runs after `ForwardedHeaderFilter` (honoring trusted proxy headers) and enforces per-IP rate limits (`429 Too Many Requests`), JSON payload size caps, and safe error responses.
+- **CSRF and browser defenses**: Synchronizer CSRF tokens (`X-CSRF-TOKEN`) are enforced on all mutating endpoints. Nginx serves strict CSP, `X-Frame-Options: DENY`, and `server_tokens off`.
+- **Optimistic concurrency and auditability**: Ticket transitions require `expectedRevision` to prevent lost updates, and all imports and posture snapshots carry SHA-256 content digests.
 
 ## Running it locally
 
@@ -105,8 +105,8 @@ cp .env.example .env
 docker compose --profile app up --build
 ```
 
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:8080`
+- Frontend: `http://127.0.0.1:5173`
+- Backend API: `http://127.0.0.1:8080`
 - PostgreSQL: `127.0.0.1:5432`
 
 For direct local development, run `docker compose up -d db`, then `mvn spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/`.
@@ -129,14 +129,14 @@ If an external host proxy handles TLS, keep `APP_ENABLE_TLS=false` and forward `
 
 ## Continuous integration
 
-Every push runs Semgrep SAST, frontend unit tests and Vite build, Playwright browser/container checks (on `main`), full backend PostgreSQL integration tests, a database backup/restore recovery drill, Trivy vulnerability/secret/misconfiguration scans, and SSH host-key pinned deployment on `main`.
+Every push runs Semgrep SAST, frontend unit tests and Vite build, Playwright browser and container checks (on `main`), full backend PostgreSQL integration tests, a database backup/restore recovery drill, Trivy vulnerability/secret/misconfiguration scans, and SSH host-key pinned deployment on `main`.
 
 ## Project layout
 
 | Path | Description |
 |---|---|
 | `backend/` | Spring Boot API, JudgeIt importer, asset/ticket/SLA/posture services, Flyway migrations, tests |
-| `frontend/` | React 18 + Vite 6 + TypeScript + Tailwind CSS SPA |
+| `frontend/` | React 19 + Vite 7 + TypeScript + Tailwind CSS SPA |
 | `contracts/` | JSON contract definitions for remediation ingestion and posture export |
 | `docker-compose.yml` / `docker-compose.prod.yml` | Development and production Compose stacks |
 | `Caddyfile` | Optional production HTTPS proxy and security headers |
