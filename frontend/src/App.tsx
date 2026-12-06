@@ -1,12 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { resolveApiBasePath } from './api/health';
-import { login, logout, requestSession, type AuthSession } from './api/session.ts';
+import { login, logout, registerAccount, requestSession, type AuthSession } from './api/session.ts';
 import { AppShell } from './components/AppShell';
-import Board from './pages/Board';
+import AssetsWorkspace from './pages/AssetsWorkspace';
+import ImportsWorkspace from './pages/ImportsWorkspace';
 import Login from './pages/Login';
+import PostureExportPage from './pages/PostureExportPage';
+import Register from './pages/Register';
+import TicketWorkspace from './pages/TicketWorkspace';
 import './styles.css';
 
 type ViewState = 'checking' | 'guest' | 'authorized' | 'unavailable' | 'missing-config';
+
+const AUTH_ROUTES = new Set(['/board', '/imports', '/assets', '/posture']);
 
 function routePath(): string {
   return window.location.pathname;
@@ -42,11 +48,15 @@ export default function App() {
       if (generation.current !== version) return;
       if (!fresh) {
         setView('guest');
-        if (routePath() === '/' || routePath() === '/board') navigate('/login', true);
+        if (routePath() === '/board' || routePath() === '/' || AUTH_ROUTES.has(routePath())) {
+          navigate('/login', true);
+        }
       } else {
         setSession(fresh);
         setView('authorized');
-        if (routePath() === '/') navigate('/board', true);
+        if (routePath() === '/' || routePath() === '/login' || routePath() === '/register') {
+          navigate('/board', true);
+        }
       }
     } catch {
       if (generation.current !== version) return;
@@ -82,6 +92,20 @@ export default function App() {
     navigate('/board', true);
   }
 
+  async function signUp(payload: {
+    email: string;
+    password: string;
+    displayName?: string;
+    organizationName?: string;
+  }) {
+    if (base === null) throw new Error('API unavailable');
+    const fresh = await registerAccount(base, payload);
+    generation.current++;
+    setSession(fresh);
+    setView('authorized');
+    navigate('/board', true);
+  }
+
   async function signOut() {
     if (base === null) return;
     setError('');
@@ -99,10 +123,24 @@ export default function App() {
   if (view === 'authorized' && session && route === '/board' && base !== null) {
     return (
       <AppShell route={route} session={session} onNavigate={navigate} onSignOut={signOut} signOutError={error}>
-        <Board base={base} session={session} onSessionInvalid={check} onSignOut={signOut} error={error} />
+        <TicketWorkspace base={base} onNavigateImports={() => navigate('/imports')} />
       </AppShell>
     );
   }
+
+  if (view === 'authorized' && session && base !== null && AUTH_ROUTES.has(route)) {
+    return (
+      <AppShell route={route} session={session} onNavigate={navigate} onSignOut={signOut} signOutError={error}>
+        {route === '/imports' && (
+          <ImportsWorkspace base={base} session={session} onNavigateBoard={() => navigate('/board')} />
+        )}
+        {route === '/assets' && <AssetsWorkspace base={base} />}
+        {route === '/posture' && <PostureExportPage base={base} />}
+      </AppShell>
+    );
+  }
+
+  const isKnownRoute = route === '/' || route === '/login' || route === '/register' || AUTH_ROUTES.has(route);
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center p-6 bg-bg-app text-text-default">
@@ -114,7 +152,7 @@ export default function App() {
           <div className="text-xl font-bold text-text-strong">PatchIt</div>
           <p className="text-sm text-text-muted mt-1">Asset remediation workspace</p>
         </header>
-        {route !== '/' && route !== '/login' && route !== '/board' ? (
+        {!isKnownRoute ? (
           <section className="panel text-center">
             <h1 className="text-lg font-semibold text-text-strong mb-2">Page not found</h1>
             <p className="text-sm text-text-muted mb-4">This page does not exist.</p>
@@ -153,7 +191,12 @@ export default function App() {
                 </button>
               </section>
             )}
-            {view === 'guest' && <Login onSignIn={signIn} />}
+            {view === 'guest' && route === '/register' && (
+              <Register onRegister={signUp} onNavigateLogin={() => navigate('/login')} />
+            )}
+            {view === 'guest' && route !== '/register' && (
+              <Login onSignIn={signIn} onNavigateRegister={() => navigate('/register')} />
+            )}
             {view === 'authorized' && session && route === '/login' && (
               <section className="panel text-center">
                 <h1 className="text-base font-semibold text-text-strong mb-3">Already signed in</h1>
