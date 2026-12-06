@@ -19,17 +19,25 @@ import java.util.UUID;
 public final class TaskParser {
     public static final String VERSION = "patchit-judgeit/0";
     public static final String SLA_VERSION = "patchit-judgeit/1";
+    public static final String JUDGEIT_REMEDIATION_VERSION = "judgeit-remediation/1";
     public static final int MAX_BYTES = 1_000_000;
     private static final int MAX_SCORE_SCALE = 16_383;
     private static final String UUID_PATTERN = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
     private static final String VECTOR_PATTERN = "CVSS:3\\.1/AV:(N|A|L|P)/AC:(L|H)/PR:(N|L|H)/UI:(N|R)/S:(U|C)/C:(N|L|H)/I:(N|L|H)/A:(N|L|H)";
+    private static final String VECTOR_40_PATTERN = "CVSS:4\\.0/AV:[NALP]/AC:[LH]/AT:[NP]/PR:[NLH]/UI:[NPA]/VC:[HLN]/VI:[HLN]/VA:[HLN]/SC:[HLN]/SI:[HLN]/SA:[HLN](?:/[A-Za-z0-9:._-]{1,40})*";
     private static final String UTC_PATTERN = "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z";
+    private static final String FLEX_UTC_PATTERN = "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,9})?Z";
     private static final DateTimeFormatter UTC_FORMAT = DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss'Z'").withResolverStyle(ResolverStyle.STRICT);
     private static final Set<String> ROOT_FIELDS = Set.of("schemaVersion", "sourceApp", "producerNamespace", "tenantId", "exportId", "tasks");
+    private static final Set<String> JUDGEIT_ROOT_FIELDS = Set.of("schemaVersion", "sourceApp", "producerNamespace", "tenantId", "exportId", "exportedAt", "tasks");
     private static final Set<String> TASK_FIELDS = Set.of("sourceFindingId", "sourceLogIds", "assetRef", "cvssVector", "cvssScore", "severity", "dueAt");
     private static final Set<String> SLA_TASK_FIELDS = Set.of("sourceFindingId", "sourceLogIds", "assetRef",
             "cvssVector", "cvssScore", "severity", "dueAt", "policyVersion", "sourceEventAt");
+    private static final Set<String> JUDGEIT_TASK_FIELDS = Set.of("sourceFindingId", "sourceLogIds", "assetRef",
+            "cvssVersion", "cvssVector", "cvssNomenclature", "cvssBaseScore", "cvssScore", "severity",
+            "priority", "priorityRationale", "remediationGuidance", "sourceEventAt", "dueAt", "policyVersion", "timezone");
     private static final Set<String> SEVERITIES = Set.of("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO");
+    private static final Set<String> JUDGEIT_SEVERITIES = Set.of("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO", "NONE");
 
     public record SourceTask(UUID sourceFindingId, List<UUID> sourceLogIds, String assetRef,
             String cvssVector, BigDecimal cvssScore, String severity, String dueAt, String recordSha256,
@@ -55,11 +63,20 @@ public final class TaskParser {
                 || raw.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) {
             throw new IllegalArgumentException("Invalid import payload size");
         }
-        Map<String, Object> root = object(new Decoder(raw).parse(), ROOT_FIELDS);
-        Object version = root.get("schemaVersion");
-        boolean includesSla = SLA_VERSION.equals(version);
-        if ((!VERSION.equals(version) && !includesSla) || !"JudgeIt".equals(root.get("sourceApp"))) {
+        Object decoded = new Decoder(raw).parse();
+        if (!(decoded instanceof Map<?, ?> rawMap)) {
+            throw new IllegalArgumentException("Unexpected JSON object shape");
+        }
+        Object version = rawMap.get("schemaVersion");
+        boolean isJudgeItRemediation = JUDGEIT_REMEDIATION_VERSION.equals(version);
+        boolean includesSla = SLA_VERSION.equals(version) || isJudgeItRemediation;
+        Map<String, Object> root = object(decoded, isJudgeItRemediation ? JUDGEIT_ROOT_FIELDS : ROOT_FIELDS);
+        if ((!VERSION.equals(version) && !SLA_VERSION.equals(version) && !isJudgeItRemediation)
+                || !"JudgeIt".equals(root.get("sourceApp"))) {
             throw new IllegalArgumentException("Unsupported import contract");
+        }
+        if (isJudgeItRemediation) {
+            utcFlexible(root.get("exportedAt"));
         }
         if (!trustedIssuer.equals(root.get("producerNamespace"))) {
             throw new SecurityException("Untrusted import issuer");
@@ -75,8 +92,11 @@ public final class TaskParser {
         }
         List<SourceTask> tasks = new ArrayList<>();
         Set<String> identities = new HashSet<>();
+        Set<String> expectedTaskFields = isJudgeItRemediation
+                ? JUDGEIT_TASK_FIELDS
+                : (includesSla ? SLA_TASK_FIELDS : TASK_FIELDS);
         for (Object item : values) {
-            Map<String, Object> row = object(item, includesSla ? SLA_TASK_FIELDS : TASK_FIELDS);
+            Map<String, Object> row = object(item, expectedTaskFields);
             UUID findingId = uuid(row.get("sourceFindingId"));
             List<Object> sourceIds = array(row.get("sourceLogIds"), 100);
             List<UUID> logs = new ArrayList<>();
@@ -84,33 +104,55 @@ public final class TaskParser {
             if (new HashSet<>(logs).size() != logs.size()) {
                 throw new IllegalArgumentException("Duplicate source log identifier");
             }
-            String assetRef = string(row.get("assetRef"), "[A-Za-z0-9._:-]{1,120}");
-            String vector = string(row.get("cvssVector"), VECTOR_PATTERN);
+            String assetRef = string(row.get("assetRef"),
+                    isJudgeItRemediation ? "[A-Za-z0-9._:/-]{1,120}" : "[A-Za-z0-9._:-]{1,120}");
+            String vector = isJudgeItRemediation
+                    ? cvssVectorAny(row.get("cvssVector"))
+                    : string(row.get("cvssVector"), VECTOR_PATTERN);
             if (!(row.get("cvssScore") instanceof BigDecimal score)
                     || score.scale() < -MAX_SCORE_SCALE || score.scale() > MAX_SCORE_SCALE
                     || score.compareTo(BigDecimal.ZERO) < 0 || score.compareTo(BigDecimal.TEN) > 0) {
                 throw new IllegalArgumentException("Invalid upstream CVSS score");
             }
-            String severity = string(row.get("severity"), "[A-Z]{3,8}");
-            if (!SEVERITIES.contains(severity)) {
+            String rawSeverity = string(row.get("severity"), "[A-Z]{3,8}");
+            if (!(isJudgeItRemediation ? JUDGEIT_SEVERITIES : SEVERITIES).contains(rawSeverity)) {
                 throw new IllegalArgumentException("Invalid upstream severity");
             }
-            String dueAt = row.get("dueAt") == null ? null : utc(row.get("dueAt"), includesSla);
+            String severity = "NONE".equals(rawSeverity) ? "INFO" : rawSeverity;
+            String dueAt = row.get("dueAt") == null ? null
+                    : (isJudgeItRemediation ? utcFlexible(row.get("dueAt")) : utc(row.get("dueAt"), includesSla));
             String policyVersion = includesSla ? string(row.get("policyVersion"), "[A-Za-z0-9._/-]{1,80}") : null;
-            String sourceEventAt = includesSla ? utc(row.get("sourceEventAt"), true) : null;
+            String sourceEventAt = includesSla
+                    ? (isJudgeItRemediation ? utcFlexible(row.get("sourceEventAt")) : utc(row.get("sourceEventAt"), true))
+                    : null;
             if (!identities.add(findingId + "|" + assetRef)) {
                 throw new IllegalArgumentException("Duplicate source finding asset reference");
             }
+            String resolvedVersion = isJudgeItRemediation
+                    ? JUDGEIT_REMEDIATION_VERSION
+                    : (includesSla ? SLA_VERSION : VERSION);
             String canonical = findingId + "|" + assetRef + "|" + vector + "|"
                     + score.stripTrailingZeros().toPlainString() + "|" + severity + "|"
                     + (dueAt == null ? "NULL" : dueAt) + "|" + logs;
             if (includesSla) {
-                canonical += "|" + SLA_VERSION + "|" + policyVersion + "|" + sourceEventAt;
+                canonical += "|" + resolvedVersion + "|" + policyVersion + "|" + sourceEventAt;
             }
             tasks.add(new SourceTask(findingId, logs, assetRef, vector, score, severity, dueAt,
                     sha256(canonical), policyVersion, sourceEventAt));
         }
-        return new ParsedBatch(tenantId, trustedIssuer, exportId, includesSla ? SLA_VERSION : VERSION, tasks, sha256(raw), raw);
+        String resolvedSchema = isJudgeItRemediation
+                ? JUDGEIT_REMEDIATION_VERSION
+                : (includesSla ? SLA_VERSION : VERSION);
+        return new ParsedBatch(tenantId, trustedIssuer, exportId, resolvedSchema, tasks, sha256(raw), raw);
+    }
+
+    private static String cvssVectorAny(Object input) {
+        if (!(input instanceof String value)
+                || value.length() > 256
+                || (!value.matches(VECTOR_40_PATTERN) && !value.matches(VECTOR_PATTERN))) {
+            throw new IllegalArgumentException("Invalid JSON string field");
+        }
+        return value;
     }
 
     private static String utc(Object input, boolean requiresPositiveYear) {
@@ -123,6 +165,20 @@ public final class TaskParser {
             throw new IllegalArgumentException("Invalid UTC SLA timestamp");
         }
         return value;
+    }
+
+    private static String utcFlexible(Object input) {
+        String value = string(input, FLEX_UTC_PATTERN);
+        try {
+            var instant = java.time.Instant.parse(value);
+            var ldt = LocalDateTime.ofInstant(instant, java.time.ZoneOffset.UTC);
+            if (ldt.getYear() <= 0) {
+                throw new IllegalArgumentException("Invalid UTC SLA timestamp");
+            }
+            return ldt.truncatedTo(java.time.temporal.ChronoUnit.SECONDS).format(UTC_FORMAT);
+        } catch (DateTimeParseException exception) {
+            throw new IllegalArgumentException("Invalid UTC SLA timestamp");
+        }
     }
 
     public static String sha256(String text) {

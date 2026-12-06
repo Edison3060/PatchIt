@@ -48,7 +48,8 @@ public class FoundationSecurity {
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/actuator/health", "/api/auth/csrf", "/api/auth/login", "/api/auth/register")
                         .permitAll()
-                        .requestMatchers("/api/auth/me", "/api/assets/**", "/api/tickets/**").authenticated()
+                        .requestMatchers("/api/auth/me", "/api/imports/**", "/api/assets/**", "/api/tickets/**")
+                        .authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/posture/export").authenticated()
                         .anyRequest().denyAll())
                 .csrf(csrf -> csrf.csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
