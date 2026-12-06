@@ -3,6 +3,7 @@ import { resolveApiBasePath } from './api/health';
 import { login, logout, registerAccount, requestSession, type AuthSession } from './api/session.ts';
 import { AppShell } from './components/AppShell';
 import AssetsWorkspace from './pages/AssetsWorkspace';
+import Board from './pages/Board';
 import ImportsWorkspace from './pages/ImportsWorkspace';
 import Login from './pages/Login';
 import PostureExportPage from './pages/PostureExportPage';
@@ -121,9 +122,14 @@ export default function App() {
   }
 
   if (view === 'authorized' && session && route === '/board' && base !== null) {
+    const isEmailAccount = typeof session.email === 'string' && session.email.includes('@');
     return (
       <AppShell route={route} session={session} onNavigate={navigate} onSignOut={signOut} signOutError={error}>
-        <TicketWorkspace base={base} onNavigateImports={() => navigate('/imports')} />
+        {isEmailAccount ? (
+          <TicketWorkspace base={base} onNavigateImports={() => navigate('/imports')} />
+        ) : (
+          <Board base={base} session={session} onSessionInvalid={check} onSignOut={signOut} error={error} />
+        )}
       </AppShell>
     );
   }
