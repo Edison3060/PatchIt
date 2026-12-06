@@ -1,5 +1,0 @@
-# Provisional asset retirement
-
-The internal lifecycle service accepts an enrolled durable asset ID and a human-readable reason of up to 240 characters. The server derives the reporting tenant and actor from a current administrator membership and saves an append-only retirement receipt with a database timestamp. `patchit-asset-retirement/0` describes the local receipt. A repeat with the same reason returns the original event. A different reason requires review. Existing aliases, ownership, finding links and open and closed tickets remain in place and readable after retirement. Previously approved evidence can be read back through replay. Retirement prevents new finding associations.
-
-Retirement is a lifecycle event separate from the existing operational ownership status. It transfers no obligations and preserves the existing ticket state. Only the local retirement command exists. A future merger or replacement must have separately verified identity, explicit alias authority, independent review, and a transaction that accounts for active SLA obligations. DEC-03 and DEC-04 remain pending. Internal operations require the default-disabled asset management flag.

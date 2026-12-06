@@ -1,8 +1,0 @@
-# Preview search and pagination contract
-
-- The asset inventory and `GET /api/tickets/board/search` accept `q` (literal, up to 120 UTF-16 units), `team` (owner-team UUID), `state` (ticket state), `order` (`ASC` or `DESC`), and an optional cursor. Ticket search matches the ticket ID or its asset fields. State always refers to a ticket, even on the asset inventory. When a team has no match, the response is empty.
-- `patchit-ticket-search/0` returns the same ticket cards and capabilities as the existing board, with `total` and nullable `nextCursor`. Each server page contains at most 25 rows. Sort by immutable UUID, with the same sort and predicates applied to the cursor check and the page. The count and page are computed in one repeatable-read transaction. Counts reflect the current request snapshot and may change between pages.
-- Cursor context covers view, tenant, matched UUID and filters. The server independently rechecks current authorized row membership. Cursor contents convey no authorization. Malformed input returns 400 and a cursor outside the current result context returns 409 with an empty body. A filter submission clears the previous cursor. Ticket search requires both the ticket and asset preview switches, plus current tenant administrator membership. Disabled or unauthorized previews return an empty 404. The existing unfiltered board keeps its v0 response and role scope.
-- Use native labeled text inputs, selects and buttons, announced result counts and errors, a visible focus outline and reflow at 320 CSS pixels. If a page expires, clear its cards, announce the problem and allow an immediate fresh search.
-
-See `fixtures/session18/tickets-valid.json` and `tickets-invalid.json`. Independent contract and accessibility review are pending.

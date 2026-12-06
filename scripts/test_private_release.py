@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATOR = ROOT / "scripts/check_private_release.py"
-HANDOFF = ROOT / "docs/phase-12/PRIVATE-RELEASE-EVIDENCE.json"
+HANDOFF = ROOT / "scripts/fixtures/release-evidence.json"
 
 
 class ReleaseRecordTest(unittest.TestCase):

@@ -1,7 +1,0 @@
-# JudgeIt receiver evidence
-
-JudgeIt Phase 12 commit `527ab4f839cda2a376d10d0777f7b6d9acb1fee2` contains a legacy synthetic fixture and an explicit `to_patchit_preview` projection. Its output in `fixtures/session23/judgeit-legacy-projected.json` uses the existing `patchit-judgeit/0` receiver contract. The projection preserves the declared issuer, tenant UUID, export UUID, finding UUID, source-log UUIDs, opaque asset references, CVSS 3.1 fields and second-precision UTC deadline. `dueAt` may be null in that receiver contract. This fixture carries a non-null deadline. JudgeIt retains `generatedAt` in its own envelope.
-
-A trusted caller supplies the tenant and issuer to the existing internal import service. Import journals candidate rows for explicit asset review. An active administrator in the same tenant enrolls and associates each asset, then creates a ticket for the exact approved source revision. Application services own those transactions. Replaying the same bytes reuses the batch. Replaying successful ticket creation returns the original ticket and does not add a creation audit event.
-
-The neighboring native fixture carries the finalized `judgeit-remediation/1` shape with CVSS 4.0 and high-precision SLA provenance. It is a rejection control for the PatchIt receiver. Signed authenticity, version alignment, exact SLA semantics, authorized tenant and issuer mapping and privacy approval require both owners. The legacy projection stays offline and limited to synthetic verification.

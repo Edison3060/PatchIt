@@ -1,5 +1,0 @@
-# JR-054 positive audit method evidence
-
-- Authored a self-contained JDK-only harness for the actual `AuditService.java` method. `sh scripts/test_session06_audit_isolated.sh` exits 0 with 12 checks: successful result=1 appends one audit INSERT with server actor and ticket; result=0 appends none; result=2 and audit write=0 throw. Output explicitly states Spring transaction and DB are not verified.
-- This test stubs `TenantScopedRepository`, `JdbcTemplate`, `SessionPrincipal` and annotations. It **cannot prove rollback, tenant enforcement, a real request, actor membership, duplicate concurrent side effects, migration compatibility or browser display**. The JDK source compiles against stubs, not the actual Spring Boot dependencies.
-- Original happy gate expects authorized HTTP write, verified persisted state, browser and audit. No public HTTP mutation route is approved under DEC-03; keep IN REVIEW. To accept later, run authenticated two-tenant disposable PostgreSQL and HTTPS CSRF session, assert exactly one audit row and rollback on injected insert failure, verify response and submit independent reviewer evidence.

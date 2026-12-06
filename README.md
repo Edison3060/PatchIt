@@ -1,20 +1,145 @@
 # PatchIt
 
-**Status (2026-11-06): provisional Java 21 domain module on the Phase 01 development branch, not a running application.** The branch has an in-memory domain core, local JudgeIt compatibility-draft JSON adapter, fixtures and standalone Java tests. There is still no Spring Boot server, database migration, React frontend, HTTP API, verified producer interoperability, CI workflow or production deployment.
+A vulnerability remediation and asset-tracking web application for security operations and engineering teams. It ingests finalized findings from **JudgeIt**, links them to enrolled production assets and owner teams, tracks remediation tickets through SLA-bound workflows and independent retest verification, and exports closed-period monthly posture snapshots downstream.
 
-This repository is the independent **PatchIt application** in the RES suite. It is intentionally separate from the master planning repository and the other application codebases. Each app owns its own database, and the approved baseline exchanges JSON **offline and one-way**.
+PatchIt is Stage 3 of a four-application security operations suite:
 
-## Start here
+```mermaid
+flowchart LR
+    A["1. PLogIt (Pentest Logging)\ncapture activity\n+ evidence pack"] -->|"JSON export"| B["2. JudgeIt (Audit & Triage)\nCVSS v4.0, findings,\nPDF reports"]
+    B -->|"judgeit-remediation/1"| C["3. PatchIt (Remediation)\nassets, tickets, SLAs,\nretest verification"]
+    C -->|"patchit-posture-export/0"| D["4. GaugeIt (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
+```
 
-1. Read [local planning guide](planning/README.md) and the [full 240-task Junior roadmap](planning/RES-application-plan/PatchIt%20Workspace/Project%20Info/08-junior-execution-roadmap/README.md).
-2. Review the [current suite research](planning/RES-application-plan/Suite%20-%20Research%20Refresh%202026-11-02.md), the [master specification](planning/RES-application-plan/Suite%20-%20Master%20Spec.md), and [unresolved scoping choices](planning/RES-application-plan/Suite%20-%20To%20Be%20Scoped.md).
-3. Read the application's Product Spec, Build Plan, HANDOFF, rules and complete Junior roadmap before writing code.
-4. Develop on the approved phase branch, record actual JR evidence and commit/push checkpoints. Owner has approved Session 01 GitHub work; **production deployment still requires separate explicit approval.**
+- **Live Suite**: [PLogIt](https://plogit.weilong.dev) · [JudgeIt](https://judgeit.weilong.dev) · [PatchIt](https://patchit.weilong.dev) · [GaugeIt](https://gaugeit.weilong.dev)
 
-The root `Caddyfile` and `docker-compose*.yml` are **unverified scaffolding**, not a functioning application. The archived July-era README remains available under `planning/RES-application-plan/PatchIt Workspace/PatchIt/README.md`; its references to existing CI and environment templates are historical and should not be treated as files proven to exist here.
+<p align="center">
+  <img src=".github/assets/login.png" width="900" alt="PatchIt sign-in page with email authentication and light/dark theme toggle" />
+</p>
 
-## Current Phase 01 provisional domain test
+## What it does
 
-The standalone, JDK-only domain code is under `backend/src/main/java/io/muzoo/ssc/patchit/domain`. It is **not** the planned Spring Boot application. `contracts/patchit-provisional-judgeit-v0.schema.json` is PatchIt's local assumed offline JSON consumer adapter, not a producer-approved JudgeIt schema. Keep the one-way JSON boundary and preserve source IDs and scores.
+PatchIt turns audit findings into accountable engineering work with durable asset ownership, optimistic-concurrency ticket state transitions, and verifiable closure evidence.
 
-With Java 21, Python 3 and Python `jsonschema` installed, run `sh scripts/test_domain.sh`. The last local run passed 1,047 Java assertions (including 40 concurrent imports within one instance) and validated one positive plus three negative schema fixtures. These checks do not establish HTTP auth, PostgreSQL persistence, multi-instance concurrency or actual JudgeIt compatibility. See [Phase 01 local test evidence](docs/phase-01/TEST-EVIDENCE-V0.md) and [session handoff](docs/junior-execution/SESSION-HANDOFF.md).
+### 1. Remediation import from JudgeIt
+
+Administrators upload `judgeit-remediation/1` JSON bundles exported from **JudgeIt**. PatchIt validates the contract, CVSS v3.1/v4.0 vectors, severity ratings, and UTC SLA deadlines, journals the raw payload with a SHA-256 digest, and stages records for explicit asset linking so findings are never silently attached to the wrong system.
+
+<p align="center">
+  <img src=".github/assets/imports.png" width="900" alt="PatchIt Imports workspace showing JudgeIt remediation bundle ingestion, staged findings, and asset linking" />
+</p>
+
+### 2. Asset inventory & team ownership
+
+Teams enroll assets with a canonical `externalKey`, display label, environment (`prod`, `staging`, `dev`), aliases, and owning team. Assets can be retired cleanly with a recorded reason while preserving historical ticket lineage.
+
+<p align="center">
+  <img src=".github/assets/assets.png" width="900" alt="PatchIt Asset Inventory showing enrolled production and staging assets with environment badges and ownership" />
+</p>
+
+### 3. Remediation board, SLAs & independent verification
+
+Linked findings become remediation tickets tracked across five columns (`Triage`, `In Progress`, `Awaiting Retest`, `Resolved`, `Risk Accepted`). Every state transition uses optimistic locking (`expectedRevision`) to prevent race conditions, records work notes or proposed fixes, tracks SLA deadlines and escalations, and requires explicit verification (`PASSED` / `FAILED`) or time-bounded risk acceptance with a written rationale.
+
+<p align="center">
+  <img src=".github/assets/board.png" width="900" alt="PatchIt Remediation Board showing ticket columns across Triage, In Progress, Awaiting Retest, Resolved, and Risk Accepted" />
+</p>
+
+| State | Allowed Next States | Notes |
+|---|---|---|
+| `TRIAGE` | `IN_PROGRESS`, `RISK_ACCEPTED` | Created from a verified asset-linked finding |
+| `IN_PROGRESS` | `AWAITING_RETEST`, `RISK_ACCEPTED` | Engineering records work notes and proposed fix |
+| `AWAITING_RETEST` | `RESOLVED` (`PASSED`), `IN_PROGRESS` (`FAILED`) | Independent verification outcome required |
+| `RESOLVED` | Reopen on recurrence | Counts toward verified remediation MTTR |
+| `RISK_ACCEPTED` | Expiring exception | Requires written rationale and expiry tracking |
+
+### 4. Monthly posture export to GaugeIt
+
+For any completed UTC calendar month, PatchIt computes an auditable point-in-time posture snapshot — eligible asset/ticket denominators, explicit exclusions (unenrolled/retired assets), open tickets by severity, verified closures, SLA breaches, and mean verified remediation time — and exports it as a SHA-256-identified **`patchit-posture-export/0` JSON** file for **[GaugeIt](https://gaugeit.weilong.dev)**.
+
+<p align="center">
+  <img src=".github/assets/posture-export.png" width="900" alt="PatchIt Posture Export view for downloading monthly patchit-posture-export/0 JSON snapshots for GaugeIt" />
+</p>
+
+## Architecture
+
+PatchIt consists of a React + Vite SPA (`frontend/`) and a Spring Boot REST API (`backend/`) backed by PostgreSQL 16 with Flyway migrations, served under a single origin.
+
+```mermaid
+flowchart TD
+    Browser["Browser\nReact SPA (Vite + Tailwind)"] -->|"same-origin HTTPS"| Proxy
+    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS · SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
+    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nApiSafetyFilter · JDBC · Flyway"]
+    Backend --> DB[("PostgreSQL 16")]
+```
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Backend | Spring Boot 4 / Java 21, Maven, Spring JDBC |
+| Persistence | PostgreSQL 16, Flyway migrations |
+| Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, `ApiSafetyFilter` rate limiting & payload caps |
+| Contracts | Native `judgeit-remediation/1` importer (CVSS 3.1 & 4.0) and `patchit-posture-export/0` exporter |
+| Frontend | React 18, Vite 6, TypeScript, Tailwind CSS 3.4 |
+| Containers & TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
+| CI/CD | GitHub Actions with PostgreSQL tests, Playwright browser checks, recovery drill, Semgrep SAST, Trivy scans, SSH CD |
+
+## Security
+
+- **Strict tenant isolation**: Every import batch, asset, team, ticket, activity note, and posture aggregation query is tenant-scoped on the server (`ActiveMembership`).
+- **Rate limiting & request safety**: `ApiSafetyFilter` runs after `ForwardedHeaderFilter` (honoring trusted proxy headers) and enforces per-IP rate limits (`429 Too Many Requests`), JSON payload size caps, and safe error responses.
+- **CSRF & browser defenses**: Synchronizer CSRF tokens (`X-CSRF-TOKEN`) enforced on all mutating endpoints; nginx serves strict CSP, `X-Frame-Options: DENY`, and `server_tokens off`.
+- **Optimistic concurrency & auditability**: Ticket transitions require `expectedRevision`, preventing lost updates; all imports and posture snapshots carry SHA-256 content digests.
+
+## Running it locally
+
+Docker and Docker Compose are the only prerequisites:
+
+```bash
+# 1. Configure environment variables
+cp .env.example .env
+# Edit .env and set POSTGRES_PASSWORD and APP_SESSION_SECRET
+
+# 2. Start PostgreSQL, backend, and frontend
+docker compose --profile app up --build
+```
+
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:8080`
+- PostgreSQL: `127.0.0.1:5432`
+
+For direct local development, run `docker compose up -d db`, then `mvn spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/`.
+
+## Production HTTPS
+
+Enable the opt-in Caddy `tls` profile in `.env` on your deployment host:
+
+```dotenv
+APP_ENABLE_TLS=true
+APP_DOMAIN=patchit.example.com
+ACME_EMAIL=admin@example.com
+```
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app --profile tls up -d --build
+```
+
+If an external host proxy handles TLS, keep `APP_ENABLE_TLS=false` and forward `/api/*` unchanged to the loopback backend port and all other routes to the frontend nginx container.
+
+## Continuous integration
+
+Every push runs Semgrep SAST, frontend unit tests and Vite build, Playwright browser/container checks (on `main`), full backend PostgreSQL integration tests, a database backup/restore recovery drill, Trivy vulnerability/secret/misconfiguration scans, and SSH host-key pinned deployment on `main`.
+
+## Project layout
+
+| Path | Description |
+|---|---|
+| `backend/` | Spring Boot API, JudgeIt importer, asset/ticket/SLA/posture services, Flyway migrations, tests |
+| `frontend/` | React 18 + Vite 6 + TypeScript + Tailwind CSS SPA |
+| `contracts/` | JSON contract definitions for remediation ingestion and posture export |
+| `docker-compose.yml` / `docker-compose.prod.yml` | Development and production Compose stacks |
+| `Caddyfile` | Optional production HTTPS proxy and security headers |
+| `.env.example` | Documented environment template |
+| `scripts/` | Recovery rehearsal, verification, and test scripts |
+| `.github/workflows/ci.yml` | CI/CD pipeline (tests, Playwright, Semgrep, Trivy, SSH CD) |

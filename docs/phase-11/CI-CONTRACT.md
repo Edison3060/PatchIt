@@ -1,7 +1,0 @@
-# Phase 11 CI contract (candidate)
-
-GitHub Actions runs on pull requests and Phase development branch pushes with read-only repository permissions, disabled checkout credential persistence and full upstream action SHAs. Pin each scanner and runtime image by OCI digest. Use the npm v3 lockfile and npm ci. Do not pass production credentials to any job. Use the PostgreSQL test fixture role on the disposable runner service only.
-
-Required checks are build-and-test, security-scan, and the aggregate phase-gate. Configure the repository to require phase-gate before accepting a PR. The gate succeeds only when both dependencies succeed. Never allow scanner failures to continue or grandfather a result with a suppression. Trivy checks HIGH and CRITICAL vulnerability and misconfiguration findings, plus secrets. Semgrep uses versioned local defensive rules. Scanner reports remain on the ephemeral runner. Dependency databases are refreshed by Trivy and can change findings after a re-run.
-
-The successful build artifact includes the exact checked-out Git SHA, a SHA-256 manifest of the built backend JAR and frontend index, and Java, Maven, Node and npm versions. The scan job reports scanner tool versions. The positive fixture has an enumerated event. The negative fixture contains a harmless synthetic servlet logging anti-pattern and must cause Semgrep to exit 1. Validate workflow structure and verify hosted checks independently before release. Keep restore rehearsal and manual accessibility evidence separate.

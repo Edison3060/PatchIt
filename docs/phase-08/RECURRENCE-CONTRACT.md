@@ -1,5 +1,0 @@
-# Provisional recurrence command
-
-The internal command is scoped to the authenticated tenant and existing ticket. The same currently active verifier who recorded the latest passed verdict supplies a distinct recurring-observation reference and the expected resolved revision. The command binds explicitly to that verdict. There is no HTTP route and source import never issues this command. A failed verdict continues to return Awaiting Retest directly to In Progress through RetestService.
-
-A successful command returns the same ticket UUID, occurrence ID, verification ID, new revision and replay flag. It writes an immutable recurrence receipt and a Resolved to In Progress audit event in one transaction. A retry with identical actor and payload returns the original receipt. An already used occurrence or verdict, stale revision or evidence reference reused from the anchored fix or verdict is a conflict. Foreign and unauthorized access is indistinguishable from a missing resource. The original SLA, verified evidence and source lineage remain intact. Operational authorization and evidence custody require DEC-03/04.

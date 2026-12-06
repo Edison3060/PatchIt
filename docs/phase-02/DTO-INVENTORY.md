@@ -1,7 +1,0 @@
-# Session04 JR-031: DTO source inventory (2026-11-08)
-
-Authoritative branch: `work/patchit-phase-02`, baseline `a2af4738fec429efc4cdf9c0b57e4ef933f6dcd8`, stacked on Phase01 PR #1; Phase02 draft PR #2. Actual root tree shows JDK-only `domain/RemediationCore`, `ProvisionalJudgeItAdapter`, `SlaVerificationPolicy`, `PostureMetricsAdapter`, Spring health and V1 tenant-keyed `tenants`, `assets`, `import_batches`, `tickets`. No `web/dto` package or persistent repository, Verification/SLAEvent/PostureSnapshot tables, authenticated service or DTO HTTP endpoints. `frontend/src/App.tsx` and Dockerfiles absent; existing compose is only a candidate template. Original Phase02 JR-031–035 source path is proposed, not existing.
-
-**Source contracts:** `patchit-provisional/0` JudgeIt-local reader, `patchit-posture/0` GaugeIt-local export, `patchit-foundation/0` SQL fixtures. Owner decisions DEC-03/04/07 and authentic producer/consumer signoff pending; INT-001–004 PROVISIONAL. Preserve independent local ticket UUID and immutable source finding UUID with tenant/issuer; asset owner UUID non-null; never assert a JSON tenant ID grants access. No API writes until server authorization.
-
-**Evidence / expected vs observed:** GitHub recursive tree of phase02 baseline (155 total entries), `V1__foundation.sql` and Phase01 classes read; no DTO files or real database services found. Local OpenJDK21 present, Maven/Docker/psql missing; do not claim live PostgreSQL. Owner PatchIt; rollback removes Session04 new draft files only, not deployed migrations.
