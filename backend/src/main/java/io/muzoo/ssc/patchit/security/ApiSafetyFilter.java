@@ -10,22 +10,31 @@ import java.io.IOException;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 @Component
-@Order(Ordered.HIGHEST_PRECEDENCE)
+@Order(Ordered.HIGHEST_PRECEDENCE + 10)
 public final class ApiSafetyFilter extends OncePerRequestFilter {
     private static final Pattern DETAIL = Pattern.compile("/api/tickets/[^/]{1,64}/detail");
     private static final Pattern START = Pattern.compile("/api/tickets/[^/]{1,64}/start");
     private final TelemetryService telemetry;
-    private final WindowLimiter limiter = new WindowLimiter(30, TimeUnit.MINUTES.toNanos(1),
-            10000, System::nanoTime);
+    private final WindowLimiter limiter;
 
     public ApiSafetyFilter(TelemetryService telemetry) {
+        this(telemetry, 30);
+    }
+
+    @Autowired
+    public ApiSafetyFilter(TelemetryService telemetry,
+            @Value("${patchit.rate-limit.per-minute:30}") int rateLimitPerMinute) {
         this.telemetry = telemetry;
+        this.limiter = new WindowLimiter(Math.max(1, rateLimitPerMinute), TimeUnit.MINUTES.toNanos(1),
+                10000, System::nanoTime);
     }
 
     @Override

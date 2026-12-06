@@ -32,7 +32,7 @@ class Session21RestoreDatabaseTest {
                 "--server.address=127.0.0.1", "--server.port=0");
                 var client = HttpClient.newHttpClient()) {
             var jdbc = app.getBean(JdbcTemplate.class);
-            assertEquals(19, jdbc.queryForObject("""
+            assertEquals(21, jdbc.queryForObject("""
                     SELECT count(*) FROM patchit.flyway_schema_history WHERE success AND version IS NOT NULL
                     """, Integer.class));
             assertEquals(List.of("RESOLVED:33333333-3333-4333-8333-333333333333:ev_fix_21:ev_retest_21"),
