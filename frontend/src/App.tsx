@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { resolveApiBasePath } from './api/health';
 import { login, logout, requestSession, type AuthSession } from './api/session.ts';
+import { AppShell } from './components/AppShell';
 import Board from './pages/Board';
 import Login from './pages/Login';
 import './styles.css';
@@ -41,10 +42,11 @@ export default function App() {
       if (generation.current !== version) return;
       if (!fresh) {
         setView('guest');
-        if (routePath() === '/board') navigate('/login', true);
+        if (routePath() === '/' || routePath() === '/board') navigate('/login', true);
       } else {
         setSession(fresh);
         setView('authorized');
+        if (routePath() === '/') navigate('/board', true);
       }
     } catch {
       if (generation.current !== version) return;
@@ -94,17 +96,79 @@ export default function App() {
     }
   }
 
-  return <main className="shell">
-    <header><div className="brand">PatchIt</div><p>Asset remediation workspace</p></header>
-    {route !== '/login' && route !== '/board'
-      ? <section className="status"><h1>Page not found</h1><p>This page does not exist.</p><a href="/login">Sign in</a></section>
-      : <>
-        {view === 'checking' && <section className="status" role="status" aria-live="polite"><h1>Checking session</h1><p>Validating your authenticated membership…</p></section>}
-        {view === 'missing-config' && <section className="status" role="alert"><h1>Configuration unavailable</h1><p>A same-origin API path is required.</p></section>}
-        {view === 'unavailable' && <section className="status" role="alert"><h1>Session unavailable</h1><p>No tenant data has been loaded.</p><button type="button" onClick={() => { void check(); }}>Retry session</button></section>}
-        {view === 'guest' && <Login onSignIn={signIn} />}
-        {view === 'authorized' && session && route === '/board' && base !== null && <Board base={base} session={session} onSessionInvalid={check} onSignOut={signOut} error={error} />}
-        {view === 'authorized' && session && route === '/login' && <section className="status"><h1>Already signed in</h1><button type="button" onClick={() => navigate('/board')}>Go to board</button></section>}
-      </>}
-  </main>;
+  if (view === 'authorized' && session && route === '/board' && base !== null) {
+    return (
+      <AppShell route={route} session={session} onNavigate={navigate} onSignOut={signOut} signOutError={error}>
+        <Board base={base} session={session} onSessionInvalid={check} onSignOut={signOut} error={error} />
+      </AppShell>
+    );
+  }
+
+  return (
+    <main className="min-h-screen flex flex-col items-center justify-center p-6 bg-bg-app text-text-default">
+      <div className="w-full max-w-md">
+        <header className="mb-6 text-center">
+          <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary text-white font-bold text-lg mb-2">
+            PI
+          </div>
+          <div className="text-xl font-bold text-text-strong">PatchIt</div>
+          <p className="text-sm text-text-muted mt-1">Asset remediation workspace</p>
+        </header>
+        {route !== '/' && route !== '/login' && route !== '/board' ? (
+          <section className="panel text-center">
+            <h1 className="text-lg font-semibold text-text-strong mb-2">Page not found</h1>
+            <p className="text-sm text-text-muted mb-4">This page does not exist.</p>
+            <a
+              href="/login"
+              onClick={e => { e.preventDefault(); navigate('/login'); }}
+              className="inline-flex px-4 py-2 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary-hover"
+            >
+              Sign in
+            </a>
+          </section>
+        ) : (
+          <>
+            {view === 'checking' && (
+              <section className="panel text-center" role="status" aria-live="polite">
+                <h1 className="text-base font-semibold text-text-strong mb-1">Checking session</h1>
+                <p className="text-sm text-text-muted">Validating your authenticated membership…</p>
+              </section>
+            )}
+            {view === 'missing-config' && (
+              <section className="panel text-center" role="alert">
+                <h1 className="text-base font-semibold text-danger mb-1">Configuration unavailable</h1>
+                <p className="text-sm text-text-muted">A same-origin API path is required.</p>
+              </section>
+            )}
+            {view === 'unavailable' && (
+              <section className="panel text-center" role="alert">
+                <h1 className="text-base font-semibold text-danger mb-1">Session unavailable</h1>
+                <p className="text-sm text-text-muted mb-4">No tenant data has been loaded.</p>
+                <button
+                  type="button"
+                  onClick={() => { void check(); }}
+                  className="px-4 py-2 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary-hover"
+                >
+                  Retry session
+                </button>
+              </section>
+            )}
+            {view === 'guest' && <Login onSignIn={signIn} />}
+            {view === 'authorized' && session && route === '/login' && (
+              <section className="panel text-center">
+                <h1 className="text-base font-semibold text-text-strong mb-3">Already signed in</h1>
+                <button
+                  type="button"
+                  onClick={() => navigate('/board')}
+                  className="px-4 py-2 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary-hover"
+                >
+                  Go to board
+                </button>
+              </section>
+            )}
+          </>
+        )}
+      </div>
+    </main>
+  );
 }

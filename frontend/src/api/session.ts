@@ -8,24 +8,41 @@ export type AuthSession = {
   tenantId: string;
   role: SessionRole;
   expiresAt: string;
+  email?: string;
+  displayName?: string;
+  tenantKey?: string;
+  defaultTeamId?: string;
 };
 
 type CsrfToken = { headerName: 'X-CSRF-TOKEN'; token: string };
 
 const roles: readonly string[] = ['TEAM_MEMBER', 'ASSET_OWNER', 'VERIFIER', 'RISK_APPROVER', 'ADMINISTRATOR'];
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const allowedSessionKeys = new Set([
+  'contractVersion', 'expiresAt', 'principalId', 'role', 'tenantId',
+  'email', 'displayName', 'tenantKey', 'defaultTeamId'
+]);
+const emailPattern = /^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,63}@[a-zA-Z0-9][a-zA-Z0-9.-]{0,180}\.[a-zA-Z]{2,24}$/;
+const scopedLoginPattern = /^[A-Za-z0-9._-]{1,120}\/[A-Za-z0-9._-]{1,64}$/;
 
 export function parseSession(value: unknown, now = Date.now()): AuthSession {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid session');
   const data = value as Record<string, unknown>;
-  const keys = Object.keys(data).sort();
-  if (keys.join(',') !== 'contractVersion,expiresAt,principalId,role,tenantId') throw new Error('Invalid session');
+  for (const key of Object.keys(data)) {
+    if (!allowedSessionKeys.has(key)) throw new Error('Invalid session');
+  }
   if (data.contractVersion !== 'patchit-session/0' || typeof data.principalId !== 'string'
     || !uuid.test(data.principalId) || typeof data.tenantId !== 'string'
     || !uuid.test(data.tenantId) || typeof data.role !== 'string'
     || !roles.includes(data.role) || typeof data.expiresAt !== 'string'
     || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(data.expiresAt)
     || !Number.isFinite(Date.parse(data.expiresAt)) || Date.parse(data.expiresAt) <= now) {
+    throw new Error('Invalid session');
+  }
+  if (data.email !== undefined && typeof data.email !== 'string') throw new Error('Invalid session');
+  if (data.displayName !== undefined && typeof data.displayName !== 'string') throw new Error('Invalid session');
+  if (data.tenantKey !== undefined && typeof data.tenantKey !== 'string') throw new Error('Invalid session');
+  if (data.defaultTeamId !== undefined && (typeof data.defaultTeamId !== 'string' || !uuid.test(data.defaultTeamId))) {
     throw new Error('Invalid session');
   }
   return data as AuthSession;
@@ -61,17 +78,47 @@ export async function requestSession(base: string, fetcher: typeof fetch = fetch
 
 export async function login(base: string, username: string, password: string,
   fetcher: typeof fetch = fetch): Promise<AuthSession> {
-  if (!/^[A-Za-z0-9._-]{1,120}\/[A-Za-z0-9._-]{1,64}$/.test(username) || password.length < 1 || password.length > 256) {
+  const trimmed = username.trim();
+  if ((!scopedLoginPattern.test(trimmed) && !emailPattern.test(trimmed))
+    || password.length < 1 || password.length > 256) {
     throw new Error('Sign-in unsuccessful');
   }
   const csrf = await getCsrf(base, fetcher);
   const response = await fetcher(`${resolveApiBasePath(base)}/auth/login`, {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', [csrf.headerName]: csrf.token },
-    body: new URLSearchParams({ username, password }).toString(), credentials: 'same-origin', cache: 'no-store'
+    body: new URLSearchParams({ username: trimmed, password }).toString(), credentials: 'same-origin', cache: 'no-store'
   });
   if (response.status !== 204) throw new Error('Sign-in unsuccessful');
   const session = await requestSession(base, fetcher);
   if (!session) throw new Error('Sign-in unsuccessful');
+  return session;
+}
+
+export async function registerAccount(
+  base: string,
+  payload: { email: string; password: string; displayName?: string; organizationName?: string },
+  fetcher: typeof fetch = fetch
+): Promise<AuthSession> {
+  const csrf = await getCsrf(base, fetcher);
+  const response = await fetcher(`${resolveApiBasePath(base)}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', [csrf.headerName]: csrf.token },
+    body: JSON.stringify(payload),
+    credentials: 'same-origin',
+    cache: 'no-store'
+  });
+  if (!response.ok) {
+    let msg = 'Registration failed.';
+    try {
+      const err = (await response.json()) as { error?: string };
+      if (err.error) msg = err.error;
+    } catch {
+      // ignore json parse failure
+    }
+    throw new Error(msg);
+  }
+  const session = await requestSession(base, fetcher);
+  if (!session) throw new Error('Registration succeeded, but session could not be established.');
   return session;
 }
 
