@@ -81,7 +81,7 @@ public final class AssetManagementController {
                     "externalKey and displayLabel are required.");
         }
         String env = (body.environment() == null || body.environment().isBlank())
-                ? "PROD" : body.environment().trim().toUpperCase(java.util.Locale.ROOT);
+                ? "prod" : body.environment().trim().toLowerCase(java.util.Locale.ROOT);
         Asset created = assetIdentity.create(actor, body.externalKey().trim(), body.displayLabel().trim(), env);
 
         UUID teamId = body.ownerTeamId();
