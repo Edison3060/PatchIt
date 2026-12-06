@@ -183,7 +183,7 @@ export default function App() {
               <path d="M9 12l2 2 4-4" />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold text-text-strong tracking-tight">PatchIt</h1>
+          <h1 className="text-2xl font-bold text-text-strong tracking-tight">Resolve</h1>
           <p className="text-sm text-text-muted mt-1">Sign in to your remediation workspace</p>
         </header>
         {!isKnownRoute ? (

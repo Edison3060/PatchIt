@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "patchit-sla-history/0",
+  "schemaVersion": "resolve-sla-history/0",
   "ticketId": "10000000-0000-4000-8000-000000000002",
   "asOf": "2026-12-01T00:00:50",
   "breachCount": 2,

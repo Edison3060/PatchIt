@@ -10,7 +10,7 @@ validator = Draft202012Validator(schema, format_checker=FormatChecker())
 
 cases = [('invalid vector fixture', invalid_vector)]
 for name, mutate in [
-    ('unsupported version', lambda x: x.update(schemaVersion='patchit-judgeit/9')),
+    ('unsupported version', lambda x: x.update(schemaVersion='resolve-rescore/9')),
     ('CVSS 4 no silent conversion', lambda x: x['tasks'][0].update(cvssVector='CVSS:4.0/AV:N')),
     ('UTC timezone offset', lambda x: x['tasks'][0].update(dueAt='2026-12-01T00:00:00+00:00')),
     ('invalid UTC calendar', lambda x: x['tasks'][0].update(dueAt='2026-02-30T00:00:00Z')),

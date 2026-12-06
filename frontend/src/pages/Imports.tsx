@@ -17,8 +17,8 @@ export default function Imports({ response }: { response: unknown }) {
     return <section className="status" role="alert">
       <h1>File rejected</h1>
       <p>{preview.code === 'INVALID_FILE'
-        ? 'Check the export format and request a fresh JudgeIt file.'
-        : 'Check that the export is authorized for this PatchIt workspace.'}</p>
+        ? 'Check the export format and request a fresh Rescore file.'
+        : 'Check that the export is authorized for this Resolve workspace.'}</p>
     </section>;
   }
 

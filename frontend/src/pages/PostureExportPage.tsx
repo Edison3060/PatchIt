@@ -18,12 +18,12 @@ export default function PostureExportPage({ base }: Props) {
 
   return (
     <section className="panel">
-      <p className="eyebrow">PATCHIT → GAUGEIT HANDOFF</p>
-      <h1 className="text-xl font-bold text-text-strong mb-1">GaugeIt Posture Metrics Export</h1>
+      <p className="eyebrow">RESOLVE → RESULT HANDOFF</p>
+      <h1 className="text-xl font-bold text-text-strong mb-1">Result Posture Metrics Export</h1>
       <p className="text-sm text-text-muted mb-5">
-        Download a deterministic <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">patchit-posture-export/0</code>{' '}
+        Download a deterministic <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">resolve-posture-export/0</code>{' '}
         JSON snapshot containing your tenant&apos;s eligible asset population, open/resolved/risk-accepted counts,
-        and SLA metrics for executive reporting in <strong className="text-text-strong">GaugeIt</strong>.
+        and SLA metrics for executive reporting in <strong className="text-text-strong">Result</strong>.
       </p>
 
       <div className="rounded-xl border border-border-subtle bg-bg-app p-5 flex flex-wrap items-end gap-4">
@@ -38,10 +38,10 @@ export default function PostureExportPage({ base }: Props) {
         </label>
         <a
           href={href}
-          download={`patchit-posture-${month}.json`}
+          download={`resolve-posture-${month}.json`}
           className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white hover:bg-primary-hover transition-colors"
         >
-          Download Posture JSON for GaugeIt
+          Download Posture JSON for Result
         </a>
       </div>
     </section>

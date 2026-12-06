@@ -1,11 +1,11 @@
-import io.muzoo.ssc.patchit.domain.ImportedFinding.MatchStatus;
-import io.muzoo.ssc.patchit.service.AssetMatchService.AssetBinding;
-import io.muzoo.ssc.patchit.service.ImportPreviewService;
-import io.muzoo.ssc.patchit.service.ImportPreviewService.ErrorCode;
-import io.muzoo.ssc.patchit.service.ImportPreviewService.Finding;
-import io.muzoo.ssc.patchit.service.ImportPreviewService.Preview;
-import io.muzoo.ssc.patchit.service.ImportPreviewService.Rejected;
-import io.muzoo.ssc.patchit.service.ImportPreviewService.Status;
+import io.muzoo.ssc.resolve.domain.ImportedFinding.MatchStatus;
+import io.muzoo.ssc.resolve.service.AssetMatchService.AssetBinding;
+import io.muzoo.ssc.resolve.service.ImportPreviewService;
+import io.muzoo.ssc.resolve.service.ImportPreviewService.ErrorCode;
+import io.muzoo.ssc.resolve.service.ImportPreviewService.Finding;
+import io.muzoo.ssc.resolve.service.ImportPreviewService.Preview;
+import io.muzoo.ssc.resolve.service.ImportPreviewService.Rejected;
+import io.muzoo.ssc.resolve.service.ImportPreviewService.Status;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -19,14 +19,14 @@ public class ImportPreviewSmoke {
     private static final UUID LOG = UUID.fromString("55555555-5555-4555-8555-555555555555");
     private static final UUID ASSET = UUID.fromString("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
     private static final UUID OTHER_ASSET = UUID.fromString("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb");
-    private static final String ISSUER = "judgeit.provisional";
+    private static final String ISSUER = "rescore.provisional";
 
     public static void main(String[] args) throws Exception {
         String raw = Files.readString(Path.of(args[0]));
         var service = new ImportPreviewService();
         var first = new AssetBinding(TENANT, ISSUER, "CMDB:asset-001", ASSET);
         var second = new AssetBinding(TENANT, ISSUER, "CMDB:asset-002", ASSET);
-        var expected = new Preview("patchit-import-preview/0", Status.READY_FOR_REVIEW, ISSUER, EXPORT,
+        var expected = new Preview("resolve-import-preview/0", Status.READY_FOR_REVIEW, ISSUER, EXPORT,
                 1, 1, 0, 1, List.of(new Finding(FIRST, List.of(LOG), MatchStatus.MATCHED, ASSET),
                         new Finding(SECOND, List.of(), MatchStatus.UNMATCHED, null)));
 
@@ -47,7 +47,7 @@ public class ImportPreviewSmoke {
                 "Ambiguous binding must count as a conflict without making a ticket candidate");
         check(conflict.findings().get(1).equals(new Finding(SECOND, List.of(), MatchStatus.AMBIGUOUS, null)),
                 "Conflict row must keep provenance and redact candidate UUIDs");
-        var malformed = new Rejected("patchit-import-preview/0", Status.REJECTED, ErrorCode.INVALID_FILE);
+        var malformed = new Rejected("resolve-import-preview/0", Status.REJECTED, ErrorCode.INVALID_FILE);
         String invalidSecondTask = raw.replace("CMDB:asset-002", "<private-evidence>");
         check(malformed.equals(service.preview(TENANT, ISSUER, invalidSecondTask, null)),
                 "A bad second record must fail before bindings are consulted");
@@ -59,10 +59,10 @@ public class ImportPreviewSmoke {
                 "Scores beyond journal fractional capacity must be rejected");
         check(service.preview(TENANT, ISSUER, raw.replace("4.0", "1e-16383"), List.of(first)) instanceof Preview,
                 "Scores at journal fractional capacity must remain representable");
-        check(malformed.equals(service.preview(TENANT, ISSUER, raw.replace("patchit-judgeit/0", "unknown"), null)),
+        check(malformed.equals(service.preview(TENANT, ISSUER, raw.replace("resolve-rescore/0", "unknown"), null)),
                 "Unsupported input versions must be rejected");
         UUID foreignTenant = UUID.fromString("77777777-7777-4777-8777-777777777777");
-        var unauthorized = new Rejected("patchit-import-preview/0", Status.REJECTED, ErrorCode.SOURCE_NOT_AUTHORIZED);
+        var unauthorized = new Rejected("resolve-import-preview/0", Status.REJECTED, ErrorCode.SOURCE_NOT_AUTHORIZED);
         check(unauthorized.equals(service.preview(foreignTenant, ISSUER, raw, null)),
                 "Wrong tenant must fail without raw source identifiers or binding reads");
         check(unauthorized.equals(service.preview(TENANT, "untrusted.issuer", raw, null)),

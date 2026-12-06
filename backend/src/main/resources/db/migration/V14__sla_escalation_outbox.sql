@@ -1,4 +1,4 @@
-CREATE TABLE patchit.sla_outbox (
+CREATE TABLE resolve.sla_outbox (
     tenant_id uuid NOT NULL,
     ticket_id uuid NOT NULL,
     delivery_id uuid NOT NULL UNIQUE,
@@ -13,7 +13,7 @@ CREATE TABLE patchit.sla_outbox (
     state varchar(16) NOT NULL DEFAULT 'PENDING',
     next_attempt_at timestamptz,
     PRIMARY KEY (tenant_id, ticket_id),
-    FOREIGN KEY (tenant_id, ticket_id) REFERENCES patchit.tickets (tenant_id, ticket_id),
+    FOREIGN KEY (tenant_id, ticket_id) REFERENCES resolve.tickets (tenant_id, ticket_id),
     CHECK (enqueued_at >= due_at + make_interval(secs => delay_seconds)),
     CHECK (
         (state = 'PENDING' AND next_attempt_at IS NOT NULL
@@ -23,7 +23,7 @@ CREATE TABLE patchit.sla_outbox (
     )
 );
 
-CREATE FUNCTION patchit.guard_sla_outbox_attempt() RETURNS trigger LANGUAGE plpgsql AS $outbox$
+CREATE FUNCTION resolve.guard_sla_outbox_attempt() RETURNS trigger LANGUAGE plpgsql AS $outbox$
 BEGIN
     IF TG_OP = 'DELETE' THEN
         RAISE EXCEPTION 'SLA outbox cannot be deleted' USING ERRCODE = '23514';
@@ -42,5 +42,5 @@ BEGIN
 END;
 $outbox$;
 
-CREATE TRIGGER sla_outbox_attempt_guard BEFORE UPDATE OR DELETE ON patchit.sla_outbox
-    FOR EACH ROW EXECUTE FUNCTION patchit.guard_sla_outbox_attempt();
+CREATE TRIGGER sla_outbox_attempt_guard BEFORE UPDATE OR DELETE ON resolve.sla_outbox
+    FOR EACH ROW EXECUTE FUNCTION resolve.guard_sla_outbox_attempt();

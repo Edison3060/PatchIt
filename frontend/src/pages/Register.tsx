@@ -46,7 +46,7 @@ export default function Register({ onRegister, onNavigateLogin }: Props) {
     <section className="panel" aria-labelledby="register-title">
       <p className="eyebrow">GET STARTED</p>
       <h1 id="register-title" className="text-lg font-semibold text-text-strong mb-1">
-        Create your PatchIt workspace
+        Create your Resolve workspace
       </h1>
       <p className="text-sm text-text-muted mb-5">
         Automatically provisions your tenant and default remediation team.

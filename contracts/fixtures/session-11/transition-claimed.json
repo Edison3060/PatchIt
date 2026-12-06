@@ -1,5 +1,5 @@
 {
-  "contractVersion": "patchit-ticket-transition/0",
+  "contractVersion": "resolve-ticket-transition/0",
   "ticketId": "10000000-0000-4000-8000-000000000003",
   "fromState": "IN_PROGRESS",
   "toState": "AWAITING_RETEST"

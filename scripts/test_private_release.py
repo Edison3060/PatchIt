@@ -51,7 +51,7 @@ class ReleaseRecordTest(unittest.TestCase):
                          json.loads(result.stdout))
 
     def test_missing_production_confirmation_import_and_policy_are_blocked(self):
-        for gate in ("productionAuthorization", "signedJudgeItImport", "signedRiskPolicy"):
+        for gate in ("productionAuthorization", "signedRescoreImport", "signedRiskPolicy"):
             with self.subTest(gate=gate):
                 self.ready_control()
                 self.record["gates"][gate] = {"status": "pending", "evidenceSha256": None}

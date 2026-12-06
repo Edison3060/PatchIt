@@ -2,7 +2,7 @@
 set -eu
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-base=backend/src/main/java/io/muzoo/ssc/patchit
+base=backend/src/main/java/io/muzoo/ssc/resolve
 compile() {
     if command -v javac >/dev/null; then
         javac --release 21 "$@"

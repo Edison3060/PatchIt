@@ -5,8 +5,8 @@
   "importBatchId": "10000000-0000-4000-8000-000000000004",
   "sourceFindingId": "10000000-0000-4000-8000-000000000005",
   "assigneePrincipalId": "10000000-0000-4000-8000-000000000006",
-  "contractVersion": "patchit-ticket-creation/0",
-  "sourceIssuer": "judgeit.local",
+  "contractVersion": "resolve-ticket-creation/0",
+  "sourceIssuer": "rescore.local",
   "assetRef": "source:billing",
   "state": "TRIAGE",
   "outcome": "CREATED"

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { login, parseSession, registerAccount } from '../src/api/session.ts';
 
 const baseSession = {
-  contractVersion: 'patchit-session/0',
+  contractVersion: 'resolve-session/0',
   principalId: '11111111-1111-4111-8111-111111111111',
   tenantId: '22222222-2222-4222-8222-222222222222',
   role: 'ADMINISTRATOR',

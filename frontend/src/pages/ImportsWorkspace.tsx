@@ -57,7 +57,7 @@ export default function ImportsWorkspace({ base, session, onNavigateBoard }: Pro
       setNotice(
         result.replayed
           ? `Batch already imported (${result.stagedRecordCount} staged finding(s)).`
-          : `Imported ${result.stagedRecordCount} remediation finding(s) from JudgeIt.`,
+          : `Imported ${result.stagedRecordCount} remediation finding(s) from Rescore.`,
       );
       await refresh();
     } catch (err) {
@@ -128,11 +128,11 @@ export default function ImportsWorkspace({ base, session, onNavigateBoard }: Pro
   return (
     <div className="flex flex-col gap-6">
       <section className="panel">
-        <p className="eyebrow">JUDGEIT → PATCHIT HANDOFF</p>
-        <h1 className="text-xl font-bold text-text-strong mb-1">Import JudgeIt Remediation Bundle</h1>
+        <p className="eyebrow">RESCORE → RESOLVE HANDOFF</p>
+        <h1 className="text-xl font-bold text-text-strong mb-1">Import Rescore Remediation Bundle</h1>
         <p className="text-sm text-text-muted mb-4">
-          Upload a <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">judgeit-remediation/1</code>{' '}
-          JSON file exported from JudgeIt. Your PatchIt Tenant UUID:{' '}
+          Upload a <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">rescore-remediation/1</code>{' '}
+          JSON file exported from Rescore. Your Resolve Tenant UUID:{' '}
           <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded select-all">{session.tenantId}</code>
         </p>
 
@@ -141,7 +141,7 @@ export default function ImportsWorkspace({ base, session, onNavigateBoard }: Pro
 
         <label className="flex flex-col items-center justify-center border-2 border-dashed border-border-default rounded-xl p-6 bg-bg-app hover:border-primary transition-colors cursor-pointer">
           <span className="text-sm font-semibold text-text-strong mb-1">
-            {busy ? 'Processing import…' : 'Choose JudgeIt Remediation JSON file'}
+            {busy ? 'Processing import…' : 'Choose Rescore Remediation JSON file'}
           </span>
           <span className="text-xs text-text-muted">Accepts .json up to 1 MB</span>
           <input
@@ -175,7 +175,7 @@ export default function ImportsWorkspace({ base, session, onNavigateBoard }: Pro
           <p role="status" className="text-sm text-text-muted">Loading staged findings…</p>
         ) : data.records.length === 0 ? (
           <p role="status" className="text-sm text-text-muted">
-            No imported findings yet. Upload a JudgeIt JSON bundle above.
+            No imported findings yet. Upload a Rescore JSON bundle above.
           </p>
         ) : (
           <div className="flex flex-col gap-3">

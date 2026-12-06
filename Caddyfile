@@ -1,4 +1,4 @@
-# PatchIt - reverse proxy + automatic HTTPS (template).
+# Resolve - reverse proxy + automatic HTTPS (template).
 # APP_DOMAIN and ACME_EMAIL come from .env via docker-compose.prod.yml.
 # Caddy automatically provisions and renews a Let's Encrypt certificate.
 # Replace this with your own Nginx or Traefik config if you prefer.

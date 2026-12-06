@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
 
 root = Path(__file__).resolve().parents[1]
-schema = json.loads((root / 'contracts/patchit-health-v0.schema.json').read_text())
+schema = json.loads((root / 'contracts/resolve-health-v0.schema.json').read_text())
 Draft202012Validator.check_schema(schema)
 validator = Draft202012Validator(schema)
 positive = json.loads((root / 'contracts/fixtures/session-03/valid-health.json').read_text())

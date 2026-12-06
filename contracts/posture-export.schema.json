@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PatchIt offline posture export preview",
+  "title": "Resolve offline posture export preview",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "patchit-posture-export/0"
+      "const": "resolve-posture-export/0"
     },
     "snapshotId": {
       "type": "string",
@@ -70,7 +70,7 @@
       }
     },
     "methodology": {
-      "const": "patchit-posture-aggregation/0"
+      "const": "resolve-posture-aggregation/0"
     },
     "exclusions": {
       "type": "object",
@@ -186,7 +186,7 @@
       ],
       "properties": {
         "sourceApp": {
-          "const": "PatchIt"
+          "const": "Resolve"
         },
         "assurance": {
           "const": "UNSIGNED_PREVIEW"

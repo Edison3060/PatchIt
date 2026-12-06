@@ -10,7 +10,7 @@ for name, schema_name, invalid_fields in [
     ("escalation", "escalation-policy", {"routeKey", "retrySeconds", "maxAttempts"}),
     ("history", "history", {"asOf", "breachCount", "events"}),
 ]:
-    schema = json.loads((ROOT / f"patchit-sla-{schema_name}-v0.schema.json").read_text())
+    schema = json.loads((ROOT / f"resolve-sla-{schema_name}-v0.schema.json").read_text())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     for fixture, expected in [("valid", set()), ("invalid", invalid_fields)]:

@@ -132,7 +132,7 @@ export async function uploadImportJson(base: string, rawJson: string) {
     stagedRecordCount: number;
     replayed: boolean;
     status: string;
-  }>(base, '/imports', rawJson, 'Unable to import JudgeIt bundle');
+  }>(base, '/imports', rawJson, 'Unable to import Rescore bundle');
 }
 
 export async function linkImportToAsset(

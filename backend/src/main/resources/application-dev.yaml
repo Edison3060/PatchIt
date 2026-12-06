@@ -7,7 +7,7 @@ server:
         secure: false
         same-site: lax
 
-patchit:
+resolve:
   rate-limit:
     per-minute: 180
   ticket-preview:

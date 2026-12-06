@@ -33,7 +33,7 @@ def main():
         print(f"{reason}: exit 2, target remains empty")
 
     manifest = json.loads((args.bundle / "manifest.json").read_text(encoding="utf-8"))
-    with tempfile.TemporaryDirectory(prefix=".patchit-rejections-", dir=args.bundle.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix=".resolve-rejections-", dir=args.bundle.parent) as temporary:
         root = Path(temporary)
         missing = shutil.copytree(args.bundle, root / "missing")
         (missing / "media" / next(iter(manifest["media"]))).unlink()

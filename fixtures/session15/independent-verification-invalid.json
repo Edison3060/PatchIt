@@ -1,5 +1,5 @@
 {
-  "contractVersion": "patchit-independent-verification/0",
+  "contractVersion": "resolve-independent-verification/0",
   "verificationId": "00000000-0000-4000-8000-000000000043",
   "requestId": "00000000-0000-4000-8000-000000000041",
   "expectedRevision": 2,

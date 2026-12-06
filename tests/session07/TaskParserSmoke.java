@@ -1,4 +1,4 @@
-import io.muzoo.ssc.patchit.ingest.TaskParser;
+import io.muzoo.ssc.resolve.ingest.TaskParser;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
@@ -7,7 +7,7 @@ public final class TaskParserSmoke {
     private static int checks;
     private static final UUID TENANT = UUID.fromString("11111111-1111-4111-8111-111111111111");
     private static final TaskParser PARSER = new TaskParser();
-    private static final String ISSUER = "judgeit.provisional";
+    private static final String ISSUER = "rescore.provisional";
 
     private static void require(boolean value) {
         checks++;
@@ -43,13 +43,13 @@ public final class TaskParserSmoke {
         String source2 = source.replace("9.8", "9.80");
         require(PARSER.parse(source2, TENANT, ISSUER).tasks().get(0).recordSha256().equals(batch.tasks().get(0).recordSha256()));
         require(!PARSER.parse(source2, TENANT, ISSUER).payloadSha256().equals(batch.payloadSha256()));
-        reject(source.replace("patchit-judgeit/0", "patchit-judgeit/1"));
+        reject(source.replace("resolve-rescore/0", "resolve-rescore/1"));
         reject(source.replace("CVSS:3.1/AV:N", "CVSS:3.1/AV:X"));
         reject(source.replace("2026-12-01T00:00:00Z", "2026-12-01T00:00:00+00:00"));
         reject(source.replace("2026-12-01T00:00:00Z", "2026-02-30T00:00:00Z"));
         reject(source.replace("9.8", "11.0"));
         reject(source.replace("11111111-1111-4111-8111-111111111111", "99999999-9999-4999-8999-999999999999"));
-        reject(source.replace("judgeit.provisional", "evil.producer"));
+        reject(source.replace("rescore.provisional", "evil.producer"));
         reject(source.replace("CMDB:asset-001", "10.0.0.1|bad"));
         reject(source.replace("\"sourceLogIds\": [\"55555555-5555-4555-8555-555555555555\"]", "\"sourceLogIds\": [\"55555555-5555-4555-8555-555555555555\", \"55555555-5555-4555-8555-555555555555\"]"));
         reject(source.replace("\"dueAt\": null", "\"dueAt\": null, \"dueAt\": null"));

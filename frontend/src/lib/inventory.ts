@@ -32,7 +32,7 @@ function asset(value: unknown): Asset {
 
 export function parseInventory(value: unknown) {
   const { contractVersion, assets, total, nextCursor } = object(value);
-  if (contractVersion !== 'patchit-asset-inventory/0' || !Array.isArray(assets) || assets.length > 25
+  if (contractVersion !== 'resolve-asset-inventory/0' || !Array.isArray(assets) || assets.length > 25
     || typeof total !== 'number' || !Number.isSafeInteger(total) || total < assets.length
     || !(nextCursor === null || validCursor(nextCursor))) throw new Error('Invalid asset page');
   const rows = assets.map(asset);
@@ -46,7 +46,7 @@ export function parseAssetDetail(value: unknown, expectedId: string) {
   const data = object(value);
   const summary = asset(data.asset);
   const { externalKey, aliases, findings, history, moreAliases, moreFindings, moreHistory } = data;
-  if (data.contractVersion !== 'patchit-asset-detail/0' || summary.assetId !== expectedId
+  if (data.contractVersion !== 'resolve-asset-detail/0' || summary.assetId !== expectedId
     || !(externalKey === null || text(externalKey, 120))
     || !Array.isArray(aliases) || aliases.length > 50 || !Array.isArray(findings) || findings.length > 50
     || !Array.isArray(history) || history.length > 50 || typeof moreAliases !== 'boolean'
@@ -112,10 +112,10 @@ export async function loadAssetDetail(base: string, id: string, signal: AbortSig
 
 export function parseTicketSearch(value: unknown) {
   const { contractVersion, tickets, total, nextCursor } = object(value);
-  if (contractVersion !== 'patchit-ticket-search/0' || !Array.isArray(tickets) || tickets.length > 25
+  if (contractVersion !== 'resolve-ticket-search/0' || !Array.isArray(tickets) || tickets.length > 25
     || typeof total !== 'number' || !Number.isSafeInteger(total) || total < tickets.length
     || !(nextCursor === null || validCursor(nextCursor))) throw new Error('Invalid ticket search page');
-  const { tickets: rows } = parseBoard({ contractVersion: 'patchit-ticket-board/0', tickets, truncated: false });
+  const { tickets: rows } = parseBoard({ contractVersion: 'resolve-ticket-board/0', tickets, truncated: false });
   if (nextCursor !== null && (rows.length !== 25 || total <= rows.length
     || nextCursor.slice(0, 36) !== rows.at(-1)?.ticketId)) throw new Error('Invalid ticket search cursor');
   return { tickets: rows, total, nextCursor };

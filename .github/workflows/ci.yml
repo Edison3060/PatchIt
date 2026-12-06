@@ -1,4 +1,4 @@
-name: PatchIt CI
+name: Resolve CI
 
 on:
   pull_request:
@@ -26,21 +26,21 @@ jobs:
       postgres:
         image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
         env:
-          POSTGRES_USER: patchit_test
+          POSTGRES_USER: resolve_test
           POSTGRES_HOST_AUTH_METHOD: trust
         ports: ['127.0.0.1:5432:5432']
-        options: --health-cmd "pg_isready -U patchit_test" --health-interval 5s --health-timeout 5s --health-retries 12
+        options: --health-cmd "pg_isready -U resolve_test" --health-interval 5s --health-timeout 5s --health-retries 12
     env:
-      PATCHIT_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session08_ci
-      PATCHIT_ASSET_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session09_ci
-      PATCHIT_SLA_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session14_ci
-      PATCHIT_RETEST_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session15_ci
-      PATCHIT_TEST_POSTURE_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session19_ci
-      PATCHIT_TEST_DOWNLOAD_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session20_ci
-      PATCHIT_TEST_SESSION21_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session21_ci
-      PATCHIT_TEST_SESSION23_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session23_ci
-      PATCHIT_TEST_POSTURE_PASSWORD: patchit_test
-      PATCHIT_TEST_SESSION21_PASSWORD: patchit_test
+      RESOLVE_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session08_ci
+      RESOLVE_ASSET_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session09_ci
+      RESOLVE_SLA_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session14_ci
+      RESOLVE_RETEST_TEST_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session15_ci
+      RESOLVE_TEST_POSTURE_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session19_ci
+      RESOLVE_TEST_DOWNLOAD_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session20_ci
+      RESOLVE_TEST_SESSION21_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session21_ci
+      RESOLVE_TEST_SESSION23_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session23_ci
+      RESOLVE_TEST_POSTURE_PASSWORD: resolve_test
+      RESOLVE_TEST_SESSION21_PASSWORD: resolve_test
       SEMGREP_SEND_METRICS: "off"
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -69,9 +69,9 @@ jobs:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           for session in 08 09 14 15 19 20 21 23; do
-            docker exec "$POSTGRES_CONTAINER" createdb -U patchit_test "patchit_test_session${session}_ci"
+            docker exec "$POSTGRES_CONTAINER" createdb -U resolve_test "resolve_test_session${session}_ci"
           done
-          docker exec "$POSTGRES_CONTAINER" createdb -U patchit_test patchit_test_session21_restoredci
+          docker exec "$POSTGRES_CONTAINER" createdb -U resolve_test resolve_test_session21_restoredci
       - name: Test and build frontend
         working-directory: frontend
         run: |
@@ -82,31 +82,31 @@ jobs:
       - name: Browser & frontend container checks (main only)
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         run: |
-          browser_tools="$RUNNER_TEMP/patchit-browser"
+          browser_tools="$RUNNER_TEMP/resolve-browser"
           npm install --prefix "$browser_tools" --no-save --ignore-scripts playwright@1.65.1
           "$browser_tools/node_modules/.bin/playwright" install --with-deps chromium
           browser_module="$browser_tools/node_modules/playwright/index.mjs"
           browser_exe=$(node --input-type=module -e 'const { chromium } = await import(process.argv[1]); console.log(chromium.executablePath());' "$browser_module")
           test -x "$browser_exe"
           {
-            printf 'PATCHIT_TEST_PLAYWRIGHT=%s\n' "$browser_module"
-            printf 'PATCHIT_TEST_CHROMIUM=%s\n' "$browser_exe"
+            printf 'RESOLVE_TEST_PLAYWRIGHT=%s\n' "$browser_module"
+            printf 'RESOLVE_TEST_CHROMIUM=%s\n' "$browser_exe"
           } >> "$GITHUB_ENV"
 
-          docker build -t patchit-ci-frontend frontend
-          container=$(docker run -d --add-host backend:127.0.0.1 -p 127.0.0.1::8080 patchit-ci-frontend)
+          docker build -t resolve-ci-frontend frontend
+          container=$(docker run -d --add-host backend:127.0.0.1 -p 127.0.0.1::8080 resolve-ci-frontend)
           trap 'docker rm -f "$container" >/dev/null' EXIT
           test "$(docker inspect --format '{{.Config.User}}' "$container")" = nginx
           test "$(docker exec "$container" id -u)" -ne 0
           address=$(docker port "$container" 8080/tcp)
-          curl --fail --silent --show-error --retry 8 --retry-connrefused "http://$address/tickets" > "$RUNNER_TEMP/patchit-frontend.html"
-          grep -Fq 'id="root"' "$RUNNER_TEMP/patchit-frontend.html"
+          curl --fail --silent --show-error --retry 8 --retry-connrefused "http://$address/tickets" > "$RUNNER_TEMP/resolve-frontend.html"
+          grep -Fq 'id="root"' "$RUNNER_TEMP/resolve-frontend.html"
       - name: Test and package backend
         run: mvn --batch-mode --no-transfer-progress -DargLine=-Xmx512m -f backend/pom.xml verify
       - name: Recovery drill and build evidence (main only)
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         env:
-          PATCHIT_TEST_SESSION21_RESTORED_URL: jdbc:postgresql://127.0.0.1:5432/patchit_test_session21_restoredci
+          RESOLVE_TEST_SESSION21_RESTORED_URL: jdbc:postgresql://127.0.0.1:5432/resolve_test_session21_restoredci
         run: |
           sh scripts/rehearse_ci_recovery.sh
           mvn --batch-mode --no-transfer-progress -f backend/pom.xml -Dtest=Session21RestoreDatabaseTest test
@@ -177,7 +177,7 @@ jobs:
           envs: DEPLOY_SHA
           script: |
             set -eu
-            cd ~/patchit/Repo
+            cd ~/resolve/Repo
             git fetch --no-tags origin main
             git checkout --detach "$DEPLOY_SHA"
             docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app up -d --build

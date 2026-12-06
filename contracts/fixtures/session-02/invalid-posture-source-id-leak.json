@@ -1,6 +1,6 @@
 {
-  "contractVersion": "patchit-posture/0",
-  "sourceApp": "PatchIt",
+  "contractVersion": "resolve-posture/0",
+  "sourceApp": "Resolve",
   "snapshotId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
   "tenantId": "11111111-1111-4111-8111-111111111111",
   "windowStart": "2026-11-01T00:00:00Z",

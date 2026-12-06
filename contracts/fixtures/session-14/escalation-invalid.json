@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "patchit-sla-escalation-policy/0",
+  "schemaVersion": "resolve-sla-escalation-policy/0",
   "tenantId": "10000000-0000-4000-8000-000000000001",
   "policyVersion": "synthetic/1",
   "routeKey": "review@example.invalid",

@@ -5,8 +5,8 @@
   "exportId": "00000000-0000-4000-8000-000000000004",
   "sourceFindingId": "00000000-0000-4000-8000-000000000005",
   "reviewedBy": "00000000-0000-4000-8000-000000000006",
-  "contractVersion": "patchit-asset-finding/0",
-  "sourceIssuer": "judgeit-synthetic",
+  "contractVersion": "resolve-asset-finding/0",
+  "sourceIssuer": "rescore-synthetic",
   "assetRef": "inventory:one",
   "sourceLogIds": [
     "invalid-log-id"

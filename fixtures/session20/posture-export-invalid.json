@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "patchit-posture-export/0",
+  "schemaVersion": "resolve-posture-export/0",
   "tenantId": "10000000-0000-4000-8000-000000000020",
   "period": {
     "startUtc": "2025-02-01T00:00:00Z",
@@ -10,7 +10,7 @@
     "eligibleAssets": 2,
     "eligibleTickets": 3
   },
-  "methodology": "patchit-posture-aggregation/0",
+  "methodology": "resolve-posture-aggregation/0",
   "exclusions": {
     "unenrolledAssets": 1,
     "retiredAssets": 0,
@@ -37,7 +37,7 @@
     }
   },
   "provenance": {
-    "sourceApp": "PatchIt",
+    "sourceApp": "Resolve",
     "assurance": "UNSIGNED_PREVIEW",
     "freshness": "SOURCE_UNVERIFIED"
   },

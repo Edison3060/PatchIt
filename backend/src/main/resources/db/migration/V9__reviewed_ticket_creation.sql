@@ -1,19 +1,19 @@
-ALTER TABLE patchit.asset_finding_links
+ALTER TABLE resolve.asset_finding_links
     ADD CONSTRAINT ticket_binding_exact_reference_unique
         UNIQUE (tenant_id, asset_id, import_batch_id, source_finding_id, asset_ref);
 
-ALTER TABLE patchit.tickets
+ALTER TABLE resolve.tickets
     ADD COLUMN binding_asset_ref varchar(120),
     ADD COLUMN assignee_principal_id uuid,
     ADD CONSTRAINT ticket_binding_and_assignee_paired CHECK
         ((binding_asset_ref IS NULL) = (assignee_principal_id IS NULL)),
     ADD CONSTRAINT ticket_binding_exact_fk
         FOREIGN KEY (tenant_id, asset_id, import_batch_id, source_finding_id, binding_asset_ref)
-        REFERENCES patchit.asset_finding_links (tenant_id, asset_id, import_batch_id, source_finding_id, asset_ref),
+        REFERENCES resolve.asset_finding_links (tenant_id, asset_id, import_batch_id, source_finding_id, asset_ref),
     ADD CONSTRAINT ticket_assignee_fk
-        FOREIGN KEY (tenant_id, assignee_principal_id) REFERENCES patchit.memberships (tenant_id, principal_id);
+        FOREIGN KEY (tenant_id, assignee_principal_id) REFERENCES resolve.memberships (tenant_id, principal_id);
 
-CREATE OR REPLACE FUNCTION patchit.reject_ticket_identity_rewrite() RETURNS trigger LANGUAGE plpgsql AS $guard$
+CREATE OR REPLACE FUNCTION resolve.reject_ticket_identity_rewrite() RETURNS trigger LANGUAGE plpgsql AS $guard$
 BEGIN
     IF ROW(NEW.tenant_id, NEW.ticket_id, NEW.asset_id, NEW.import_batch_id, NEW.source_issuer,
            NEW.source_finding_id, NEW.created_at, NEW.binding_asset_ref)
@@ -26,7 +26,7 @@ BEGIN
 END;
 $guard$;
 
-ALTER TABLE patchit.audit_events
+ALTER TABLE resolve.audit_events
     DROP CONSTRAINT audit_subject_valid,
     ADD CONSTRAINT audit_subject_valid CHECK (
         (event_type IN ('TICKET_CREATED', 'TICKET_STATE_CHANGED')

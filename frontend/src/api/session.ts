@@ -3,7 +3,7 @@ import { resolveApiBasePath } from './health.ts';
 export type SessionRole = 'TEAM_MEMBER' | 'ASSET_OWNER' | 'VERIFIER' | 'RISK_APPROVER' | 'ADMINISTRATOR';
 
 export type AuthSession = {
-  contractVersion: 'patchit-session/0';
+  contractVersion: 'resolve-session/0';
   principalId: string;
   tenantId: string;
   role: SessionRole;
@@ -31,7 +31,7 @@ export function parseSession(value: unknown, now = Date.now()): AuthSession {
   for (const key of Object.keys(data)) {
     if (!allowedSessionKeys.has(key)) throw new Error('Invalid session');
   }
-  if (data.contractVersion !== 'patchit-session/0' || typeof data.principalId !== 'string'
+  if (data.contractVersion !== 'resolve-session/0' || typeof data.principalId !== 'string'
     || !uuid.test(data.principalId) || typeof data.tenantId !== 'string'
     || !uuid.test(data.tenantId) || typeof data.role !== 'string'
     || !roles.includes(data.role) || typeof data.expiresAt !== 'string'

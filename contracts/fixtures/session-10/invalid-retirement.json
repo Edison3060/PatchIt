@@ -1,5 +1,5 @@
 {
-  "contractVersion": "patchit-asset-retirement/0",
+  "contractVersion": "resolve-asset-retirement/0",
   "tenantId": "00000000-0000-4000-8000-000000000001",
   "assetId": "00000000-0000-4000-8000-000000000002",
   "status": "MERGED",

@@ -1,4 +1,4 @@
-const version = 'patchit-import-preview/0';
+const version = 'resolve-import-preview/0';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const issuer = /^[A-Za-z0-9._-]{1,120}$/;
 

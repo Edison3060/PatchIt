@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.resolve.invalid/contracts/resolve-tenant-query-v0.schema.json",
+  "title": "Resolve internal tenant scoped asset access fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "session",
+    "asset"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "resolve-tenant-query/0"
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principalId",
+        "tenantId",
+        "role"
+      ],
+      "properties": {
+        "principalId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "role": {
+          "enum": [
+            "TEAM_MEMBER",
+            "ASSET_OWNER",
+            "VERIFIER",
+            "RISK_APPROVER",
+            "ADMINISTRATOR"
+          ]
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenantId",
+        "assetId",
+        "ownerPrincipalId"
+      ],
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "assetId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ownerPrincipalId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    }
+  }
+}

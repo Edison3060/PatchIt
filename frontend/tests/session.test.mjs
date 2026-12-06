@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { parseSession, parseCsrf, requestSession, login, logout } from '../src/api/session.ts';
 import { proxyTargetPath } from '../src/api/proxy-path.ts';
 
-const session = { contractVersion: 'patchit-session/0', principalId: '11111111-1111-4111-8111-111111111111', tenantId: '22222222-2222-4222-8222-222222222222', role: 'TEAM_MEMBER', expiresAt: '2027-12-31T23:59:59Z' };
+const session = { contractVersion: 'resolve-session/0', principalId: '11111111-1111-4111-8111-111111111111', tenantId: '22222222-2222-4222-8222-222222222222', role: 'TEAM_MEMBER', expiresAt: '2027-12-31T23:59:59Z' };
 const csrf = { headerName: 'X-CSRF-TOKEN', token: 'synthetic_CSRF_TOKEN_0123456789' };
 
 test('session projection strictly validated, including expiry and tenant', () => {

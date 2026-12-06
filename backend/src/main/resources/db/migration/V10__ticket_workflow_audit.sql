@@ -1,4 +1,4 @@
-ALTER TABLE patchit.audit_events
+ALTER TABLE resolve.audit_events
     ADD COLUMN from_state varchar(24),
     ADD COLUMN to_state varchar(24),
     ADD CONSTRAINT audit_ticket_state_pair CHECK (

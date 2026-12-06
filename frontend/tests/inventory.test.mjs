@@ -23,16 +23,16 @@ test('asset search sends literal filters and honors the backend count', async ()
   const filters = { ...defaultFilters, q: 'proxy&edge', state: 'TRIAGE', team: asset.ownerPrincipalId };
   const signal = new AbortController().signal;
   const result = await loadAssets('/api', filters, null, signal, async (url, options) => {
-    assert.equal(new URL(url, 'https://patchit.test').searchParams.get('q'), 'proxy&edge');
-    assert.equal(new URL(url, 'https://patchit.test').searchParams.get('team'), filters.team);
-    assert.equal(new URL(url, 'https://patchit.test').searchParams.get('state'), 'TRIAGE');
+    assert.equal(new URL(url, 'https://resolve.test').searchParams.get('q'), 'proxy&edge');
+    assert.equal(new URL(url, 'https://resolve.test').searchParams.get('team'), filters.team);
+    assert.equal(new URL(url, 'https://resolve.test').searchParams.get('state'), 'TRIAGE');
     assert.equal(options.credentials, 'same-origin');
     assert.equal(options.cache, 'no-store');
     assert.equal(options.signal, signal);
-    return Response.json({ contractVersion: 'patchit-asset-inventory/0', assets: [asset], total: 1, nextCursor: null });
+    return Response.json({ contractVersion: 'resolve-asset-inventory/0', assets: [asset], total: 1, nextCursor: null });
   });
   assert.deepEqual(result, { assets: [asset], total: 1, nextCursor: null });
-  assert.deepEqual(parseInventory({ contractVersion: 'patchit-asset-inventory/0', assets: [], total: 0, nextCursor: null }),
+  assert.deepEqual(parseInventory({ contractVersion: 'resolve-asset-inventory/0', assets: [], total: 0, nextCursor: null }),
     { assets: [], total: 0, nextCursor: null });
 });
 
@@ -61,7 +61,7 @@ test('rejects impossible totals and treats a stale cursor as a recoverable HTTP 
   const signal = new AbortController().signal;
   const cursor = assetId + '.' + 'a'.repeat(64);
   await assert.rejects(loadTicketSearch('/api', defaultFilters, cursor, signal, async url => {
-    assert.equal(new URL(url, 'https://patchit.test').searchParams.get('cursor'), cursor);
+    assert.equal(new URL(url, 'https://resolve.test').searchParams.get('cursor'), cursor);
     return new Response(null, { status: 409 });
   }), { status: 409 });
 });

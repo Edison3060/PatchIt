@@ -1,5 +1,5 @@
 {
-  "version": "patchit-private-release-evidence/0",
+  "version": "resolve-private-release-evidence/0",
   "scope": "phase-12-private-release",
   "baselineRevision": "326dd2a14aa3ecdb3075d7635e1985fff5a4e19e",
   "candidateRevision": null,
@@ -7,9 +7,9 @@
   "lastAccepted": null,
   "nextUnresolved": "JR-222",
   "interfaces": {
-    "judgeItReceiver": "patchit-judgeit/0",
-    "gaugeItPreview": "patchit-posture-export/0",
-    "recoveryBundle": "patchit-recovery-rehearsal/1"
+    "rescoreReceiver": "resolve-rescore/0",
+    "resultPreview": "resolve-posture-export/0",
+    "recoveryBundle": "resolve-recovery-rehearsal/1"
   },
   "recovery": {
     "requiredPostgresMajor": 16,
@@ -29,11 +29,11 @@
       "status": "pending",
       "evidenceSha256": null
     },
-    "signedJudgeItImport": {
+    "signedRescoreImport": {
       "status": "pending",
       "evidenceSha256": null
     },
-    "signedGaugeItRoundTrip": {
+    "signedResultRoundTrip": {
       "status": "failed",
       "evidenceSha256": null
     },

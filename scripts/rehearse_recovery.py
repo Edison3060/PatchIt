@@ -10,31 +10,31 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "patchit-recovery-rehearsal/1"
-DB_NAME = re.compile(r"patchit_test_session21_[a-z0-9]{1,32}")
+VERSION = "resolve-recovery-rehearsal/1"
+DB_NAME = re.compile(r"resolve_test_session21_[a-z0-9]{1,32}")
 REF = re.compile(r"ev_[A-Za-z0-9_-]{1,64}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 LEDGER_SQL = """
 SELECT CASE WHEN bool_and(success) THEN json_agg(json_build_array(version, checksum) ORDER BY installed_rank) END
-FROM patchit.flyway_schema_history WHERE version IS NOT NULL
+FROM resolve.flyway_schema_history WHERE version IS NOT NULL
 """
 CONTENTS_SQL = """
 SELECT json_build_array(
-    (SELECT jsonb_agg(a ORDER BY tenant_id, asset_id) FROM patchit.assets a),
-    (SELECT jsonb_agg(t ORDER BY tenant_id, ticket_id) FROM patchit.tickets t),
-    (SELECT jsonb_agg(p ORDER BY tenant_id, import_batch_id) FROM patchit.source_import_payloads p),
+    (SELECT jsonb_agg(a ORDER BY tenant_id, asset_id) FROM resolve.assets a),
+    (SELECT jsonb_agg(t ORDER BY tenant_id, ticket_id) FROM resolve.tickets t),
+    (SELECT jsonb_agg(p ORDER BY tenant_id, import_batch_id) FROM resolve.source_import_payloads p),
     (SELECT jsonb_agg(r ORDER BY tenant_id, import_batch_id, source_finding_id, asset_ref)
-        FROM patchit.source_import_records r),
-    (SELECT jsonb_agg(s ORDER BY tenant_id, event_sequence) FROM patchit.sla_history s),
-    (SELECT jsonb_agg(r ORDER BY tenant_id, ticket_id, request_id) FROM patchit.retest_requests r),
-    (SELECT jsonb_agg(v ORDER BY tenant_id, ticket_id, verification_id) FROM patchit.verifications v),
-    (SELECT jsonb_agg(a ORDER BY tenant_id, event_id) FROM patchit.audit_events a))
+        FROM resolve.source_import_records r),
+    (SELECT jsonb_agg(s ORDER BY tenant_id, event_sequence) FROM resolve.sla_history s),
+    (SELECT jsonb_agg(r ORDER BY tenant_id, ticket_id, request_id) FROM resolve.retest_requests r),
+    (SELECT jsonb_agg(v ORDER BY tenant_id, ticket_id, verification_id) FROM resolve.verifications v),
+    (SELECT jsonb_agg(a ORDER BY tenant_id, event_id) FROM resolve.audit_events a))
 """
 REFERENCES_SQL = """
 SELECT json_agg(evidence_ref ORDER BY evidence_ref) FROM (
-    SELECT evidence_ref FROM patchit.retest_requests
+    SELECT evidence_ref FROM resolve.retest_requests
     UNION
-    SELECT evidence_ref FROM patchit.verifications
+    SELECT evidence_ref FROM resolve.verifications
 ) references_to_media
 """
 EMPTY_SQL = """
@@ -78,7 +78,7 @@ def postgres(args, command, *options):
     env = {key: value for key, value in os.environ.items() if not key.startswith("PG") or key == "PGPASSFILE"}
     env["PGTZ"] = "UTC"
     result = subprocess.run(
-        [command, "--host=127.0.0.1", f"--port={args.port}", "--username=patchit_test",
+        [command, "--host=127.0.0.1", f"--port={args.port}", "--username=resolve_test",
          f"--dbname={args.database}", "--no-password", *options],
         env=env, capture_output=True, check=False, timeout=120)
     if result.returncode:
@@ -119,7 +119,7 @@ def capture(args):
     captured = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     before = snapshot(args)
     ledger, refs, content_sha = before
-    with tempfile.TemporaryDirectory(prefix=".patchit-recovery-", dir=bundle.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix=".resolve-recovery-", dir=bundle.parent) as temporary:
         staged = Path(temporary) / "bundle"
         staged.mkdir(mode=0o700)
         (staged / "media").mkdir(mode=0o700)
@@ -172,7 +172,7 @@ def restore(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Rehearse recovery on disposable loopback PatchIt databases")
+    parser = argparse.ArgumentParser(description="Rehearse recovery on disposable loopback Resolve databases")
     commands = parser.add_subparsers(dest="operation", required=True)
     for operation in ("capture", "restore"):
         command = commands.add_parser(operation)

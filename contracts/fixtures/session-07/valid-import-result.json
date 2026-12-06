@@ -1,7 +1,7 @@
 {
-  "contractVersion": "patchit-import-journal/0",
+  "contractVersion": "resolve-import-journal/0",
   "tenantId": "11111111-1111-4111-8111-111111111111",
-  "sourceIssuer": "judgeit.provisional",
+  "sourceIssuer": "rescore.provisional",
   "exportId": "22222222-2222-4222-8222-222222222222",
   "importBatchId": "66666666-6666-4666-8666-666666666666",
   "status": "PENDING_ASSET_REVIEW",

@@ -4,7 +4,7 @@ root = Path(__file__).resolve().parents[1]
 paths = [root / 'tests/sql/phase02_seed.sql', root / 'tests/sql/phase02_assert_persisted.sql', root / 'tests/sql/phase02_negative.sql']
 for file in paths:
     sql = file.read_text()
-    assert "left(current_database(), 13) <> 'patchit_test_'" in sql, f'not guarded: {file}'
+    assert "left(current_database(), 13) <> 'resolve_test_'" in sql, f'not guarded: {file}'
     assert 'DROP DATABASE' not in sql.upper() and 'TRUNCATE' not in sql.upper(), f'unsafe test script: {file}'
 neg = paths[2].read_text()
 assert 'expected_failures <> 7' in neg

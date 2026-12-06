@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "requestId", "expectedRevision", "fromState", "toState"],
+  "properties": {
+    "contractVersion": {"const":"resolve-ticket-transition-command/0"},
+    "requestId": {"type":"string","format":"uuid"},
+    "expectedRevision": {"type":"integer","minimum":0,"maximum":9007199254740990},
+    "fromState": {"enum":["TRIAGE","IN_PROGRESS"]},
+    "toState": {"enum":["IN_PROGRESS","AWAITING_RETEST"]}
+  },
+  "oneOf": [
+    {"properties":{"fromState":{"const":"TRIAGE"},"toState":{"const":"IN_PROGRESS"}}},
+    {"properties":{"fromState":{"const":"IN_PROGRESS"},"toState":{"const":"AWAITING_RETEST"}}}
+  ]
+}

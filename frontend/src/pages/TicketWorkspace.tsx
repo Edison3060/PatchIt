@@ -161,7 +161,7 @@ export default function TicketWorkspace({ base, onNavigateImports }: Props) {
             onClick={onNavigateImports}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-primary-hover"
           >
-            + Import from JudgeIt
+            + Import from Rescore
           </button>
         </div>
 
@@ -174,7 +174,7 @@ export default function TicketWorkspace({ base, onNavigateImports }: Props) {
           <div className="rounded-xl border border-dashed border-border-default p-8 text-center">
             <p className="text-sm font-medium text-text-strong mb-1">No remediation tickets yet</p>
             <p className="text-xs text-text-muted mb-4">
-              Import a JudgeIt remediation bundle, link an asset, and create your first ticket.
+              Import a Rescore remediation bundle, link an asset, and create your first ticket.
             </p>
             <button
               type="button"

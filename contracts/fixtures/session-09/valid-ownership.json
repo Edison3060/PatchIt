@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "patchit-asset-ownership/0",
+  "schemaVersion": "resolve-asset-ownership/0",
   "tenantId": "00000000-0000-4000-8000-000000000011",
   "assetId": "00000000-0000-4000-8000-000000000012",
   "ownerTeamId": "00000000-0000-4000-8000-000000000013",

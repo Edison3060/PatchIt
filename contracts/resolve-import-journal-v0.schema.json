@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resolve.invalid/contracts/resolve-import-journal-v0.schema.json",
+  "title": "Internal provisional source import result; not a Rescore producer contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "tenantId", "sourceIssuer", "exportId", "importBatchId", "status", "stagedRecordCount", "replayed"],
+  "properties": {
+    "contractVersion": {"const": "resolve-import-journal/0"},
+    "tenantId": {"$ref": "#/$defs/uuid"},
+    "sourceIssuer": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,120}$"},
+    "exportId": {"$ref": "#/$defs/uuid"},
+    "importBatchId": {"$ref": "#/$defs/uuid"},
+    "status": {"const": "PENDING_ASSET_REVIEW"},
+    "stagedRecordCount": {"type": "integer", "minimum": 1, "maximum": 1000},
+    "replayed": {"type": "boolean"}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"}
+  }
+}

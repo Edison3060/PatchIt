@@ -4,7 +4,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-SCHEMA = Path(__file__).resolve().parents[1] / "contracts/patchit-private-release-evidence-0.schema.json"
+SCHEMA = Path(__file__).resolve().parents[1] / "contracts/resolve-private-release-evidence-0.schema.json"
 MAX_RECORD_BYTES = 65_536
 
 

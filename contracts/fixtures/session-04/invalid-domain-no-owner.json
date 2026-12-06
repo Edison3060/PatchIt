@@ -1,5 +1,5 @@
 {
-  "contractVersion": "patchit-domain/0",
+  "contractVersion": "resolve-domain/0",
   "tenantId": "00000000-0000-4000-8000-000000000001",
   "asset": {
     "tenantId": "00000000-0000-4000-8000-000000000001",
@@ -9,16 +9,16 @@
   "importBatch": {
     "tenantId": "00000000-0000-4000-8000-000000000001",
     "importBatchId": "00000000-0000-4000-8000-000000000012",
-    "sourceIssuer": "judgeit",
+    "sourceIssuer": "rescore",
     "sourceExportId": "00000000-0000-4000-8000-000000000013",
-    "sourceSchemaVersion": "patchit-provisional/0"
+    "sourceSchemaVersion": "resolve-provisional/0"
   },
   "ticket": {
     "tenantId": "00000000-0000-4000-8000-000000000001",
     "ticketId": "00000000-0000-4000-8000-000000000014",
     "assetId": "00000000-0000-4000-8000-000000000011",
     "importBatchId": "00000000-0000-4000-8000-000000000012",
-    "sourceIssuer": "judgeit",
+    "sourceIssuer": "rescore",
     "sourceFindingId": "00000000-0000-4000-8000-000000000015",
     "state": "TRIAGE"
   },

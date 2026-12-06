@@ -4,7 +4,7 @@ import { createServer } from 'vite';
 
 const [port, account, password, team, scenario] = process.argv.slice(2);
 assert.match(port, /^\d{1,5}$/);
-const { chromium } = await import(pathToFileURL(process.env.PATCHIT_TEST_PLAYWRIGHT).href);
+const { chromium } = await import(pathToFileURL(process.env.RESOLVE_TEST_PLAYWRIGHT).href);
 process.env.VITE_API_BASE_PATH = '/api';
 
 const server = await createServer({
@@ -42,7 +42,7 @@ let browser;
 try {
   await server.listen();
   const address = server.httpServer.address();
-  browser = await chromium.launch({ executablePath: process.env.PATCHIT_TEST_CHROMIUM,
+  browser = await chromium.launch({ executablePath: process.env.RESOLVE_TEST_CHROMIUM,
     args: ['--no-zygote', '--single-process'] });
   const page = await browser.newPage({ viewport: { width: 320, height: 720 } });
   page.setDefaultTimeout(8000);

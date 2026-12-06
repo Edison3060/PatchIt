@@ -7,7 +7,7 @@
     SELECT DISTINCT ON (t.tenant_id, t.ticket_id)
            t.tenant_id, t.ticket_id, e.to_state, e.revision_after, e.request_id
     FROM eligible t
-    JOIN patchit.audit_events e
+    JOIN resolve.audit_events e
       ON e.tenant_id = t.tenant_id AND e.ticket_id = t.ticket_id
      AND e.event_type = 'TICKET_STATE_CHANGED' AND e.revision_after IS NOT NULL
      AND e.occurred_at >= t.created_at AND e.occurred_at < t.end_at
@@ -20,10 +20,10 @@
 ), verified AS (
     SELECT t.tenant_id, t.ticket_id, v.verification_id, v.ticket_revision, v.recorded_at, t.start_at
     FROM eligible t
-    JOIN patchit.verifications v
+    JOIN resolve.verifications v
       ON v.tenant_id = t.tenant_id AND v.ticket_id = t.ticket_id
      AND v.outcome = 'PASSED' AND v.recorded_at >= t.created_at AND v.recorded_at < t.end_at
-    JOIN patchit.audit_events e
+    JOIN resolve.audit_events e
       ON e.tenant_id = v.tenant_id AND e.ticket_id = v.ticket_id AND e.request_id = v.verification_id
      AND e.actor_principal_id = v.verifier_id AND e.revision_after = v.ticket_revision
      AND e.event_type = 'TICKET_STATE_CHANGED' AND e.from_state = 'AWAITING_RETEST' AND e.to_state = 'RESOLVED'
@@ -37,8 +37,8 @@
     SELECT t.*, closure.recorded_at IS NULL AS is_open, activity.recorded_at AS closed_in_period,
            EXISTS (
                SELECT 1
-               FROM patchit.ticket_recurrences r
-               JOIN patchit.audit_events e
+               FROM resolve.ticket_recurrences r
+               JOIN resolve.audit_events e
                  ON e.tenant_id = r.tenant_id AND e.ticket_id = r.ticket_id AND e.event_id = r.audit_event_id
                 AND e.event_type = 'TICKET_STATE_CHANGED' AND e.from_state = 'RESOLVED' AND e.to_state = 'IN_PROGRESS'
                 AND e.revision_after = r.ticket_revision AND e.request_id = r.occurrence_id
@@ -46,12 +46,12 @@
                  AND e.occurred_at >= greatest(t.start_at, t.created_at) AND e.occurred_at < t.end_at
            ) AS reopened,
            EXISTS (
-               SELECT 1 FROM patchit.sla_history s
+               SELECT 1 FROM resolve.sla_history s
                WHERE s.tenant_id = t.tenant_id AND s.ticket_id = t.ticket_id AND s.kind = 'BREACHED' AND s.due_at = t.due_at
                  AND s.recorded_at >= greatest(t.start_at, t.created_at) AND s.recorded_at < t.end_at
            ) AS observed_breach,
            EXISTS (
-               SELECT 1 FROM patchit.risk_acceptances r
+               SELECT 1 FROM resolve.risk_acceptances r
                WHERE r.tenant_id = t.tenant_id AND r.ticket_id = t.ticket_id
                  AND r.ticket_revision = t.revision_at_cutoff
                  AND r.approved_at >= t.created_at AND r.approved_at < t.end_at AND r.expires_at >= t.end_at

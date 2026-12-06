@@ -1,6 +1,6 @@
-import io.muzoo.ssc.patchit.ingest.TaskParser;
-import io.muzoo.ssc.patchit.repository.ImportBatchRepository;
-import io.muzoo.ssc.patchit.service.TaskImportService;
+import io.muzoo.ssc.resolve.ingest.TaskParser;
+import io.muzoo.ssc.resolve.repository.ImportBatchRepository;
+import io.muzoo.ssc.resolve.service.TaskImportService;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 public final class ImportServiceSmoke {
     private static final UUID TENANT = UUID.fromString("11111111-1111-4111-8111-111111111111");
-    private static final String ISSUER = "judgeit.provisional";
+    private static final String ISSUER = "rescore.provisional";
     private static int checks;
 
     static class Store implements ImportBatchRepository {
@@ -75,7 +75,7 @@ public final class ImportServiceSmoke {
         check(store.reserveCalls == 0);
         TaskImportService service = new TaskImportService(store, true);
         var first = service.importValidatedInternal(TENANT, ISSUER, raw);
-        check(first.contractVersion().equals("patchit-import-journal/0"));
+        check(first.contractVersion().equals("resolve-import-journal/0"));
         check(first.tenantId().equals(TENANT));
         check(first.sourceIssuer().equals(ISSUER));
         check(first.exportId().equals(UUID.fromString("22222222-2222-4222-8222-222222222222")));
@@ -91,7 +91,7 @@ public final class ImportServiceSmoke {
         check(store.payloadWrites == 1 && store.candidateWrites == 2);
         reject(() -> service.importValidatedInternal(UUID.randomUUID(), ISSUER, raw));
         reject(() -> service.importValidatedInternal(TENANT, "unknown.issuer", raw));
-        reject(() -> service.importValidatedInternal(TENANT, ISSUER, raw.replace("patchit-judgeit/0", "patchit-judgeit/8")));
+        reject(() -> service.importValidatedInternal(TENANT, ISSUER, raw.replace("resolve-rescore/0", "resolve-rescore/8")));
         check(store.reserveCalls == 3);
         Store blank = new Store();
         blank.byKey.put(Store.key(TENANT, ISSUER,

@@ -1,32 +1,32 @@
-# PatchIt
+# Resolve
 
-A vulnerability remediation and asset-tracking web application for security operations and engineering teams. It ingests finalized findings from **JudgeIt**, links them to enrolled production assets and owner teams, tracks remediation tickets through SLA-bound workflows and independent retest verification, and exports closed-period monthly posture snapshots downstream.
+A vulnerability remediation and asset-tracking web application for security operations and engineering teams. It ingests finalized findings from **Rescore**, links them to enrolled production assets and owner teams, tracks remediation tickets through SLA-bound workflows and independent retest verification, and exports closed-period monthly posture snapshots downstream.
 
-PatchIt is stage 3 of a four-application security operations suite:
+Resolve is stage 3 of the **RES Suite**, a four-application security operations suite:
 
 ```mermaid
 flowchart LR
-    A["1. PLogIt (Pentest Logging)\ncapture activity\n+ evidence pack"] -->|"JSON export"| B["2. JudgeIt (Audit & Triage)\nCVSS v4.0, findings,\nPDF reports"]
-    B -->|"judgeit-remediation/1"| C["3. PatchIt (Remediation)\nassets, tickets, SLAs,\nretest verification"]
-    C -->|"patchit-posture-export/0"| D["4. GaugeIt (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
+    A["1. Research (Pentest Logging)\ncapture activity\n+ evidence pack"] -->|"JSON export"| B["2. Rescore (Audit & Triage)\nCVSS v4.0, findings,\nPDF reports"]
+    B -->|"rescore-remediation/1"| C["3. Resolve (Remediation)\nassets, tickets, SLAs,\nretest verification"]
+    C -->|"resolve-posture-export/0"| D["4. Result (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
 ```
 
-- **Live suite**: [PLogIt](https://plogit.weilong.dev) | [JudgeIt](https://judgeit.weilong.dev) | [PatchIt](https://patchit.weilong.dev) | [GaugeIt](https://gaugeit.weilong.dev)
+- **Live suite**: [Research](https://research.weilong.dev) | [Rescore](https://rescore.weilong.dev) | [Resolve](https://resolve.weilong.dev) | [Result](https://result.weilong.dev)
 
 <p align="center">
-  <img src=".github/assets/login.png" width="900" alt="PatchIt sign-in page with email authentication and light/dark theme toggle" />
+  <img src=".github/assets/login.png" width="900" alt="Resolve sign-in page with email authentication and light/dark theme toggle" />
 </p>
 
 ## What it does
 
-PatchIt turns audit findings into accountable engineering work with durable asset ownership, optimistic-concurrency ticket state transitions, and verifiable closure evidence.
+Resolve turns audit findings into accountable engineering work with durable asset ownership, optimistic-concurrency ticket state transitions, and verifiable closure evidence.
 
-### 1. Remediation import from JudgeIt
+### 1. Remediation import from Rescore
 
-Administrators upload `judgeit-remediation/1` JSON bundles exported from **JudgeIt**. PatchIt validates the contract, CVSS v3.1/v4.0 vectors, severity ratings, and UTC SLA deadlines, journals the raw payload with a SHA-256 digest, and stages records for explicit asset linking so findings are never silently attached to the wrong system.
+Administrators upload `rescore-remediation/1` JSON bundles exported from **Rescore**. Resolve validates the contract, CVSS v3.1/v4.0 vectors, severity ratings, and UTC SLA deadlines, journals the raw payload with a SHA-256 digest, and stages records for explicit asset linking so findings are never silently attached to the wrong system.
 
 <p align="center">
-  <img src=".github/assets/imports.png" width="900" alt="PatchIt Imports workspace showing JudgeIt remediation bundle ingestion, staged findings, and asset linking" />
+  <img src=".github/assets/imports.png" width="900" alt="Resolve Imports workspace showing Rescore remediation bundle ingestion, staged findings, and asset linking" />
 </p>
 
 ### 2. Asset inventory and team ownership
@@ -34,7 +34,7 @@ Administrators upload `judgeit-remediation/1` JSON bundles exported from **Judge
 Teams enroll assets with a canonical `externalKey`, display label, lowercase environment (`prod`, `staging`, `dev`), aliases, and owning team. Assets can be retired with a recorded reason while keeping historical ticket lineage intact.
 
 <p align="center">
-  <img src=".github/assets/assets.png" width="900" alt="PatchIt Asset Inventory showing enrolled production and staging assets with environment badges and ownership" />
+  <img src=".github/assets/assets.png" width="900" alt="Resolve Asset Inventory showing enrolled production and staging assets with environment badges and ownership" />
 </p>
 
 ### 3. Remediation board, SLAs, and independent verification
@@ -42,7 +42,7 @@ Teams enroll assets with a canonical `externalKey`, display label, lowercase env
 Linked findings become remediation tickets tracked across five columns (`Triage`, `In Progress`, `Awaiting Retest`, `Resolved`, `Risk Accepted`). Every state transition uses optimistic locking (`expectedRevision`) to prevent race conditions, records work notes or proposed fixes, tracks SLA deadlines and escalations, and requires explicit verification (`PASSED` or `FAILED`) or time-bounded risk acceptance with a written rationale.
 
 <p align="center">
-  <img src=".github/assets/board.png" width="900" alt="PatchIt Remediation Board showing ticket columns across Triage, In Progress, Awaiting Retest, Resolved, and Risk Accepted" />
+  <img src=".github/assets/board.png" width="900" alt="Resolve Remediation Board showing ticket columns across Triage, In Progress, Awaiting Retest, Resolved, and Risk Accepted" />
 </p>
 
 | State | Allowed next states | Notes |
@@ -53,17 +53,17 @@ Linked findings become remediation tickets tracked across five columns (`Triage`
 | `RESOLVED` | Reopen on recurrence | Counts toward verified remediation MTTR |
 | `RISK_ACCEPTED` | Expiring exception | Requires written rationale and expiry tracking |
 
-### 4. Monthly posture export to GaugeIt
+### 4. Monthly posture export to Result
 
-For any completed UTC calendar month, PatchIt computes a point-in-time posture snapshot: eligible asset and ticket denominators, explicit exclusions (unenrolled and retired assets), open tickets by severity, verified closures, SLA breaches, and mean verified remediation time. It exports the result as a SHA-256-identified **`patchit-posture-export/0` JSON** file for [GaugeIt](https://gaugeit.weilong.dev).
+For any completed UTC calendar month, Resolve computes a point-in-time posture snapshot: eligible asset and ticket denominators, explicit exclusions (unenrolled and retired assets), open tickets by severity, verified closures, SLA breaches, and mean verified remediation time. It exports the result as a SHA-256-identified **`resolve-posture-export/0` JSON** file for [Result](https://result.weilong.dev).
 
 <p align="center">
-  <img src=".github/assets/posture-export.png" width="900" alt="PatchIt Posture Export view for downloading monthly patchit-posture-export/0 JSON snapshots for GaugeIt" />
+  <img src=".github/assets/posture-export.png" width="900" alt="Resolve Posture Export view for downloading monthly resolve-posture-export/0 JSON snapshots for Result" />
 </p>
 
 ## Architecture
 
-PatchIt consists of a React and Vite SPA (`frontend/`) and a Spring Boot REST API (`backend/`) backed by PostgreSQL 16 with Flyway migrations, served under a single origin.
+Resolve consists of a React and Vite SPA (`frontend/`) and a Spring Boot REST API (`backend/`) backed by PostgreSQL 16 with Flyway migrations, served under a single origin.
 
 ```mermaid
 flowchart TD
@@ -80,7 +80,7 @@ flowchart TD
 | Backend | Spring Boot 4.1.2, Java 21, Maven, Spring JDBC |
 | Persistence | PostgreSQL 16, Flyway migrations |
 | Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, `ApiSafetyFilter` rate limiting and payload caps |
-| Contracts | Native `judgeit-remediation/1` importer (CVSS 3.1 and 4.0) and `patchit-posture-export/0` exporter |
+| Contracts | Native `rescore-remediation/1` importer (CVSS 3.1 and 4.0) and `resolve-posture-export/0` exporter |
 | Frontend | React 19.2, Vite 7.3, TypeScript 5.9, Tailwind CSS 3.4 |
 | Containers and TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
 | CI/CD | GitHub Actions with PostgreSQL tests, Playwright browser checks, recovery drill, Semgrep SAST, Trivy scans, SSH CD |
@@ -117,7 +117,7 @@ Enable the opt-in Caddy `tls` profile in `.env` on your deployment host:
 
 ```dotenv
 APP_ENABLE_TLS=true
-APP_DOMAIN=patchit.example.com
+APP_DOMAIN=resolve.example.com
 ACME_EMAIL=admin@example.com
 ```
 
@@ -135,7 +135,7 @@ Every push runs Semgrep SAST, frontend unit tests and Vite build, Playwright bro
 
 | Path | Description |
 |---|---|
-| `backend/` | Spring Boot API, JudgeIt importer, asset/ticket/SLA/posture services, Flyway migrations, tests |
+| `backend/` | Spring Boot API, Rescore importer, asset/ticket/SLA/posture services, Flyway migrations, tests |
 | `frontend/` | React 19 + Vite 7 + TypeScript + Tailwind CSS SPA |
 | `contracts/` | JSON contract definitions for remediation ingestion and posture export |
 | `docker-compose.yml` / `docker-compose.prod.yml` | Development and production Compose stacks |

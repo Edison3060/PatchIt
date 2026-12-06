@@ -1,14 +1,14 @@
 spring:
   application:
-    name: patchit
+    name: resolve
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
     password: ${SPRING_DATASOURCE_PASSWORD}
   flyway:
     enabled: true
-    default-schema: patchit
-    schemas: patchit
+    default-schema: resolve
+    schemas: resolve
     create-schemas: true
     baseline-on-migrate: false
     clean-disabled: true

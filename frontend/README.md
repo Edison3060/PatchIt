@@ -1,4 +1,4 @@
-# PatchIt frontend candidate (Session06, not production ready)
+# Resolve frontend candidate (Session06, not production ready)
 
 React19/Vite7/TypeScript implements a **provisional** same-origin session sign-in and read-only authenticated tenant board placeholder. `/login` is public; `/board` is shown only after server `/api/auth/me` returns a strict valid session projection. Roles shown in UI do not grant authorization and no asset/ticket mutation controls are enabled while DEC-03 is unsigned. Unauthenticated deep links redirect to sign-in; expired/invalid sessions fail closed. This is not a verified running application.
 

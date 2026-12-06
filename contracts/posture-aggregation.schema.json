@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://patchit.invalid/contracts/posture-aggregation.schema.json",
+  "$id": "https://resolve.invalid/contracts/posture-aggregation.schema.json",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,10 +20,10 @@
   ],
   "properties": {
     "contractVersion": {
-      "const": "patchit-posture-aggregation/0"
+      "const": "resolve-posture-aggregation/0"
     },
     "population": {
-      "$ref": "https://patchit.invalid/contracts/posture-metrics.schema.json"
+      "$ref": "https://resolve.invalid/contracts/posture-metrics.schema.json"
     },
     "openTicketsAtCutoff": {
       "type": "integer",

@@ -1,5 +1,5 @@
 {
-  "contractVersion": "patchit-sla-clock-policy/0",
-  "policyVersion": "patchit-calendar/synthetic-01",
+  "contractVersion": "resolve-sla-clock-policy/0",
+  "policyVersion": "resolve-calendar/synthetic-01",
   "mode": "BUSINESS"
 }

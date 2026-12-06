@@ -1,4 +1,4 @@
-CREATE TABLE patchit.sla_history (
+CREATE TABLE resolve.sla_history (
     tenant_id uuid NOT NULL,
     ticket_id uuid NOT NULL,
     event_id uuid NOT NULL,
@@ -12,8 +12,8 @@ CREATE TABLE patchit.sla_history (
     interval_start timestamptz,
     interval_end timestamptz,
     PRIMARY KEY (tenant_id, event_id),
-    FOREIGN KEY (tenant_id, ticket_id) REFERENCES patchit.tickets (tenant_id, ticket_id),
-    FOREIGN KEY (tenant_id, actor_id) REFERENCES patchit.memberships (tenant_id, principal_id),
+    FOREIGN KEY (tenant_id, ticket_id) REFERENCES resolve.tickets (tenant_id, ticket_id),
+    FOREIGN KEY (tenant_id, actor_id) REFERENCES resolve.memberships (tenant_id, principal_id),
     CHECK (
         (kind = 'BREACHED' AND due_at IS NOT NULL AND breach_at IS NOT NULL
             AND isfinite(due_at) AND breach_at = due_at AND breach_at < recorded_at)
@@ -28,17 +28,17 @@ CREATE TABLE patchit.sla_history (
 );
 
 CREATE UNIQUE INDEX sla_history_single_observation
-    ON patchit.sla_history (tenant_id, ticket_id, kind)
+    ON resolve.sla_history (tenant_id, ticket_id, kind)
     WHERE kind IN ('BREACHED', 'RESOLVED', 'RISK_ACCEPTED');
 
-CREATE INDEX sla_history_report_idx ON patchit.sla_history (tenant_id, ticket_id, recorded_at, event_sequence);
+CREATE INDEX sla_history_report_idx ON resolve.sla_history (tenant_id, ticket_id, recorded_at, event_sequence);
 
-CREATE FUNCTION patchit.guard_sla_history_append() RETURNS trigger LANGUAGE plpgsql AS $history$
+CREATE FUNCTION resolve.guard_sla_history_append() RETURNS trigger LANGUAGE plpgsql AS $history$
 BEGIN
-    PERFORM 1 FROM patchit.tickets
+    PERFORM 1 FROM resolve.tickets
         WHERE tenant_id = NEW.tenant_id AND ticket_id = NEW.ticket_id FOR UPDATE;
     IF EXISTS (
-        SELECT 1 FROM patchit.sla_history
+        SELECT 1 FROM resolve.sla_history
         WHERE tenant_id = NEW.tenant_id AND ticket_id = NEW.ticket_id AND recorded_at > NEW.recorded_at
     ) THEN
         RAISE EXCEPTION 'SLA history cannot be backdated' USING ERRCODE = '23514';
@@ -47,11 +47,11 @@ BEGIN
 END;
 $history$;
 
-CREATE TRIGGER sla_history_append_guard BEFORE INSERT ON patchit.sla_history
-    FOR EACH ROW EXECUTE FUNCTION patchit.guard_sla_history_append();
+CREATE TRIGGER sla_history_append_guard BEFORE INSERT ON resolve.sla_history
+    FOR EACH ROW EXECUTE FUNCTION resolve.guard_sla_history_append();
 
-CREATE TRIGGER sla_history_immutable BEFORE UPDATE OR DELETE ON patchit.sla_history
-    FOR EACH ROW EXECUTE FUNCTION patchit.reject_audit_changes();
+CREATE TRIGGER sla_history_immutable BEFORE UPDATE OR DELETE ON resolve.sla_history
+    FOR EACH ROW EXECUTE FUNCTION resolve.reject_audit_changes();
 
-CREATE TRIGGER sla_history_no_truncate BEFORE TRUNCATE ON patchit.sla_history
-    FOR EACH STATEMENT EXECUTE FUNCTION patchit.reject_audit_changes();
+CREATE TRIGGER sla_history_no_truncate BEFORE TRUNCATE ON resolve.sla_history
+    FOR EACH STATEMENT EXECUTE FUNCTION resolve.reject_audit_changes();

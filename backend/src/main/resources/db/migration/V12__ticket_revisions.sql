@@ -1,8 +1,8 @@
-ALTER TABLE patchit.tickets
+ALTER TABLE resolve.tickets
     ADD COLUMN revision bigint NOT NULL DEFAULT 0,
     ADD CONSTRAINT ticket_revision_valid CHECK (revision BETWEEN 0 AND 9007199254740991);
 
-CREATE FUNCTION patchit.advance_ticket_revision() RETURNS trigger LANGUAGE plpgsql AS $revision$
+CREATE FUNCTION resolve.advance_ticket_revision() RETURNS trigger LANGUAGE plpgsql AS $revision$
 BEGIN
     IF NEW.revision <> OLD.revision THEN
         RAISE EXCEPTION 'ticket revision is server-managed' USING ERRCODE = '23514';
@@ -15,9 +15,9 @@ END;
 $revision$;
 
 CREATE TRIGGER ticket_versioned_updates BEFORE UPDATE OF state, assignee_principal_id, revision
-    ON patchit.tickets FOR EACH ROW EXECUTE FUNCTION patchit.advance_ticket_revision();
+    ON resolve.tickets FOR EACH ROW EXECUTE FUNCTION resolve.advance_ticket_revision();
 
-ALTER TABLE patchit.audit_events
+ALTER TABLE resolve.audit_events
     ADD COLUMN request_id uuid,
     ADD COLUMN revision_after bigint,
     ADD CONSTRAINT audit_transition_receipt_valid CHECK (
@@ -26,5 +26,5 @@ ALTER TABLE patchit.audit_events
             AND from_state IS NOT NULL AND to_state IS NOT NULL AND revision_after IS NOT NULL
             AND revision_after BETWEEN 1 AND 9007199254740991));
 
-CREATE UNIQUE INDEX audit_ticket_request_idx ON patchit.audit_events (tenant_id, ticket_id, request_id)
+CREATE UNIQUE INDEX audit_ticket_request_idx ON resolve.audit_events (tenant_id, ticket_id, request_id)
     WHERE request_id IS NOT NULL;

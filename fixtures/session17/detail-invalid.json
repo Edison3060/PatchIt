@@ -1,12 +1,12 @@
 {
-  "contractVersion": "patchit-ticket-detail/0",
+  "contractVersion": "resolve-ticket-detail/0",
   "ticket": {
     "ticketId": "10000000-0000-4000-8000-000000000001",
     "assetId": "10000000-0000-4000-8000-000000000002",
     "assetLabel": "Synthetic asset",
     "state": "RESOLVED",
     "revision": 3,
-    "sourceIssuer": "judgeit.provisional",
+    "sourceIssuer": "rescore.provisional",
     "sourceFindingId": "10000000-0000-4000-8000-000000000004",
     "sourceExportId": "10000000-0000-4000-8000-000000000005",
     "severity": "HIGH",

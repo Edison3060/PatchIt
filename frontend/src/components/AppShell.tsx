@@ -31,7 +31,7 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
   const initial = displayName.trim().charAt(0).toUpperCase() || 'P';
   const activeTitle =
     NAV_ITEMS.find(item => route === item.path || route.startsWith(item.path + '/'))?.label ??
-    (route.startsWith('/tickets') ? 'Ticket Detail' : 'PatchIt');
+    (route.startsWith('/tickets') ? 'Ticket Detail' : 'Resolve');
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-bg-app text-text-default">
@@ -42,7 +42,7 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
               PI
             </div>
             <div className="min-w-0">
-              <div className="font-semibold text-sm tracking-tight text-white truncate">PatchIt</div>
+              <div className="font-semibold text-sm tracking-tight text-white truncate">Resolve</div>
               <div className="text-[11px] text-white/55 truncate">Remediation Workspace</div>
             </div>
           </div>
@@ -84,31 +84,31 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
           <p className="px-3 text-[10px] uppercase tracking-wider text-white/45 mb-1.5">Security Suite</p>
           <div className="grid grid-cols-2 gap-1.5">
             <a
-              href="https://plogit.weilong.dev"
+              href="https://research.weilong.dev"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 rounded-md text-xs text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition-colors truncate"
             >
-              PLogIt
+              Research
             </a>
             <a
-              href="https://judgeit.weilong.dev"
+              href="https://rescore.weilong.dev"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 rounded-md text-xs text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition-colors truncate"
             >
-              JudgeIt
+              Rescore
             </a>
             <span
               aria-current="location"
               className="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-primary/20 text-white border border-primary/40 truncate"
             >
-              PatchIt
+              Resolve
             </span>
             <a
-              href="https://gaugeit.weilong.dev"
+              href="https://result.weilong.dev"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 rounded-md text-xs text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition-colors truncate"
             >
-              GaugeIt
+              Result
             </a>
           </div>
         </div>

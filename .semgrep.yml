@@ -1,5 +1,5 @@
 rules:
-  - id: patchit-no-request-values-in-logs
+  - id: resolve-no-request-values-in-logs
     languages: [java]
     message: Log an allowlisted event code rather than raw HTTP input.
     severity: ERROR

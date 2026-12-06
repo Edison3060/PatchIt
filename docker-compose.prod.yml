@@ -1,5 +1,5 @@
 # ============================================================
-# PatchIt - PRODUCTION override (server + domain + TLS).
+# Resolve - PRODUCTION override (server + domain + TLS).
 #
 # Run the full stack on a server. Requires APP_DOMAIN and ACME_EMAIL in .env
 # and a reverse proxy in front (Caddy template included, or your own Nginx).
@@ -33,7 +33,7 @@ services:
   caddy:
     profiles: ["tls"]
     image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
-    container_name: patchit-caddy
+    container_name: resolve-caddy
     restart: unless-stopped
     depends_on:
       - backend

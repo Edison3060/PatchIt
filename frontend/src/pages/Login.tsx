@@ -28,7 +28,7 @@ export default function Login({ onSignIn, onNavigateRegister }: LoginProps) {
   }
 
   return (
-    <section className="panel" aria-label="Sign in to PatchIt">
+    <section className="panel" aria-label="Sign in to Resolve">
       <form onSubmit={(event) => { void submit(event); }} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5 text-xs font-medium text-text-strong">
           <label htmlFor="login-name">

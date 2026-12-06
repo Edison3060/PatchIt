@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "tenantId", "assetId", "status", "retiredBy", "retiredAt", "reason"],
+  "properties": {
+    "contractVersion": {"const": "resolve-asset-retirement/0"},
+    "tenantId": {"$ref": "#/$defs/id"},
+    "assetId": {"$ref": "#/$defs/id"},
+    "status": {"const": "RETIRED"},
+    "retiredBy": {"$ref": "#/$defs/id"},
+    "retiredAt": {"type": "string", "format": "date-time"},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 240, "allOf": [
+      {"pattern": "\\S"},
+      {"not": {"pattern": "[\\u0000-\\u001f\\u007f-\\u009f]"}}
+    ]}
+  },
+  "$defs": {"id": {"type": "string", "format": "uuid"}}
+}

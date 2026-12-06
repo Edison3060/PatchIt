@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "patchit-asset-identity/0",
+  "schemaVersion": "resolve-asset-identity/0",
   "tenantId": "00000000-0000-4000-8000-000000000011",
   "assetId": "00000000-0000-4000-8000-000000000012",
   "externalKey": "inventory:opaque-42",

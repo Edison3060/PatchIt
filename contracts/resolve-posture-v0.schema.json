@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resolve.invalid/contracts/resolve-posture-v0.schema.json",
+  "title": "Provisional Resolve-owned aggregated posture output, not Result-approved",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "sourceApp", "snapshotId", "tenantId", "windowStart", "windowEnd", "sourceDataCutoff", "assetPopulation", "ticketPopulation", "openTicketsAtCutoff", "verifiedResolvedInWindow", "assetsStillVulnerableAtCutoff", "slaBreachedAtCutoff", "unknownDueAtAtCutoff", "riskAcceptedActiveAtCutoff", "pendingIndependentRetestAtCutoff", "meanVerifiedRemediationSeconds", "openBySeverity", "completeness"],
+  "properties": {
+    "contractVersion": {"const": "resolve-posture/0"},
+    "sourceApp": {"const": "Resolve"},
+    "snapshotId": {"$ref": "#/$defs/uuid"},
+    "tenantId": {"$ref": "#/$defs/uuid"},
+    "windowStart": {"$ref": "#/$defs/utc"},
+    "windowEnd": {"$ref": "#/$defs/utc"},
+    "sourceDataCutoff": {"$ref": "#/$defs/utc"},
+    "assetPopulation": {"$ref": "#/$defs/count"},
+    "ticketPopulation": {"$ref": "#/$defs/count"},
+    "openTicketsAtCutoff": {"$ref": "#/$defs/count"},
+    "verifiedResolvedInWindow": {"$ref": "#/$defs/count"},
+    "assetsStillVulnerableAtCutoff": {"$ref": "#/$defs/count"},
+    "slaBreachedAtCutoff": {"$ref": "#/$defs/count"},
+    "unknownDueAtAtCutoff": {"$ref": "#/$defs/count"},
+    "riskAcceptedActiveAtCutoff": {"$ref": "#/$defs/count"},
+    "pendingIndependentRetestAtCutoff": {"$ref": "#/$defs/count"},
+    "meanVerifiedRemediationSeconds": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/count"}]},
+    "openBySeverity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"],
+      "properties": {
+        "CRITICAL": {"$ref": "#/$defs/count"},
+        "HIGH": {"$ref": "#/$defs/count"},
+        "MEDIUM": {"$ref": "#/$defs/count"},
+        "LOW": {"$ref": "#/$defs/count"},
+        "INFO": {"$ref": "#/$defs/count"}
+      }
+    },
+    "completeness": {"const": "PROVISIONAL_UNVERIFIED"}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"},
+    "count": {"type": "integer", "minimum": 0},
+    "utc": {"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$"}
+  }
+}

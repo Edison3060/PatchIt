@@ -1,6 +1,6 @@
 export type ThemeMode = 'light' | 'dark';
 
-const STORAGE_KEY = 'patchit-theme';
+const STORAGE_KEY = 'resolve-theme';
 
 export function getInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';

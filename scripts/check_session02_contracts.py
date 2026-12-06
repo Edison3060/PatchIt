@@ -5,8 +5,8 @@ from jsonschema import Draft202012Validator, FormatChecker
 root = Path(__file__).resolve().parents[1]
 fixtures = root / "contracts/fixtures/session-02"
 checks = [
-    ("contracts/patchit-provisional-sla-v0.schema.json", "*sla*.json"),
-    ("contracts/patchit-posture-v0.schema.json", "*posture*.json"),
+    ("contracts/resolve-provisional-sla-v0.schema.json", "*sla*.json"),
+    ("contracts/resolve-posture-v0.schema.json", "*posture*.json"),
 ]
 count = 0
 for schema_file, pattern in checks:

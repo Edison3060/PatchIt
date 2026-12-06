@@ -1,7 +1,7 @@
 {
-  "contractVersion": "patchit-import-preview/0",
+  "contractVersion": "resolve-import-preview/0",
   "status": "READY_FOR_REVIEW",
-  "sourceIssuer": "judgeit.provisional",
+  "sourceIssuer": "rescore.provisional",
   "exportId": "22222222-2222-4222-8222-222222222222",
   "accepted": 1,
   "skipped": 1,

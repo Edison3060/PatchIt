@@ -1,4 +1,4 @@
-ALTER TABLE patchit.audit_events
+ALTER TABLE resolve.audit_events
     DROP CONSTRAINT audit_subject_valid,
     ADD CONSTRAINT audit_subject_valid CHECK (
         (event_type IN ('TICKET_CREATED', 'TICKET_STATE_CHANGED', 'TICKET_ACTIVITY_ADDED')
@@ -7,7 +7,7 @@ ALTER TABLE patchit.audit_events
             AND membership_principal_id IS NOT NULL AND ticket_id IS NULL)),
     ADD CONSTRAINT audit_ticket_actor_identity UNIQUE (tenant_id, event_id, ticket_id, actor_principal_id);
 
-CREATE TABLE patchit.ticket_activities (
+CREATE TABLE resolve.ticket_activities (
     tenant_id uuid NOT NULL,
     activity_id uuid NOT NULL,
     ticket_id uuid NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE patchit.ticket_activities (
     size_bytes bigint,
     PRIMARY KEY (tenant_id, activity_id),
     CONSTRAINT activity_audit_fk FOREIGN KEY (tenant_id, activity_id, ticket_id, actor_principal_id)
-        REFERENCES patchit.audit_events (tenant_id, event_id, ticket_id, actor_principal_id),
+        REFERENCES resolve.audit_events (tenant_id, event_id, ticket_id, actor_principal_id),
     CONSTRAINT activity_payload_valid CHECK (
         (activity_kind IN ('WORK_NOTE', 'PROPOSED_FIX') AND body_text IS NOT NULL
             AND length(btrim(body_text, E' \t\n')) > 0 AND body_text !~ '[<>]'
@@ -32,7 +32,7 @@ CREATE TABLE patchit.ticket_activities (
 );
 
 CREATE UNIQUE INDEX ticket_activity_feed_idx
-    ON patchit.ticket_activities (tenant_id, ticket_id, feed_sequence);
+    ON resolve.ticket_activities (tenant_id, ticket_id, feed_sequence);
 
-CREATE TRIGGER ticket_activity_immutable BEFORE UPDATE OR DELETE ON patchit.ticket_activities
-    FOR EACH ROW EXECUTE FUNCTION patchit.reject_audit_changes();
+CREATE TRIGGER ticket_activity_immutable BEFORE UPDATE OR DELETE ON resolve.ticket_activities
+    FOR EACH ROW EXECUTE FUNCTION resolve.reject_audit_changes();

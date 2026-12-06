@@ -7,11 +7,11 @@ root = Path(__file__).resolve().parents[1]
 contracts = root / "contracts"
 fixtures = contracts / "fixtures" / "session-11"
 cases = {
-    "patchit-ticket-creation-v0.schema.json": (
+    "resolve-ticket-creation-v0.schema.json": (
         ("ticket-created.json", True),
         ("ticket-created-invalid.json", False),
     ),
-    "patchit-ticket-transition-v0.schema.json": (
+    "resolve-ticket-transition-v0.schema.json": (
         ("transition-started.json", True),
         ("transition-claimed.json", True),
         ("transition-invalid.json", False),

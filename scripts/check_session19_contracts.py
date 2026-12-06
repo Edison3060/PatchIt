@@ -5,7 +5,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
-POPULATION_ID = "https://patchit.invalid/contracts/posture-metrics.schema.json"
+POPULATION_ID = "https://resolve.invalid/contracts/posture-metrics.schema.json"
 
 
 def read(path):

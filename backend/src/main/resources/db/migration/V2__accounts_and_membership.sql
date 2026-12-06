@@ -1,4 +1,4 @@
-CREATE TABLE patchit.principals (
+CREATE TABLE resolve.principals (
     principal_id uuid PRIMARY KEY,
     login_name varchar(64) NOT NULL UNIQUE,
     password_hash varchar(100) NOT NULL,
@@ -11,17 +11,17 @@ CREATE TABLE patchit.principals (
         AND substring(password_hash FROM 7 FOR 1) = '$')
 );
 
-CREATE TABLE patchit.memberships (
+CREATE TABLE resolve.memberships (
     tenant_id uuid NOT NULL,
     principal_id uuid NOT NULL,
     role varchar(24) NOT NULL,
     active boolean NOT NULL DEFAULT false,
     created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (tenant_id, principal_id),
-    CONSTRAINT membership_tenant_fk FOREIGN KEY (tenant_id) REFERENCES patchit.tenants (tenant_id),
-    CONSTRAINT membership_principal_fk FOREIGN KEY (principal_id) REFERENCES patchit.principals (principal_id),
+    CONSTRAINT membership_tenant_fk FOREIGN KEY (tenant_id) REFERENCES resolve.tenants (tenant_id),
+    CONSTRAINT membership_principal_fk FOREIGN KEY (principal_id) REFERENCES resolve.principals (principal_id),
     CONSTRAINT membership_role_valid CHECK (role IN
         ('TEAM_MEMBER', 'ASSET_OWNER', 'VERIFIER', 'RISK_APPROVER', 'ADMINISTRATOR'))
 );
 
-CREATE INDEX membership_principal_active_idx ON patchit.memberships (principal_id, active);
+CREATE INDEX membership_principal_active_idx ON resolve.memberships (principal_id, active);

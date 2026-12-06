@@ -1,7 +1,7 @@
 {
-  "contractVersion": "patchit-posture-aggregation/0",
+  "contractVersion": "resolve-posture-aggregation/0",
   "population": {
-    "contractVersion": "patchit-posture-population/0",
+    "contractVersion": "resolve-posture-population/0",
     "tenantId": "10000000-0000-0000-0000-000000000001",
     "windowStart": "2025-02-01T00:00:00Z",
     "windowEnd": "2025-03-01T00:00:00Z",

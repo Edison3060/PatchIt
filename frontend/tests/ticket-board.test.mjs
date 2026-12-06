@@ -35,7 +35,7 @@ test('start sends the confirmed revision and refresh reads the server column', a
 });
 
 test('rejects malformed and duplicated board data and unadvertised commands', async () => {
-  assert.throws(() => parseBoard({ contractVersion: 'patchit-ticket-board/0', tickets: null, truncated: false }));
+  assert.throws(() => parseBoard({ contractVersion: 'resolve-ticket-board/0', tickets: null, truncated: false }));
   const invalid = await fixture('invalid');
   assert.throws(() => parseBoard(invalid), /Invalid board ticket/);
   const valid = await fixture('valid');

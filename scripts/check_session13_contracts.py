@@ -18,11 +18,11 @@ def check(schema, fixtures):
         print(f"{name}: {'accepted' if actual else 'rejected'}")
 
 
-check("patchit-judgeit-sla-v1.schema.json", [
+check("resolve-rescore-sla-v1.schema.json", [
     ("import-sla-valid.json", True),
     ("import-sla-invalid.json", False),
 ])
-check("patchit-sla-clock-policy-v0.schema.json", [
+check("resolve-sla-clock-policy-v0.schema.json", [
     ("clock-policy-valid.json", True),
     ("clock-policy-invalid.json", False),
 ])

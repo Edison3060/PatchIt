@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://patchit.invalid/contracts/remediation-tasks.schema.json",
-  "title": "PatchIt-local provisional JudgeIt handoff; NOT producer-approved",
+  "$id": "https://resolve.invalid/contracts/remediation-tasks.schema.json",
+  "title": "Resolve-local provisional Rescore handoff; NOT producer-approved",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "sourceApp", "producerNamespace", "tenantId", "exportId", "tasks"],
   "properties": {
-    "schemaVersion": {"const": "patchit-judgeit/0"},
-    "sourceApp": {"const": "JudgeIt"},
+    "schemaVersion": {"const": "resolve-rescore/0"},
+    "sourceApp": {"const": "Rescore"},
     "producerNamespace": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,120}$"},
     "tenantId": {"$ref": "#/$defs/uuid"},
     "exportId": {"$ref": "#/$defs/uuid"},

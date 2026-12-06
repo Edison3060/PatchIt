@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { parseSession, requestSession, login, logout } from '../src/api/session.ts';
 import { proxyTargetPath } from '../src/api/proxy-path.ts';
 
-const session = { contractVersion: 'patchit-session/0', principalId: '11111111-1111-4111-8111-111111111111', tenantId: '22222222-2222-4222-8222-222222222222', role: 'TEAM_MEMBER', expiresAt: '2027-12-31T23:59:59Z' };
+const session = { contractVersion: 'resolve-session/0', principalId: '11111111-1111-4111-8111-111111111111', tenantId: '22222222-2222-4222-8222-222222222222', role: 'TEAM_MEMBER', expiresAt: '2027-12-31T23:59:59Z' };
 
 test('expired, forged, and sensitive session responses are refused', () => {
   for (const invalid of [
@@ -12,7 +12,7 @@ test('expired, forged, and sensitive session responses are refused', () => {
     { ...session, expiresAt: '2027-12-31T23:59:59+07:00' },
     { ...session, token: 'accidental-sensitive-leak' },
     { ...session, tenantId: null },
-    { ...session, contractVersion: 'patchit-session/1' }
+    { ...session, contractVersion: 'resolve-session/1' }
   ]) assert.throws(() => parseSession(invalid, Date.parse('2026-11-11T12:00:00Z')), /Invalid session/);
 });
 

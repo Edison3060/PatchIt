@@ -5,7 +5,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PACKAGE = "io.muzoo.ssc.patchit."
+PACKAGE = "io.muzoo.ssc.resolve."
 ASSET_TESTS = (
     "grantsOneRevisionAndOneConflictForTwoConcurrentRequests",
     "ticketSearchSortsAndCountsAcrossLargeTenantCollection",
@@ -26,7 +26,7 @@ REQUIRED = {
         "loopbackRequestBudgetHasAnObservableBoundary",
     ),
     "service.Session21RestoreDatabaseTest": ("recoveredDatabaseStartsAndRetainsVerifiedRemediation",),
-    "service.Session23JudgeItHandoffTest": ("journalsProjectedBytesAndCreatesOneTicketPerReviewedAsset",),
+    "service.Session23RescoreHandoffTest": ("journalsProjectedBytesAndCreatesOneTicketPerReviewedAsset",),
 }
 
 

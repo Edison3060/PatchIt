@@ -1,7 +1,7 @@
-import io.muzoo.ssc.patchit.domain.ImportedFinding.MatchStatus;
-import io.muzoo.ssc.patchit.ingest.TaskParser;
-import io.muzoo.ssc.patchit.service.AssetMatchService;
-import io.muzoo.ssc.patchit.service.AssetMatchService.AssetBinding;
+import io.muzoo.ssc.resolve.domain.ImportedFinding.MatchStatus;
+import io.muzoo.ssc.resolve.ingest.TaskParser;
+import io.muzoo.ssc.resolve.service.AssetMatchService;
+import io.muzoo.ssc.resolve.service.AssetMatchService.AssetBinding;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -10,7 +10,7 @@ import java.util.UUID;
 public class AssetMatchSmoke {
     private static final UUID TENANT = UUID.fromString("11111111-1111-4111-8111-111111111111");
     private static final UUID ASSET = UUID.fromString("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
-    private static final String ISSUER = "judgeit.provisional";
+    private static final String ISSUER = "rescore.provisional";
 
     public static void main(String[] args) throws Exception {
         var parser = new TaskParser();

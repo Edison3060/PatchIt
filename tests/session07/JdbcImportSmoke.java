@@ -1,6 +1,6 @@
-import io.muzoo.ssc.patchit.ingest.TaskParser;
-import io.muzoo.ssc.patchit.repository.JdbcImportBatchRepository;
-import io.muzoo.ssc.patchit.repository.ImportBatchRepository;
+import io.muzoo.ssc.resolve.ingest.TaskParser;
+import io.muzoo.ssc.resolve.repository.JdbcImportBatchRepository;
+import io.muzoo.ssc.resolve.repository.ImportBatchRepository;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Timestamp;
@@ -43,12 +43,12 @@ public final class JdbcImportSmoke {
     public static void main(String[] args) throws Exception {
         String source = Files.readString(Path.of(args[0]));
         var batch = new TaskParser().parse(source,
-                UUID.fromString("11111111-1111-4111-8111-111111111111"), "judgeit.provisional");
+                UUID.fromString("11111111-1111-4111-8111-111111111111"), "rescore.provisional");
         Captured jdbc = new Captured();
         JdbcImportBatchRepository repo = new JdbcImportBatchRepository(jdbc);
         UUID id = UUID.randomUUID();
         check(repo.reserveBatch(batch, id));
-        check(jdbc.sql.contains("INSERT INTO patchit.import_batches"));
+        check(jdbc.sql.contains("INSERT INTO resolve.import_batches"));
         check(jdbc.sql.contains("ON CONFLICT (tenant_id, source_issuer, source_export_id) DO NOTHING"));
         check(jdbc.values.length == 5 && jdbc.values[0].equals(batch.tenantId())
                 && jdbc.values[1].equals(id) && jdbc.values[3].equals(batch.exportId()));
@@ -56,11 +56,11 @@ public final class JdbcImportSmoke {
         check(!repo.reserveBatch(batch, id));
         jdbc.result = 1;
         repo.writePayload(batch, id);
-        check(jdbc.sql.contains("INSERT INTO patchit.source_import_payloads"));
+        check(jdbc.sql.contains("INSERT INTO resolve.source_import_payloads"));
         check(jdbc.values.length == 8 && jdbc.values[5].equals(batch.payloadSha256())
                 && jdbc.values[6].equals(source) && jdbc.values[7].equals(2));
         repo.writeCandidate(batch, id, batch.tasks().get(0));
-        check(jdbc.sql.contains("INSERT INTO patchit.source_import_records"));
+        check(jdbc.sql.contains("INSERT INTO resolve.source_import_records"));
         check(jdbc.values[0].equals(batch.tenantId())
                 && jdbc.values[3].equals(batch.tasks().get(0).sourceFindingId()));
         check(jdbc.values[5].equals("[\"55555555-5555-4555-8555-555555555555\"]"));
@@ -77,7 +77,7 @@ public final class JdbcImportSmoke {
         jdbc.result = 0;
         reject(() -> repo.writePayload(batch, id));
         reject(() -> repo.writeCandidate(batch, id, batch.tasks().get(0)));
-        check(!jdbc.sql.contains("INSERT INTO patchit.tickets") && !jdbc.sql.contains("UPDATE patchit.tickets"));
+        check(!jdbc.sql.contains("INSERT INTO resolve.tickets") && !jdbc.sql.contains("UPDATE resolve.tickets"));
         System.out.println("JdbcImportSmoke: " + checks + " synthetic SQL construction assertions PASS");
     }
 }

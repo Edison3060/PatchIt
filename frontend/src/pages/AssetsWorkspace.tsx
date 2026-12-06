@@ -78,7 +78,7 @@ export default function AssetsWorkspace({ base }: Props) {
     setError('');
     setNotice('');
     try {
-      await retireAsset(base, assetId, 'Decommissioned via PatchIt inventory');
+      await retireAsset(base, assetId, 'Decommissioned via Resolve inventory');
       setNotice('Asset retired.');
       await refresh();
     } catch (err) {
@@ -97,7 +97,7 @@ export default function AssetsWorkspace({ base }: Props) {
         <p className="eyebrow">ASSET INVENTORY</p>
         <h1 className="text-xl font-bold text-text-strong mb-1">Enrolled Assets</h1>
         <p className="text-sm text-text-muted mb-5">
-          Enroll durable asset identities so imported JudgeIt findings can be tracked and measured in posture exports.
+          Enroll durable asset identities so imported Rescore findings can be tracked and measured in posture exports.
         </p>
 
         {notice && <p role="status" className="notice-success text-sm mb-4">{notice}</p>}

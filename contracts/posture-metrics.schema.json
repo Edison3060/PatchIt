@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PatchIt internal population projection",
+  "title": "Resolve internal population projection",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,7 +21,7 @@
   ],
   "properties": {
     "contractVersion": {
-      "const": "patchit-posture-population/0"
+      "const": "resolve-posture-population/0"
     },
     "tenantId": {
       "type": "string",

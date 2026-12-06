@@ -35,7 +35,7 @@ function object(value: unknown): Record<string, unknown> {
 
 export function parseBoard(value: unknown): BoardSnapshot {
   const data = object(value);
-  if (data.contractVersion !== 'patchit-ticket-board/0' || typeof data.truncated !== 'boolean'
+  if (data.contractVersion !== 'resolve-ticket-board/0' || typeof data.truncated !== 'boolean'
     || !Array.isArray(data.tickets) || data.tickets.length > 100) throw new Error('Invalid board');
   const ids = new Set();
   const tickets = data.tickets.map((value: unknown): BoardTicket => {
@@ -71,7 +71,7 @@ export async function startTicket(base: string, ticket: BoardTicket, signal: Abo
   const csrf = await getCsrf(base, fetcher, signal);
   const response = await fetcher(`${resolveApiBasePath(base)}/tickets/${ticket.ticketId}/start`, {
     method: 'POST', headers: { [csrf.headerName]: csrf.token }, credentials: 'same-origin', cache: 'no-store', signal,
-    body: new URLSearchParams({ contractVersion: 'patchit-ticket-start/0', requestId, expectedRevision: String(ticket.revision) })
+    body: new URLSearchParams({ contractVersion: 'resolve-ticket-start/0', requestId, expectedRevision: String(ticket.revision) })
   });
   if (response.status !== 204) throw new TicketRequestError(response.status);
 }
@@ -120,7 +120,7 @@ const bounded = (value: unknown, limit: number): value is string =>
 export function parseTicketDetail(value: unknown, ticketId: string): TicketDetail {
   const data = object(value);
   const ticket = object(data.ticket);
-  if (data.contractVersion !== 'patchit-ticket-detail/0' || !ticketUuid(ticket.ticketId)
+  if (data.contractVersion !== 'resolve-ticket-detail/0' || !ticketUuid(ticket.ticketId)
     || ticket.ticketId !== ticketId || !ticketUuid(ticket.assetId) || !bounded(ticket.assetLabel, 400)
     || !isState(ticket.state) || typeof ticket.revision !== 'number' || !Number.isSafeInteger(ticket.revision)
     || ticket.revision < 0 || !bounded(ticket.sourceIssuer, 240) || !ticketUuid(ticket.sourceFindingId)

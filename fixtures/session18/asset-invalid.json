@@ -1,5 +1,5 @@
 {
-  "contractVersion": "patchit-asset-detail/0",
+  "contractVersion": "resolve-asset-detail/0",
   "asset": {
     "assetId": "00000000-0000-4000-8000-000000000001",
     "displayLabel": "Proxy",
@@ -13,7 +13,7 @@
   "findings": [
     {
       "ticketId": "00000000-0000-4000-8000-000000000003",
-      "sourceIssuer": "judgeit.provisional",
+      "sourceIssuer": "rescore.provisional",
       "sourceFindingId": "00000000-0000-4000-8000-000000000004",
       "state": "IN_PROGRESS",
       "reopened": true

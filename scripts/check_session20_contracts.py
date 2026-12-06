@@ -92,10 +92,10 @@ class PostureContractTest(unittest.TestCase):
         snapshot["snapshotId"] = content_id(snapshot)
         return json.dumps(snapshot).encode()
 
-    @unittest.skipUnless(os.getenv("PATCHIT_TEST_POSTURE_EXPORT_PATH"),
-                         "Give PATCHIT_TEST_POSTURE_EXPORT_PATH for the PostgreSQL fixture output")
+    @unittest.skipUnless(os.getenv("RESOLVE_TEST_POSTURE_EXPORT_PATH"),
+                         "Give RESOLVE_TEST_POSTURE_EXPORT_PATH for the PostgreSQL fixture output")
     def test_actual_producer_bytes(self):
-        raw = Path(os.environ["PATCHIT_TEST_POSTURE_EXPORT_PATH"]).read_bytes()
+        raw = Path(os.environ["RESOLVE_TEST_POSTURE_EXPORT_PATH"]).read_bytes()
         snapshot = read_snapshot(raw, TENANT)
         self.assertEqual(snapshot["denominator"], {"eligibleAssets": 2, "eligibleTickets": 3})
         self.assertEqual(snapshot["exclusions"], dict.fromkeys(
@@ -109,13 +109,13 @@ class PostureContractTest(unittest.TestCase):
         self.assertEqual(snapshot["summary"]["meanVerifiedRemediationSeconds"], 259200)
         self.assertEqual(snapshot["snapshotId"], content_id(snapshot))
         self.assertEqual(snapshot["provenance"], {
-            "sourceApp": "PatchIt", "assurance": "UNSIGNED_PREVIEW", "freshness": "SOURCE_UNVERIFIED"})
+            "sourceApp": "Resolve", "assurance": "UNSIGNED_PREVIEW", "freshness": "SOURCE_UNVERIFIED"})
 
 
-    @unittest.skipUnless(os.getenv("PATCHIT_TEST_POSTURE_EXPORT_PATH"),
-                         "Give PATCHIT_TEST_POSTURE_EXPORT_PATH for the PostgreSQL fixture output")
+    @unittest.skipUnless(os.getenv("RESOLVE_TEST_POSTURE_EXPORT_PATH"),
+                         "Give RESOLVE_TEST_POSTURE_EXPORT_PATH for the PostgreSQL fixture output")
     def test_application_bytes_replay_and_period_refusals(self):
-        raw = Path(os.environ["PATCHIT_TEST_POSTURE_EXPORT_PATH"]).read_bytes()
+        raw = Path(os.environ["RESOLVE_TEST_POSTURE_EXPORT_PATH"]).read_bytes()
         ledger = PreviewLedger(TENANT)
         self.assertEqual(ledger.accept(raw), "IMPORTED")
         self.assertEqual(ledger.accept(raw), "DUPLICATE")

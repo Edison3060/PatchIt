@@ -1,4 +1,4 @@
-ALTER TABLE patchit.audit_events
+ALTER TABLE resolve.audit_events
     DROP CONSTRAINT audit_subject_valid,
     ADD CONSTRAINT audit_subject_valid CHECK (
         (event_type IN ('TICKET_CREATED', 'TICKET_STATE_CHANGED', 'TICKET_ACTIVITY_ADDED', 'RISK_EXCEPTION_RECORDED')
@@ -6,7 +6,7 @@ ALTER TABLE patchit.audit_events
         OR (event_type = 'MEMBERSHIP_CHANGED'
             AND membership_principal_id IS NOT NULL AND ticket_id IS NULL));
 
-CREATE TABLE patchit.risk_acceptances (
+CREATE TABLE resolve.risk_acceptances (
     tenant_id uuid NOT NULL,
     ticket_id uuid NOT NULL,
     acceptance_id uuid NOT NULL,
@@ -19,18 +19,18 @@ CREATE TABLE patchit.risk_acceptances (
     expires_at timestamptz NOT NULL CHECK (isfinite(expires_at)),
     PRIMARY KEY (tenant_id, ticket_id, acceptance_id),
     UNIQUE (tenant_id, audit_event_id),
-    FOREIGN KEY (tenant_id, owner_id) REFERENCES patchit.memberships (tenant_id, principal_id),
+    FOREIGN KEY (tenant_id, owner_id) REFERENCES resolve.memberships (tenant_id, principal_id),
     FOREIGN KEY (tenant_id, audit_event_id, ticket_id, approver_id)
-        REFERENCES patchit.audit_events (tenant_id, event_id, ticket_id, actor_principal_id),
+        REFERENCES resolve.audit_events (tenant_id, event_id, ticket_id, actor_principal_id),
     CHECK (owner_id <> approver_id),
     CHECK (expires_at > approved_at AND expires_at <= approved_at + interval '2160 hours')
 );
 
 CREATE INDEX risk_acceptances_active_scope
-    ON patchit.risk_acceptances (tenant_id, ticket_id, ticket_revision, expires_at);
+    ON resolve.risk_acceptances (tenant_id, ticket_id, ticket_revision, expires_at);
 
-CREATE TRIGGER risk_acceptances_immutable BEFORE UPDATE OR DELETE ON patchit.risk_acceptances
-    FOR EACH ROW EXECUTE FUNCTION patchit.reject_audit_changes();
+CREATE TRIGGER risk_acceptances_immutable BEFORE UPDATE OR DELETE ON resolve.risk_acceptances
+    FOR EACH ROW EXECUTE FUNCTION resolve.reject_audit_changes();
 
-CREATE TRIGGER risk_acceptances_no_truncate BEFORE TRUNCATE ON patchit.risk_acceptances
-    FOR EACH STATEMENT EXECUTE FUNCTION patchit.reject_audit_changes();
+CREATE TRIGGER risk_acceptances_no_truncate BEFORE TRUNCATE ON resolve.risk_acceptances
+    FOR EACH STATEMENT EXECUTE FUNCTION resolve.reject_audit_changes();

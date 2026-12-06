@@ -1,4 +1,4 @@
-ALTER TABLE patchit.source_import_records
+ALTER TABLE resolve.source_import_records
     ADD COLUMN source_policy_version varchar(80),
     ADD COLUMN source_event_at timestamptz,
     ADD CONSTRAINT source_sla_metadata_paired CHECK (

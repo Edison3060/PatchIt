@@ -3,7 +3,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 root = Path(__file__).resolve().parents[1]
-schema = json.loads((root / "contracts/patchit-provisional-judgeit-v0.schema.json").read_text())
+schema = json.loads((root / "contracts/resolve-provisional-rescore-v0.schema.json").read_text())
 Draft202012Validator.check_schema(schema)
 validator = Draft202012Validator(schema)
 fixtures = sorted((root / "contracts/fixtures").glob("*.json"))

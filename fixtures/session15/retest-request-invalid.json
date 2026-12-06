@@ -1,5 +1,5 @@
 {
-  "contractVersion": "patchit-retest-request/0",
+  "contractVersion": "resolve-retest-request/0",
   "requestId": "00000000-0000-4000-8000-000000000041",
   "expectedRevision": -1,
   "verifierId": "00000000-0000-4000-8000-000000000042",

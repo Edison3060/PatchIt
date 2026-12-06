@@ -1,5 +1,5 @@
 # ============================================================
-# PatchIt - local development stack.
+# Resolve - local development stack.
 #
 #   docker compose up -d db          # start ONLY Postgres (use this from day one)
 #   docker compose --profile app up --build   # full stack, once backend/ and frontend/
@@ -13,7 +13,7 @@
 services:
   db:
     image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
-    container_name: patchit-db
+    container_name: resolve-db
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -32,7 +32,7 @@ services:
   backend:
     profiles: ["app"]
     build: ./backend                 # needs backend/Dockerfile (Slice 1)
-    container_name: patchit-backend
+    container_name: resolve-backend
     restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
@@ -51,7 +51,7 @@ services:
   frontend:
     profiles: ["app"]
     build: ./frontend                # needs frontend/Dockerfile (Slice 2)
-    container_name: patchit-frontend
+    container_name: resolve-frontend
     restart: unless-stopped
     depends_on:
       - backend

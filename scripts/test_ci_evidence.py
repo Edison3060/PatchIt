@@ -68,7 +68,7 @@ class CiEvidenceTest(unittest.TestCase):
         names = (
             ("Session21AuthorizationTest", "localHttpControlsAndInternalEvidenceUseTheSameTenantBoundary",
              "(CapturedOutput)"),
-            ("Session23JudgeItHandoffTest", "journalsProjectedBytesAndCreatesOneTicketPerReviewedAsset",
+            ("Session23RescoreHandoffTest", "journalsProjectedBytesAndCreatesOneTicketPerReviewedAsset",
              "(org.springframework.boot.test.system.CapturedOutput)"),
         )
         for suite_name, method, signature in names:

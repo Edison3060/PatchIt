@@ -79,11 +79,11 @@ test('React rejection displays fixed actionable guidance and no review counts', 
     const html = render(rejected);
     assert.match(html, /role="alert"/);
     assert.match(html, /File rejected/);
-    assert.match(html, /request a fresh JudgeIt file/);
+    assert.match(html, /request a fresh Rescore file/);
     assert.doesNotMatch(html, /Distinct ticket candidates|<table>|INVALID_FILE/);
 
     const unauthorized = render({ ...rejected, code: 'SOURCE_NOT_AUTHORIZED' });
-    assert.match(unauthorized, /authorized for this PatchIt workspace/);
+    assert.match(unauthorized, /authorized for this Resolve workspace/);
     assert.doesNotMatch(unauthorized, /SOURCE_NOT_AUTHORIZED|<table>/);
 
     const malformed = render({ ...invalid, rawPayload: '<script>private-evidence</script>' });

@@ -3,7 +3,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 root = Path(__file__).resolve().parents[1]
-schema = json.loads((root / 'contracts/patchit-domain-dto-v0.schema.json').read_text())
+schema = json.loads((root / 'contracts/resolve-domain-dto-v0.schema.json').read_text())
 validator = Draft202012Validator(schema, format_checker=FormatChecker())
 fixtures = [('valid-domain.json', True), ('invalid-domain-no-owner.json', False), ('invalid-domain-state.json', False)]
 for name, expected in fixtures:
