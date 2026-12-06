@@ -1,6 +1,9 @@
 package io.muzoo.ssc.patchit;
 
 import io.muzoo.ssc.patchit.security.AccountDetailsService;
+import java.util.Arrays;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -9,6 +12,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class FoundationSecurity {
@@ -18,8 +24,27 @@ public class FoundationSecurity {
     }
 
     @Bean
-    SecurityFilterChain foundationFilterChain(HttpSecurity http, AccountDetailsService accounts) throws Exception {
+    CorsConfigurationSource corsConfigurationSource(
+            @Value("${APP_CORS_ORIGINS:http://localhost:5173}") String corsOrigins) {
+        CorsConfiguration config = new CorsConfiguration();
+        List<String> origins = Arrays.stream(corsOrigins.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty() && !s.contains("*"))
+                .toList();
+        config.setAllowedOrigins(origins);
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Content-Type", "X-CSRF-TOKEN", "X-XSRF-TOKEN", "Accept"));
+        config.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", config);
+        return source;
+    }
+
+    @Bean
+    SecurityFilterChain foundationFilterChain(HttpSecurity http, AccountDetailsService accounts,
+            CorsConfigurationSource corsConfigurationSource) throws Exception {
         return http
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/actuator/health", "/api/auth/csrf", "/api/auth/login").permitAll()
                         .requestMatchers("/api/auth/me", "/api/assets/**", "/api/tickets/**").authenticated()
