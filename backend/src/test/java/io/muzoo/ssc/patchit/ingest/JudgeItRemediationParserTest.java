@@ -76,4 +76,44 @@ class JudgeItRemediationParserTest {
         assertThrows(SecurityException.class, () -> parser.parse(payload, UUID.randomUUID(), "plogit"));
         assertThrows(SecurityException.class, () -> parser.parse(payload, TENANT_ID, "other-issuer"));
     }
+
+    @Test
+    void parsesJudgeItRemediationV1WithGeneratedAtRootField() {
+        String payload = """
+                {
+                  "schemaVersion": "judgeit-remediation/1",
+                  "sourceApp": "JudgeIt",
+                  "producerNamespace": "judgeit",
+                  "tenantId": "%s",
+                  "exportId": "%s",
+                  "generatedAt": "2026-12-06T10:16:00Z",
+                  "tasks": [
+                    {
+                      "sourceFindingId": "%s",
+                      "sourceLogIds": ["%s"],
+                      "assetRef": "api.acme-demo.internal",
+                      "cvssVersion": "4.0",
+                      "cvssVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+                      "cvssNomenclature": "CVSS-B",
+                      "cvssBaseScore": 9.3,
+                      "cvssScore": 9.3,
+                      "severity": "CRITICAL",
+                      "priority": "P1",
+                      "priorityRationale": "Derived from CVSS v4.0 severity",
+                      "remediationGuidance": "Use parameterized prepared statements.",
+                      "sourceEventAt": "2026-12-06T10:15:00Z",
+                      "dueAt": "2026-12-13T10:15:00Z",
+                      "policyVersion": "v1",
+                      "timezone": "UTC"
+                    }
+                  ]
+                }
+                """.formatted(TENANT_ID, EXPORT_ID, FINDING_ID, LOG_ID);
+
+        TaskParser parser = new TaskParser();
+        TaskParser.ParsedBatch batch = parser.parse(payload, TENANT_ID, "judgeit");
+        assertEquals("judgeit-remediation/1", batch.schemaVersion());
+        assertEquals(1, batch.tasks().size());
+        assertEquals("api.acme-demo.internal", batch.tasks().get(0).assetRef());
+    }
 }

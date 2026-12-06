@@ -30,6 +30,7 @@ public final class TaskParser {
     private static final DateTimeFormatter UTC_FORMAT = DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss'Z'").withResolverStyle(ResolverStyle.STRICT);
     private static final Set<String> ROOT_FIELDS = Set.of("schemaVersion", "sourceApp", "producerNamespace", "tenantId", "exportId", "tasks");
     private static final Set<String> JUDGEIT_ROOT_FIELDS = Set.of("schemaVersion", "sourceApp", "producerNamespace", "tenantId", "exportId", "exportedAt", "tasks");
+    private static final Set<String> JUDGEIT_GENERATED_ROOT_FIELDS = Set.of("schemaVersion", "sourceApp", "producerNamespace", "tenantId", "exportId", "generatedAt", "tasks");
     private static final Set<String> TASK_FIELDS = Set.of("sourceFindingId", "sourceLogIds", "assetRef", "cvssVector", "cvssScore", "severity", "dueAt");
     private static final Set<String> SLA_TASK_FIELDS = Set.of("sourceFindingId", "sourceLogIds", "assetRef",
             "cvssVector", "cvssScore", "severity", "dueAt", "policyVersion", "sourceEventAt");
@@ -70,13 +71,16 @@ public final class TaskParser {
         Object version = rawMap.get("schemaVersion");
         boolean isJudgeItRemediation = JUDGEIT_REMEDIATION_VERSION.equals(version);
         boolean includesSla = SLA_VERSION.equals(version) || isJudgeItRemediation;
-        Map<String, Object> root = object(decoded, isJudgeItRemediation ? JUDGEIT_ROOT_FIELDS : ROOT_FIELDS);
+        Set<String> expectedRootFields = isJudgeItRemediation
+                ? (rawMap.containsKey("generatedAt") ? JUDGEIT_GENERATED_ROOT_FIELDS : JUDGEIT_ROOT_FIELDS)
+                : ROOT_FIELDS;
+        Map<String, Object> root = object(decoded, expectedRootFields);
         if ((!VERSION.equals(version) && !SLA_VERSION.equals(version) && !isJudgeItRemediation)
                 || !"JudgeIt".equals(root.get("sourceApp"))) {
             throw new IllegalArgumentException("Unsupported import contract");
         }
         if (isJudgeItRemediation) {
-            utcFlexible(root.get("exportedAt"));
+            utcFlexible(root.containsKey("generatedAt") ? root.get("generatedAt") : root.get("exportedAt"));
         }
         if (!trustedIssuer.equals(root.get("producerNamespace"))) {
             throw new SecurityException("Untrusted import issuer");
