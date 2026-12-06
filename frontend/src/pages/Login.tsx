@@ -28,18 +28,11 @@ export default function Login({ onSignIn, onNavigateRegister }: LoginProps) {
   }
 
   return (
-    <section className="panel" aria-labelledby="signin-title">
-      <p className="eyebrow">SIGN IN</p>
-      <h1 id="signin-title" className="text-lg font-semibold text-text-strong mb-1">
-        Sign in to PatchIt
-      </h1>
-      <p className="text-sm text-text-muted mb-5">
-        Use your email address (or tenant-scoped username) and password.
-      </p>
+    <section className="panel" aria-label="Sign in to PatchIt">
       <form onSubmit={(event) => { void submit(event); }} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5 text-xs font-medium text-text-strong">
           <label htmlFor="login-name">
-            Email or tenant / account
+            Email
           </label>
           <input
             id="login-name"
