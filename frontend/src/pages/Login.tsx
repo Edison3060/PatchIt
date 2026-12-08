@@ -54,6 +54,7 @@ export default function Login({ onSignIn, onNavigateRegister }: LoginProps) {
             id="login-password"
             name="password"
             type="password" autoComplete="current-password"
+            placeholder="••••••••"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
@@ -70,18 +71,18 @@ export default function Login({ onSignIn, onNavigateRegister }: LoginProps) {
           disabled={pending}
           className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-primary text-white hover:bg-primary-hover disabled:opacity-50 transition-colors"
         >
-          {pending ? 'Signing in…' : 'Sign in'}
+          {pending ? 'Signing in...' : 'Sign in'}
         </button>
       </form>
       {onNavigateRegister && (
         <p className="text-xs text-text-muted text-center mt-5 mb-0">
-          Need a workspace?{' '}
+          No account?{' '}
           <a
             href="/register"
             onClick={(e) => { e.preventDefault(); onNavigateRegister(); }}
             className="text-primary font-medium hover:underline"
           >
-            Create an account
+            Create one
           </a>
         </p>
       )}

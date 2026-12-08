@@ -46,7 +46,7 @@ export default function Register({ onRegister, onNavigateLogin }: Props) {
     <section className="panel" aria-labelledby="register-title">
       <p className="eyebrow">GET STARTED</p>
       <h1 id="register-title" className="text-lg font-semibold text-text-strong mb-1">
-        Create your Resolve workspace
+        Create your Resolve account
       </h1>
       <p className="text-sm text-text-muted mb-5">
         Automatically provisions your tenant and default remediation team.
@@ -121,7 +121,7 @@ export default function Register({ onRegister, onNavigateLogin }: Props) {
           disabled={pending}
           className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-primary text-white hover:bg-primary-hover disabled:opacity-50 transition-colors"
         >
-          {pending ? 'Creating workspace…' : 'Create account'}
+          {pending ? 'Creating account...' : 'Create account'}
         </button>
       </form>
       <p className="text-xs text-text-muted text-center mt-5 mb-0">

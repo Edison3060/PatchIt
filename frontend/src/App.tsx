@@ -86,6 +86,10 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [session, navigate]);
 
+  useEffect(() => {
+    setTheme(getInitialTheme());
+  }, [view]);
+
   async function signIn(username: string, password: string) {
     if (base === null) throw new Error('API unavailable');
     const fresh = await login(base, username, password);
@@ -149,6 +153,7 @@ export default function App() {
   }
 
   const isKnownRoute = route === '/' || route === '/login' || route === '/register' || AUTH_ROUTES.has(route);
+  const isGuestLogin = isKnownRoute && view === 'guest' && route !== '/register';
 
   function handleToggleTheme() {
     const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
@@ -162,7 +167,7 @@ export default function App() {
         type="button"
         onClick={handleToggleTheme}
         aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-        className="fixed top-4 right-4 w-9 h-9 rounded-full border border-border-default bg-bg-surface text-text-muted hover:text-text-strong flex items-center justify-center shadow-sm transition-colors"
+        className="fixed top-4 right-4 w-9 h-9 rounded-full border border-border-default bg-bg-card text-text-muted hover:text-text-strong flex items-center justify-center shadow-sm transition-colors"
       >
         {theme === 'dark' ? (
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -183,8 +188,14 @@ export default function App() {
               <path d="M9 12l2 2 4-4" />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold text-text-strong tracking-tight">Resolve</h1>
-          <p className="text-sm text-text-muted mt-1">Sign in to your remediation workspace</p>
+          {isGuestLogin ? (
+            <>
+              <h1 className="text-2xl font-bold text-text-strong tracking-tight">Sign in to Resolve</h1>
+              <p className="text-sm text-text-muted mt-1">Sign in to your remediation workspace.</p>
+            </>
+          ) : (
+            <p className="text-2xl font-bold text-text-strong tracking-tight">Resolve</p>
+          )}
         </header>
         {!isKnownRoute ? (
           <section className="panel text-center">

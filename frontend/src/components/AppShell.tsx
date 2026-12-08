@@ -28,7 +28,7 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
   }
 
   const displayName = session.displayName || session.email || session.role;
-  const initial = displayName.trim().charAt(0).toUpperCase() || 'P';
+  const initial = displayName.trim().charAt(0).toUpperCase() || 'R';
   const activeTitle =
     NAV_ITEMS.find(item => route === item.path || route.startsWith(item.path + '/'))?.label ??
     (route.startsWith('/tickets') ? 'Ticket Detail' : 'Resolve');
@@ -39,7 +39,7 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
         <div className="px-4 py-4 flex items-center justify-between gap-3 border-b border-white/10">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center font-bold text-sm text-white shrink-0">
-              PI
+              RV
             </div>
             <div className="min-w-0">
               <div className="font-semibold text-sm tracking-tight text-white truncate">Resolve</div>

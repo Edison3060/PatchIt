@@ -143,7 +143,7 @@ export default function ImportsWorkspace({ base, session, onNavigateBoard }: Pro
           <span className="text-sm font-semibold text-text-strong mb-1">
             {busy ? 'Processing import…' : 'Choose Rescore Remediation JSON file'}
           </span>
-          <span className="text-xs text-text-muted">Accepts .json up to 1 MB</span>
+          <span className="text-xs text-text-muted">Accepts .json up to 2 MB</span>
           <input
             type="file"
             accept=".json,application/json"
