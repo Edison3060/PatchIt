@@ -154,6 +154,7 @@ export default function App() {
 
   const isKnownRoute = route === '/' || route === '/login' || route === '/register' || AUTH_ROUTES.has(route);
   const isGuestLogin = isKnownRoute && view === 'guest' && route !== '/register';
+  const isGuestRegister = isKnownRoute && view === 'guest' && route === '/register';
 
   function handleToggleTheme() {
     const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
@@ -162,28 +163,29 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-6 bg-bg-app text-text-default relative">
+    <main className="min-h-screen flex flex-col items-center justify-center p-4 bg-bg-app text-text-default relative">
       <button
         type="button"
         onClick={handleToggleTheme}
         aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-        className="fixed top-4 right-4 w-9 h-9 rounded-full border border-border-default bg-bg-card text-text-muted hover:text-text-strong flex items-center justify-center shadow-sm transition-colors"
+        title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        className="fixed top-4 right-4 w-10 h-10 rounded-full bg-bg-card border border-border-default flex items-center justify-center text-text-muted hover:text-text-strong hover:bg-bg-inset shadow-sm transition-colors"
       >
         {theme === 'dark' ? (
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
         ) : (
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         )}
       </button>
-      <div className="w-full max-w-[400px]">
+      <div className="w-full max-w-md">
         <header className="mb-6 text-center">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary text-white shadow-sm mb-3">
-            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary text-white shadow-lg mb-4">
+            <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" />
               <path d="M9 12l2 2 4-4" />
             </svg>
@@ -192,6 +194,15 @@ export default function App() {
             <>
               <h1 className="text-2xl font-bold text-text-strong tracking-tight">Sign in to Resolve</h1>
               <p className="text-sm text-text-muted mt-1">Sign in to your remediation workspace.</p>
+            </>
+          ) : isGuestRegister ? (
+            <>
+              <h1 id="register-title" className="text-2xl font-bold text-text-strong tracking-tight">
+                Create your Resolve account
+              </h1>
+              <p className="text-sm text-text-muted mt-1">
+                Automatically provisions your tenant and default remediation team.
+              </p>
             </>
           ) : (
             <p className="text-2xl font-bold text-text-strong tracking-tight">Resolve</p>

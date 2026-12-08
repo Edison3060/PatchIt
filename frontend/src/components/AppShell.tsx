@@ -36,23 +36,36 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-bg-app text-text-default">
       <aside className="w-full md:w-64 md:min-h-screen bg-sidebar-bg text-white flex flex-col shrink-0 border-b md:border-b-0 md:border-r border-white/10">
-        <div className="px-4 py-4 flex items-center justify-between gap-3 border-b border-white/10">
+        <div className="h-16 px-4 flex items-center justify-between gap-3 border-b border-white/10">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center font-bold text-sm text-white shrink-0">
-              RV
+            <div className="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
             </div>
             <div className="min-w-0">
-              <div className="font-semibold text-sm tracking-tight text-white truncate">Resolve</div>
-              <div className="text-[11px] text-white/55 truncate">Remediation Workspace</div>
+              <div className="font-semibold text-base leading-none tracking-tight text-white truncate">Resolve</div>
+              <div className="text-[10px] text-white/55 uppercase tracking-wider mt-1 truncate">Remediation Workspace</div>
             </div>
           </div>
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="px-2 py-1 rounded-md text-xs font-medium text-white/75 hover:text-white hover:bg-white/10 border border-white/15 transition-colors shrink-0"
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="w-8 h-8 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-white/80 hover:text-white flex items-center justify-center shrink-0 transition-colors"
           >
-            {theme === 'dark' ? 'Light' : 'Dark'}
+            {theme === 'dark' ? (
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            ) : (
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
           </button>
         </div>
 
@@ -81,7 +94,7 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
         </nav>
 
         <div className="hidden md:block px-3 py-3 border-t border-white/10">
-          <p className="px-3 text-[10px] uppercase tracking-wider text-white/45 mb-1.5">Security Suite</p>
+          <p className="px-3 text-[10px] uppercase tracking-wider text-white/45 mb-1.5">RES Suite</p>
           <div className="grid grid-cols-2 gap-1.5">
             <a
               href="https://research.weilong.dev"
@@ -131,17 +144,22 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
           <button
             type="button"
             onClick={onSignOut}
-            className="px-3 py-2 rounded-lg text-sm font-medium text-white/80 hover:bg-danger hover:text-white border border-white/15 md:border-transparent transition-colors text-left"
+            className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-white/80 hover:bg-danger hover:text-white border border-white/15 md:border-transparent transition-colors text-left"
           >
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
             Sign out
           </button>
         </div>
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 bg-bg-canvas border-b border-border-subtle px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <header className="sticky top-0 z-20 bg-bg-canvas border-b border-border-subtle h-16 px-4 md:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-sm font-semibold text-text-strong truncate">{activeTitle}</span>
+            <span className="text-lg font-semibold text-text-strong truncate">{activeTitle}</span>
             {session.tenantKey && (
               <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono bg-bg-inset text-text-muted">
                 {session.tenantKey}

@@ -28,6 +28,7 @@ module.exports = {
           strong: 'var(--color-text-strong)',
           default: 'var(--color-text-default)',
           muted: 'var(--color-text-muted)',
+          faint: 'var(--color-text-faint)',
         },
         danger: {
           DEFAULT: 'var(--color-danger)',
