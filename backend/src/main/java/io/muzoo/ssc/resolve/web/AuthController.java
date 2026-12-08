@@ -50,7 +50,7 @@ public final class AuthController {
             @RequestBody AccountRegistrationService.RegisterRequest body,
             HttpServletRequest request, HttpServletResponse response) {
         var registered = registrations.register(body);
-        request.getSession(true);
+        HttpSession session = request.getSession(true);
         request.changeSessionId();
         var auth = UsernamePasswordAuthenticationToken.authenticated(
                 registered.principal(), null, registered.principal().getAuthorities());
@@ -59,11 +59,14 @@ public final class AuthController {
         SecurityContextHolder.setContext(context);
         securityContextRepository.saveContext(context, request, response);
 
+        Instant expiry = Instant.ofEpochMilli(session.getLastAccessedTime())
+                .plusSeconds(session.getMaxInactiveInterval());
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("contractVersion", "resolve-session/0");
         payload.put("principalId", registered.principal().principalId().toString());
         payload.put("tenantId", registered.principal().tenantId().toString());
         payload.put("role", registered.principal().role().name());
+        payload.put("expiresAt", expiry.toString());
         payload.put("email", registered.email());
         payload.put("displayName", registered.displayName());
         payload.put("tenantKey", registered.tenantKey());
