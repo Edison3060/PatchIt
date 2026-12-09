@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { AuthSession } from '../api/session.ts';
 import { applyTheme, getInitialTheme, type ThemeMode } from '../lib/theme.ts';
 import { ThemeIcon } from './ThemeIcon.tsx';
@@ -21,6 +21,27 @@ const NAV_ITEMS = [
 
 export function AppShell({ route, session, onNavigate, onSignOut, signOutError, children }: Props) {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicator, setIndicator] = useState<{ top: number; height: number } | null>(null);
+
+  const activeNavPath =
+    NAV_ITEMS.find(item => route === item.path || (item.path === '/board' && route.startsWith('/tickets')))?.path ??
+    null;
+
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined') return;
+    function updateIndicator() {
+      const activeEl = activeNavPath ? linkRefs.current[activeNavPath] : null;
+      if (activeEl && activeEl.offsetHeight > 0) {
+        setIndicator({ top: activeEl.offsetTop, height: activeEl.offsetHeight });
+      } else {
+        setIndicator(null);
+      }
+    }
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [activeNavPath]);
 
   function toggleTheme() {
     const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
@@ -61,21 +82,37 @@ export function AppShell({ route, session, onNavigate, onSignOut, signOutError, 
           </button>
         </div>
 
-        <nav aria-label="Primary navigation" className="px-3 py-3 flex md:flex-col gap-1 overflow-x-auto flex-1">
+        <nav aria-label="Primary navigation" className="relative px-3 py-3 flex md:flex-col gap-1 overflow-x-auto flex-1">
+          {indicator && (
+            <span
+              aria-hidden="true"
+              className="hidden md:block pointer-events-none absolute left-3 right-3 top-0 rounded-lg bg-primary shadow-sm"
+              style={{
+                transform: `translateY(${indicator.top}px)`,
+                height: `${indicator.height}px`,
+                transition: 'transform 200ms cubic-bezier(0.2, 0, 0, 1), height 200ms cubic-bezier(0.2, 0, 0, 1)',
+              }}
+            />
+          )}
           {NAV_ITEMS.map(item => {
-            const active = route === item.path || (item.path === '/board' && route.startsWith('/tickets'));
+            const active = item.path === activeNavPath;
             return (
               <a
                 key={item.path}
+                ref={el => {
+                  linkRefs.current[item.path] = el;
+                }}
                 href={item.path}
                 onClick={event => {
                   event.preventDefault();
                   onNavigate(item.path);
                 }}
                 aria-current={active ? 'page' : undefined}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`relative z-10 flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                   active
-                    ? 'bg-primary text-white shadow-sm'
+                    ? indicator
+                      ? 'bg-primary md:bg-transparent text-white shadow-sm md:shadow-none'
+                      : 'bg-primary text-white shadow-sm'
                     : 'text-white/75 hover:bg-white/10 hover:text-white'
                 }`}
               >
