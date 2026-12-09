@@ -7,6 +7,7 @@ import {
   type AssetRow,
   type TeamRow,
 } from '../api/client.ts';
+import { AnimatedNumber } from '../components/AnimatedNumber.tsx';
 
 type Props = {
   base: string;
@@ -90,6 +91,8 @@ export default function AssetsWorkspace({ base }: Props) {
 
   const inputClass =
     'bg-bg-canvas border border-border-default rounded-lg px-3 py-2 w-full text-sm text-text-strong';
+  const activeCount = assets.filter(asset => !asset.retired).length;
+  const openTicketsTotal = assets.reduce((sum, asset) => sum + asset.openTicketCount, 0);
 
   return (
     <div className="flex flex-col gap-6">
@@ -99,6 +102,29 @@ export default function AssetsWorkspace({ base }: Props) {
         <p className="text-sm text-text-muted mb-5">
           Enroll durable asset identities so imported Rescore findings can be tracked and measured in posture exports.
         </p>
+
+        {!loading && (
+          <div className="grid grid-cols-3 gap-3 mb-5">
+            <div className="rounded-xl border border-border-subtle bg-bg-app px-4 py-3">
+              <div className="text-[11px] uppercase tracking-wider text-text-muted font-semibold">Total Assets</div>
+              <div className="text-xl font-bold text-text-strong font-mono mt-0.5">
+                <AnimatedNumber value={assets.length} />
+              </div>
+            </div>
+            <div className="rounded-xl border border-border-subtle bg-bg-app px-4 py-3">
+              <div className="text-[11px] uppercase tracking-wider text-text-muted font-semibold">Active</div>
+              <div className="text-xl font-bold text-text-strong font-mono mt-0.5">
+                <AnimatedNumber value={activeCount} />
+              </div>
+            </div>
+            <div className="rounded-xl border border-border-subtle bg-bg-app px-4 py-3">
+              <div className="text-[11px] uppercase tracking-wider text-text-muted font-semibold">Open Tickets</div>
+              <div className="text-xl font-bold text-text-strong font-mono mt-0.5">
+                <AnimatedNumber value={openTicketsTotal} />
+              </div>
+            </div>
+          </div>
+        )}
 
         {notice && <p role="status" className="notice-success text-sm mb-4">{notice}</p>}
         {error && <p role="alert" className="notice-error text-sm mb-4">{error}</p>}
@@ -187,7 +213,7 @@ export default function AssetsWorkspace({ base }: Props) {
                     )}
                   </div>
                   <p className="text-xs text-text-muted mt-1 m-0">
-                    Open tickets: {asset.openTicketCount} · Classification: {asset.classification ?? 'Unassigned'}
+                    Open tickets: <AnimatedNumber value={asset.openTicketCount} /> · Classification: {asset.classification ?? 'Unassigned'}
                   </p>
                 </div>
                 {!asset.retired && (
